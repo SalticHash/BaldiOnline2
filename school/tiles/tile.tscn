@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bd63agffff2fs"]
+
+[ext_resource type="Script" uid="uid://ymdhcdqiquhr" path="res://school/tiles/tile.gd" id="1_k7vu7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c53tw"]
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
+material = SubResource("StandardMaterial3D_c53tw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlqc5"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_veo34"]
+material = SubResource("StandardMaterial3D_tlqc5")
+flip_faces = true
+
+[node name="Tile" type="Node3D" unique_id=1184973559]
+script = ExtResource("1_k7vu7")
+
+[node name="Front" type="MeshInstance3D" parent="." unique_id=30253396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+mesh = SubResource("QuadMesh_jh3y0")
+
+[node name="Back" type="MeshInstance3D" parent="." unique_id=405761158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+mesh = SubResource("QuadMesh_veo34")

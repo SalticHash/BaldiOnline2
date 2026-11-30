@@ -63,6 +63,7 @@ properties/0/replication_mode = 1
 radius = 75.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(0.9, 1, 0.9)
 
 [node name="Sweep" unique_id=991214998 groups=["sweep"] instance=ExtResource("1_03p66")]
 collision_layer = 8448
@@ -264,7 +265,7 @@ loop = false
 
 [node name="PushArea" type="Area3D" parent="." index="18" unique_id=2075094682]
 collision_layer = 0
-collision_mask = 256
+collision_mask = 272
 gravity_point_center = Vector3(1000, 0, 0)
 gravity_direction = Vector3(1000, 0, 0)
 gravity = 10000.0

@@ -16,7 +16,7 @@ var path_dir: float = 1.0
 var direction: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var target_sweep_angle: float = 0.0
-var sweeping: bool = false
+var sweeping: bool = true
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
 	super(delta)
@@ -87,6 +87,7 @@ func get_all_connected_paths() -> Array[Array]:
 	var connected: Array[Array] = []
 	for travel_path: Path3D in p1.get_children():
 		#if travel_path == follower.get_parent(): continue
+		if !travel_path.visible: continue
 		var c = travel_path.curve
 		var start = c.get_point_position(0)
 		var end = c.get_point_position(c.point_count - 1)

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://chobx11gvx151"]
+
+[ext_resource type="VideoStream" uid="uid://bf5aj0e2byj5p" path="res://cutscene/granny/output.ogv" id="1_ijwmt"]
+[ext_resource type="Script" uid="uid://bilekgtyiqvw5" path="res://cutscene/granny/granny.gd" id="1_u0mv5"]
+
+[node name="Control" type="Control" unique_id=1852399190]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u0mv5")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=987709005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_ijwmt")
+volume_db = 23.999998
+autoplay = true
+expand = true

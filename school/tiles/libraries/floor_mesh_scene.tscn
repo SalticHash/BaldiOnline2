@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bxg7mr6qjf7pv"]
+
+[ext_resource type="Script" uid="uid://bt0ohg5k3o13n" path="res://school/tiles/libraries/apply_fix_material.gd" id="1_4ku2x"]
+[ext_resource type="Material" uid="uid://404a1rvhp7wk" path="res://school/tiles/textures/floor/TileFloorMaterial.tres" id="1_tdxxw"]
+[ext_resource type="ArrayMesh" uid="uid://cvqiq07t6o6mp" path="res://school/tiles/meshes/FloorMesh.tres" id="2_knpjo"]
+[ext_resource type="Material" uid="uid://07ifcllgrguh" path="res://school/tiles/textures/floor/BasicFloorMaterial.tres" id="3_jgxyx"]
+[ext_resource type="Material" uid="uid://cqvoffmind43s" path="res://school/tiles/textures/floor/CarpetMaterial.tres" id="4_bclr8"]
+[ext_resource type="Material" uid="uid://dr4hk2pjf2ssy" path="res://school/tiles/textures/floor/ActualTileFloorMaterial.tres" id="5_aswld"]
+[ext_resource type="Material" uid="uid://db60o4aym1tt0" path="res://school/tiles/textures/floor/GrassMaterial.tres" id="6_3wwaj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t45fs"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_l88o5"]
+sky_material = SubResource("ProceduralSkyMaterial_t45fs")
+
+[sub_resource type="Environment" id="Environment_v78rg"]
+sky = SubResource("Sky_l88o5")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="FloorMeshScene" type="Node3D" unique_id=1475694533]
+script = ExtResource("1_4ku2x")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=313916309]
+environment = SubResource("Environment_v78rg")
+
+[node name="TileFloor" type="MeshInstance3D" parent="." unique_id=1143624943]
+material_override = ExtResource("1_tdxxw")
+mesh = ExtResource("2_knpjo")
+surface_material_override/0 = ExtResource("1_tdxxw")
+
+[node name="BasicFloor" type="MeshInstance3D" parent="." unique_id=2059156953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+material_override = ExtResource("3_jgxyx")
+mesh = ExtResource("2_knpjo")
+surface_material_override/0 = ExtResource("3_jgxyx")
+
+[node name="Carpet" type="MeshInstance3D" parent="." unique_id=1037544929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+material_override = ExtResource("4_bclr8")
+mesh = ExtResource("2_knpjo")
+surface_material_override/0 = ExtResource("4_bclr8")
+
+[node name="ActualTileFloor" type="MeshInstance3D" parent="." unique_id=1514765979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
+material_override = ExtResource("5_aswld")
+mesh = ExtResource("2_knpjo")
+surface_material_override/0 = ExtResource("5_aswld")
+
+[node name="Grass" type="MeshInstance3D" parent="." unique_id=1108535010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+material_override = ExtResource("6_3wwaj")
+mesh = ExtResource("2_knpjo")
+surface_material_override/0 = ExtResource("6_3wwaj")

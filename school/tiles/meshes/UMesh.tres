@@ -1,0 +1,23 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://d1bdyob76wtk2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ei5d"]
+resource_name = "Material"
+cull_mode = 2
+roughness = 0.5
+
+[resource]
+resource_name = "tiles_Cube_005"
+_surfaces = [{
+"aabb": AABB(-0.50000006, -0.5, -0.50000006, 1.0000001, 1, 1.0000001),
+"attribute_data": PackedByteArray("+n/1////BID1//7/BID6f/p////+//p//v/+//p/+n/6f/X///8EgPX//v8EgPp/"),
+"format": 34896613399,
+"index_count": 18,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkA"),
+"material": SubResource("StandardMaterial3D_7ei5d"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(2.0003, 2.0003002, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAAAAAID+////AAAAgP7/AAAAAACAAAD//wAAAID+/wAAAAD/v//////+//+///8AAP7//7/+////AAD/vwAAAAD///+/AAD//wAA/78AAAAAAAD/vwAA//////+///////////////////////9/////f////3////9////1fwQA9X8EAPV/BAD1fwQA")
+}]
+blend_shape_mode = 0

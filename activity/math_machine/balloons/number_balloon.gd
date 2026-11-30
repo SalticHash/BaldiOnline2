@@ -14,7 +14,7 @@ var speed: float = 0.1
 var wander_time: float = 0.0
 var dir: Vector3 = Vector3.ZERO
 var hovered: bool = false
-
+var override_velocity: Node3D = null
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
 	$Bounce.area_entered.connect(bounce)
@@ -42,10 +42,11 @@ func _process(delta: float) -> void:
 	)
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
-
+#
 	for body in $Bounce.get_overlapping_bodies():
 		if body.get_parent().is_in_group(&"math_machine"):
 			position = body.get_node("../SP").position
+			print("Clipped math machine")
 	
 	if popped: return
 	wander_time -= delta
@@ -57,9 +58,17 @@ func _physics_process(delta: float) -> void:
 func move(delta) -> void:
 	if wander_time <= 0.0: change_dir()
 	velocity = dir * speed
+	for body in $Bounce.get_overlapping_bodies():
+		if body == self: continue
+		var out = body.global_position.direction_to(global_position)
+		velocity = out * speed * 2.0
+	if override_velocity:
+		var out = override_velocity.global_position.direction_to(global_position)
+		velocity = override_velocity.velocity * 0.8 + out * 1.0
 	var c = move_and_collide(velocity * delta)
 	if c: dir = dir.bounce(c.get_normal()).normalized()
 	position.y = 0.0
+		
 	
 func grabbed_move() -> void:
 	var a = -player.rotation.y - PI/2

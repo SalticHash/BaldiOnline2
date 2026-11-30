@@ -138,7 +138,10 @@ properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="NumberBalloon" type="CharacterBody3D" unique_id=2026888385 groups=["interact"]]
+[sub_resource type="BoxShape3D" id="BoxShape3D_m2lrt"]
+size = Vector3(0.307, 0.922, 0.307)
+
+[node name="NumberBalloon" type="CharacterBody3D" unique_id=2026888385 groups=["interact", "number_balloon"]]
 collision_layer = 20
 collision_mask = 11
 script = ExtResource("1_y3m1o")
@@ -163,12 +166,12 @@ stream = ExtResource("13_iorwe")
 replication_config = SubResource("SceneReplicationConfig_m2lrt")
 
 [node name="Bounce" type="Area3D" parent="." unique_id=850073567 groups=["balloon"]]
-collision_layer = 32
-collision_mask = 33
+collision_layer = 0
+collision_mask = 17
 
 [node name="Collision" type="CollisionShape3D" parent="Bounce" unique_id=529148358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.461, 0)
-shape = SubResource("BoxShape3D_jh3y0")
+shape = SubResource("BoxShape3D_m2lrt")
 
 [node name="PopTimer" type="Timer" parent="." unique_id=869465984]
 wait_time = 0.5

@@ -1,0 +1,125 @@
+@tool
+extends GridMap
+
+var undo_redo: UndoRedo
+func _ready() -> void:
+	clear()
+	var editor_interface = Engine.get_singleton("EditorInterface")
+	var editor_undo_redo: EditorUndoRedoManager = editor_interface.get_editor_undo_redo()
+	var his_id = editor_undo_redo.get_object_history_id(self)
+	undo_redo = editor_undo_redo.get_history_undo_redo(his_id)
+	undo_redo.version_changed.connect(version_changed)
+
+func version_changed() -> void:
+	if get_used_cells().size() == 0: return
+	undo_redo.get_current_action()
+	match undo_redo.get_current_action_name():
+		"GridMap Paint", "GridMap Fill Selection": update()
+
+func update() -> void:
+	for cell in get_used_cells(): cell_update(cell)
+	undo_redo.undo()
+
+func cell_update(pos: Vector3i) -> void:
+	var item: int = get_cell_item(pos)
+	if item == INVALID_CELL_ITEM: return
+	var rot = get_cell_item_rotation(pos)
+	var cell = mesh_library.get_item_name(item)
+	if cell == "Eraser": erase_cell(pos, rot)
+	else: paint_cell(cell, pos, rot)
+	
+func get_cell_item_rotation(pos: Vector3i) -> int:
+	match get_cell_item_orientation(pos):
+		0: return 0
+		22: return 1
+		10: return 2
+		16: return 3
+		-1:
+			push_warning("Querying orientation of empty cell at %s" % str(pos))
+			return -1
+		_:
+			push_warning("Using invalid rotation, please reset rotation to use the GridMap.")
+			return -1
+
+func world_position(grid_position: Vector3i) -> Vector3:
+	return Vector3(grid_position) + Vector3(0.5, 0.0, 0.5)
+
+func get_cells(pos: Vector3i, rot: int = -1) -> Array[Node3D]:
+	var radians = rot * -PI/2.0
+	var cells: Array[Node3D] = []
+	for node: Node3D in get_children():
+		if !node.position.is_equal_approx(world_position(pos)): continue
+		if rot != -1 and !is_equal_approx(node.rotation.y, radians): continue
+		cells.append(node)
+	return cells
+
+func get_cell_node(cell: String, pos: Vector3i, rot: int) -> Node3D:
+	for node in get_cells(pos, rot):
+		if node.get_meta(&"cell_type", &"NONE") == cell: return node
+	return null
+
+func get_rot_offset(rot: int = -1) -> Vector3i:
+	match rot:
+		0: return Vector3i(0, 0, -1)
+		1: return Vector3i(1, 0, 0)
+		2: return Vector3i(0, 0, 1)
+		3: return Vector3i(-1, 0, 0)
+		_: return Vector3i.ZERO
+
+func get_wall(grid_pos: Vector3i, rot: int) -> Node3D:
+	var pos1 = world_position(grid_pos)
+	var pos2 = world_position(grid_pos + get_rot_offset(rot))
+	
+	var rad1 = rot * -PI/2.0
+	var rad2 = wrapi(rot + 2, 0, 4) * -PI/2.0
+	for node: Node3D in get_children():
+		var pos = node.position
+		var rad = node.rotation.y
+		if pos.is_equal_approx(pos1):
+			if !is_equal_approx(rad, rad1): continue
+		elif pos.is_equal_approx(pos2):
+			if !is_equal_approx(rad, rad2): continue
+		else: continue
+		return node
+	return null
+@onready var tile: PackedScene = preload("res://school/tiles/tile.tscn")
+func paint_cell(cell: String, pos: Vector3i, rot: int):
+	if rot == -1: return
+	var mesh: Mesh = mesh_library.get_item_mesh(mesh_library.find_item_by_name(cell))
+	var mat: Material = mesh.surface_get_material(0)
+	
+	var cell_node = get_wall(pos, rot)
+	if cell_node:
+		var rad = rot * -PI/2.0
+		if is_equal_approx(cell_node.rotation.y, rad):
+			cell_node.front_material = mat
+			print("Changed material to %s at %s front face" % [cell, str(pos)])
+		else:
+			cell_node.back_material = mat
+			print("Changed material to %s at %s back face" % [cell, str(pos)])
+
+		
+		return
+	
+	var node: Node3D = tile.instantiate()
+	add_child(node, true)
+	node.front_material = mat
+	node.position = world_position(pos)
+	node.owner = get_tree().edited_scene_root
+	node.rotation.y = rot * -PI/2.0
+
+	print("Painted %s at %s with %s degrees" % [cell, str(pos), str(rot * 90)])
+	
+	
+	
+
+func erase_cell(pos: Vector3i, rot: int):
+	if rot == -1: return
+	if Input.is_key_pressed(KEY_E):
+		for node in get_cells(pos):
+			node.queue_free()
+		return
+	var cell_node = get_wall(pos, rot)
+	if !cell_node: return
+	cell_node.queue_free()
+	print("Erased at %s with %s degrees" % [str(pos), str(rot * 90)])

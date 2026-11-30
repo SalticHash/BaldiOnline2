@@ -39,6 +39,7 @@ stream = ExtResource("3_g72a2")
 collision_layer = 0
 collision_mask = 256
 script = ExtResource("4_trsal")
+sweep_trigger = true
 
 [node name="Collision" type="CollisionShape3D" parent="PushArea" unique_id=2001016438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
