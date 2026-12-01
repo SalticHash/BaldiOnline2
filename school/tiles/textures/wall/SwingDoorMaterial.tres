@@ -1,9 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://dk6igkjtb43rc"]
-
-[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="1_tq6c7"]
-[ext_resource type="Texture2D" uid="uid://c5da86johb3jr" path="res://school/objects/swingdoor/Swinging Door Mask.png" id="2_rbh8l"]
-
-[resource]
-render_priority = 0
-shader = ExtResource("1_tq6c7")
-shader_parameter/albedo_tex = ExtResource("2_rbh8l")

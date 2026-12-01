@@ -6,7 +6,6 @@ const SPEED_SWEEP: float = 8.35
 const SPEED_WALK: float = 1.67
 @onready var follower: PathFollow3D = $Follower
 @onready var sweep_origin: Path3D = get_node("/root/Game/World/School/Travel/SweepOrigin")
-@onready var cleaned_path: Path3D = get_node("/root/Game/World/School/Cleaned")
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
 	follower.reparent(sweep_origin)

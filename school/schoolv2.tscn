@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://211rcoo2ehg7" path="res://tape_player/payphone.tscn" id="20_3qarg"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="21_b3lev"]
 [ext_resource type="Texture2D" uid="uid://bl8ihqj0ml5ox" path="res://school/tiles/textures/wall/WallFade.png" id="22_1i3yo"]
-[ext_resource type="Texture2D" uid="uid://ic5wy6u278wg" path="res://school/textures/Woodfence.png" id="22_ha1j2"]
+[ext_resource type="Texture2D" uid="uid://ic5wy6u278wg" path="res://school/tiles/textures/wall/Woodfence.png" id="22_ha1j2"]
 [ext_resource type="PackedScene" uid="uid://bjbyy1bqe8lmu" path="res://storage_locker/storage_locker.tscn" id="22_ufn48"]
 [ext_resource type="Script" uid="uid://7gqtkpo0c8oc" path="res://school/travel_paths_line.gd" id="23_84c03"]
 [ext_resource type="PackedScene" uid="uid://cbdcr8rgqnj2m" path="res://activity/math_machine/math_activity.tscn" id="24_v60wg"]

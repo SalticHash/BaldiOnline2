@@ -1,9 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://baad65avlc1hn"]
-
-[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="1_1optw"]
-[ext_resource type="Texture2D" uid="uid://beyi8n01mavh1" path="res://school/tiles/textures/wall/Window Mask.png" id="2_dtfsa"]
-
-[resource]
-render_priority = 0
-shader = ExtResource("1_1optw")
-shader_parameter/albedo_tex = ExtResource("2_dtfsa")

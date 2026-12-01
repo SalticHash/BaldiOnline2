@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gvqf7t301os"]
 
-[ext_resource type="Script" uid="uid://dlshebk7bqiqs" path="res://school/exit_trigger.gd" id="1_cfe3c"]
+[ext_resource type="Script" uid="uid://dlshebk7bqiqs" path="res://school/objects/exit_trigger/exit_trigger.gd" id="1_cfe3c"]
 [ext_resource type="AudioStream" uid="uid://5687xhbo5v3l" path="res://school/objects/exit_trigger/Gate.wav" id="2_dha6a"]
 [ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="3_jeq56"]
 [ext_resource type="Texture2D" uid="uid://vbj5b1pkk6py" path="res://school/objects/exit_trigger/Gate.png" id="4_fy6mf"]

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://efwjm4hfeqf2"]
 
 [ext_resource type="Script" uid="uid://dqcgklta3udcs" path="res://level/world.gd" id="1_8h20c"]
-[ext_resource type="Script" uid="uid://br42skjk86uqx" path="res://level/skybox.gd" id="3_h7bvd"]
+[ext_resource type="Script" uid="uid://br42skjk86uqx" path="res://level/skybox/skybox.gd" id="3_h7bvd"]
 [ext_resource type="PackedScene" uid="uid://dgd70y75uxy7j" path="res://school/schoolv2.tscn" id="4_8h20c"]
 [ext_resource type="AudioStream" uid="uid://cj55ptvvglqar" path="res://school/Level_1_End.wav" id="5_ap4oy"]
-[ext_resource type="Material" uid="uid://vm5lydct25ju" path="res://school/materials/skybox.tres" id="6_iba72"]
+[ext_resource type="Material" uid="uid://vm5lydct25ju" path="res://level/skybox/skybox.tres" id="6_iba72"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="7_agfmf"]
 [ext_resource type="AudioStream" uid="uid://be60tjn667u4m" path="res://tape_player/AntiHearing.wav" id="7_tjhul"]
 [ext_resource type="PackedScene" uid="uid://bjbyy1bqe8lmu" path="res://storage_locker/storage_locker.tscn" id="10_7p0g3"]

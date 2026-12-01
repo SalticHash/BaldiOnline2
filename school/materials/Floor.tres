@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://bxi11pil7e7w7"]
-
-[ext_resource type="Texture2D" uid="uid://defi15egswmrp" path="res://school/tiles/textures/floor/TileFloor.png" id="1_0tk76"]
-
-[resource]
-resource_name = "Floor"
-albedo_texture = ExtResource("1_0tk76")
-texture_filter = 0
-texture_repeat = false

@@ -1,9 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://l500skv471xh"]
-
-[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="1_4pmkx"]
-[ext_resource type="Texture2D" uid="uid://con7thb7hsjsy" path="res://school/tiles/textures/ceiling/LabCeiling.png" id="2_q0deh"]
-
-[resource]
-render_priority = 0
-shader = ExtResource("1_4pmkx")
-shader_parameter/albedo_tex = ExtResource("2_q0deh")

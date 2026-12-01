@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bvhipgqse8pp8" path="res://school/tiles/textures/wall/WallWithMolding.png" id="7_0pi00"]
 [ext_resource type="Texture2D" uid="uid://4od3mtne2oyl" path="res://school/tiles/textures/wall/SaloonWall.png" id="8_8fcv2"]
 [ext_resource type="Texture2D" uid="uid://bl8ihqj0ml5ox" path="res://school/tiles/textures/wall/WallFade.png" id="9_qh82t"]
-[ext_resource type="Texture2D" uid="uid://ic5wy6u278wg" path="res://school/textures/Woodfence.png" id="10_s1xqm"]
+[ext_resource type="Texture2D" uid="uid://ic5wy6u278wg" path="res://school/tiles/textures/wall/Woodfence.png" id="11_6wb5j"]
 [ext_resource type="Texture2D" uid="uid://d1tkqneycywrd" path="res://school/objects/door/textures/front/WoodDoor.png" id="11_rqri4"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_0pi00"]
@@ -422,7 +422,7 @@ image = SubResource("Image_5653t")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_usaii"]
 render_priority = 0
 shader = ExtResource("2_lkn85")
-shader_parameter/albedo = ExtResource("10_s1xqm")
+shader_parameter/albedo = ExtResource("11_6wb5j")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_u1jqv"]
 resource_name = "WallMesh"

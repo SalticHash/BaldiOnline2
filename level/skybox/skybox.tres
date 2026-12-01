@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://vm5lydct25ju"]
 
-[ext_resource type="Texture2D" uid="uid://dl5gb63d8ev28" path="res://school/textures/skybox.png" id="1_ixiv0"]
+[ext_resource type="Texture2D" uid="uid://dl5gb63d8ev28" path="res://level/skybox/skybox.png" id="1_ixiv0"]
 
 [resource]
 cull_mode = 1
