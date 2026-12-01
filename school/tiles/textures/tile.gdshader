@@ -7,15 +7,25 @@ uniform sampler2D mask : source_color, filter_nearest;
 uniform bool use_overlay = false;
 uniform sampler2D overlay : source_color, filter_nearest;
 
+float bayer2(vec2 a) {
+	a = floor(a);
+	return fract(a.x / 2.0 + a.y * a.y * 0.75);
+}
+float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+float bayer8(vec2 a) { return bayer4(0.5 * a) * 0.25 + bayer2(a); }
+ 
 void fragment() {
 	vec4 overlay_color = texture(overlay, UV);
 	if (overlay_color.a > 0.0 && use_overlay) {
 		ALBEDO = overlay_color.rgb;
-		ALPHA = overlay_color.a;
+		if (overlay_color.a < 1.0 && (overlay_color.a - 0.05) < bayer2(FRAGCOORD.xy)) {
+			discard;
+		}
 	} else {
 		vec4 color = texture(albedo, UV);
 		ALBEDO = color.rgb;
-		if (use_mask) ALPHA = texture(mask, UV).r * color.a;
-		else ALPHA = color.a;
+		float alpha = color.a;
+		if (use_mask) alpha *= texture(mask, UV).r;
+		if (alpha < 0.001) discard;
 	}
 }

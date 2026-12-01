@@ -2,13 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dqcgklta3udcs" path="res://level/world.gd" id="1_8h20c"]
 [ext_resource type="Script" uid="uid://br42skjk86uqx" path="res://level/skybox.gd" id="3_h7bvd"]
+[ext_resource type="PackedScene" uid="uid://dgd70y75uxy7j" path="res://school/schoolv2.tscn" id="4_8h20c"]
 [ext_resource type="AudioStream" uid="uid://cj55ptvvglqar" path="res://school/Level_1_End.wav" id="5_ap4oy"]
-[ext_resource type="PackedScene" uid="uid://b0agfwaeofre5" path="res://school/school.tscn" id="5_bds5c"]
 [ext_resource type="Material" uid="uid://vm5lydct25ju" path="res://school/materials/skybox.tres" id="6_iba72"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="7_agfmf"]
 [ext_resource type="AudioStream" uid="uid://be60tjn667u4m" path="res://tape_player/AntiHearing.wav" id="7_tjhul"]
 [ext_resource type="PackedScene" uid="uid://bjbyy1bqe8lmu" path="res://storage_locker/storage_locker.tscn" id="10_7p0g3"]
-[ext_resource type="PackedScene" uid="uid://l2rvbld2oa7n" path="res://characters/player/player.tscn" id="13_uqr5s"]
 [ext_resource type="PackedScene" uid="uid://211rcoo2ehg7" path="res://tape_player/payphone.tscn" id="14_k853c"]
 [ext_resource type="PackedScene" uid="uid://p77ymadapskh" path="res://tape_player/tape_player.tscn" id="15_tpro3"]
 [ext_resource type="PackedScene" uid="uid://b1a0o5ds5od65" path="res://vending_machine/vending_machine.tscn" id="16_tpro3"]
@@ -40,7 +39,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -16)
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=218090769]
 spawn_path = NodePath("../Players")
 
-[node name="School" parent="." unique_id=1020575682 instance=ExtResource("5_bds5c")]
+[node name="School" parent="." unique_id=1693636796 instance=ExtResource("4_8h20c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 
 [node name="Instances" type="Node3D" parent="." unique_id=2140097541]
 
@@ -61,7 +61,7 @@ mesh_library = SubResource("MeshLibrary_1d8oa")
 [node name="LostItems" type="Node3D" parent="." unique_id=219182522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -0.5416813)
 
-[node name="Item29" parent="LostItems" unique_id=1310239658 instance=ExtResource("7_agfmf")]
+[node name="Item29" parent="LostItems" unique_id=683584029 instance=ExtResource("7_agfmf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0013072, 0.5489751, -12.180314)
 item_id = 11
 
@@ -205,16 +205,16 @@ present = true
 [node name="Test" type="Node3D" parent="." unique_id=593749126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -0.5416813)
 
-[node name="Storage Locker" parent="Test" unique_id=231120480 instance=ExtResource("10_7p0g3")]
+[node name="Storage Locker" parent="Test" unique_id=1435977834 instance=ExtResource("10_7p0g3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3931117, 0, -17.350063)
 
-[node name="Payphone" parent="Test" unique_id=200992389 instance=ExtResource("14_k853c")]
+[node name="Payphone" parent="Test" unique_id=892319005 instance=ExtResource("14_k853c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9940039, 0, -12.468338)
 
 [node name="TapePlayer" parent="Test" unique_id=1237140594 instance=ExtResource("15_tpro3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6460133, 0.5418541, -12.364245)
 
-[node name="VendingMachine" parent="Test" unique_id=1422243428 instance=ExtResource("16_tpro3")]
+[node name="VendingMachine" parent="Test" unique_id=920995521 instance=ExtResource("16_tpro3")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8489552, 0, -11.995071)
 
 [node name="VendingMachine4" parent="Test" unique_id=574785147 instance=ExtResource("16_tpro3")]
@@ -228,12 +228,3 @@ type = "zesty"
 [node name="VendingMachine3" parent="Test" unique_id=468948555 instance=ExtResource("16_tpro3")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.510518, 0, -12.614269)
 crazy = true
-
-[node name="Player" parent="." unique_id=991214998 instance=ExtResource("13_uqr5s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -19)
-
-[node name="Player2" parent="." unique_id=1969241355 instance=ExtResource("13_uqr5s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -18)
-
-[node name="Player3" parent="." unique_id=1828578751 instance=ExtResource("13_uqr5s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -17)

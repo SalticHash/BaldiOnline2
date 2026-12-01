@@ -15,8 +15,8 @@
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_53b15"]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tmt5v"]
-points = PackedVector3Array(-0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0)
+[sub_resource type="BoxShape3D" id="BoxShape3D_6wb5j"]
+size = Vector3(1, 1, 0.01)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yr5eb"]
 resource_local_to_scene = true
@@ -53,8 +53,7 @@ metadata/cell_type = &"Window"
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=465962950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
-shape = SubResource("ConvexPolygonShape3D_tmt5v")
-disabled = true
+shape = SubResource("BoxShape3D_6wb5j")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1592189204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

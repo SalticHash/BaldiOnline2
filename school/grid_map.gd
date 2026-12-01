@@ -3,6 +3,7 @@ extends GridMap
 
 var undo_redo: UndoRedo
 func _ready() -> void:
+	if !Engine.is_editor_hint(): return
 	clear()
 	var editor_interface = Engine.get_singleton("EditorInterface")
 	var editor_undo_redo: EditorUndoRedoManager = editor_interface.get_editor_undo_redo()

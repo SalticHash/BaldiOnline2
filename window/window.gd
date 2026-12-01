@@ -45,8 +45,8 @@ func _ready() -> void:
 func update_state(broken_state: bool):
 	broken = broken_state
 	updated()
-	$Collision.set_deferred(&"disabled", true)
-	if broken_state == true:
+	$Collision.set_deferred(&"disabled", broken)
+	if broken == true:
 		$GlassBreak.play()
 
 func break_window():
