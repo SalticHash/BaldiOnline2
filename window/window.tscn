@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://7oebi5ia8eap"]
 
 [ext_resource type="Script" uid="uid://doj5pwum3froy" path="res://window/window.gd" id="1_tmt5v"]
+[ext_resource type="Texture2D" uid="uid://btpsskit8qhcb" path="res://window/WoodWindow_Mask.png" id="2_n58b3"]
 [ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="4_ddx2d"]
+[ext_resource type="Texture2D" uid="uid://cgwo4mhxq56lp" path="res://window/WoodWindow_Overlay.png" id="4_fuagg"]
 [ext_resource type="ArrayMesh" uid="uid://c512bsabmr2eb" path="res://school/tiles/wall/WallMesh.tres" id="4_fv8kw"]
 [ext_resource type="Texture2D" uid="uid://pahmgwgjtc26" path="res://window/GreenWindow_Mask.png" id="4_yr5eb"]
 [ext_resource type="AudioStream" uid="uid://sfp6cxr76yp1" path="res://window/GlassBreak.wav" id="5_fv8kw"]
 [ext_resource type="Texture2D" uid="uid://cu2olwov2c35r" path="res://window/GreenWindow_Overlay.png" id="5_n58b3"]
+[ext_resource type="Texture2D" uid="uid://dmq1vregqk1g0" path="res://window/WoodWindow_Overlay_Broken.png" id="6_3h1if"]
+[ext_resource type="Texture2D" uid="uid://b3ef7bnk1pqmj" path="res://window/GreenWindow_Overlay_Broken.png" id="7_0b17v"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_q64ho"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_n11nb"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_53b15"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tmt5v"]
 points = PackedVector3Array(-0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0)
@@ -16,7 +22,7 @@ points = PackedVector3Array(-0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0, 0.5, -0.5,
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_ddx2d")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_q64ho")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_n11nb")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("4_yr5eb")
 shader_parameter/use_overlay = true
@@ -26,7 +32,7 @@ shader_parameter/overlay = ExtResource("5_n58b3")
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_ddx2d")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_q64ho")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_53b15")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("4_yr5eb")
 shader_parameter/use_overlay = true
@@ -35,8 +41,14 @@ shader_parameter/overlay = ExtResource("5_n58b3")
 [node name="Window" type="StaticBody3D" unique_id=1296971378]
 collision_layer = 5
 script = ExtResource("1_tmt5v")
-front_texture = SubResource("PlaceholderTexture2D_q64ho")
-back_texture = SubResource("PlaceholderTexture2D_q64ho")
+front_texture = SubResource("PlaceholderTexture2D_n11nb")
+back_texture = SubResource("PlaceholderTexture2D_53b15")
+wood_mask = ExtResource("2_n58b3")
+green_mask = ExtResource("4_yr5eb")
+wood = ExtResource("4_fuagg")
+green = ExtResource("5_n58b3")
+wood_broken = ExtResource("6_3h1if")
+green_broken = ExtResource("7_0b17v")
 metadata/cell_type = &"Window"
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=465962950]

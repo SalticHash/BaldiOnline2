@@ -1,12 +1,7 @@
 @tool
 extends StaticBody3D
 
-var wood_mask: Texture2D = load("res://window/WoodWindow_Mask.png")
-var green_mask: Texture2D = load("res://window/GreenWindow_Mask.png")
-var wood: Texture2D = load("res://window/WoodWindow_Overlay.png")
-var green: Texture2D = load("res://window/GreenWindow_Overlay.png")
-var wood_broken: Texture2D = load("res://window/WoodWindow_Broken.png")
-var green_broken: Texture2D = load("res://window/GreenWindow_Broken.png")
+
 
 @export_enum("green", "wood") var type: String = "green" :
 	set(v):
@@ -22,8 +17,16 @@ var green_broken: Texture2D = load("res://window/GreenWindow_Broken.png")
 		updated()
 @export var sweep_path: Path3D = null
 
+@export_group("Textures")
+@export var wood_mask: Texture2D
+@export var green_mask: Texture2D
+@export var wood: Texture2D
+@export var green: Texture2D
+@export var wood_broken: Texture2D
+@export var green_broken: Texture2D
 
 func updated():
+	if !is_node_ready(): return
 	var mask = green_mask if type == "green" else wood_mask
 	var overlay = (green_broken if type == "green" else wood_broken) if broken else (green if type == "green" else wood)
 	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)

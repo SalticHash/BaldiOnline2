@@ -17,6 +17,10 @@ render_priority = 0
 shader = ExtResource("3_ivf7a")
 shader_parameter/albedo = ExtResource("4_n7ant")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ivf7a"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ivf7a"]
 render_priority = 0
 shader = ExtResource("3_ivf7a")
@@ -42,6 +46,11 @@ surface_material_override/0 = SubResource("StandardMaterial3D_led04")
 [node name="Ceiling" type="MeshInstance3D" parent="." unique_id=654795986]
 mesh = ExtResource("2_3syki")
 surface_material_override/0 = SubResource("ShaderMaterial_bogta")
+
+[node name="DarkCeiling" type="MeshInstance3D" parent="." unique_id=1164833038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+mesh = ExtResource("2_3syki")
+surface_material_override/0 = SubResource("StandardMaterial3D_ivf7a")
 
 [node name="PlasticTable" type="MeshInstance3D" parent="." unique_id=1214894146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)

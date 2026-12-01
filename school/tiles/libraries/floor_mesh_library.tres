@@ -1,10 +1,16 @@
 [gd_resource type="MeshLibrary" format=3 uid="uid://c3i72kjnt0t7w"]
 
 [ext_resource type="Shader" uid="uid://dr5k5pmddqawf" path="res://school/tiles/textures/preview.gdshader" id="1_t2otn"]
+[ext_resource type="Texture2D" uid="uid://defi15egswmrp" path="res://school/tiles/textures/floor/TileFloor.png" id="2_xfi33"]
+[ext_resource type="Texture2D" uid="uid://dknwcupgyka5c" path="res://school/tiles/textures/floor/BasicFloor.png" id="3_e58s5"]
+[ext_resource type="Texture2D" uid="uid://yex5wruqqkp" path="res://school/tiles/textures/floor/Carpet.png" id="4_lirny"]
+[ext_resource type="Texture2D" uid="uid://b77nercllwndp" path="res://school/tiles/textures/floor/ActualTileFloor.png" id="5_22tef"]
+[ext_resource type="Texture2D" uid="uid://d4af6vn66od2m" path="res://school/tiles/textures/floor/Grass.png" id="6_os8vu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xxdpe"]
 render_priority = 0
 shader = ExtResource("1_t2otn")
+shader_parameter/albedo = ExtResource("2_xfi33")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_jk4u6"]
 resource_name = "tiles_Cube"
@@ -38,6 +44,7 @@ image = SubResource("Image_5vcdr")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dtjyf"]
 render_priority = 0
 shader = ExtResource("1_t2otn")
+shader_parameter/albedo = ExtResource("3_e58s5")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_tlxod"]
 resource_name = "tiles_Cube"
@@ -71,6 +78,7 @@ image = SubResource("Image_pybrm")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_led04"]
 render_priority = 0
 shader = ExtResource("1_t2otn")
+shader_parameter/albedo = ExtResource("4_lirny")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ul6gh"]
 resource_name = "tiles_Cube"
@@ -104,6 +112,7 @@ image = SubResource("Image_daadk")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4aind"]
 render_priority = 0
 shader = ExtResource("1_t2otn")
+shader_parameter/albedo = ExtResource("5_22tef")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_rj3n5"]
 resource_name = "tiles_Cube"
@@ -137,6 +146,7 @@ image = SubResource("Image_g4cnx")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fqak1"]
 render_priority = 0
 shader = ExtResource("1_t2otn")
+shader_parameter/albedo = ExtResource("6_os8vu")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_nb6nw"]
 resource_name = "tiles_Cube"

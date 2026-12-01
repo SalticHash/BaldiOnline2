@@ -8,15 +8,15 @@
 [ext_resource type="AudioStream" uid="uid://cllc0u7h65kqg" path="res://school/objects/swingdoor/Doors_Swinging.ogg" id="5_na0vf"]
 [ext_resource type="AudioStream" uid="uid://cxagrociwn7al" path="res://school/objects/swingdoor/SwingDoorLock_use.wav" id="5_tpo1v"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_70h1v"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fe1jp"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_o5o6l"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xkis4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_12w8q"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_xkis4")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_70h1v")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_fe1jp")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("5_1qvmu")
 shader_parameter/use_overlay = false
@@ -25,7 +25,7 @@ shader_parameter/use_overlay = false
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_xkis4")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_o5o6l")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_xkis4")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("5_1qvmu")
 shader_parameter/use_overlay = false
@@ -49,8 +49,8 @@ properties/1/replication_mode = 1
 collision_layer = 4
 collision_mask = 256
 script = ExtResource("1_xqugo")
-front_texture = SubResource("PlaceholderTexture2D_70h1v")
-back_texture = SubResource("PlaceholderTexture2D_o5o6l")
+front_texture = SubResource("PlaceholderTexture2D_fe1jp")
+back_texture = SubResource("PlaceholderTexture2D_xkis4")
 metadata/interact_id = &"swingdoor"
 metadata/cell_type = &"SwingDoor"
 

@@ -6,15 +6,15 @@
 [ext_resource type="Texture2D" uid="uid://b62n8f715uo0a" path="res://school/tiles/wall/PortalMask.png" id="5_53b15"]
 [ext_resource type="Texture2D" uid="uid://bqieg7hwby1r3" path="res://school/tiles/wall/PortalOverlay.png" id="6_3oyco"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_q64ho"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_u74yd"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_n11nb"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ktfth"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_i4ihd"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_n11nb")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_q64ho")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_u74yd")
 shader_parameter/use_mask = false
 shader_parameter/mask = ExtResource("5_53b15")
 shader_parameter/use_overlay = false
@@ -24,7 +24,7 @@ shader_parameter/overlay = ExtResource("6_3oyco")
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_n11nb")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_n11nb")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_ktfth")
 shader_parameter/use_mask = false
 shader_parameter/mask = ExtResource("5_53b15")
 shader_parameter/use_overlay = false
@@ -36,8 +36,8 @@ size = Vector3(1, 1, 0.01)
 [node name="Wall" type="StaticBody3D" unique_id=374692266 groups=["interact"]]
 collision_layer = 5
 script = ExtResource("1_or4aw")
-front_texture = SubResource("PlaceholderTexture2D_q64ho")
-back_texture = SubResource("PlaceholderTexture2D_n11nb")
+front_texture = SubResource("PlaceholderTexture2D_u74yd")
+back_texture = SubResource("PlaceholderTexture2D_ktfth")
 metadata/interact_id = &"tile"
 metadata/cell_type = &"Wall"
 

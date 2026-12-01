@@ -14,6 +14,7 @@ var open: bool = false
 var locked: bool = false
 
 func updated():
+	if !is_node_ready(): return
 	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
 
 func _ready() -> void:

@@ -20,6 +20,7 @@ var open: bool = false
 		updated()
 
 func updated():
+	if !is_node_ready(): return
 	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
 	%Front.animation = door_front + "_close"
 	%Back.animation = door_back + "_close"

@@ -12,7 +12,6 @@ extends StaticBody3D
 
 func _ready() -> void:
 	updated()
-	open_portal()
 	
 
 var can_poster: bool = false

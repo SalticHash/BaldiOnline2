@@ -85,7 +85,7 @@ func get_wall(grid_pos: Vector3i, rot: int) -> Node3D:
 func paint_cell(cell: String, pos: Vector3i, rot: int):
 	if rot == -1: return
 	var mesh: Mesh = mesh_library.get_item_mesh(mesh_library.find_item_by_name(cell))
-	var mat: Material = mesh.surface_get_material(0)
+	var tex: Texture = mesh.surface_get_material(0).get_shader_parameter("albedo")
 	var type: StringName = cell
 	if cell != "SwingDoor" and cell != "Door" and cell != "Window":
 		type = &"Wall"
@@ -95,10 +95,10 @@ func paint_cell(cell: String, pos: Vector3i, rot: int):
 		if type == &"Wall":
 			var rad = rot * -PI/2.0
 			if is_equal_approx(cell_node.rotation.y, rad):
-				cell_node.front_material = mat
+				cell_node.front_texture = tex
 				print("Changed material to %s at %s front face" % [cell, str(pos)])
 			else:
-				cell_node.back_material = mat
+				cell_node.back_texture = tex
 				print("Changed material to %s at %s back face" % [cell, str(pos)])
 			return
 		if type != cell_node.get_meta(&"cell_type", &""): cell_node.queue_free()
@@ -113,7 +113,7 @@ func paint_cell(cell: String, pos: Vector3i, rot: int):
 		&"Window": inst = window
 	var node: Node3D = inst.instantiate()
 	add_child(node, true)
-	if type == &"Wall": node.front_material = mat
+	if type == &"Wall": node.front_texture = tex
 	node.position = world_position(pos)
 	node.owner = get_tree().edited_scene_root
 	node.rotation.y = rot * -PI/2.0

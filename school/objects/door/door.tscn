@@ -9,15 +9,15 @@
 [ext_resource type="Texture2D" uid="uid://hfrsg7l1ovk0" path="res://school/objects/door/textures/Door Mask.png" id="5_7j2wu"]
 [ext_resource type="AudioStream" uid="uid://buhst0717iosj" path="res://school/objects/door/Doors_StandardShut.wav" id="5_iffc6"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jbrst"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ddx2d"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kc38v"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_yr5eb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_88qk0"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_00hn7")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_jbrst")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_ddx2d")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("5_7j2wu")
 shader_parameter/use_overlay = false
@@ -26,7 +26,7 @@ shader_parameter/use_overlay = false
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_00hn7")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_kc38v")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_yr5eb")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("5_7j2wu")
 shader_parameter/use_overlay = false
@@ -47,8 +47,8 @@ size = Vector3(0.4, 1, 0.01)
 collision_layer = 4
 collision_mask = 9216
 script = ExtResource("1_i13wh")
-front_texture = SubResource("PlaceholderTexture2D_jbrst")
-back_texture = SubResource("PlaceholderTexture2D_kc38v")
+front_texture = SubResource("PlaceholderTexture2D_ddx2d")
+back_texture = SubResource("PlaceholderTexture2D_yr5eb")
 metadata/interact_id = &"door"
 metadata/cell_type = &"Door"
 

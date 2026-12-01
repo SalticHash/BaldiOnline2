@@ -1,13 +1,21 @@
 [gd_resource type="ArrayMesh" format=3 uid="uid://c512bsabmr2eb"]
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fe1jp"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1k65k"]
 resource_name = "Material"
 shading_mode = 0
+albedo_texture = SubResource("PlaceholderTexture2D_fe1jp")
+texture_filter = 0
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_uxrpa"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mb7wf"]
 resource_name = "Backface"
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
+albedo_texture = SubResource("PlaceholderTexture2D_uxrpa")
+texture_filter = 0
 
 [resource]
 resource_name = "WallMesh"
