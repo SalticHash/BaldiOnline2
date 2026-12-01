@@ -53,10 +53,6 @@ func get_cells(pos: Vector3i, rot: int = -1) -> Array[Node3D]:
 		cells.append(node)
 	return cells
 
-func get_cell_node(cell: String, pos: Vector3i, rot: int) -> Node3D:
-	for node in get_cells(pos, rot):
-		if node.get_meta(&"cell_type", &"NONE") == cell: return node
-	return null
 
 func get_rot_offset(rot: int = -1) -> Vector3i:
 	match rot:
@@ -82,28 +78,42 @@ func get_wall(grid_pos: Vector3i, rot: int) -> Node3D:
 		else: continue
 		return node
 	return null
-@onready var tile: PackedScene = preload("res://school/tiles/tile.tscn")
+@onready var tile: PackedScene = preload("res://school/tiles/wall/wall.tscn")
+@onready var window: PackedScene = preload("res://window/window.tscn")
+@onready var swingdoor: PackedScene = preload("res://school/objects/swingdoor/swingdoor.tscn")
+@onready var door: PackedScene = preload("res://school/objects/door/door.tscn")
 func paint_cell(cell: String, pos: Vector3i, rot: int):
 	if rot == -1: return
 	var mesh: Mesh = mesh_library.get_item_mesh(mesh_library.find_item_by_name(cell))
 	var mat: Material = mesh.surface_get_material(0)
+	var type: StringName = cell
+	if cell != "SwingDoor" and cell != "Door" and cell != "Window":
+		type = &"Wall"
 	
 	var cell_node = get_wall(pos, rot)
 	if cell_node:
-		var rad = rot * -PI/2.0
-		if is_equal_approx(cell_node.rotation.y, rad):
-			cell_node.front_material = mat
-			print("Changed material to %s at %s front face" % [cell, str(pos)])
-		else:
-			cell_node.back_material = mat
-			print("Changed material to %s at %s back face" % [cell, str(pos)])
+		if type == &"Wall":
+			var rad = rot * -PI/2.0
+			if is_equal_approx(cell_node.rotation.y, rad):
+				cell_node.front_material = mat
+				print("Changed material to %s at %s front face" % [cell, str(pos)])
+			else:
+				cell_node.back_material = mat
+				print("Changed material to %s at %s back face" % [cell, str(pos)])
+			return
+		if type != cell_node.get_meta(&"cell_type", &""): cell_node.queue_free()
+		else: return
 
-		
-		return
 	
-	var node: Node3D = tile.instantiate()
+	var inst: PackedScene
+	match type:
+		&"Wall": inst = tile
+		&"Door": inst = door
+		&"SwingDoor": inst = swingdoor
+		&"Window": inst = window
+	var node: Node3D = inst.instantiate()
 	add_child(node, true)
-	node.front_material = mat
+	if type == &"Wall": node.front_material = mat
 	node.position = world_position(pos)
 	node.owner = get_tree().edited_scene_root
 	node.rotation.y = rot * -PI/2.0

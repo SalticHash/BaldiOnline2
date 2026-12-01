@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bgsbkfe7wbtnd"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bgsbkfe7wbtnd"]
 
-[ext_resource type="Texture2D" uid="uid://dmu2apbtpm8u3" path="res://school/textures/WideDoor.png" id="1_7ikpx"]
+[ext_resource type="Texture2D" uid="uid://dmu2apbtpm8u3" path="res://school/objects/swingdoor/WideDoor.png" id="1_7ikpx"]
 
 [resource]
 resource_name = "WideDoor Indicator"

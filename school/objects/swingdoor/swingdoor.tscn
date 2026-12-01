@@ -1,65 +1,41 @@
-[gd_scene format=4 uid="uid://dtx1y26nkvi51"]
+[gd_scene format=3 uid="uid://dtx1y26nkvi51"]
 
 [ext_resource type="Script" uid="uid://cwag1fui53icq" path="res://school/objects/swingdoor/swingdoor.gd" id="1_xqugo"]
-[ext_resource type="Material" uid="uid://ke54s3cdrg1i" path="res://school/materials/Wall.tres" id="2_312y2"]
 [ext_resource type="SpriteFrames" uid="uid://bxf8knvo5fkm7" path="res://school/objects/swingdoor/swingdoor_spriteframes.tres" id="3_s0dfi"]
+[ext_resource type="ArrayMesh" uid="uid://c512bsabmr2eb" path="res://school/tiles/wall/WallMesh.tres" id="3_uxrpa"]
+[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="4_xkis4"]
+[ext_resource type="Texture2D" uid="uid://c5da86johb3jr" path="res://school/objects/swingdoor/Swinging Door Mask.png" id="5_1qvmu"]
 [ext_resource type="AudioStream" uid="uid://cllc0u7h65kqg" path="res://school/objects/swingdoor/Doors_Swinging.ogg" id="5_na0vf"]
 [ext_resource type="AudioStream" uid="uid://cxagrociwn7al" path="res://school/objects/swingdoor/SwingDoorLock_use.wav" id="5_tpo1v"]
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_70h1v"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_o5o6l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_12w8q"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_xkis4")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_70h1v")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("5_1qvmu")
+shader_parameter/use_overlay = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_68uf5"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_xkis4")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_o5o6l")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("5_1qvmu")
+shader_parameter/use_overlay = false
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_cu1xn"]
-size = Vector3(1, 1, 0.25)
+size = Vector3(0.9, 1, 0.25)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ghlmo"]
 data = PackedVector3Array(0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0)
 backface_collision = true
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_bycyo"]
-_surfaces = [{
-"aabb": AABB(-1, -2.38419e-07, -1, 2.00001, 1.04768e-05, 2),
-"format": 34896613377,
-"index_count": 18,
-"index_data": PackedByteArray("AgAFAAAAAgAHAAUABAADAAEAAgAGAAcABgADAAQABgACAAMA"),
-"name": "Material.002",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("/v+mCwAAAAAAAAAAAAAAAP7/pgv//wAAAAAAAP7/AAANI5gBAAAAAP3cDgoAAAAADSOYAbjQAAD93A4KuNAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_av6hx"]
-resource_name = "swingdoor_mesh_Plane_012"
-_surfaces = [{
-"aabb": AABB(-1, -2.38419e-07, -1, 2.00001, 1.04768e-05, 2),
-"attribute_data": PackedByteArray("AAD///////8AAAAA//8AAPDc//8AI///8NxGLwAjRi8="),
-"format": 34896613399,
-"index_count": 18,
-"index_data": PackedByteArray("AgAFAAAAAgAHAAUABAADAAEAAgAGAAcABgADAAQABgACAAMA"),
-"name": "WallFront",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("/v+mCwAA//8AAAAAAAD///7/pgv/////AAAAAP7///8NI5gBAAD///3cDgoAAP//DSOYAbjQ///93A4KuND///9//7//f/+//3//v/9//7//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_bycyo")
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ivb88"]
-resource_name = "swingdoor_mesh_Plane_012"
-_surfaces = [{
-"aabb": AABB(-1, -2.38419e-07, -1, 2.00001, 1.04768e-05, 2),
-"attribute_data": PackedByteArray("AAD///////8AAAAA//8AAPDc//8AI///8NxGLwAjRi8="),
-"format": 34896613399,
-"index_count": 18,
-"index_data": PackedByteArray("AgAFAAAAAgAHAAUABAADAAEAAgAGAAcABgADAAQABgACAAMA"),
-"name": "WallBack",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("/v+mCwAA//8AAAAAAAD///7/pgv/////AAAAAP7///8NI5gBAAD///3cDgoAAP//DSOYAbjQ///93A4KuND///9//7//f/+//3//v/9//7//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_bycyo")
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_tghp3"]
 properties/0/path = NodePath(".:open")
@@ -73,32 +49,30 @@ properties/1/replication_mode = 1
 collision_layer = 4
 collision_mask = 256
 script = ExtResource("1_xqugo")
-front_material = ExtResource("2_312y2")
-back_material = ExtResource("2_312y2")
+front_texture = SubResource("PlaceholderTexture2D_70h1v")
+back_texture = SubResource("PlaceholderTexture2D_o5o6l")
 metadata/interact_id = &"swingdoor"
+metadata/cell_type = &"SwingDoor"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=587935242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = ExtResource("3_uxrpa")
+surface_material_override/0 = SubResource("ShaderMaterial_12w8q")
+surface_material_override/1 = SubResource("ShaderMaterial_68uf5")
 
 [node name="Trigger" type="CollisionShape3D" parent="." unique_id=898073428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 shape = SubResource("BoxShape3D_cu1xn")
 
 [node name="Solid" type="StaticBody3D" parent="." unique_id=433043528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 
 [node name="Collision" type="CollisionShape3D" parent="Solid" unique_id=350099837]
 shape = SubResource("ConcavePolygonShape3D_ghlmo")
 disabled = true
 
-[node name="Meshes" type="Node3D" parent="." unique_id=1072628025]
-transform = Transform3D(-0.5, -4.37114e-08, -1.91069e-15, 0, -2.18557e-08, 0.5, -4.37114e-08, 0.5, 2.18557e-08, 0, 0, 0)
-
-[node name="Front" type="MeshInstance3D" parent="Meshes" unique_id=1514250871]
-gi_mode = 0
-mesh = SubResource("ArrayMesh_av6hx")
-
-[node name="Back" type="MeshInstance3D" parent="Meshes" unique_id=668597445]
-transform = Transform3D(-1, 8.74228e-08, 3.82137e-15, -8.74228e-08, -1, -8.74228e-08, -3.82137e-15, -8.74228e-08, 1, 0, 0, 0)
-gi_mode = 0
-mesh = SubResource("ArrayMesh_ivb88")
-
 [node name="Sprites" type="Node3D" parent="." unique_id=831694506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 
 [node name="Back" type="AnimatedSprite3D" parent="Sprites" unique_id=1568363479]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0.001)
@@ -117,10 +91,12 @@ sprite_frames = ExtResource("3_s0dfi")
 animation = &"close"
 
 [node name="Sound" type="AudioStreamPlayer3D" parent="." unique_id=471926141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 stream = ExtResource("5_na0vf")
 max_distance = 10.0
 
 [node name="LockSound" type="AudioStreamPlayer3D" parent="." unique_id=1337375703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 stream = ExtResource("5_tpo1v")
 max_distance = 10.0
 

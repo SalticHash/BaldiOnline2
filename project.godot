@@ -24,6 +24,7 @@ driver/enable_input=true
 [autoload]
 
 Server="*uid://dusxv7g2ndwbx"
+MeshHelper="*uid://buvddv1q6t8cb"
 
 [display]
 
@@ -32,6 +33,12 @@ window/stretch/mode="viewport"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://school/": "blue"
+}
 
 [global_group]
 

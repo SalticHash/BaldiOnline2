@@ -1,14 +1,33 @@
+@tool
 extends Area3D
 
 var open: bool = false
-@export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor") var door_front: String = "normal"
-@export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor") var door_back: String = "normal"
-@export var front_material: Material
-@export var back_material: Material
+@export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor") var door_front: String = "normal" :
+	set(v):
+		door_front = v
+		updated()
+@export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor") var door_back: String = "normal" :
+	set(v):
+		door_back = v
+		updated()
+@export var front_texture: Texture :
+	set(v):
+		front_texture = v
+		updated()
+@export var back_texture: Texture :
+	set(v):
+		back_texture = v
+		updated()
+
+func updated():
+	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
+	%Front.animation = door_front + "_close"
+	%Back.animation = door_back + "_close"
+
 # Request current door state and connects timer if on authority
 func _ready() -> void:
-	$Collisions/Front/Mesh.material_override = front_material
-	$Collisions/Back/Mesh.material_override = back_material
+	updated()
+	if Engine.is_editor_hint(): return
 	request_state.rpc_id(1)
 	if is_multiplayer_authority():
 		$Timer.timeout.connect(close_door)
@@ -29,17 +48,17 @@ func request_state():
 func change_state(state: bool, request: bool = false):
 	var old_state = open
 	open = state
-	$Collisions/Solid/Collision.set_deferred("disabled", open)
+	%Collision.set_deferred("disabled", open)
 	$DoorFrame.set_deferred("disabled", open)
 	
 	if state == false:
 		if !request: $Sounds/Close.play()
-		$Sprites/DoorSpriteFront.play(door_front + "_close")
-		$Sprites/DoorSpriteBack.play(door_back + "_close")
+		%Front.play(door_front + "_close")
+		%Back.play(door_back + "_close")
 	if state == true && old_state == false:
 		if !request: $Sounds/Open.play()
-		$Sprites/DoorSpriteFront.play(door_front + "_open")
-		$Sprites/DoorSpriteBack.play(door_front + "_open")
+		%Front.play(door_front + "_open")
+		%Back.play(door_front + "_open")
 
 # Anyone can try and open the door
 @rpc("any_peer", "call_local", "reliable")

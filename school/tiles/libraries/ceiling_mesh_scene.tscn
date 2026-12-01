@@ -1,57 +1,59 @@
 [gd_scene format=3 uid="uid://1btxtumdy6hk"]
 
-[ext_resource type="Script" uid="uid://bt0ohg5k3o13n" path="res://school/tiles/libraries/apply_fix_material.gd" id="1_bogta"]
-[ext_resource type="Material" uid="uid://jubv04xqxsmv" path="res://school/tiles/textures/ceiling/CeilingMaterial.tres" id="1_u1n1u"]
 [ext_resource type="ArrayMesh" uid="uid://kkc1nci43hm" path="res://school/tiles/meshes/CeilingMesh.tres" id="2_3syki"]
-[ext_resource type="Material" uid="uid://df81ni3xcrsbf" path="res://school/tiles/textures/ceiling/InvertedCeilingMaterial.tres" id="2_n7ant"]
-[ext_resource type="Material" uid="uid://8ylp4eumsqc2" path="res://school/tiles/textures/ceiling/PlasticTableMaterial.tres" id="3_2ldp0"]
+[ext_resource type="Shader" uid="uid://dr5k5pmddqawf" path="res://school/tiles/textures/preview.gdshader" id="3_ivf7a"]
 [ext_resource type="ArrayMesh" uid="uid://elbo7mgxafff" path="res://school/tiles/meshes/InvertedCeilingMesh.tres" id="3_ov65g"]
-[ext_resource type="Material" uid="uid://l500skv471xh" path="res://school/tiles/textures/ceiling/LabCeilingMaterial.tres" id="4_u1n1u"]
-[ext_resource type="Material" uid="uid://bfidnugg85ccy" path="res://school/tiles/textures/ceiling/ElCeilingMaterial.tres" id="5_3syki"]
+[ext_resource type="Texture2D" uid="uid://baom6bkhhkslq" path="res://school/tiles/textures/ceiling/CeilingNoLight.png" id="4_n7ant"]
+[ext_resource type="Texture2D" uid="uid://ddeh1rr5h424f" path="res://school/tiles/textures/ceiling/PlasticTable.png" id="5_ov65g"]
+[ext_resource type="Texture2D" uid="uid://con7thb7hsjsy" path="res://school/tiles/textures/ceiling/LabCeiling.png" id="6_2lpto"]
+[ext_resource type="Texture2D" uid="uid://dnxrvf6mxj7cf" path="res://school/tiles/textures/ceiling/ElCeiling.png" id="7_dlmxc"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4bmev"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_led04"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
 
-[sub_resource type="Sky" id="Sky_ev117"]
-sky_material = SubResource("ProceduralSkyMaterial_4bmev")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bogta"]
+render_priority = 0
+shader = ExtResource("3_ivf7a")
+shader_parameter/albedo = ExtResource("4_n7ant")
 
-[sub_resource type="Environment" id="Environment_8dg6o"]
-sky = SubResource("Sky_ev117")
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ivf7a"]
+render_priority = 0
+shader = ExtResource("3_ivf7a")
+shader_parameter/albedo = ExtResource("5_ov65g")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n7ant"]
+render_priority = 0
+shader = ExtResource("3_ivf7a")
+shader_parameter/albedo = ExtResource("6_2lpto")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ov65g"]
+render_priority = 0
+shader = ExtResource("3_ivf7a")
+shader_parameter/albedo = ExtResource("7_dlmxc")
 
 [node name="CeilingMeshScene" type="Node3D" unique_id=165852521]
-script = ExtResource("1_bogta")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1750369254]
-environment = SubResource("Environment_8dg6o")
 
 [node name="InvertedCeiling" type="MeshInstance3D" parent="." unique_id=286841826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
-material_override = ExtResource("2_n7ant")
 mesh = ExtResource("3_ov65g")
-surface_material_override/0 = ExtResource("2_n7ant")
+surface_material_override/0 = SubResource("StandardMaterial3D_led04")
 
 [node name="Ceiling" type="MeshInstance3D" parent="." unique_id=654795986]
-material_override = ExtResource("1_u1n1u")
 mesh = ExtResource("2_3syki")
-surface_material_override/0 = ExtResource("1_u1n1u")
+surface_material_override/0 = SubResource("ShaderMaterial_bogta")
 
 [node name="PlasticTable" type="MeshInstance3D" parent="." unique_id=1214894146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
-material_override = ExtResource("3_2ldp0")
 mesh = ExtResource("2_3syki")
-surface_material_override/0 = ExtResource("3_2ldp0")
+surface_material_override/0 = SubResource("ShaderMaterial_ivf7a")
 
 [node name="LabCeiling" type="MeshInstance3D" parent="." unique_id=1440053175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
-material_override = ExtResource("4_u1n1u")
 mesh = ExtResource("2_3syki")
-surface_material_override/0 = ExtResource("4_u1n1u")
+surface_material_override/0 = SubResource("ShaderMaterial_n7ant")
 
 [node name="ElCeiling" type="MeshInstance3D" parent="." unique_id=1649747688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
-material_override = ExtResource("5_3syki")
 mesh = ExtResource("2_3syki")
-surface_material_override/0 = ExtResource("5_3syki")
+surface_material_override/0 = SubResource("ShaderMaterial_ov65g")

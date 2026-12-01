@@ -1,14 +1,26 @@
+@tool
 extends Area3D
 
-@export var front_material: Material
-@export var back_material: Material
+@export var front_texture: Texture :
+	set(v):
+		front_texture = v
+		updated()
+@export var back_texture: Texture :
+	set(v):
+		back_texture = v
+		updated()
+
 var open: bool = false
 var locked: bool = false
+
+func updated():
+	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
+
 func _ready() -> void:
-	$Meshes/Front.material_override = front_material
-	$Meshes/Back.material_override = back_material
+	updated()
 
 func _physics_process(_delta: float) -> void:
+	if Engine.is_editor_hint(): return
 	var anim = "lock" if locked else "open" if open else "close"
 	$Sprites/Back.play(anim)
 	$Sprites/Front.play(anim)

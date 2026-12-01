@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bd63agffff2fs"]
+
+[ext_resource type="Script" uid="uid://ymdhcdqiquhr" path="res://school/tiles/wall/wall.gd" id="1_or4aw"]
+[ext_resource type="ArrayMesh" uid="uid://c512bsabmr2eb" path="res://school/tiles/wall/WallMesh.tres" id="3_n11nb"]
+[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="4_n11nb"]
+[ext_resource type="Texture2D" uid="uid://b62n8f715uo0a" path="res://school/tiles/wall/PortalMask.png" id="5_53b15"]
+[ext_resource type="Texture2D" uid="uid://bqieg7hwby1r3" path="res://school/tiles/wall/PortalOverlay.png" id="6_3oyco"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_q64ho"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_n11nb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i4ihd"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_n11nb")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_q64ho")
+shader_parameter/use_mask = false
+shader_parameter/mask = ExtResource("5_53b15")
+shader_parameter/use_overlay = false
+shader_parameter/overlay = ExtResource("6_3oyco")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_01y0w"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_n11nb")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_n11nb")
+shader_parameter/use_mask = false
+shader_parameter/mask = ExtResource("5_53b15")
+shader_parameter/use_overlay = false
+shader_parameter/overlay = ExtResource("6_3oyco")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(1, 1, 0.01)
+
+[node name="Wall" type="StaticBody3D" unique_id=374692266 groups=["interact"]]
+collision_layer = 5
+script = ExtResource("1_or4aw")
+front_texture = SubResource("PlaceholderTexture2D_q64ho")
+back_texture = SubResource("PlaceholderTexture2D_n11nb")
+metadata/interact_id = &"tile"
+metadata/cell_type = &"Wall"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=30253396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = ExtResource("3_n11nb")
+surface_material_override/0 = SubResource("ShaderMaterial_i4ihd")
+surface_material_override/1 = SubResource("ShaderMaterial_01y0w")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=431725253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+shape = SubResource("BoxShape3D_jh3y0")
+disabled = true

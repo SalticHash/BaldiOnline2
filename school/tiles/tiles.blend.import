@@ -46,7 +46,7 @@ _subresources={
 "generate/lods": 0,
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://school/tiles/meshes/FloorMesh.tres",
 "save_to_file/path": "uid://cvqiq07t6o6mp"
 },
@@ -55,7 +55,7 @@ _subresources={
 "generate/lods": 0,
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://school/tiles/meshes/CeilingMesh.tres",
 "save_to_file/path": "uid://kkc1nci43hm"
 },
@@ -64,7 +64,7 @@ _subresources={
 "generate/lods": 0,
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://school/tiles/meshes/WallMesh.tres",
 "save_to_file/path": "uid://c512bsabmr2eb"
 },
@@ -76,7 +76,7 @@ _subresources={
 "generate/lods": 0,
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://school/tiles/meshes/CornerMesh.tres",
 "save_to_file/path": "uid://ciyibm1lbo7vk"
 },
@@ -85,7 +85,7 @@ _subresources={
 "generate/lods": 0,
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://school/tiles/meshes/UMesh.tres",
 "save_to_file/path": "uid://d1bdyob76wtk2"
 },
@@ -94,7 +94,7 @@ _subresources={
 "generate/lods": 0,
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://school/tiles/meshes/EraseWallMesh.tres",
 "save_to_file/path": "uid://bv0vaq6vs5hby"
 },
@@ -103,7 +103,7 @@ _subresources={
 "generate/lods": 0,
 "generate/shadow_meshes": 2,
 "lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://school/tiles/meshes/InvertedCeilingMesh.tres",
 "save_to_file/path": "uid://bfiixlbhq8mr4"
 }

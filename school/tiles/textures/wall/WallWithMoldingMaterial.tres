@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bvhipgqse8pp8" path="res://school/tiles/textures/wall/WallWithMolding.png" id="2_11xvc"]
 
 [resource]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_ul37f")
 shader_parameter/albedo_tex = ExtResource("2_11xvc")

@@ -1,53 +1,55 @@
 [gd_scene format=3 uid="uid://7oebi5ia8eap"]
 
-[ext_resource type="SpriteFrames" uid="uid://wfd2ra7k87p5" path="res://window/window.tres" id="1_ss1gs"]
 [ext_resource type="Script" uid="uid://doj5pwum3froy" path="res://window/window.gd" id="1_tmt5v"]
-[ext_resource type="ArrayMesh" uid="uid://bgearmdmdl0dr" path="res://window/green_mesh.tres" id="1_u8io4"]
-[ext_resource type="Material" uid="uid://ke54s3cdrg1i" path="res://school/materials/Wall.tres" id="2_u8io4"]
+[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="4_ddx2d"]
+[ext_resource type="ArrayMesh" uid="uid://c512bsabmr2eb" path="res://school/tiles/wall/WallMesh.tres" id="4_fv8kw"]
+[ext_resource type="Texture2D" uid="uid://pahmgwgjtc26" path="res://window/GreenWindow_Mask.png" id="4_yr5eb"]
 [ext_resource type="AudioStream" uid="uid://sfp6cxr76yp1" path="res://window/GlassBreak.wav" id="5_fv8kw"]
+[ext_resource type="Texture2D" uid="uid://cu2olwov2c35r" path="res://window/GreenWindow_Overlay.png" id="5_n58b3"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_q64ho"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tmt5v"]
 points = PackedVector3Array(-0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yr5eb"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_ddx2d")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_q64ho")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("4_yr5eb")
+shader_parameter/use_overlay = true
+shader_parameter/overlay = ExtResource("5_n58b3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u8io4"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_ddx2d")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_q64ho")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("4_yr5eb")
+shader_parameter/use_overlay = true
+shader_parameter/overlay = ExtResource("5_n58b3")
+
 [node name="Window" type="StaticBody3D" unique_id=1296971378]
 collision_layer = 5
 script = ExtResource("1_tmt5v")
-front_material = ExtResource("2_u8io4")
-back_material = ExtResource("2_u8io4")
+front_texture = SubResource("PlaceholderTexture2D_q64ho")
+back_texture = SubResource("PlaceholderTexture2D_q64ho")
+metadata/cell_type = &"Window"
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=465962950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 shape = SubResource("ConvexPolygonShape3D_tmt5v")
 disabled = true
 
-[node name="Sprites" type="Node3D" parent="." unique_id=660464182]
-
-[node name="Back" type="AnimatedSprite3D" parent="Sprites" unique_id=402630823]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0.001)
-pixel_size = 0.0078
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = ExtResource("1_ss1gs")
-animation = &"normal_broken"
-
-[node name="Front" type="AnimatedSprite3D" parent="Sprites" unique_id=151787535]
-transform = Transform3D(-0.5, 0, 7.54979e-08, 0, 0.5, 0, -7.54979e-08, 0, -0.5, 0, 0, -0.001)
-pixel_size = 0.0078
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = ExtResource("1_ss1gs")
-animation = &"normal_normal"
-
-[node name="Mesh" type="Node3D" parent="." unique_id=902525311]
-
-[node name="Front" type="MeshInstance3D" parent="Mesh" unique_id=1592189204]
-transform = Transform3D(0.5, 0, 0, 0, -0.5, 0, 0, 0, -0.5, 0, 0, 0)
-mesh = ExtResource("1_u8io4")
-
-[node name="Back" type="MeshInstance3D" parent="Mesh" unique_id=1961501411]
-transform = Transform3D(-0.5, 0, 4.371139e-08, 0, -0.5, 0, 4.371139e-08, 0, 0.5, 0, 0, 0)
-mesh = ExtResource("1_u8io4")
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1592189204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = ExtResource("4_fv8kw")
+surface_material_override/0 = SubResource("ShaderMaterial_yr5eb")
+surface_material_override/1 = SubResource("ShaderMaterial_u8io4")
 
 [node name="GlassBreak" type="AudioStreamPlayer3D" parent="." unique_id=1287775035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 stream = ExtResource("5_fv8kw")

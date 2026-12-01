@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://cbpic2731tnnt" path="res://school/tiles/textures/wall/Wall.png" id="2_mf2jc"]
 
 [resource]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_s7m0r")
 shader_parameter/albedo_tex = ExtResource("2_mf2jc")
+shader_parameter/has_overlay = true

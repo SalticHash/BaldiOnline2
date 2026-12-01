@@ -1,12 +1,35 @@
 [gd_scene format=3 uid="uid://byvqnas55ur6w"]
 
 [ext_resource type="Script" uid="uid://cw55tgnkm71d2" path="res://school/objects/door/door.gd" id="1_i13wh"]
-[ext_resource type="Material" uid="uid://ke54s3cdrg1i" path="res://school/materials/Wall.tres" id="2_7h1nw"]
-[ext_resource type="ArrayMesh" uid="uid://fqct0au6b7rt" path="res://school/objects/door/door_mesh.tres" id="2_gk5ps"]
 [ext_resource type="SpriteFrames" uid="uid://cnny8t7fh4cnp" path="res://school/objects/door/door_spriteframes.tres" id="2_h85xk"]
+[ext_resource type="ArrayMesh" uid="uid://c512bsabmr2eb" path="res://school/tiles/wall/WallMesh.tres" id="3_0pqe0"]
+[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="4_00hn7"]
 [ext_resource type="SpriteFrames" uid="uid://baavpwx5doab4" path="res://school/objects/door/door_back_spriteframes.tres" id="4_il1vu"]
 [ext_resource type="AudioStream" uid="uid://dflu630q30eqi" path="res://school/objects/door/Doors_StandardOpen.wav" id="4_rcmh0"]
+[ext_resource type="Texture2D" uid="uid://hfrsg7l1ovk0" path="res://school/objects/door/textures/Door Mask.png" id="5_7j2wu"]
 [ext_resource type="AudioStream" uid="uid://buhst0717iosj" path="res://school/objects/door/Doors_StandardShut.wav" id="5_iffc6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jbrst"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kc38v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_88qk0"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_00hn7")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_jbrst")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("5_7j2wu")
+shader_parameter/use_overlay = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_abs07"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_00hn7")
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_kc38v")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("5_7j2wu")
+shader_parameter/use_overlay = false
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n1w0f"]
 size = Vector3(0.31730956, 0.88, 0.08)
@@ -14,68 +37,63 @@ size = Vector3(0.31730956, 0.88, 0.08)
 [sub_resource type="BoxShape3D" id="BoxShape3D_il1vu"]
 size = Vector3(0.084301755, 0.88, 0.08)
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4uyul"]
-data = PackedVector3Array(-0.396, 0, 0.7487, -1, 0, -1, -0.396, 0, -1, 1, 0, 1, 0.3971, 0, -1, 1, 0, -1, 1, 0, 1, 0.3971, 0, 0.7487, 0.3971, 0, -1, -0.396, 0, 0.7487, -1, 0, 1, -1, 0, -1, 1, 0, 1, -0.396, 0, 0.7487, 0.3971, 0, 0.7487, -0.396, 0, 0.7487, 1, 0, 1, -1, 0, 1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_fuagg"]
+size = Vector3(0.3, 1, 0.01)
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_j35vt"]
-data = PackedVector3Array(-0.396, 0, 0.7487, -1, 0, -1, -0.396, 0, -1, 1, 0, 1, 0.3971, 0, -1, 1, 0, -1, 1, 0, 1, 0.3971, 0, 0.7487, 0.3971, 0, -1, -0.396, 0, 0.7487, -1, 0, 1, -1, 0, -1, 1, 0, 1, -0.396, 0, 0.7487, 0.3971, 0, 0.7487, -0.396, 0, 0.7487, 1, 0, 1, -1, 0, 1)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ghlmo"]
-data = PackedVector3Array(0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0)
-backface_collision = true
+[sub_resource type="BoxShape3D" id="BoxShape3D_wpxol"]
+size = Vector3(0.4, 1, 0.01)
 
 [node name="Door" type="Area3D" unique_id=1711912784 groups=["interact"]]
 collision_layer = 4
 collision_mask = 9216
 script = ExtResource("1_i13wh")
-front_material = ExtResource("2_7h1nw")
-back_material = ExtResource("2_7h1nw")
+front_texture = SubResource("PlaceholderTexture2D_jbrst")
+back_texture = SubResource("PlaceholderTexture2D_kc38v")
 metadata/interact_id = &"door"
+metadata/cell_type = &"Door"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=207043692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = ExtResource("3_0pqe0")
+surface_material_override/0 = SubResource("ShaderMaterial_88qk0")
+surface_material_override/1 = SubResource("ShaderMaterial_abs07")
 
 [node name="DoorFrame" type="CollisionShape3D" parent="." unique_id=392822068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041345224, -0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041345224, 0.44, -0.5)
 shape = SubResource("BoxShape3D_n1w0f")
 
 [node name="Hinge" type="CollisionShape3D" parent="." unique_id=1880402942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15784912, -0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15784912, 0.44, -0.5)
 shape = SubResource("BoxShape3D_il1vu")
 
 [node name="Collisions" type="Node3D" parent="." unique_id=735002324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 
-[node name="Front" type="StaticBody3D" parent="Collisions" unique_id=1065754087]
-transform = Transform3D(-0.5, -4.37114e-08, -1.91069e-15, 0, -2.18557e-08, 0.5, -4.37114e-08, 0.5, 2.18557e-08, 0, 0, 0)
+[node name="Wall" type="StaticBody3D" parent="Collisions" unique_id=1065754087]
 collision_layer = 5
 collision_mask = 5
 
-[node name="Collision" type="CollisionShape3D" parent="Collisions/Front" unique_id=1198535818]
-shape = SubResource("ConcavePolygonShape3D_4uyul")
+[node name="Collision1" type="CollisionShape3D" parent="Collisions/Wall" unique_id=1198535818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, 0)
+shape = SubResource("BoxShape3D_fuagg")
 
-[node name="Mesh" type="MeshInstance3D" parent="Collisions/Front" unique_id=1238838528]
-transform = Transform3D(-1, 8.74228e-08, 3.8213654e-15, -8.74228e-08, -1, -8.74228e-08, -3.8213726e-15, -8.74228e-08, 1, 0, 0, 0)
-mesh = ExtResource("2_gk5ps")
-
-[node name="Back" type="StaticBody3D" parent="Collisions" unique_id=1020514436]
-transform = Transform3D(0.5, 0, 0, 0, -2.18557e-08, 0.5, 0, -0.5, -2.18557e-08, 0, 0, 0)
-collision_layer = 5
-collision_mask = 5
-
-[node name="Collision" type="CollisionShape3D" parent="Collisions/Back" unique_id=2050685692]
-shape = SubResource("ConcavePolygonShape3D_j35vt")
-
-[node name="Mesh" type="MeshInstance3D" parent="Collisions/Back" unique_id=2005185879]
-transform = Transform3D(-1, -8.74228e-08, -3.82138e-15, 8.74228e-08, -1, -8.74228e-08, 3.8213726e-15, -8.74228e-08, 1, 0, 0, 0)
-mesh = ExtResource("2_gk5ps")
+[node name="Collision2" type="CollisionShape3D" parent="Collisions/Wall" unique_id=1806763639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, 0)
+shape = SubResource("BoxShape3D_fuagg")
 
 [node name="Solid" type="StaticBody3D" parent="Collisions" unique_id=1922654142]
 collision_layer = 2
 collision_mask = 0
 
 [node name="Collision" type="CollisionShape3D" parent="Collisions/Solid" unique_id=465962950]
-shape = SubResource("ConcavePolygonShape3D_ghlmo")
+unique_name_in_owner = true
+shape = SubResource("BoxShape3D_wpxol")
 
 [node name="Sprites" type="Node3D" parent="." unique_id=660464182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 
-[node name="DoorSpriteBack" type="AnimatedSprite3D" parent="Sprites" unique_id=402630823]
+[node name="Back" type="AnimatedSprite3D" parent="Sprites" unique_id=402630823]
+unique_name_in_owner = true
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0.001)
 pixel_size = 0.0078
 double_sided = false
@@ -84,7 +102,8 @@ texture_filter = 0
 sprite_frames = ExtResource("4_il1vu")
 animation = &"normal_close"
 
-[node name="DoorSpriteFront" type="AnimatedSprite3D" parent="Sprites" unique_id=151787535]
+[node name="Front" type="AnimatedSprite3D" parent="Sprites" unique_id=151787535]
+unique_name_in_owner = true
 transform = Transform3D(-0.5, 0, 4.37114e-08, 0, 0.5, 0, -4.37114e-08, 0, -0.5, 0, 0, -0.001)
 pixel_size = 0.0078
 double_sided = false
@@ -94,6 +113,7 @@ sprite_frames = ExtResource("2_h85xk")
 animation = &"normal_close"
 
 [node name="Sounds" type="Node3D" parent="." unique_id=935550768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 
 [node name="Open" type="AudioStreamPlayer3D" parent="Sounds" unique_id=410135398]
 stream = ExtResource("4_rcmh0")
@@ -104,7 +124,7 @@ stream = ExtResource("5_iffc6")
 max_distance = 10.0
 
 [node name="SP" type="Marker3D" parent="." unique_id=1993957429]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 
 [node name="Timer" type="Timer" parent="." unique_id=998841527]
 wait_time = 1.5

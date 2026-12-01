@@ -1,29 +1,47 @@
+@tool
 extends StaticBody3D
 
-@onready var wood_mesh = preload("res://window/wood_mesh.tres")
-@onready var green_mesh = preload("res://window/green_mesh.tres")
-@export_enum("normal", "faculty") var window_front: String = "normal"
-@export_enum("normal", "faculty") var window_back: String = "normal"
+var wood_mask: Texture2D = load("res://window/WoodWindow_Mask.png")
+var green_mask: Texture2D = load("res://window/GreenWindow_Mask.png")
+var wood: Texture2D = load("res://window/WoodWindow_Overlay.png")
+var green: Texture2D = load("res://window/GreenWindow_Overlay.png")
+var wood_broken: Texture2D = load("res://window/WoodWindow_Broken.png")
+var green_broken: Texture2D = load("res://window/GreenWindow_Broken.png")
 
-@export var front_material: Material
-@export var back_material: Material
+@export_enum("green", "wood") var type: String = "green" :
+	set(v):
+		type = v
+		updated()
+@export var front_texture: Texture :
+	set(v):
+		front_texture = v
+		updated()
+@export var back_texture: Texture :
+	set(v):
+		back_texture = v
+		updated()
 @export var sweep_path: Path3D = null
+
+
+func updated():
+	var mask = green_mask if type == "green" else wood_mask
+	var overlay = (green_broken if type == "green" else wood_broken) if broken else (green if type == "green" else wood)
+	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
+	MeshHelper.set_params($Mesh,
+		&"use_overlay", true, &"overlay", overlay,
+		&"use_mask", true, &"mask", mask,
+	)
 
 var broken: bool = false
 func _ready() -> void:
-	$Mesh/Front.mesh = green_mesh if window_front == "normal" else wood_mesh
-	$Mesh/Front.material_override = front_material
-	
-	$Mesh/Back.mesh = green_mesh if window_back == "normal" else wood_mesh
-	$Mesh/Back.material_override = back_material
+	updated()
+	if Engine.is_editor_hint(): return
 	update_state(false)
-	break_window()
 
 @rpc("authority", "call_local", "reliable")
 func update_state(broken_state: bool):
-	var state = "_broken" if broken_state else "_normal"
-	$Sprites/Front.animation = window_front + state
-	$Sprites/Back.animation = window_back + state
+	broken = broken_state
+	updated()
 	$Collision.set_deferred(&"disabled", true)
 	if broken_state == true:
 		$GlassBreak.play()

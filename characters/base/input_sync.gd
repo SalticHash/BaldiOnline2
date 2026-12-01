@@ -11,12 +11,12 @@ func _ready() -> void:
 	await player.ready
 	player.camera.make_current()
 	if OS.has_feature("mobile"):
-		%VirtualJoystick.show()
+		%Touch.show()
 		%TouchArea.gui_input.connect(_touch_input)
 
 
 func _input(event: InputEvent) -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if Input.is_action_just_pressed("click"):
 		player.jump.rpc_id(1)
 	

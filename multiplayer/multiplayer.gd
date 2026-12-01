@@ -3,7 +3,6 @@ extends Node
 var peer = ENetMultiplayerPeer.new()
 
 func _ready() -> void:
-	$UI/Remote.text = "192.168.50.11"#IP.get_local_addresses()[0]
 	print(IP.get_local_addresses())
 	if OS.get_name() == "Android":
 		OS.request_permissions()
@@ -62,7 +61,7 @@ func _spawn_player(data) -> Node:
 
 func _on_connect_pressed() -> void:
 	
-	peer.create_client($UI/Remote.text, 8080)
+	peer.create_client(%Remote.text, 8080)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
 	await multiplayer.connected_to_server
@@ -71,3 +70,7 @@ func _on_connect_pressed() -> void:
 	#player_connected.rpc_id(1, multiplayer.get_unique_id(), %Username.text, int(%Type.text), randi_range(0, 11))
 	
 	multiplayer.server_disconnected.connect(get_tree().quit)
+
+
+func _on_button_pressed() -> void:
+	%Remote.text = DisplayServer.clipboard_get().strip_edges()

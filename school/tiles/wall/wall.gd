@@ -1,0 +1,36 @@
+@tool
+extends StaticBody3D
+
+@export var front_texture: Texture :
+	set(v):
+		front_texture = v
+		updated()
+@export var back_texture: Texture :
+	set(v):
+		back_texture = v
+		updated()
+
+func _ready() -> void:
+	updated()
+	open_portal()
+	
+
+var can_poster: bool = false
+func updated():
+	if !is_node_ready(): return
+	
+	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
+	
+	can_poster = front_texture and back_texture
+
+var portal_open: bool = false
+func open_portal():
+	if !is_multiplayer_authority(): return
+	if portal_open: return
+	open_portal_client.rpc()
+
+@rpc("authority", "call_local", "reliable")
+func open_portal_client():
+	portal_open = true
+	MeshHelper.set_params($Mesh, &"use_mask", true, &"use_overlay", true)
+	$Collision.set_deferred("disabled", true)
