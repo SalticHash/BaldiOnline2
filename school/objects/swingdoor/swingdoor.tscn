@@ -110,7 +110,3 @@ one_shot = true
 [node name="LockTimer" type="Timer" parent="." unique_id=711719476]
 wait_time = 30.0
 one_shot = true
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="timeout" from="LockTimer" to="." method="_on_lock_timer_timeout"]

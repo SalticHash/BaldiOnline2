@@ -1,8 +1,26 @@
 [gd_scene format=3 uid="uid://p11nrh3ja2t8"]
 
 [ext_resource type="PackedScene" uid="uid://byvqnas55ur6w" path="res://school/objects/door/door.tscn" id="1_s737h"]
+[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="2_a0asn"]
 [ext_resource type="AudioStream" uid="uid://dogiq7gwmyswc" path="res://school/objects/wooden_door/WoodenOpen.wav" id="2_jqhgh"]
+[ext_resource type="Texture2D" uid="uid://hfrsg7l1ovk0" path="res://school/objects/door/textures/Door Mask.png" id="3_2fha8"]
 [ext_resource type="AudioStream" uid="uid://dnj0mfh2xmn3r" path="res://school/objects/wooden_door/WoodenShut.wav" id="3_jqs2g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0asn"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_a0asn")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("3_2fha8")
+shader_parameter/use_overlay = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fha8"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_a0asn")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("3_2fha8")
+shader_parameter/use_overlay = false
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e1gys"]
 size = Vector3(0.75076294, 1, 0.08)
@@ -10,35 +28,45 @@ size = Vector3(0.75076294, 1, 0.08)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jqhgh"]
 size = Vector3(0.2529297, 1.0004249, 0.08)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jqs2g"]
+size = Vector3(1, 1, 0.01)
+
 [node name="WoodenDoor" unique_id=1475381490 instance=ExtResource("1_s737h")]
 door_front = "wooden"
 door_back = "wooden"
+front_texture = null
+back_texture = null
 
-[node name="DoorFrame" parent="." index="0" unique_id=392822068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12461853, -1.49012e-08, 0)
+[node name="Mesh" parent="." index="0" unique_id=207043692]
+visible = false
+surface_material_override/0 = SubResource("ShaderMaterial_a0asn")
+surface_material_override/1 = SubResource("ShaderMaterial_2fha8")
+
+[node name="DoorFrame" parent="." index="1" unique_id=392822068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12461853, 0.49999997, -0.5)
 shape = SubResource("BoxShape3D_e1gys")
 
-[node name="Hinge" parent="." index="1" unique_id=1880402942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37332088, 0.00021243468, 0)
+[node name="Hinge" parent="." index="2" unique_id=1880402942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37332088, 0.50021243, -0.5)
 shape = SubResource("BoxShape3D_jqhgh")
 
-[node name="Front" parent="Collisions" parent_id_path=PackedInt32Array(735002324) index="0" unique_id=1065754087]
+[node name="Wall" parent="Collisions" parent_id_path=PackedInt32Array(735002324) index="0" unique_id=1065754087]
 visible = false
 
-[node name="Collision" parent="Collisions/Front" index="0" unique_id=1198535818]
+[node name="Collision1" parent="Collisions/Wall" index="0" unique_id=1198535818]
 disabled = true
 
-[node name="Back" parent="Collisions" parent_id_path=PackedInt32Array(735002324) index="1" unique_id=1020514436]
-visible = false
-
-[node name="Collision" parent="Collisions/Back" index="0" unique_id=2050685692]
+[node name="Collision2" parent="Collisions/Wall" index="1" unique_id=1806763639]
 disabled = true
 
-[node name="DoorSpriteBack" parent="Sprites" parent_id_path=PackedInt32Array(660464182) index="0" unique_id=402630823]
+[node name="Collision" parent="Collisions/Solid" parent_id_path=PackedInt32Array(1922654142) index="0" unique_id=465962950]
+shape = SubResource("BoxShape3D_jqs2g")
+
+[node name="Back" parent="Sprites" parent_id_path=PackedInt32Array(660464182) index="0" unique_id=402630823]
 animation = &"wooden_close"
 frame = 1
 
-[node name="DoorSpriteFront" parent="Sprites" parent_id_path=PackedInt32Array(660464182) index="1" unique_id=151787535]
+[node name="Front" parent="Sprites" parent_id_path=PackedInt32Array(660464182) index="1" unique_id=151787535]
 animation = &"wooden_close"
 frame = 1
 frame_progress = 1.0

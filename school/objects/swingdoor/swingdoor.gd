@@ -19,6 +19,11 @@ func updated():
 
 func _ready() -> void:
 	updated()
+	if Engine.is_editor_hint(): return
+	if !is_multiplayer_authority(): return
+	body_entered.connect(_on_body_entered)
+	$LockTimer.timeout.connect(_on_lock_timer_timeout)
+	$Timer.timeout.connect(_on_timer_timeout)
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return

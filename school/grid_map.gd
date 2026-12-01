@@ -82,12 +82,13 @@ func get_wall(grid_pos: Vector3i, rot: int) -> Node3D:
 @onready var window: PackedScene = preload("res://window/window.tscn")
 @onready var swingdoor: PackedScene = preload("res://school/objects/swingdoor/swingdoor.tscn")
 @onready var door: PackedScene = preload("res://school/objects/door/door.tscn")
+@onready var wooden_door: PackedScene = preload("res://school/objects/wooden_door/wooden_door.tscn")
 func paint_cell(cell: String, pos: Vector3i, rot: int):
 	if rot == -1: return
 	var mesh: Mesh = mesh_library.get_item_mesh(mesh_library.find_item_by_name(cell))
 	var tex: Texture = mesh.surface_get_material(0).get_shader_parameter("albedo")
 	var type: StringName = cell
-	if cell != "SwingDoor" and cell != "Door" and cell != "Window":
+	if cell != "SwingDoor" and cell != "Door" and cell != "Window" and cell != "WoodenDoor":
 		type = &"Wall"
 	
 	var cell_node = get_wall(pos, rot)
@@ -111,6 +112,7 @@ func paint_cell(cell: String, pos: Vector3i, rot: int):
 		&"Door": inst = door
 		&"SwingDoor": inst = swingdoor
 		&"Window": inst = window
+		&"WoodenDoor": inst = wooden_door
 	var node: Node3D = inst.instantiate()
 	add_child(node, true)
 	if type == &"Wall": node.front_texture = tex

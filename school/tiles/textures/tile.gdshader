@@ -13,7 +13,9 @@ void fragment() {
 		ALBEDO = overlay_color.rgb;
 		ALPHA = overlay_color.a;
 	} else {
-		ALBEDO = texture(albedo, UV).rgb;
-		if (use_mask) ALPHA = texture(mask, UV).r;
+		vec4 color = texture(albedo, UV);
+		ALBEDO = color.rgb;
+		if (use_mask) ALPHA = texture(mask, UV).r * color.a;
+		else ALPHA = color.a;
 	}
 }

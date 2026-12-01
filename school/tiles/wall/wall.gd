@@ -20,7 +20,7 @@ func updated():
 	
 	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
 	
-	can_poster = front_texture and back_texture
+	can_poster = front_texture is not PlaceholderTexture2D and back_texture is not PlaceholderTexture2D
 
 var portal_open: bool = false
 func open_portal():
