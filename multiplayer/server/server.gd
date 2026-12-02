@@ -1,6 +1,15 @@
 extends Node
 var players: Dictionary = {}
 
+var alert_times = []
+var time_left: float = 0.0 :
+	set(value):
+		time_left = value
+		if !round_started: return
+		if alert_times.size() > 0 and time_left < (alert_times.back() + 2.25):
+			alert_times.pop_back()
+			queue_event(BaldiTV.AnnouncementType.TIME)
+		
 const MAX_ITEM = 10
 var anti_hearing: float = 0.0 :
 	set(value):
@@ -9,11 +18,39 @@ var anti_hearing: float = 0.0 :
 
 var anti_hearing_active: bool = false
 
+func get_time() -> String:
+	var seconds = floori(time_left)%60
+	var minutes = floori(time_left/60)%60
+	return "%01d:%02d" % [minutes, seconds]
+
+var round_started: bool = false
+func start_round() -> void:
+	time_left = 300
+	alert_times = []
+	if time_left > 60:
+		alert_times.push_back(60)
+	if time_left > 180:
+		alert_times.push_back(180)
+	if time_left > 300:
+		alert_times.push_back(300)
+	round_started = true
+
 func _process(delta: float) -> void:
 	if !multiplayer.has_multiplayer_peer() or !is_multiplayer_authority(): return
+	if !round_started: return
+	time_left -= delta
 	if anti_hearing > 0.0: anti_hearing -= delta
 
-var notebooks: int = 0
+var notebooks: int = 0 :
+	set(v):
+		notebooks = v
+		if notebooks == level_notebooks:
+			var slug = "All"
+			if notebooks == 4 or notebooks == 7 or notebooks == 9:
+				slug = str(notebooks)
+			queue_event(BaldiTV.AnnouncementType.NOTEBOOK, slug)
+
+var level_notebooks: int = 0
 var exits: int = 0
 const GROUPS: Array[StringName] = [&"player", &"baldi", &"student", &"playtime"]
 enum TYPE {
@@ -66,3 +103,7 @@ func get_player_reach() -> float:
 func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 	if position == Vector3.INF: position = player.global_position
 	rpc_type(Server.TYPE.BALDI, "spawn_highlight", position, noise)
+
+func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):
+	$BaldiTV.queue_event(type, slug)
+	

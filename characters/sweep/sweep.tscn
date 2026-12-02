@@ -85,6 +85,7 @@ top_level = true
 [node name="Sprite" type="Sprite3D" parent="TopCamera" index="0" unique_id=669911584]
 transform = Transform3D(0.38, 0, 0, 0, 0.225, 0, 0, 0, 0.38, 0, 1.7484555e-07, -4)
 visible = false
+shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("4_erimn")
@@ -92,6 +93,7 @@ texture = ExtResource("4_erimn")
 [node name="Sprite" type="Sprite3D" parent="." index="3" unique_id=1696744588]
 transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 0.35436994, 0)
 billboard = 2
+shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("3_mn2od")
@@ -100,6 +102,7 @@ texture = ExtResource("3_mn2od")
 transform = Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.38, 0, 0.48641214, 0)
 visible = false
 billboard = 2
+shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("4_erimn")

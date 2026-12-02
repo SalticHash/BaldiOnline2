@@ -1,0 +1,376 @@
+[gd_scene format=3 uid="uid://bc1ky7s15s64w"]
+
+[ext_resource type="Texture2D" uid="uid://5bp63wkouxr2" path="res://event_screen/BaldiTV_Sprite.png" id="1_8umf8"]
+[ext_resource type="Script" uid="uid://djpfk7tl27ybo" path="res://event_screen/baldi_tv.gd" id="1_scue0"]
+[ext_resource type="Texture2D" uid="uid://cvnd4mnw63qyp" path="res://event_screen/ExclamationPoint_Sheet.png" id="2_scue0"]
+[ext_resource type="Texture2D" uid="uid://b77imn2fdfbp5" path="res://event_screen/BaldiTVSpeech_Sheet.png" id="3_xht4h"]
+[ext_resource type="Texture2D" uid="uid://dt483bnkdphqk" path="res://event_screen/StaticSheet.png" id="4_m6db3"]
+[ext_resource type="AudioStream" uid="uid://b1b1pmq31rhfe" path="res://event_screen/Static.wav" id="5_fo6gl"]
+[ext_resource type="Script" uid="uid://bogbdv33v4hjs" path="res://event_screen/mouth_control.gd" id="6_byi1y"]
+[ext_resource type="AudioStream" uid="uid://caduf2hia0aiv" path="res://event_screen/Mus_EventNotification_Low.wav" id="6_orgd3"]
+[ext_resource type="Texture2D" uid="uid://dm2uyuhnwtyso" path="res://event_screen/hair_back.png" id="7_0t46c"]
+[ext_resource type="FontFile" uid="uid://cc8lat0xjvoa4" path="res://event_screen/COMIC_36_Pro_godot (1)/COMIC_36_Pro.fnt" id="7_2sspo"]
+[ext_resource type="AudioStream" uid="uid://mue8yw74xu2n" path="res://event_screen/TimeLimitBell.wav" id="7_xht4h"]
+[ext_resource type="Texture2D" uid="uid://d3qm7cdlf1hbn" path="res://event_screen/hair_front.png" id="8_20acu"]
+[ext_resource type="AudioStream" uid="uid://blns8of34hb8f" path="res://event_screen/BAL_TimeOut.wav" id="9_1npq8"]
+[ext_resource type="AudioStream" uid="uid://bd2x153leschv" path="res://event_screen/TimeLimitTicking.wav" id="9_drwix"]
+[ext_resource type="AudioStream" uid="uid://ujv1mjpoqbyd" path="res://event_screen/voice_clips/events/BAL_Event_BalderDash_New.wav" id="9_wwssp"]
+[ext_resource type="AudioStream" uid="uid://ddbgwx7nwgqif" path="res://event_screen/voice_clips/events/BAL_Event_Flood.wav" id="10_byi1y"]
+[ext_resource type="AudioStream" uid="uid://cuitnjhfg1101" path="res://event_screen/voice_clips/events/BAL_Event_Fog.wav" id="11_1npq8"]
+[ext_resource type="AudioStream" uid="uid://cstiyvhumuosq" path="res://event_screen/voice_clips/events/BAL_Event_Gravity.wav" id="12_umjp4"]
+[ext_resource type="AudioStream" uid="uid://p0p0xk8bxhoq" path="res://event_screen/voice_clips/events/BAL_Event_Mariah.wav" id="13_0qrou"]
+[ext_resource type="AudioStream" uid="uid://cs51tn80t05ok" path="res://event_screen/voice_clips/events/BAL_Event_MysteryRoom.wav" id="14_436oa"]
+[ext_resource type="AudioStream" uid="uid://bxfa108r54rjn" path="res://event_screen/voice_clips/events/BAL_Event_Party.wav" id="15_mqup5"]
+[ext_resource type="AudioStream" uid="uid://btmiun6idiugu" path="res://event_screen/voice_clips/events/BAL_Event_Ruler.wav" id="16_drwix"]
+[ext_resource type="AudioStream" uid="uid://3mtrdjgqetqx" path="res://event_screen/voice_clips/events/BAL_Event_StudentShuffle_New.wav" id="17_2sspo"]
+[ext_resource type="AudioStream" uid="uid://72xl32nvdvdv" path="res://event_screen/voice_clips/events/BAL_Event_TestProcedure.wav" id="18_wkpld"]
+[ext_resource type="AudioStream" uid="uid://d3vvsh6cwrfci" path="res://event_screen/voice_clips/notebooks/BAL_AllNotebooks_4.wav" id="21_mqup5"]
+[ext_resource type="AudioStream" uid="uid://bpusftxeggmtc" path="res://event_screen/voice_clips/notebooks/BAL_AllNotebooks_7.wav" id="22_drwix"]
+[ext_resource type="AudioStream" uid="uid://b1lj4vi2yqfy" path="res://event_screen/voice_clips/notebooks/BAL_AllNotebooks_9.wav" id="23_2sspo"]
+[ext_resource type="AudioStream" uid="uid://c7wwkp2ulbi7m" path="res://event_screen/voice_clips/notebooks/BAL_AllNotebooks.wav" id="25_drwix"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta2c1"]
+atlas = ExtResource("2_scue0")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrjyq"]
+atlas = ExtResource("2_scue0")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qph5j"]
+atlas = ExtResource("2_scue0")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rcdg"]
+atlas = ExtResource("2_scue0")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr33j"]
+atlas = ExtResource("2_scue0")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycqj3"]
+atlas = ExtResource("2_scue0")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwssp"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byi1y"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1npq8"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umjp4"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qrou"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_436oa"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqup5"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drwix"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sspo"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkpld"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0t46c"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20acu"]
+atlas = ExtResource("3_xht4h")
+region = Rect2(384, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr3g3"]
+atlas = ExtResource("4_m6db3")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8yuis"]
+atlas = ExtResource("4_m6db3")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jh3y0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ta2c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrjyq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qph5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rcdg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lr33j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycqj3")
+}],
+"loop": 1,
+"name": &"alert",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwssp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byi1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1npq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umjp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qrou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_436oa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqup5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_drwix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sspo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkpld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0t46c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20acu")
+}],
+"loop": 0,
+"name": &"baldi",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr3g3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8yuis")
+}],
+"loop": 1,
+"name": &"static",
+"speed": 30.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jh3y0"]
+font = ExtResource("7_2sspo")
+font_size = 30
+
+[sub_resource type="Animation" id="Animation_s5s0n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TV:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -128)]
+}
+
+[sub_resource type="Animation" id="Animation_ch7sd"]
+resource_name = "down"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TV:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -128), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cdtjk"]
+resource_name = "up"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TV:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -128)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o64ww"]
+_data = {
+&"RESET": SubResource("Animation_s5s0n"),
+&"down": SubResource("Animation_ch7sd"),
+&"up": SubResource("Animation_cdtjk")
+}
+
+[node name="BaldiTV" type="Node2D" unique_id=1669068727]
+script = ExtResource("1_scue0")
+
+[node name="TV" type="Sprite2D" parent="." unique_id=1864343029]
+position = Vector2(0, -128)
+texture = ExtResource("1_8umf8")
+centered = false
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TV" unique_id=1063606765]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_jh3y0")
+animation = &"empty"
+frame_progress = 0.143022
+centered = false
+script = ExtResource("6_byi1y")
+
+[node name="Hair" type="Node2D" parent="TV" unique_id=1042041002]
+visible = false
+
+[node name="HairBack" type="Sprite2D" parent="TV/Hair" unique_id=832880332]
+texture = ExtResource("7_0t46c")
+centered = false
+
+[node name="HairFront" type="Sprite2D" parent="TV/Hair" unique_id=255272856]
+z_index = 2
+texture = ExtResource("8_20acu")
+centered = false
+
+[node name="Time" type="Label" parent="TV" unique_id=1957658993]
+visible = false
+offset_left = 41.0
+offset_top = 28.0
+offset_right = 105.0
+offset_bottom = 70.0
+rotation = 0.055850536
+scale = Vector2(1, 2.229)
+text = "0:00"
+label_settings = SubResource("LabelSettings_jh3y0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Static" type="AudioStreamPlayer" parent="." unique_id=1338567683]
+stream = ExtResource("5_fo6gl")
+
+[node name="TimeLimitBell" type="AudioStreamPlayer" parent="." unique_id=1256324241]
+stream = ExtResource("7_xht4h")
+
+[node name="ClockTicking" type="AudioStreamPlayer" parent="." unique_id=2109263916]
+stream = ExtResource("9_drwix")
+
+[node name="Jingle" type="AudioStreamPlayer" parent="." unique_id=382309673]
+stream = ExtResource("6_orgd3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=546941187]
+libraries/ = SubResource("AnimationLibrary_o64ww")
+
+[node name="VoiceLines" type="Node" parent="." unique_id=2111376004]
+
+[node name="TimeOut" type="AudioStreamPlayer" parent="VoiceLines" unique_id=1849553892]
+stream = ExtResource("9_1npq8")
+bus = &"EventLoudness"
+
+[node name="Events" type="Node" parent="VoiceLines" unique_id=1708924269]
+
+[node name="BalderDash" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=717184381]
+stream = ExtResource("9_wwssp")
+bus = &"EventLoudness"
+
+[node name="Flood" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=1444302611]
+stream = ExtResource("10_byi1y")
+bus = &"EventLoudness"
+
+[node name="Fog" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=1647163720]
+stream = ExtResource("11_1npq8")
+bus = &"EventLoudness"
+
+[node name="Gravity" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=1407043566]
+stream = ExtResource("12_umjp4")
+bus = &"EventLoudness"
+
+[node name="Mariah" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=463261747]
+stream = ExtResource("13_0qrou")
+bus = &"EventLoudness"
+
+[node name="MysteryRoom" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=976002030]
+stream = ExtResource("14_436oa")
+bus = &"EventLoudness"
+
+[node name="Party" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=1209399596]
+stream = ExtResource("15_mqup5")
+bus = &"EventLoudness"
+
+[node name="Ruler" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=1042095001]
+stream = ExtResource("16_drwix")
+bus = &"EventLoudness"
+
+[node name="StudentShuffle" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=1760574474]
+stream = ExtResource("17_2sspo")
+bus = &"EventLoudness"
+
+[node name="TestProcedure" type="AudioStreamPlayer" parent="VoiceLines/Events" unique_id=1301106906]
+stream = ExtResource("18_wkpld")
+bus = &"EventLoudness"
+
+[node name="Notebook" type="Node" parent="VoiceLines" unique_id=2087056460]
+
+[node name="4" type="AudioStreamPlayer" parent="VoiceLines/Notebook" unique_id=1316803759]
+stream = ExtResource("21_mqup5")
+bus = &"EventLoudness"
+
+[node name="7" type="AudioStreamPlayer" parent="VoiceLines/Notebook" unique_id=1925668677]
+stream = ExtResource("22_drwix")
+bus = &"EventLoudness"
+
+[node name="9" type="AudioStreamPlayer" parent="VoiceLines/Notebook" unique_id=1983017557]
+stream = ExtResource("23_2sspo")
+bus = &"EventLoudness"
+
+[node name="All" type="AudioStreamPlayer" parent="VoiceLines/Notebook" unique_id=702284884]
+stream = ExtResource("25_drwix")
+bus = &"EventLoudness"

@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://jmcjsp4pabrg"]
 
 [ext_resource type="PackedScene" uid="uid://bud1fd2ay8cfy" path="res://bsoda/bsoda.tscn" id="1_4wn2m"]
+[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="2_egaip"]
 [ext_resource type="Texture2D" uid="uid://dk77ldn6k12g7" path="res://bsoda/DietBsodaSpray_Sprite_Transparent.png" id="2_ogu03"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nfala"]
+render_priority = 0
+shader = ExtResource("2_egaip")
+shader_parameter/billboard = true
+shader_parameter/albedo = ExtResource("2_ogu03")
+shader_parameter/use_mask = false
+shader_parameter/use_overlay = false
 
 [node name="DietBSodaSpray" unique_id=1295825491 instance=ExtResource("1_4wn2m")]
 
-[node name="Sprite" parent="." index="0" unique_id=2056475631]
-texture = ExtResource("2_ogu03")
+[node name="Sprite" parent="." index="0" unique_id=1811198935]
+surface_material_override/0 = SubResource("ShaderMaterial_nfala")
 
 [node name="Despawn" parent="." index="3" unique_id=2010478190]
 wait_time = 3.0

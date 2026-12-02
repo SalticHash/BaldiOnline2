@@ -4625,23 +4625,33 @@ transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 11, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999666, 0.5, -2)
 shape = SubResource("BoxShape3D_5g0kj")
 
+[node name="MathActivity8" parent="MathMachine" unique_id=2113289863 instance=ExtResource("24_v60wg")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -2.5, 0, -18.5)
+
+[node name="Collision" parent="MathMachine/MathActivity8" index="0" unique_id=1342687283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999666, 0.5, -2)
+shape = SubResource("BoxShape3D_5g0kj")
+
+[node name="MathActivity9" parent="MathMachine" unique_id=665155376 instance=ExtResource("24_v60wg")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 2, 0, -18.5)
+
+[node name="Collision" parent="MathMachine/MathActivity9" index="0" unique_id=1342687283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999666, 0.5, -2)
+shape = SubResource("BoxShape3D_5g0kj")
+
 [node name="Node3D" type="Node3D" parent="." unique_id=817089622]
 
-[node name="ExitTrigger1" parent="Node3D" unique_id=1804688277 node_paths=PackedStringArray("block") instance=ExtResource("26_3qarg")]
+[node name="ExitTrigger1" parent="Node3D" unique_id=1804688277 instance=ExtResource("26_3qarg")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 0, 14.5)
-block = NodePath("")
 
-[node name="ExitTrigger2" parent="Node3D" unique_id=1079625051 node_paths=PackedStringArray("block") instance=ExtResource("26_3qarg")]
+[node name="ExitTrigger2" parent="Node3D" unique_id=1079625051 instance=ExtResource("26_3qarg")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.5, 0, 2.5)
-block = NodePath("")
 
-[node name="ExitTrigger3" parent="Node3D" unique_id=83935402 node_paths=PackedStringArray("block") instance=ExtResource("26_3qarg")]
+[node name="ExitTrigger3" parent="Node3D" unique_id=83935402 instance=ExtResource("26_3qarg")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -11.5, 0, -7.5)
-block = NodePath("")
 
-[node name="ExitTrigger4" parent="Node3D" unique_id=309309194 node_paths=PackedStringArray("block") instance=ExtResource("26_3qarg")]
+[node name="ExitTrigger4" parent="Node3D" unique_id=309309194 instance=ExtResource("26_3qarg")]
 transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, -0.5, 0, -11.5)
-block = NodePath("")
 
 [editable path="MathMachine/MathActivity1"]
 [editable path="MathMachine/MathActivity2"]
@@ -4650,3 +4660,5 @@ block = NodePath("")
 [editable path="MathMachine/MathActivity5"]
 [editable path="MathMachine/MathActivity6"]
 [editable path="MathMachine/MathActivity7"]
+[editable path="MathMachine/MathActivity8"]
+[editable path="MathMachine/MathActivity9"]

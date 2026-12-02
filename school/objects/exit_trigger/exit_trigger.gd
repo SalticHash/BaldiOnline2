@@ -14,7 +14,7 @@ func _ready() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func pulldown():
-	if pulled_down or Server.exits == 3 or Server.notebooks < 7: return
+	if pulled_down or Server.exits == 3 or Server.notebooks < Server.level_notebooks: return
 	show()
 	Server.exits += 1
 	pulled_down = true

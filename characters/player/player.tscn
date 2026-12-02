@@ -250,6 +250,7 @@ shape = SubResource("CapsuleShape3D_jh3y0")
 [node name="Sprite" type="Sprite3D" parent="." index="1" unique_id=279103075]
 transform = Transform3D(0.265, 0, 0, 0, 0.319, 0, 0, 0, 0.265, 0, 0.318, 0)
 billboard = 2
+shaded = true
 alpha_cut = 1
 texture_filter = 0
 render_priority = -1
@@ -267,6 +268,7 @@ mesh = SubResource("BoxMesh_6pj1p")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, -0.15)
 flip_h = true
 pixel_size = 0.0065
+shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("4_5dc8e")

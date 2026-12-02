@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" uid="uid://c0x130rgyosan" path="res://bsoda/bsoda.gd" id="1_7ng31"]
 [ext_resource type="Texture2D" uid="uid://fuddlqjodv50" path="res://bsoda/BsodaSpray_Sprite_Transparent.png" id="1_k08dc"]
+[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="2_fuehy"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fuehy"]
+render_priority = 0
+shader = ExtResource("2_fuehy")
+shader_parameter/billboard = true
+shader_parameter/albedo = ExtResource("1_k08dc")
+shader_parameter/use_mask = false
+shader_parameter/use_overlay = false
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
 size = Vector3(1.25, 1.25, 0)
@@ -20,11 +31,10 @@ collision_mask = 0
 collision_priority = 0.5
 script = ExtResource("1_7ng31")
 
-[node name="Sprite" type="Sprite3D" parent="." unique_id=2056475631]
+[node name="Sprite" type="MeshInstance3D" parent="." unique_id=1811198935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-billboard = 2
-texture_filter = 0
-texture = ExtResource("1_k08dc")
+mesh = SubResource("QuadMesh_jh3y0")
+surface_material_override/0 = SubResource("ShaderMaterial_fuehy")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1480650358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

@@ -59,6 +59,7 @@ shape = SubResource("BoxShape3D_1d8oa")
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1463689509]
 pixel_size = 0.005
 billboard = 2
+shaded = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = ExtResource("2_6t40p")

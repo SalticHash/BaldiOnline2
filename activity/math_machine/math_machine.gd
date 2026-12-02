@@ -37,11 +37,9 @@ var solved: bool = false
 func solve(balloon: Node3D) -> void:
 	if !is_multiplayer_authority(): return
 	if !balloon: return
-	print(balloon.value, result)
 	if balloon.get_node_or_null(^"../..") != get_parent(): return
 	if solved: return
 	solved = true
-	print(balloon.value, result)
 	var player = balloon.player
 	if !player: return
 	if balloon.value == result:

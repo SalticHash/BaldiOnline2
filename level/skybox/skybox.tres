@@ -4,7 +4,7 @@
 
 [resource]
 cull_mode = 1
-shading_mode = 0
+shading_mode = 2
 albedo_texture = ExtResource("1_ixiv0")
 texture_filter = 0
 billboard_keep_scale = true

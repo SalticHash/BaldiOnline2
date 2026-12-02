@@ -42,16 +42,17 @@ func _ready() -> void:
 	update_state(false)
 
 @rpc("authority", "call_local", "reliable")
-func update_state(broken_state: bool):
+func update_state(broken_state: bool, lower: bool = false):
 	broken = broken_state
 	updated()
 	$Collision.set_deferred(&"disabled", broken)
 	if broken == true:
+		if lower: $GlassBreak.volume_db = -20
 		$GlassBreak.play()
 
-func break_window():
+func break_window(lower: bool = false):
 	if !is_multiplayer_authority(): return
 	if broken: return
 	broken = true
 	if sweep_path: sweep_path.show()
-	update_state.rpc(true)
+	update_state.rpc(true, lower)

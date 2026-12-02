@@ -13,6 +13,11 @@ db = 3
 resource_name = "Distortion"
 drive = 0.3
 
+[sub_resource type="AudioEffectSpectrumAnalyzer" id="AudioEffectSpectrumAnalyzer_j3pel"]
+resource_name = "SpectrumAnalyzer"
+buffer_length = 0.1
+fft_size = 0
+
 [resource]
 bus/1/name = &"Record"
 bus/1/solo = false
@@ -32,3 +37,11 @@ bus/2/effect/0/effect = SubResource("AudioEffectLowPassFilter_j3pel")
 bus/2/effect/0/enabled = true
 bus/2/effect/1/effect = SubResource("AudioEffectDistortion_j3pel")
 bus/2/effect/1/enabled = true
+bus/3/name = &"EventLoudness"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
+bus/3/effect/0/enabled = true

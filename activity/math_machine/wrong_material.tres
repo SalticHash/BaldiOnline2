@@ -3,6 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://dobddipfbhxgi" path="res://activity/math_machine/MM_Wrong.png" id="1_rel6k"]
 
 [resource]
-shading_mode = 0
+shading_mode = 2
 albedo_texture = ExtResource("1_rel6k")
 texture_filter = 0

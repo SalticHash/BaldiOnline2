@@ -42,12 +42,6 @@ func _process(delta: float) -> void:
 	)
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
-#
-	for body in $Bounce.get_overlapping_bodies():
-		if body.get_parent().is_in_group(&"math_machine"):
-			position = body.get_node("../SP").position
-			print("Clipped math machine")
-	
 	if popped: return
 	wander_time -= delta
 	if !player: move(delta)
@@ -56,6 +50,10 @@ func _physics_process(delta: float) -> void:
 
 
 func move(delta) -> void:
+	for body in $Bounce.get_overlapping_bodies():
+		if body.get_parent().is_in_group(&"math_machine"):
+			position = body.get_node("../SP").position
+			
 	if wander_time <= 0.0: change_dir()
 	velocity = dir * speed
 	for body in $Bounce.get_overlapping_bodies():

@@ -1,5 +1,4 @@
 shader_type spatial;
-render_mode unshaded;
 uniform sampler2D albedo : source_color, filter_nearest;
 
 void fragment() {

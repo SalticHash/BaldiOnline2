@@ -38,7 +38,7 @@ shader_parameter/mask = ExtResource("4_yr5eb")
 shader_parameter/use_overlay = true
 shader_parameter/overlay = ExtResource("5_n58b3")
 
-[node name="Window" type="StaticBody3D" unique_id=1296971378]
+[node name="Window" type="StaticBody3D" unique_id=1296971378 groups=["window"]]
 collision_layer = 5
 script = ExtResource("1_tmt5v")
 front_texture = SubResource("PlaceholderTexture2D_n11nb")

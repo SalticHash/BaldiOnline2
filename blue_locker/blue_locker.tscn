@@ -8,7 +8,7 @@
 size = Vector3(0.188, 0.75, 0.188)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1d8oa"]
-shading_mode = 0
+shading_mode = 2
 albedo_texture = ExtResource("1_surm7")
 uv1_scale = Vector3(5.25, 1.325, 5.25)
 uv1_offset = Vector3(0.5, -0.5, 1.5)

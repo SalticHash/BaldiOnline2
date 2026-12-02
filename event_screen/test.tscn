@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bjw0gd7bql5dg"]
+
+[ext_resource type="Texture2D" uid="uid://b77imn2fdfbp5" path="res://event_screen/BaldiTVSpeech_Sheet.png" id="1_vut5h"]
+[ext_resource type="Script" uid="uid://bogbdv33v4hjs" path="res://event_screen/mouth_control.gd" id="2_xkwys"]
+[ext_resource type="AudioStream" uid="uid://c8h6xfg6jryyp" path="res://event_screen/00002a5b.mp3" id="3_xkwys"]
+
+[node name="Node2D" type="Node2D" unique_id=481691858]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1760275076]
+position = Vector2(559, 316)
+scale = Vector2(4.078125, 4.390625)
+texture = ExtResource("1_vut5h")
+hframes = 4
+vframes = 4
+script = ExtResource("2_xkwys")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=276507766]
+stream = ExtResource("3_xkwys")
+autoplay = true
+bus = &"EventLoudness"

@@ -28,8 +28,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	var anim = "lock" if locked else "open" if open else "close"
-	$Sprites/Back.play(anim)
-	$Sprites/Front.play(anim)
+	$Sprite.play(anim)
 	
 	$Solid/Collision.disabled = !locked
 	if !is_multiplayer_authority(): return

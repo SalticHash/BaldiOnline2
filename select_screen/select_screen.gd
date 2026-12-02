@@ -107,6 +107,7 @@ func started() -> void:
 func _on_start_pressed() -> void:
 	if !is_multiplayer_authority(): return
 	started.rpc()
+	Server.start_round()
 	Server.players = players
 	for player in players.values():
 		get_parent().playerSpawner.spawn(player)
