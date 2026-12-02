@@ -2,6 +2,7 @@ extends Node
 var players: Dictionary = {}
 
 var alert_times = []
+var time_out: bool = false
 var time_left: float = 0.0 :
 	set(value):
 		time_left = value
@@ -10,6 +11,9 @@ var time_left: float = 0.0 :
 		if alert_times.size() > 0 and time_left < (alert_times.back() + 2.25):
 			alert_times.pop_back()
 			queue_event.rpc(BaldiTV.AnnouncementType.TIME)
+		if time_left < 0.0:
+			time_out = true
+			queue_event.rpc(BaldiTV.AnnouncementType.TIME_OUT)
 		
 const MAX_ITEM = 10
 var anti_hearing: float = 0.0 :
@@ -20,13 +24,15 @@ var anti_hearing: float = 0.0 :
 var anti_hearing_active: bool = false
 
 func get_time() -> String:
-	var seconds = floori(time_left)%60
-	var minutes = floori(time_left/60)%60
+	var t = max(time_left, 0.0)
+	var seconds = floori(t)%60
+	var minutes = floori(t/60)%60
 	return "%01d:%02d" % [minutes, seconds]
 
 var round_started: bool = false
+var countdown_finished: bool = false
 func start_round() -> void:
-	time_left = 300
+	time_left = 421
 	alert_times = []
 	if time_left > 60:
 		alert_times.push_back(60)
@@ -39,7 +45,7 @@ func start_round() -> void:
 func _process(delta: float) -> void:
 	if !multiplayer.has_multiplayer_peer() or !is_multiplayer_authority(): return
 	if !round_started: return
-	time_left -= delta
+	if !time_out and countdown_finished: time_left -= delta
 	if anti_hearing > 0.0: anti_hearing -= delta
 
 var notebooks: int = 0 :
@@ -103,8 +109,12 @@ func get_player_reach() -> float:
 
 
 func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
+	if !countdown_finished: return
 	if position == Vector3.INF: position = player.global_position
 	rpc_type(Server.TYPE.BALDI, "spawn_highlight", position, noise)
+	if player:
+		player.rpc_id(player.id, "baldi_heard")
+	
 
 @rpc("authority", "call_local", "reliable")
 func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):

@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dgd70y75uxy7j" path="res://school/schoolv2.tscn" id="4_8h20c"]
 [ext_resource type="AudioStream" uid="uid://cj55ptvvglqar" path="res://school/Level_1_End.wav" id="5_ap4oy"]
 [ext_resource type="Material" uid="uid://vm5lydct25ju" path="res://level/skybox/skybox.tres" id="6_iba72"]
+[ext_resource type="AudioStream" uid="uid://ueg2fi6vq3d" path="res://school/TimeOut_MMP_Corrected.mp3" id="6_tjhul"]
+[ext_resource type="AudioStream" uid="uid://dfjhmrnhju5yg" path="res://school/Mus_School.wav" id="6_uqr5s"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="7_agfmf"]
 [ext_resource type="AudioStream" uid="uid://be60tjn667u4m" path="res://tape_player/AntiHearing.wav" id="7_tjhul"]
 [ext_resource type="PackedScene" uid="uid://bjbyy1bqe8lmu" path="res://storage_locker/storage_locker.tscn" id="10_7p0g3"]
@@ -42,7 +44,7 @@ mesh = SubResource("BoxMesh_agfmf")
 script = ExtResource("3_h7bvd")
 
 [node name="Players" type="Node3D" parent="." unique_id=1679894982]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -12)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=218090769]
 spawn_path = NodePath("../Players")
@@ -58,6 +60,12 @@ spawn_path = NodePath("..")
 
 [node name="EscapeMusic" type="AudioStreamPlayer" parent="." unique_id=1414626487]
 stream = ExtResource("5_ap4oy")
+
+[node name="SchoolMusic" type="AudioStreamPlayer" parent="." unique_id=423800529]
+stream = ExtResource("6_uqr5s")
+
+[node name="TimeOut" type="AudioStreamPlayer" parent="." unique_id=1764959605]
+stream = ExtResource("6_tjhul")
 
 [node name="AntiHearing" type="AudioStreamPlayer" parent="." unique_id=630183235]
 stream = ExtResource("7_tjhul")

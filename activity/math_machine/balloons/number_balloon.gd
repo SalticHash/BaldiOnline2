@@ -83,6 +83,7 @@ func grab(new_player: Node3D):
 
 func release(new_pos: Vector3):
 	if !is_multiplayer_authority(): return
+	if player: player.balloon = null
 	player = null
 	position = new_pos
 

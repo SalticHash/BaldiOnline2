@@ -411,7 +411,6 @@ properties/3/spawn = true
 properties/3/replication_mode = 2
 
 [node name="Baldi" unique_id=991214998 groups=["baldi"] instance=ExtResource("1_pfkde")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.803747)
 collision_layer = 1280
 collision_mask = 9
 script = ExtResource("2_1rn1s")

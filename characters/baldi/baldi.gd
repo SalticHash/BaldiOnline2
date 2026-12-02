@@ -38,6 +38,7 @@ func _physics_process(delta: float) -> void:
 		if countdown <= 0.0:
 			if count == -1:
 				finished_countdown = true
+				Server.countdown_finished = true
 				slap_effect.rpc(true)
 			else:
 				count_effect.rpc(count)

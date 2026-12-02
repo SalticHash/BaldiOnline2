@@ -311,6 +311,9 @@ func set_item(slot: int, item: ITEM) -> void:
 	inventory[slot] = item
 
 #region OWNER
+@rpc("authority", "call_local", "reliable")
+func baldi_heard():
+	$UI/Baldicator/AnimationPlayer.play(&"popup")
 func _process(delta: float) -> void:
 	if multiplayer.get_unique_id() != id: return
 	super(delta)
