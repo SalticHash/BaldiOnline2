@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnoapi47h87qg"
-path.s3tc="res://.godot/imported/BalloonPop_Sheet.png-af30b10ad66382801c114e6d9fd7d435.s3tc.ctex"
-path.etc2="res://.godot/imported/BalloonPop_Sheet.png-af30b10ad66382801c114e6d9fd7d435.etc2.ctex"
+path="res://.godot/imported/BalloonPop_Sheet.png-af30b10ad66382801c114e6d9fd7d435.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://activity/BalloonPop_Sheet.png"
-dest_files=["res://.godot/imported/BalloonPop_Sheet.png-af30b10ad66382801c114e6d9fd7d435.s3tc.ctex", "res://.godot/imported/BalloonPop_Sheet.png-af30b10ad66382801c114e6d9fd7d435.etc2.ctex"]
+dest_files=["res://.godot/imported/BalloonPop_Sheet.png-af30b10ad66382801c114e6d9fd7d435.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

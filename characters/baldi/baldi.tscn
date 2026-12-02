@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://s5vog24nowk5" path="res://characters/baldi/baldi.gd" id="2_1rn1s"]
 [ext_resource type="Texture2D" uid="uid://cq7u53elsjm46" path="res://characters/baldi/sprites/Baldi_Apple_Sheet.png" id="3_6e1cf"]
 [ext_resource type="Texture2D" uid="uid://diji7xksu00gl" path="res://characters/baldi/sprites/baldiSlap0.png" id="3_ae1l2"]
+[ext_resource type="Texture2D" uid="uid://16g88f0qbflr" path="res://characters/baldi/sprites/BAL_Countdown_Sheet.png" id="4_3y322"]
 [ext_resource type="Texture2D" uid="uid://da2xwlvjny2ci" path="res://characters/baldi/sprites/baldiSlap1.png" id="4_8fcnu"]
 [ext_resource type="Texture2D" uid="uid://cfvqtcx5wqit0" path="res://characters/baldi/sprites/baldiSlap2.png" id="5_suoda"]
 [ext_resource type="Texture2D" uid="uid://o5dps7tdynpm" path="res://characters/baldi/sprites/baldiSlap3.png" id="6_7uaf5"]
@@ -12,16 +13,82 @@
 [ext_resource type="AudioStream" uid="uid://ctanpaq6wh7n6" path="res://characters/baldi/slap.wav" id="8_8irye"]
 [ext_resource type="Script" uid="uid://dc4r27qbo58jf" path="res://characters/baldi/input_sync.gd" id="9_8fcnu"]
 [ext_resource type="AudioStream" uid="uid://c11rejkve11mc" path="res://characters/baldi/sounds/BAL_FoundLocker.wav" id="10_7kqed"]
+[ext_resource type="Texture2D" uid="uid://xol8t6rqlmfe" path="res://characters/baldi/sprites/wave/Baldi_Wave0000.png" id="10_sukda"]
+[ext_resource type="Script" uid="uid://ctw3ei2xauc6i" path="res://characters/baldi/sprite.gd" id="10_xfiyg"]
+[ext_resource type="Texture2D" uid="uid://cd4p3m0s3agn4" path="res://characters/baldi/sprites/wave/Baldi_Wave0001.png" id="11_3y322"]
+[ext_resource type="Texture2D" uid="uid://crbo0v6j26xyk" path="res://characters/baldi/sprites/wave/Baldi_Wave0003.png" id="12_b70en"]
 [ext_resource type="AudioStream" uid="uid://cac1t3hv8fxkh" path="res://characters/baldi/sounds/apple/BAL_Apple.wav" id="12_smu0b"]
+[ext_resource type="Texture2D" uid="uid://d4c2eqw01h24n" path="res://characters/baldi/sprites/wave/Baldi_Wave0005.png" id="13_6vv2e"]
 [ext_resource type="AudioStream" uid="uid://uxxxed7bvvil" path="res://characters/baldi/sounds/praise/BAL_Praise1.wav" id="14_ksrfo"]
+[ext_resource type="AudioStream" uid="uid://bbq0xdml7fipt" path="res://characters/baldi/sounds/countdown/BAL_ReadyOrNot.wav" id="14_sugs6"]
+[ext_resource type="Texture2D" uid="uid://btoujf21vflqk" path="res://characters/baldi/sprites/wave/Baldi_Wave0007.png" id="14_y0yce"]
 [ext_resource type="AudioStream" uid="uid://dfenv5abo3ijb" path="res://characters/baldi/sounds/praise/BAL_Praise2.wav" id="15_5s10v"]
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="15_hgsi0"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="15_vfqcy"]
+[ext_resource type="Texture2D" uid="uid://bnkkaug2tds1c" path="res://characters/baldi/sprites/wave/Baldi_Wave0009.png" id="15_vnm4d"]
+[ext_resource type="AudioStream" uid="uid://m653y24kej1u" path="res://characters/baldi/sounds/countdown/BAL_Count1.wav" id="15_xfiyg"]
+[ext_resource type="AudioStream" uid="uid://dgtq7cpnhwltk" path="res://characters/baldi/sounds/countdown/BAL_Count2.wav" id="16_4v82q"]
 [ext_resource type="AudioStream" uid="uid://b638wi76sso86" path="res://characters/baldi/sounds/praise/BAL_Praise3.wav" id="16_7s1i0"]
+[ext_resource type="Texture2D" uid="uid://bklxic1k85ex6" path="res://characters/baldi/sprites/wave/Baldi_Wave0011.png" id="16_ns5x3"]
 [ext_resource type="AudioStream" uid="uid://cb21p8l15f2rw" path="res://characters/baldi/sounds/apple/random_eat.tres" id="16_vfqcy"]
 [ext_resource type="AudioStream" uid="uid://crucgtsxcn6fy" path="res://characters/baldi/sounds/praise/BAL_Praise4.wav" id="17_4j3ba"]
+[ext_resource type="AudioStream" uid="uid://bmpiqlqqifakh" path="res://characters/baldi/sounds/countdown/BAL_Count3.wav" id="17_tr84a"]
+[ext_resource type="Texture2D" uid="uid://bueflst3u313d" path="res://characters/baldi/sprites/wave/Baldi_Wave0013.png" id="17_wmbhr"]
+[ext_resource type="AudioStream" uid="uid://bin7rthmrglgf" path="res://characters/baldi/sounds/countdown/BAL_Count4.wav" id="18_72gqb"]
+[ext_resource type="Texture2D" uid="uid://6dgdhgxf0tfa" path="res://characters/baldi/sprites/wave/Baldi_Wave0015.png" id="18_d8b2c"]
 [ext_resource type="AudioStream" uid="uid://dxw0qcc06gm5k" path="res://characters/baldi/sounds/praise/BAL_Praise5.wav" id="18_nxh6s"]
 [ext_resource type="AudioStream" uid="uid://bjd5tsprt7so3" path="res://characters/baldi/sounds/praise/BAL_Praise6.wav" id="19_1ov7a"]
+[ext_resource type="Texture2D" uid="uid://gmopxse8r7c5" path="res://characters/baldi/sprites/wave/Baldi_Wave0017.png" id="19_6mkoj"]
+[ext_resource type="AudioStream" uid="uid://bqnlur88bu6ab" path="res://characters/baldi/sounds/countdown/BAL_Count5.wav" id="19_ifsai"]
+[ext_resource type="Texture2D" uid="uid://cn08a35vwgm63" path="res://characters/baldi/sprites/wave/Baldi_Wave0019.png" id="20_7da52"]
+[ext_resource type="AudioStream" uid="uid://ctt7pv5nrarr6" path="res://characters/baldi/sounds/countdown/BAL_Count6.wav" id="20_ojs6k"]
+[ext_resource type="AudioStream" uid="uid://bnildgso1ulcq" path="res://characters/baldi/sounds/countdown/BAL_Count7.wav" id="21_jbjx0"]
+[ext_resource type="Texture2D" uid="uid://cgprgtc7neier" path="res://characters/baldi/sprites/wave/Baldi_Wave0021.png" id="21_l3qq4"]
+[ext_resource type="Texture2D" uid="uid://lysspj7gx30" path="res://characters/baldi/sprites/wave/Baldi_Wave0023.png" id="22_4tgpx"]
+[ext_resource type="AudioStream" uid="uid://cw3s8ik6gquxo" path="res://characters/baldi/sounds/countdown/BAL_Count8.wav" id="22_esr7j"]
+[ext_resource type="AudioStream" uid="uid://dr5ugb455ftd4" path="res://characters/baldi/sounds/countdown/BAL_Count9.wav" id="23_82w2v"]
+[ext_resource type="Texture2D" uid="uid://cgfviy0ofr0cl" path="res://characters/baldi/sprites/wave/Baldi_Wave0025.png" id="23_wn1nw"]
+[ext_resource type="AudioStream" uid="uid://bo4hx4b2cgg4g" path="res://characters/baldi/sounds/countdown/BAL_Count10.wav" id="24_lwvgx"]
+[ext_resource type="Texture2D" uid="uid://by3xsdewrr76i" path="res://characters/baldi/sprites/wave/Baldi_Wave0027.png" id="24_st53n"]
+[ext_resource type="Texture2D" uid="uid://bove6lyaq8auv" path="res://characters/baldi/sprites/wave/Baldi_Wave0029.png" id="25_cbu1c"]
+[ext_resource type="Texture2D" uid="uid://cwq00df3d5y2c" path="res://characters/baldi/sprites/wave/Baldi_Wave0031.png" id="26_j77by"]
+[ext_resource type="Texture2D" uid="uid://cl3n63n5yd08t" path="res://characters/baldi/sprites/wave/Baldi_Wave0033.png" id="27_mm8hx"]
+[ext_resource type="Texture2D" uid="uid://bdmdg7t5ckmw1" path="res://characters/baldi/sprites/wave/Baldi_Wave0035.png" id="28_mrbh4"]
+[ext_resource type="Texture2D" uid="uid://28cy3u6dsxp8" path="res://characters/baldi/sprites/wave/Baldi_Wave0037.png" id="29_02x11"]
+[ext_resource type="Texture2D" uid="uid://bw50qxx8anova" path="res://characters/baldi/sprites/wave/Baldi_Wave0039.png" id="30_xpjvm"]
+[ext_resource type="Texture2D" uid="uid://b42ubumgby715" path="res://characters/baldi/sprites/wave/Baldi_Wave0041.png" id="31_7j1dj"]
+[ext_resource type="Texture2D" uid="uid://bnpkgogu8g6gm" path="res://characters/baldi/sprites/wave/Baldi_Wave0043.png" id="32_40blo"]
+[ext_resource type="Texture2D" uid="uid://cua1swlf33e6c" path="res://characters/baldi/sprites/wave/Baldi_Wave0045.png" id="33_5ygxy"]
+[ext_resource type="Texture2D" uid="uid://cnt2qtnexs2ud" path="res://characters/baldi/sprites/wave/Baldi_Wave0047.png" id="34_3hpnn"]
+[ext_resource type="Texture2D" uid="uid://otk3w8glwcws" path="res://characters/baldi/sprites/wave/Baldi_Wave0049.png" id="35_xj5te"]
+[ext_resource type="Texture2D" uid="uid://cxet5sr6y5noh" path="res://characters/baldi/sprites/wave/Baldi_Wave0051.png" id="36_7psyt"]
+[ext_resource type="Texture2D" uid="uid://beh2fd4cg1yg3" path="res://characters/baldi/sprites/wave/Baldi_Wave0053.png" id="37_12n1t"]
+[ext_resource type="Texture2D" uid="uid://d05eynxdxwp1h" path="res://characters/baldi/sprites/wave/Baldi_Wave0055.png" id="38_bxwkg"]
+[ext_resource type="Texture2D" uid="uid://6xjnxd6ebkns" path="res://characters/baldi/sprites/wave/Baldi_Wave0057.png" id="39_fkoay"]
+[ext_resource type="Texture2D" uid="uid://crcgao8ke4m1j" path="res://characters/baldi/sprites/wave/Baldi_Wave0059.png" id="40_t075w"]
+[ext_resource type="Texture2D" uid="uid://cmogipdjkd5ky" path="res://characters/baldi/sprites/wave/Baldi_Wave0061.png" id="41_m4kmd"]
+[ext_resource type="Texture2D" uid="uid://vkemrwowflub" path="res://characters/baldi/sprites/wave/Baldi_Wave0063.png" id="42_l5kvo"]
+[ext_resource type="Texture2D" uid="uid://b8mgwrp1enkee" path="res://characters/baldi/sprites/wave/Baldi_Wave0065.png" id="43_fp4pc"]
+[ext_resource type="Texture2D" uid="uid://bkywfx2fbxsly" path="res://characters/baldi/sprites/wave/Baldi_Wave0067.png" id="44_ydpj2"]
+[ext_resource type="Texture2D" uid="uid://dtq4w6l1pfpkr" path="res://characters/baldi/sprites/wave/Baldi_Wave0069.png" id="45_ddpqk"]
+[ext_resource type="Texture2D" uid="uid://dhjw07v8xasf8" path="res://characters/baldi/sprites/wave/Baldi_Wave0071.png" id="46_wiqym"]
+[ext_resource type="Texture2D" uid="uid://c0u0syolyqdrs" path="res://characters/baldi/sprites/wave/Baldi_Wave0073.png" id="47_nyjgq"]
+[ext_resource type="Texture2D" uid="uid://d4ebkleugvom4" path="res://characters/baldi/sprites/wave/Baldi_Wave0075.png" id="48_vfm0q"]
+[ext_resource type="Texture2D" uid="uid://231q88brpxyj" path="res://characters/baldi/sprites/wave/Baldi_Wave0077.png" id="49_ev21n"]
+[ext_resource type="Texture2D" uid="uid://2ux7h3kb2pqr" path="res://characters/baldi/sprites/wave/Baldi_Wave0079.png" id="50_hohue"]
+[ext_resource type="Texture2D" uid="uid://dpopvv42gj35x" path="res://characters/baldi/sprites/wave/Baldi_Wave0081.png" id="51_qqu21"]
+[ext_resource type="Texture2D" uid="uid://1xd448vtcjli" path="res://characters/baldi/sprites/wave/Baldi_Wave0083.png" id="52_bbnut"]
+[ext_resource type="Texture2D" uid="uid://d2l68v8ya0vl2" path="res://characters/baldi/sprites/wave/Baldi_Wave0085.png" id="53_72410"]
+[ext_resource type="Texture2D" uid="uid://dr2b6haykdfob" path="res://characters/baldi/sprites/wave/Baldi_Wave0087.png" id="54_tukuc"]
+[ext_resource type="Texture2D" uid="uid://bnlya3h23ueiw" path="res://characters/baldi/sprites/wave/Baldi_Wave0089.png" id="55_uhlc4"]
+[ext_resource type="Texture2D" uid="uid://bgaqmr53pmxi7" path="res://characters/baldi/sprites/wave/Baldi_Wave0091.png" id="56_4lp3i"]
+[ext_resource type="Texture2D" uid="uid://bqfi7cijfr6ds" path="res://characters/baldi/sprites/wave/Baldi_Wave0093.png" id="57_vpyvy"]
+[ext_resource type="Texture2D" uid="uid://dxcyricel6lcy" path="res://characters/baldi/sprites/wave/Baldi_Wave0095.png" id="58_hguv3"]
+[ext_resource type="Texture2D" uid="uid://b6q38g7ir52af" path="res://characters/baldi/sprites/wave/Baldi_Wave0097.png" id="59_p5amy"]
+[ext_resource type="Texture2D" uid="uid://ecjg5xu3juyg" path="res://characters/baldi/sprites/wave/Baldi_Wave0099.png" id="60_hutet"]
+[ext_resource type="AudioStream" uid="uid://canqktk8vd08s" path="res://characters/baldi/sounds/intro/BAL_HideSeek.wav" id="83_vfhus"]
+[ext_resource type="AudioStream" uid="uid://blhqfihtbk6wt" path="res://characters/baldi/sounds/intro/BAL_IntroKL2.wav" id="84_he2ao"]
+[ext_resource type="AudioStream" uid="uid://c3oxaurrfgfvp" path="res://characters/baldi/sounds/intro/BAL_IntroKL3.wav" id="85_3coe5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.123046875
@@ -34,6 +101,14 @@ region = Rect2(0, 0, 128, 256)
 [sub_resource type="AtlasTexture" id="AtlasTexture_5s10v"]
 atlas = ExtResource("3_6e1cf")
 region = Rect2(128, 0, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b70en"]
+atlas = ExtResource("4_3y322")
+region = Rect2(106, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vv2e"]
+atlas = ExtResource("4_3y322")
+region = Rect2(0, 0, 106, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hgsi0"]
 atlas = ExtResource("8_7kqed")
@@ -75,6 +150,17 @@ animations = [{
 "loop": 1,
 "name": &"apple",
 "speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b70en")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vv2e")
+}],
+"loop": 0,
+"name": &"count",
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -126,9 +212,167 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_prnt8")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"talk",
-"speed": 20.0
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_sukda")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3y322")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_b70en")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_6vv2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_y0yce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_vnm4d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ns5x3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_wmbhr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_d8b2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_6mkoj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_7da52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_l3qq4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_4tgpx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_wn1nw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_st53n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_cbu1c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_j77by")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_mm8hx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_mrbh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_02x11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_xpjvm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_7j1dj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_40blo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_5ygxy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_3hpnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_xj5te")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_7psyt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_12n1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_bxwkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_fkoay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_t075w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_m4kmd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_l5kvo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_fp4pc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_ydpj2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_ddpqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_wiqym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_nyjgq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_vfm0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_ev21n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_hohue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_qqu21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_bbnut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_72410")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_tukuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_uhlc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_4lp3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_vpyvy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_hguv3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_p5amy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_hutet")
+}],
+"loop": 0,
+"name": &"wave",
+"speed": 12.0
 }]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mgn76"]
@@ -159,6 +403,12 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath(".:SLAP_INTERVAL")
 properties/1/spawn = true
 properties/1/replication_mode = 2
+properties/2/path = NodePath(".:start_countdown")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:finished_countdown")
+properties/3/spawn = true
+properties/3/replication_mode = 2
 
 [node name="Baldi" unique_id=991214998 groups=["baldi"] instance=ExtResource("1_pfkde")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.803747)
@@ -171,7 +421,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36694336, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="Camera" parent="." index="1" unique_id=1168804949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6397984, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
 
 [node name="NameLabel" parent="." index="2" unique_id=1285109512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
@@ -184,7 +434,8 @@ shaded = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"ruler"
+animation = &"wave"
+script = ExtResource("10_xfiyg")
 
 [node name="SlapSound" type="AudioStreamPlayer3D" parent="." index="4" unique_id=1249167152]
 stream = ExtResource("8_8irye")
@@ -192,6 +443,7 @@ max_polyphony = 4
 
 [node name="InspectLockerSound" type="AudioStreamPlayer3D" parent="." index="5" unique_id=1357447691]
 stream = ExtResource("10_7kqed")
+bus = &"TalkLoudness"
 
 [node name="EatSound" type="AudioStreamPlayer3D" parent="." index="6" unique_id=1597790600]
 stream = ExtResource("16_vfqcy")
@@ -204,29 +456,81 @@ autostart = true
 [node name="ThankAppleSound" type="AudioStreamPlayer3D" parent="." index="7" unique_id=387834567]
 stream = ExtResource("12_smu0b")
 
-[node name="PraiseSounds" type="Node3D" parent="." index="8" unique_id=633468661]
+[node name="Countdown" type="Node3D" parent="." index="8" unique_id=2129647711]
+
+[node name="0" type="AudioStreamPlayer3D" parent="Countdown" index="0" unique_id=207620767]
+stream = ExtResource("14_sugs6")
+
+[node name="1" type="AudioStreamPlayer3D" parent="Countdown" index="1" unique_id=1323600657]
+stream = ExtResource("15_xfiyg")
+
+[node name="2" type="AudioStreamPlayer3D" parent="Countdown" index="2" unique_id=660503429]
+stream = ExtResource("16_4v82q")
+
+[node name="3" type="AudioStreamPlayer3D" parent="Countdown" index="3" unique_id=52165332]
+stream = ExtResource("17_tr84a")
+
+[node name="4" type="AudioStreamPlayer3D" parent="Countdown" index="4" unique_id=1559820640]
+stream = ExtResource("18_72gqb")
+
+[node name="5" type="AudioStreamPlayer3D" parent="Countdown" index="5" unique_id=556645217]
+stream = ExtResource("19_ifsai")
+
+[node name="6" type="AudioStreamPlayer3D" parent="Countdown" index="6" unique_id=861528868]
+stream = ExtResource("20_ojs6k")
+
+[node name="7" type="AudioStreamPlayer3D" parent="Countdown" index="7" unique_id=1231607106]
+stream = ExtResource("21_jbjx0")
+
+[node name="8" type="AudioStreamPlayer3D" parent="Countdown" index="8" unique_id=1300896047]
+stream = ExtResource("22_esr7j")
+
+[node name="9" type="AudioStreamPlayer3D" parent="Countdown" index="9" unique_id=375515119]
+stream = ExtResource("23_82w2v")
+
+[node name="10" type="AudioStreamPlayer3D" parent="Countdown" index="10" unique_id=1300757915]
+stream = ExtResource("24_lwvgx")
+
+[node name="PraiseSounds" type="Node3D" parent="." index="9" unique_id=633468661]
 
 [node name="0" type="AudioStreamPlayer3D" parent="PraiseSounds" index="0" unique_id=485886148]
 stream = ExtResource("14_ksrfo")
+bus = &"TalkLoudness"
 
 [node name="1" type="AudioStreamPlayer3D" parent="PraiseSounds" index="1" unique_id=1649183896]
 stream = ExtResource("15_5s10v")
+bus = &"TalkLoudness"
 
 [node name="2" type="AudioStreamPlayer3D" parent="PraiseSounds" index="2" unique_id=424517499]
 stream = ExtResource("16_7s1i0")
+bus = &"TalkLoudness"
 
 [node name="3" type="AudioStreamPlayer3D" parent="PraiseSounds" index="3" unique_id=1795992093]
 stream = ExtResource("17_4j3ba")
+bus = &"TalkLoudness"
 
 [node name="4" type="AudioStreamPlayer3D" parent="PraiseSounds" index="4" unique_id=2073404758]
 stream = ExtResource("18_nxh6s")
+bus = &"TalkLoudness"
 
 [node name="5" type="AudioStreamPlayer3D" parent="PraiseSounds" index="5" unique_id=466015950]
 stream = ExtResource("19_1ov7a")
+bus = &"TalkLoudness"
 
-[node name="Highlights" type="Node3D" parent="." index="10" unique_id=1429456648]
+[node name="Highlights" type="Node3D" parent="." index="11" unique_id=1429456648]
 
-[node name="Area" type="Area3D" parent="." index="11" unique_id=840447406]
+[node name="Intro" type="Node3D" parent="." index="12" unique_id=107612690]
+
+[node name="1" type="AudioStreamPlayer3D" parent="Intro" index="0" unique_id=1169748262]
+stream = ExtResource("83_vfhus")
+
+[node name="2" type="AudioStreamPlayer3D" parent="Intro" index="1" unique_id=1077534464]
+stream = ExtResource("84_he2ao")
+
+[node name="3" type="AudioStreamPlayer3D" parent="Intro" index="2" unique_id=1255411801]
+stream = ExtResource("85_3coe5")
+
+[node name="Area" type="Area3D" parent="." index="13" unique_id=840447406]
 collision_layer = 0
 collision_mask = 512
 
@@ -234,7 +538,7 @@ collision_mask = 512
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36694336, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
-[node name="UI" type="Control" parent="." index="12" unique_id=1409917834]
+[node name="UI" type="Control" parent="." index="14" unique_id=1409917834]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -278,22 +582,32 @@ position = Vector2(-2, 484)
 scale = Vector2(2, 2)
 overflow_max = 1.0
 
-[node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="13" unique_id=374456494]
+[node name="Dark" type="ColorRect" parent="UI" index="3" unique_id=1416993606]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="15" unique_id=374456494]
 replication_config = SubResource("SceneReplicationConfig_mgn76")
 
-[node name="InputSync" type="MultiplayerSynchronizer" parent="." index="14" unique_id=880549000]
+[node name="InputSync" type="MultiplayerSynchronizer" parent="." index="16" unique_id=880549000]
 replication_config = SubResource("SceneReplicationConfig_ae1l2")
 public_visibility = false
 script = ExtResource("9_8fcnu")
 
-[node name="PeerSync" type="MultiplayerSynchronizer" parent="." index="15" unique_id=52560936]
+[node name="PeerSync" type="MultiplayerSynchronizer" parent="." index="17" unique_id=52560936]
 replication_config = SubResource("SceneReplicationConfig_8fcnu")
 
-[node name="OwnerSync" type="MultiplayerSynchronizer" parent="." index="16" unique_id=540204516]
+[node name="OwnerSync" type="MultiplayerSynchronizer" parent="." index="18" unique_id=540204516]
 replication_config = SubResource("SceneReplicationConfig_suoda")
 public_visibility = false
 
-[node name="InspectLockerTimer" type="Timer" parent="." index="17" unique_id=1763981538]
+[node name="InspectLockerTimer" type="Timer" parent="." index="19" unique_id=1763981538]
 wait_time = 3.5
 one_shot = true
 

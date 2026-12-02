@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jttom5j8t3a8"
-path.s3tc="res://.godot/imported/NumBall_7.png-f866c7a498218062bdb5e4ca52da2ebd.s3tc.ctex"
-path.etc2="res://.godot/imported/NumBall_7.png-f866c7a498218062bdb5e4ca52da2ebd.etc2.ctex"
+path="res://.godot/imported/NumBall_7.png-f866c7a498218062bdb5e4ca52da2ebd.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://activity/math_machine/balloons/NumBall_7.png"
-dest_files=["res://.godot/imported/NumBall_7.png-f866c7a498218062bdb5e4ca52da2ebd.s3tc.ctex", "res://.godot/imported/NumBall_7.png-f866c7a498218062bdb5e4ca52da2ebd.etc2.ctex"]
+dest_files=["res://.godot/imported/NumBall_7.png-f866c7a498218062bdb5e4ca52da2ebd.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

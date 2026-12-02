@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dknwcupgyka5c"
-path.s3tc="res://.godot/imported/BasicFloor.png-2e4f83943b900db422abd29fd185aefc.s3tc.ctex"
-path.etc2="res://.godot/imported/BasicFloor.png-2e4f83943b900db422abd29fd185aefc.etc2.ctex"
+path="res://.godot/imported/BasicFloor.png-2e4f83943b900db422abd29fd185aefc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/tiles/textures/floor/BasicFloor.png"
-dest_files=["res://.godot/imported/BasicFloor.png-2e4f83943b900db422abd29fd185aefc.s3tc.ctex", "res://.godot/imported/BasicFloor.png-2e4f83943b900db422abd29fd185aefc.etc2.ctex"]
+dest_files=["res://.godot/imported/BasicFloor.png-2e4f83943b900db422abd29fd185aefc.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

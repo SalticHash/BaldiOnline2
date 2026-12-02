@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8fi5qwquucsa"
-path.s3tc="res://.godot/imported/sheet.png-f49daf1c83ed257b3873d12d439ab9be.s3tc.ctex"
-path.etc2="res://.godot/imported/sheet.png-f49daf1c83ed257b3873d12d439ab9be.etc2.ctex"
+path="res://.godot/imported/sheet.png-f49daf1c83ed257b3873d12d439ab9be.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://characters/playtime/textures/sheet.png"
-dest_files=["res://.godot/imported/sheet.png-f49daf1c83ed257b3873d12d439ab9be.s3tc.ctex", "res://.godot/imported/sheet.png-f49daf1c83ed257b3873d12d439ab9be.etc2.ctex"]
+dest_files=["res://.godot/imported/sheet.png-f49daf1c83ed257b3873d12d439ab9be.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

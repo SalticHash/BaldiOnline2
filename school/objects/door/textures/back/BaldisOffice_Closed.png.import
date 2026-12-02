@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bm22u88nsthmr"
-path.s3tc="res://.godot/imported/BaldisOffice_Closed.png-61c13a633f8a0883997b51ffed6082da.s3tc.ctex"
-path.etc2="res://.godot/imported/BaldisOffice_Closed.png-61c13a633f8a0883997b51ffed6082da.etc2.ctex"
+path="res://.godot/imported/BaldisOffice_Closed.png-61c13a633f8a0883997b51ffed6082da.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/objects/door/textures/back/BaldisOffice_Closed.png"
-dest_files=["res://.godot/imported/BaldisOffice_Closed.png-61c13a633f8a0883997b51ffed6082da.s3tc.ctex", "res://.godot/imported/BaldisOffice_Closed.png-61c13a633f8a0883997b51ffed6082da.etc2.ctex"]
+dest_files=["res://.godot/imported/BaldisOffice_Closed.png-61c13a633f8a0883997b51ffed6082da.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

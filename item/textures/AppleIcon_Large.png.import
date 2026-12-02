@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://biyjnubnsenn5"
-path.s3tc="res://.godot/imported/AppleIcon_Large.png-88a2d827a34541f5644107efb5472217.s3tc.ctex"
-path.etc2="res://.godot/imported/AppleIcon_Large.png-88a2d827a34541f5644107efb5472217.etc2.ctex"
+path="res://.godot/imported/AppleIcon_Large.png-88a2d827a34541f5644107efb5472217.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://item/textures/AppleIcon_Large.png"
-dest_files=["res://.godot/imported/AppleIcon_Large.png-88a2d827a34541f5644107efb5472217.s3tc.ctex", "res://.godot/imported/AppleIcon_Large.png-88a2d827a34541f5644107efb5472217.etc2.ctex"]
+dest_files=["res://.godot/imported/AppleIcon_Large.png-88a2d827a34541f5644107efb5472217.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

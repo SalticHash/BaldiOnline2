@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cadpu161q1gpd"
-path.s3tc="res://.godot/imported/NotebookAnim_Blue.png-41fba6c2eb4af5d71b87ac51f2fcc46d.s3tc.ctex"
-path.etc2="res://.godot/imported/NotebookAnim_Blue.png-41fba6c2eb4af5d71b87ac51f2fcc46d.etc2.ctex"
+path="res://.godot/imported/NotebookAnim_Blue.png-41fba6c2eb4af5d71b87ac51f2fcc46d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://notebook/textures/NotebookAnim_Blue.png"
-dest_files=["res://.godot/imported/NotebookAnim_Blue.png-41fba6c2eb4af5d71b87ac51f2fcc46d.s3tc.ctex", "res://.godot/imported/NotebookAnim_Blue.png-41fba6c2eb4af5d71b87ac51f2fcc46d.etc2.ctex"]
+dest_files=["res://.godot/imported/NotebookAnim_Blue.png-41fba6c2eb4af5d71b87ac51f2fcc46d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ytaps7i5qe05"
-path.s3tc="res://.godot/imported/AlarmClock_Sheet_1.png-18e38faf7284d009b7d8164ab237357d.s3tc.ctex"
-path.etc2="res://.godot/imported/AlarmClock_Sheet_1.png-18e38faf7284d009b7d8164ab237357d.etc2.ctex"
+path="res://.godot/imported/AlarmClock_Sheet_1.png-18e38faf7284d009b7d8164ab237357d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://alarm_clock/AlarmClock_Sheet_1.png"
-dest_files=["res://.godot/imported/AlarmClock_Sheet_1.png-18e38faf7284d009b7d8164ab237357d.s3tc.ctex", "res://.godot/imported/AlarmClock_Sheet_1.png-18e38faf7284d009b7d8164ab237357d.etc2.ctex"]
+dest_files=["res://.godot/imported/AlarmClock_Sheet_1.png-18e38faf7284d009b7d8164ab237357d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

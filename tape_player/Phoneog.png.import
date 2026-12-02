@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://751h2vmaql6d"
-path.s3tc="res://.godot/imported/Phoneog.png-77a318839dd13a2afe8f8da4fd681828.s3tc.ctex"
-path.etc2="res://.godot/imported/Phoneog.png-77a318839dd13a2afe8f8da4fd681828.etc2.ctex"
+path="res://.godot/imported/Phoneog.png-77a318839dd13a2afe8f8da4fd681828.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://tape_player/Phoneog.png"
-dest_files=["res://.godot/imported/Phoneog.png-77a318839dd13a2afe8f8da4fd681828.s3tc.ctex", "res://.godot/imported/Phoneog.png-77a318839dd13a2afe8f8da4fd681828.etc2.ctex"]
+dest_files=["res://.godot/imported/Phoneog.png-77a318839dd13a2afe8f8da4fd681828.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

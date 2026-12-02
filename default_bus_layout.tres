@@ -18,6 +18,9 @@ resource_name = "SpectrumAnalyzer"
 buffer_length = 0.1
 fft_size = 0
 
+[sub_resource type="AudioEffectSpectrumAnalyzer" id="AudioEffectSpectrumAnalyzer_g28q7"]
+resource_name = "SpectrumAnalyzer"
+
 [resource]
 bus/1/name = &"Record"
 bus/1/solo = false
@@ -45,3 +48,11 @@ bus/3/volume_db = 0.0
 bus/3/send = &"Master"
 bus/3/effect/0/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
 bus/3/effect/0/enabled = true
+bus/4/name = &"TalkLoudness"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Master"
+bus/4/effect/0/effect = SubResource("AudioEffectSpectrumAnalyzer_g28q7")
+bus/4/effect/0/enabled = true

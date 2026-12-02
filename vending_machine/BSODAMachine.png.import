@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d37f6la3fbupd"
-path.s3tc="res://.godot/imported/BSODAMachine.png-26dc25a263cba751d449756be10310cc.s3tc.ctex"
-path.etc2="res://.godot/imported/BSODAMachine.png-26dc25a263cba751d449756be10310cc.etc2.ctex"
+path="res://.godot/imported/BSODAMachine.png-26dc25a263cba751d449756be10310cc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://vending_machine/BSODAMachine.png"
-dest_files=["res://.godot/imported/BSODAMachine.png-26dc25a263cba751d449756be10310cc.s3tc.ctex", "res://.godot/imported/BSODAMachine.png-26dc25a263cba751d449756be10310cc.etc2.ctex"]
+dest_files=["res://.godot/imported/BSODAMachine.png-26dc25a263cba751d449756be10310cc.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

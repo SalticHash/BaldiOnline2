@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blg2p4wissmab"
-path.s3tc="res://.godot/imported/DietBsodaMachineArt.png-9f2c2070ea53f0a8752a48c2c147a35f.s3tc.ctex"
-path.etc2="res://.godot/imported/DietBsodaMachineArt.png-9f2c2070ea53f0a8752a48c2c147a35f.etc2.ctex"
+path="res://.godot/imported/DietBsodaMachineArt.png-9f2c2070ea53f0a8752a48c2c147a35f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://vending_machine/DietBsodaMachineArt.png"
-dest_files=["res://.godot/imported/DietBsodaMachineArt.png-9f2c2070ea53f0a8752a48c2c147a35f.s3tc.ctex", "res://.godot/imported/DietBsodaMachineArt.png-9f2c2070ea53f0a8752a48c2c147a35f.etc2.ctex"]
+dest_files=["res://.godot/imported/DietBsodaMachineArt.png-9f2c2070ea53f0a8752a48c2c147a35f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

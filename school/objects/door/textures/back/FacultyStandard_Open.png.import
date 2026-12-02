@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpsp8w8nqxpvy"
-path.s3tc="res://.godot/imported/FacultyStandard_Open.png-a994a27bd16d724c0825e66e2b234553.s3tc.ctex"
-path.etc2="res://.godot/imported/FacultyStandard_Open.png-a994a27bd16d724c0825e66e2b234553.etc2.ctex"
+path="res://.godot/imported/FacultyStandard_Open.png-a994a27bd16d724c0825e66e2b234553.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/objects/door/textures/back/FacultyStandard_Open.png"
-dest_files=["res://.godot/imported/FacultyStandard_Open.png-a994a27bd16d724c0825e66e2b234553.s3tc.ctex", "res://.godot/imported/FacultyStandard_Open.png-a994a27bd16d724c0825e66e2b234553.etc2.ctex"]
+dest_files=["res://.godot/imported/FacultyStandard_Open.png-a994a27bd16d724c0825e66e2b234553.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pahmgwgjtc26"
-path.s3tc="res://.godot/imported/GreenWindow_Mask.png-0572ef88b621323617e6f160c3f8f740.s3tc.ctex"
-path.etc2="res://.godot/imported/GreenWindow_Mask.png-0572ef88b621323617e6f160c3f8f740.etc2.ctex"
+path="res://.godot/imported/GreenWindow_Mask.png-0572ef88b621323617e6f160c3f8f740.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://window/GreenWindow_Mask.png"
-dest_files=["res://.godot/imported/GreenWindow_Mask.png-0572ef88b621323617e6f160c3f8f740.s3tc.ctex", "res://.godot/imported/GreenWindow_Mask.png-0572ef88b621323617e6f160c3f8f740.etc2.ctex"]
+dest_files=["res://.godot/imported/GreenWindow_Mask.png-0572ef88b621323617e6f160c3f8f740.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbl8kwh4u72px"
-path.s3tc="res://.godot/imported/Lost_Tape_Icon_Large.png-c62c78782d6e7af0f6d54142ebdc0512.s3tc.ctex"
-path.etc2="res://.godot/imported/Lost_Tape_Icon_Large.png-c62c78782d6e7af0f6d54142ebdc0512.etc2.ctex"
+path="res://.godot/imported/Lost_Tape_Icon_Large.png-c62c78782d6e7af0f6d54142ebdc0512.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://item/textures/lost/Lost_Tape_Icon_Large.png"
-dest_files=["res://.godot/imported/Lost_Tape_Icon_Large.png-c62c78782d6e7af0f6d54142ebdc0512.s3tc.ctex", "res://.godot/imported/Lost_Tape_Icon_Large.png-c62c78782d6e7af0f6d54142ebdc0512.etc2.ctex"]
+dest_files=["res://.godot/imported/Lost_Tape_Icon_Large.png-c62c78782d6e7af0f6d54142ebdc0512.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

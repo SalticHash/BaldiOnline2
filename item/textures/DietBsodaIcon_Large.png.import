@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sp1myqq5gwy"
-path.s3tc="res://.godot/imported/DietBsodaIcon_Large.png-a0060fa247bed7aeadc1a324489baa01.s3tc.ctex"
-path.etc2="res://.godot/imported/DietBsodaIcon_Large.png-a0060fa247bed7aeadc1a324489baa01.etc2.ctex"
+path="res://.godot/imported/DietBsodaIcon_Large.png-a0060fa247bed7aeadc1a324489baa01.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://item/textures/DietBsodaIcon_Large.png"
-dest_files=["res://.godot/imported/DietBsodaIcon_Large.png-a0060fa247bed7aeadc1a324489baa01.s3tc.ctex", "res://.godot/imported/DietBsodaIcon_Large.png-a0060fa247bed7aeadc1a324489baa01.etc2.ctex"]
+dest_files=["res://.godot/imported/DietBsodaIcon_Large.png-a0060fa247bed7aeadc1a324489baa01.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

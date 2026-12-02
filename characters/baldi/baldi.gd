@@ -10,10 +10,44 @@ var SLAP_INTERVAL: float = 2.0
 var apple: float = 0.0
 var praise_time: float = 0.0
 var anger: float = 0.0
+var countdown: float = 0.0
+var count: int = 10
+var start_countdown: bool = false
+var finished_countdown: bool = false
+func _ready() -> void:
+	$Sprite.play("wave")
+	await get_tree().create_timer(1.0).timeout
+	$"Intro/1".play()
+	if !is_multiplayer_authority(): return
+
+	await $"Intro/1".finished
+	await get_tree().create_timer(1.0).timeout
+	start_countdown = true
+
+@rpc("authority", "call_local", "reliable")
+func count_effect(current_count) -> void:
+	$Countdown.get_child(current_count).play()
+	if current_count != 0: $Sprite.play("count")
+
 func _physics_process(delta: float) -> void:
 
 	if !is_multiplayer_authority(): return
 	super(delta)
+	if start_countdown and !finished_countdown:
+		countdown -= delta
+		if countdown <= 0.0:
+			if count == -1:
+				finished_countdown = true
+				slap_effect.rpc(true)
+			else:
+				count_effect.rpc(count)
+				countdown = 2.0
+				if count == 0:
+					countdown = 2.96
+				count -= 1
+		return
+	if !start_countdown: return
+	
 	if anger > 0.0: anger -= delta / 8.0
 	if $Area.has_overlapping_bodies() and !has_node(locker) and apple <= 0.0 and praise_time <= 0.0:
 		for b in $Area.get_overlapping_bodies():
@@ -131,6 +165,10 @@ func _process(delta: float) -> void:
 
 
 	if multiplayer.get_unique_id() != id: return
+	if !start_countdown or finished_countdown:
+		$UI/Dark.hide()
+	else:
+		$UI/Dark.show()
 	$UI/Stamina.value = remap(slap_interval, 0.0, SLAP_INTERVAL, 1.0, 0.0)
 	$UI.show()
 	

@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy7cw2d7gqp46"
-path.s3tc="res://.godot/imported/skybox_night.png-e3cef1a92ea4514c6c43452faaee8d0e.s3tc.ctex"
-path.etc2="res://.godot/imported/skybox_night.png-e3cef1a92ea4514c6c43452faaee8d0e.etc2.ctex"
+path="res://.godot/imported/skybox_night.png-e3cef1a92ea4514c6c43452faaee8d0e.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://level/skybox/skybox_night.png"
-dest_files=["res://.godot/imported/skybox_night.png-e3cef1a92ea4514c6c43452faaee8d0e.s3tc.ctex", "res://.godot/imported/skybox_night.png-e3cef1a92ea4514c6c43452faaee8d0e.etc2.ctex"]
+dest_files=["res://.godot/imported/skybox_night.png-e3cef1a92ea4514c6c43452faaee8d0e.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

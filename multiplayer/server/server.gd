@@ -5,10 +5,11 @@ var alert_times = []
 var time_left: float = 0.0 :
 	set(value):
 		time_left = value
+		if !is_multiplayer_authority(): return
 		if !round_started: return
 		if alert_times.size() > 0 and time_left < (alert_times.back() + 2.25):
 			alert_times.pop_back()
-			queue_event(BaldiTV.AnnouncementType.TIME)
+			queue_event.rpc(BaldiTV.AnnouncementType.TIME)
 		
 const MAX_ITEM = 10
 var anti_hearing: float = 0.0 :
@@ -44,11 +45,12 @@ func _process(delta: float) -> void:
 var notebooks: int = 0 :
 	set(v):
 		notebooks = v
+		if !is_multiplayer_authority(): return
 		if notebooks == level_notebooks:
 			var slug = "All"
 			if notebooks == 4 or notebooks == 7 or notebooks == 9:
 				slug = str(notebooks)
-			queue_event(BaldiTV.AnnouncementType.NOTEBOOK, slug)
+			queue_event.rpc(BaldiTV.AnnouncementType.NOTEBOOK, slug)
 
 var level_notebooks: int = 0
 var exits: int = 0
@@ -104,6 +106,7 @@ func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 	if position == Vector3.INF: position = player.global_position
 	rpc_type(Server.TYPE.BALDI, "spawn_highlight", position, noise)
 
+@rpc("authority", "call_local", "reliable")
 func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):
 	$BaldiTV.queue_event(type, slug)
 	

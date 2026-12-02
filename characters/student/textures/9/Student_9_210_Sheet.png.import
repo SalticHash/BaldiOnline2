@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmhmk5l3huum"
-path.s3tc="res://.godot/imported/Student_9_210_Sheet.png-63655c88fb63eb0a4f79c7a166fad54b.s3tc.ctex"
-path.etc2="res://.godot/imported/Student_9_210_Sheet.png-63655c88fb63eb0a4f79c7a166fad54b.etc2.ctex"
+path="res://.godot/imported/Student_9_210_Sheet.png-63655c88fb63eb0a4f79c7a166fad54b.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://characters/student/textures/9/Student_9_210_Sheet.png"
-dest_files=["res://.godot/imported/Student_9_210_Sheet.png-63655c88fb63eb0a4f79c7a166fad54b.s3tc.ctex", "res://.godot/imported/Student_9_210_Sheet.png-63655c88fb63eb0a4f79c7a166fad54b.etc2.ctex"]
+dest_files=["res://.godot/imported/Student_9_210_Sheet.png-63655c88fb63eb0a4f79c7a166fad54b.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

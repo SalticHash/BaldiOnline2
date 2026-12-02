@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://casvjn4kaewy2"
-path.s3tc="res://.godot/imported/Placeholder_Wall_S.png-fe8d3b726c57d80c294383b99cec9955.s3tc.ctex"
-path.etc2="res://.godot/imported/Placeholder_Wall_S.png-fe8d3b726c57d80c294383b99cec9955.etc2.ctex"
+path="res://.godot/imported/Placeholder_Wall_S.png-fe8d3b726c57d80c294383b99cec9955.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/tiles/textures/wall/Placeholder_Wall_S.png"
-dest_files=["res://.godot/imported/Placeholder_Wall_S.png-fe8d3b726c57d80c294383b99cec9955.s3tc.ctex", "res://.godot/imported/Placeholder_Wall_S.png-fe8d3b726c57d80c294383b99cec9955.etc2.ctex"]
+dest_files=["res://.godot/imported/Placeholder_Wall_S.png-fe8d3b726c57d80c294383b99cec9955.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
