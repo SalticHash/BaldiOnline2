@@ -5,13 +5,13 @@ var alert_times = []
 var time_out: bool = false
 var time_left: float = 0.0 :
 	set(value):
-		time_left = value
+		time_left = max(value, 0.0)
 		if !is_multiplayer_authority(): return
 		if !round_started: return
 		if alert_times.size() > 0 and time_left < (alert_times.back() + 2.25):
 			alert_times.pop_back()
 			queue_event.rpc(BaldiTV.AnnouncementType.TIME)
-		if time_left < 0.0:
+		if time_left <= 0.0:
 			time_out = true
 			queue_event.rpc(BaldiTV.AnnouncementType.TIME_OUT)
 		
