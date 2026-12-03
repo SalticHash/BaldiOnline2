@@ -41,6 +41,9 @@ func start_round() -> void:
 	if time_left > 300:
 		alert_times.push_back(300)
 	round_started = true
+	await get_tree().create_timer(0.25).timeout
+	if get_tree().get_node_count_in_group(&"baldi") == 0:
+		countdown_finished = true
 
 func _process(delta: float) -> void:
 	if !multiplayer.has_multiplayer_peer() or !is_multiplayer_authority(): return
