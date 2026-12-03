@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cmy1efgkvu5rl" path="res://school/objects/door/textures/front/Door.png" id="7_2007o"]
 [ext_resource type="Texture2D" uid="uid://ic5wy6u278wg" path="res://school/tiles/textures/wall/Woodfence.png" id="7_ne3ww"]
 [ext_resource type="Texture2D" uid="uid://cq7v7tbsv3meo" path="res://school/textures/fence.png" id="7_usaii"]
+[ext_resource type="Texture2D" uid="uid://b1k20pqay0fv6" path="res://school/textures/RestWall.png" id="8_ddksw"]
 [ext_resource type="Texture2D" uid="uid://d1tkqneycywrd" path="res://school/objects/door/textures/front/WoodDoor.png" id="8_ne3ww"]
 [ext_resource type="Texture2D" uid="uid://bvhipgqse8pp8" path="res://school/tiles/textures/wall/WallWithMolding.png" id="9_ne3ww"]
 [ext_resource type="Texture2D" uid="uid://4od3mtne2oyl" path="res://school/tiles/textures/wall/SaloonWall.png" id="10_usaii"]
@@ -29,6 +30,11 @@ shader_parameter/albedo = ExtResource("6_2007o")
 render_priority = 0
 shader = ExtResource("4_jqnad")
 shader_parameter/albedo = ExtResource("7_usaii")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1mpj3"]
+render_priority = 0
+shader = ExtResource("4_jqnad")
+shader_parameter/albedo = ExtResource("8_ddksw")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_usaii"]
 render_priority = 0
@@ -85,6 +91,11 @@ surface_material_override/0 = SubResource("ShaderMaterial_ne3ww")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 mesh = ExtResource("10_wcdcb")
 surface_material_override/0 = SubResource("ShaderMaterial_dww1e")
+
+[node name="RestWall" type="MeshInstance3D" parent="." unique_id=1289071070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.5, 0)
+mesh = ExtResource("10_wcdcb")
+surface_material_override/0 = SubResource("ShaderMaterial_1mpj3")
 
 [node name="Fence" type="MeshInstance3D" parent="." unique_id=1301494860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)

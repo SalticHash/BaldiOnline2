@@ -33,6 +33,10 @@ render_priority = 0
 shader = ExtResource("3_nyjth")
 shader_parameter/albedo = ExtResource("7_dtjyf")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uelou"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
 [node name="FloorMeshScene" type="Node3D" unique_id=1475694533]
 
 [node name="TileFloor" type="MeshInstance3D" parent="." unique_id=1143624943]
@@ -58,3 +62,8 @@ surface_material_override/0 = SubResource("ShaderMaterial_4aind")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 mesh = ExtResource("2_knpjo")
 surface_material_override/0 = SubResource("ShaderMaterial_fqak1")
+
+[node name="Dark" type="MeshInstance3D" parent="." unique_id=133616282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+mesh = ExtResource("2_knpjo")
+surface_material_override/0 = SubResource("StandardMaterial3D_uelou")

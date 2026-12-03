@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://bpvwoao8vny0q" path="res://school/objects/door/textures/front/SafeRoomDoor_Closed.png" id="16_0rh3b"]
 [ext_resource type="Texture2D" uid="uid://dpyolu16c3opa" path="res://school/objects/door/textures/front/SafeRoomDoor_Open.png" id="17_gbf5y"]
 [ext_resource type="Texture2D" uid="uid://dq5tpp08ml8mi" path="res://school/objects/door/textures/front/Supplies_Closed.png" id="18_854ki"]
+[ext_resource type="Texture2D" uid="uid://chc8q5ywer7mn" path="res://school/textures/StallCloseFront.png" id="18_owk6f"]
+[ext_resource type="Texture2D" uid="uid://vf6i3052iq8i" path="res://school/textures/StallOpenFront.png" id="19_eivf2"]
 [ext_resource type="Texture2D" uid="uid://dkvljhum8ppyv" path="res://school/objects/door/textures/front/WoodDoor_Half.png" id="21_g13wp"]
 [ext_resource type="Texture2D" uid="uid://d1tkqneycywrd" path="res://school/objects/door/textures/front/WoodDoor.png" id="22_owk6f"]
 [ext_resource type="Texture2D" uid="uid://cird07alsofwr" path="res://school/objects/door/textures/front/WoodDoor_Open.png" id="23_eivf2"]
@@ -168,6 +170,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"safe_open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_owk6f")
+}],
+"loop": 1,
+"name": &"stall_close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_eivf2")
+}],
+"loop": 1,
+"name": &"stall_open",
 "speed": 5.0
 }, {
 "frames": [{

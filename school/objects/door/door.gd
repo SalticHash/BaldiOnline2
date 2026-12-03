@@ -2,11 +2,11 @@
 extends Area3D
 
 var open: bool = false
-@export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor") var door_front: String = "normal" :
+@export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor", "stall") var door_front: String = "normal" :
 	set(v):
 		door_front = v
 		updated()
-@export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor") var door_back: String = "normal" :
+@export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor", "stall") var door_back: String = "normal" :
 	set(v):
 		door_back = v
 		updated()

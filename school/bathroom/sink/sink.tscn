@@ -2,8 +2,17 @@
 
 [ext_resource type="ArrayMesh" uid="uid://b2f2tfk03ogyx" path="res://school/bathroom/sink/sink_mesh.tres" id="1_66bvh"]
 
-[node name="Sink" type="Node3D" unique_id=188927285]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(0.44941407, 0.7761963, 1.4755859)
+
+[node name="Sink" type="StaticBody3D" unique_id=872454112 groups=["interact"]]
+collision_layer = 5
+metadata/interact_id = &"water_fountain"
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=2025337777]
-transform = Transform3D(1.12442e-08, 0.1489334, -6.51009e-09, 6.51009e-09, -6.51009e-09, -0.1489334, -0.1489334, 1.12442e-08, -6.51009e-09, -0.8, 0.1252457, -2.324028)
+transform = Transform3D(4.1523847e-09, 0.055, -2.4041265e-09, 0, -2.4041265e-09, -0.055, -0.055, 4.1523847e-09, -1.815065e-16, 0.08332908, 0.42184544, -0.49494243)
 mesh = ExtResource("1_66bvh")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=270060507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22943357, 0.39009812, 0)
+shape = SubResource("BoxShape3D_jh3y0")

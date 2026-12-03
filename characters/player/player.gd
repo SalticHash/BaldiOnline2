@@ -141,7 +141,7 @@ func update_inventory():
 	cursor_pos = wrapi(cursor_pos, 0, inventory.size())
 
 var hovered_balloon: Node3D = null
-var interactions = [&"door", &"storage_locker", &"blue_locker", &"alarm_clock", &"item", &"notebook", &"number_balloon", &"math_machine"]
+var interactions = [&"door", &"storage_locker", &"blue_locker", &"alarm_clock", &"item", &"notebook", &"number_balloon", &"math_machine", &"water_fountain"]
 func interact() -> void:
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
@@ -183,6 +183,8 @@ func interact() -> void:
 			grab.rpc_id(1)
 		&"math_machine":
 			give_balloon.rpc_id(1)
+		&"water_fountain":
+			drink_water.rpc_id(1)
 
 var balloon: Node3D = null
 @rpc("any_peer", "call_local", "reliable")
@@ -208,7 +210,17 @@ func give_balloon():
 	if interact_id != &"math_machine": return
 	
 	obj.solve(balloon)
+
+@rpc("any_peer", "call_local", "reliable")
+func drink_water():
+	if !is_multiplayer_authority(): return
+	var obj: Node3D = $Camera/InteractRay.get_collider()
+	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
+	if interact_id != &"water_fountain": return
 	
+	if stamina < 1.0: stamina = 1.0
+	play_sound.rpc("slurp")
+
 @onready var bsoda = preload("res://bsoda/bsoda.tscn")
 @onready var diet = preload("res://bsoda/diet.tscn")
 @onready var alarm_clock = preload("res://alarm_clock/alarm_clock.tscn")

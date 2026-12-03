@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://bn6dw7o160xmv" path="res://school/objects/door/textures/back/SafeRoomDoor_Closed.png" id="17_ijbhm"]
 [ext_resource type="Texture2D" uid="uid://byrf106v2q066" path="res://school/objects/door/textures/back/SafeRoomDoor_Open.png" id="18_1ppua"]
 [ext_resource type="Texture2D" uid="uid://dq4x3b82uisjg" path="res://school/objects/door/textures/back/Supplies_Closed.png" id="19_iieba"]
+[ext_resource type="Texture2D" uid="uid://dayerpuuq67bi" path="res://school/textures/StallCloseBack.png" id="19_jrllk"]
+[ext_resource type="Texture2D" uid="uid://cusfc70slf2t6" path="res://school/textures/StallOpenBack.png" id="20_cogsr"]
 [ext_resource type="Texture2D" uid="uid://bpovrtxq4u5lg" path="res://school/objects/door/textures/back/Supplies_Open.png" id="20_ldgy0"]
 [ext_resource type="Texture2D" uid="uid://xnovn1l7yfh3" path="res://school/objects/door/textures/back/WoodDoor_Half.png" id="21_52ywu"]
 [ext_resource type="Texture2D" uid="uid://drrg35rp3uh1i" path="res://school/objects/door/textures/back/Restroom Door W.png" id="21_c7n6x"]
@@ -172,6 +174,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"safe_open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_jrllk")
+}],
+"loop": 1,
+"name": &"stall_close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_cogsr")
+}],
+"loop": 1,
+"name": &"stall_open",
 "speed": 5.0
 }, {
 "frames": [{
