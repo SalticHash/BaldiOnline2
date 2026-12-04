@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://kefd3qv13qm5"]
+
+[ext_resource type="Texture2D" uid="uid://c18a50e2066id" path="res://school/deco/storage_locker/Locker_Green_Detailed_Side.png" id="1_djdn4"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_djdn4")
+texture_filter = 0

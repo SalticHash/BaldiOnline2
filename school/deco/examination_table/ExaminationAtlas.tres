@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bf60jfpkjvk10"]
+
+[ext_resource type="Texture2D" uid="uid://dji5vo7bml3c8" path="res://school/deco/examination_table/ExaminationAtlas.png" id="1_kn0nj"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_kn0nj")
+texture_filter = 0

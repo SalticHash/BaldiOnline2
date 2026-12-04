@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dmm3q8wo27upr"]
+
+[ext_resource type="Texture2D" uid="uid://dfbq2no355kcu" path="res://school/deco/vending_machine/tex/ZestyMachine.png" id="1_12a71"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_12a71")
+texture_filter = 0

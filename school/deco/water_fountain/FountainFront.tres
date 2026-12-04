@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvukpuc2q0vx7"]
+
+[ext_resource type="Texture2D" uid="uid://co16jyytdqv14" path="res://school/deco/water_fountain/FountainFront.png" id="1_pmnd6"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_pmnd6")
+texture_filter = 0

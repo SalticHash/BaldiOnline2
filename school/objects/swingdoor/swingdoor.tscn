@@ -16,6 +16,7 @@
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_xkis4")
+shader_parameter/billboard = false
 shader_parameter/albedo = SubResource("PlaceholderTexture2D_fe1jp")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("5_1qvmu")
@@ -25,6 +26,7 @@ shader_parameter/use_overlay = false
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_xkis4")
+shader_parameter/billboard = false
 shader_parameter/albedo = SubResource("PlaceholderTexture2D_xkis4")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("5_1qvmu")
@@ -94,7 +96,7 @@ max_distance = 10.0
 replication_config = SubResource("SceneReplicationConfig_tghp3")
 
 [node name="Timer" type="Timer" parent="." unique_id=1881512974]
-wait_time = 1.5
+wait_time = 2.0
 one_shot = true
 
 [node name="LockTimer" type="Timer" parent="." unique_id=711719476]

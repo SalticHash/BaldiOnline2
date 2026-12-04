@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bmuema3qcis2e"]
+
+[ext_resource type="Texture2D" uid="uid://d2g1lb64va7s" path="res://school/deco/bookshelf/BookshelfTexture.png" id="1_mgoxc"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_mgoxc")
+texture_filter = 0

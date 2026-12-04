@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bqiq4y7n2araf"]
+
+[ext_resource type="PackedScene" uid="uid://dpr7mn3ukx6p3" path="res://school/deco/balloon_buster/BalloonBuster_Model.glb" id="1_eyjor"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_160a8"]
+height = 0.4
+radius = 0.23151092
+
+[node name="BalloonBuster" unique_id=1036901747 instance=ExtResource("1_eyjor")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=192076911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("CylinderShape3D_160a8")

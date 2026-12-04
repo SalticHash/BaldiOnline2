@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://66ofk2iq8i75"]
+
+[ext_resource type="Texture2D" uid="uid://haq1bdttandw" path="res://school/deco/picnic_table/PicnicTableTop_Texture.png" id="1_q4h8d"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_q4h8d")
+texture_filter = 0

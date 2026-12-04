@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cicip2xoeu7eo"]
+
+[ext_resource type="Texture2D" uid="uid://bxgtbooasfb6k" path="res://school/deco/furniture/Wood.png" id="1_vgryg"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_vgryg")
+texture_filter = 0

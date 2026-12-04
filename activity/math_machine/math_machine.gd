@@ -1,8 +1,7 @@
-extends Area3D
+extends StaticBody3D
 
-@onready var default_material: StandardMaterial3D = preload("res://activity/math_machine/default_material.tres")
-@onready var right_material: StandardMaterial3D = preload("res://activity/math_machine/right_material.tres")
-@onready var wrong_material: StandardMaterial3D = preload("res://activity/math_machine/wrong_material.tres")
+@export var right_material: StandardMaterial3D
+@export var wrong_material: StandardMaterial3D
 @onready var notebook: PackedScene = preload("res://notebook/notebook.tscn")
 var a: int = -1
 var b: int = -1
@@ -61,7 +60,7 @@ func set_state(correct: bool):
 	$Result.text = str(result)
 	if correct:
 		$Correct.play()
-		$Mesh.material_override = right_material
+		$MathMachine_Final.set_surface_override_material(0, right_material)
 	else:
 		$Incorrect.play()
-		$Mesh.material_override = wrong_material
+		$MathMachine_Final.set_surface_override_material(0, wrong_material)

@@ -1,4 +1,31 @@
+@tool
 extends Area3D
+class_name ITEM
+
+enum Type {
+	NONE,
+	QUARTER,
+	BSODA,
+	DIET,
+	ZESTY,
+	LOCK,
+	GLOVE,
+	ANTI_HEARING_TAPE,
+	APPLE,
+	ALARM_CLOCK,
+	SCISSORS, #10
+	
+	LOST_BOOK,
+	LOST_CARDS,
+	LOST_CONTROLLER,
+	LOST_FIGURE,
+	LOST_FLOPPY,
+	LOST_MARKER,
+	LOST_PLUSH,
+	LOST_PUPPET,
+	LOST_TAPE,
+	LOST_TRAIN,
+}
 
 @export var present: bool = false
 @export var storage_slot: bool = false
@@ -8,16 +35,22 @@ extends Area3D
 		var lost_i = item_id > Server.MAX_ITEM
 		var rid = item_id - (Server.MAX_ITEM + 1) if lost_i else item_id
 		$Sprite.animation = ("l" if lost_i else "") + str(rid)
-
+		type = Type.keys()[item_id]
+## Read-only for dev purposes
+@export var type: String
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
 	if storage_slot: return
-	$AnimationPlayer.play("hover")
 	if present:
 		item_id = randi_range(1, Server.MAX_ITEM)
 		$Sprite.animation = "present"
 		
 
-func _process(_delta: float) -> void:
+var time: float = 0.0
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint(): return
+	time += delta
+	$Sprite.position.y = sin(time * 5.0) / 20.0
 	$Collision.disabled = !visible
 
 @rpc("any_peer", "call_local", "reliable")

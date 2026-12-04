@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://da0cvp0bsci3h"]
+
+[ext_resource type="PackedScene" uid="uid://bcjtld1ydmfdk" path="res://school/deco/vending_machine/VendingMachine.glb" id="1_r2bm0"]
+[ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="2_30ga8"]
+[ext_resource type="Material" uid="uid://djerxvf78402h" path="res://school/deco/vending_machine/mat/bsoda_material.tres" id="3_k44by"]
+[ext_resource type="Material" uid="uid://d4apgm0dak0s7" path="res://school/deco/vending_machine/mat/bsoda_crazy_material.tres" id="4_abrv1"]
+[ext_resource type="Material" uid="uid://dqykcdnyg037v" path="res://school/deco/vending_machine/mat/bsoda_out_material.tres" id="5_m0s0k"]
+[ext_resource type="Material" uid="uid://dd574qgiywwbp" path="res://school/deco/vending_machine/mat/diet_material.tres" id="6_w5tyb"]
+[ext_resource type="Material" uid="uid://bgxc8abxlpf0w" path="res://school/deco/vending_machine/mat/diet_out_material.tres" id="7_8pjei"]
+[ext_resource type="Material" uid="uid://dmm3q8wo27upr" path="res://school/deco/vending_machine/mat/zesty_material.tres" id="8_yckko"]
+[ext_resource type="Material" uid="uid://dlukoi2lsc8v5" path="res://school/deco/vending_machine/mat/zesty_crazy_material.tres" id="9_ai4xj"]
+[ext_resource type="Material" uid="uid://01heuk6o5srd" path="res://school/deco/vending_machine/mat/zesty_out_material.tres" id="10_c23vm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_30ga8"]
+size = Vector3(0.4, 0.8, 0.20000002)
+
+[node name="VendingMachine" unique_id=1001376569 groups=["interact"] instance=ExtResource("1_r2bm0")]
+collision_layer = 5
+metadata/interact_id = &"vending_machine"
+
+[node name="SodaMachine" parent="." index="0" unique_id=1176036528]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+surface_material_override/1 = ExtResource("3_k44by")
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1501474852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.39999998)
+shape = SubResource("BoxShape3D_30ga8")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="." index="2" unique_id=878484552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+stream = ExtResource("2_30ga8")
+
+[node name="Mat" type="ResourcePreloader" parent="." index="3" unique_id=729855950]
+resources = [PackedStringArray("bsoda", "bsoda_crazy", "bsoda_out", "diet", "diet_out", "zesty", "zesty_crazy", "zesty_out"), [ExtResource("3_k44by"), ExtResource("4_abrv1"), ExtResource("5_m0s0k"), ExtResource("6_w5tyb"), ExtResource("7_8pjei"), ExtResource("8_yckko"), ExtResource("9_ai4xj"), ExtResource("10_c23vm")]]

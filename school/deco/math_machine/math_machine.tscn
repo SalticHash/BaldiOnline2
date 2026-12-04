@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d0s70o5hv3m5b"]
+
+[ext_resource type="PackedScene" uid="uid://c5x1wvbslsyr6" path="res://school/deco/math_machine/MathMachine_Final.glb" id="1_tb15i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_puhyo"]
+size = Vector3(1, 0.90000004, 0.7)
+
+[node name="MathMachine" unique_id=1788544865 groups=["interact", "math_machine"] instance=ExtResource("1_tb15i")]
+collision_layer = 5
+metadata/interact_id = &"math_machine"
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1960743103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4501, 0.14999999)
+shape = SubResource("BoxShape3D_puhyo")

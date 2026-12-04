@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://yrofw6owvc1l"]
+
+[ext_resource type="Texture2D" uid="uid://bmg5mp8e5eaqh" path="res://school/deco/lockdown_door/WarningStripes.png" id="1_vaa2r"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_vaa2r")
+texture_filter = 0

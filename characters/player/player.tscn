@@ -14,8 +14,8 @@
 [ext_resource type="AudioStream" uid="uid://c5khv4abga2ld" path="res://item/ItemPickup.wav" id="9_rpf03"]
 [ext_resource type="Texture2D" uid="uid://b4nu4m3rm0b6t" path="res://characters/player/NotebookIcon_Sheet.png" id="12_gqopd"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="13_8v65i"]
+[ext_resource type="FontFile" uid="uid://ba5ll2yrxceo1" path="res://font/COMIC_24_Pro.fnt" id="14_5rrwf"]
 [ext_resource type="AudioStream" uid="uid://bnr1df7405ua" path="res://characters/player/NotebookCollect.wav" id="14_icpky"]
-[ext_resource type="FontFile" uid="uid://c82nhh6cv1uqt" path="res://font/comic-sans-ms-font-family/COMIC.TTF" id="14_pagxt"]
 [ext_resource type="Texture2D" uid="uid://cn0pr8dixu5p4" path="res://item/textures/thumb/StretchyGloveIcon_Small.png" id="14_sbttr"]
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="15_4cx7u"]
 [ext_resource type="AudioStream" uid="uid://b1u4pcxfc3q2w" path="res://characters/player/ChipCrunch.wav" id="15_8l73k"]
@@ -39,11 +39,11 @@
 [ext_resource type="AudioStream" uid="uid://drfqkwm1fr1n4" path="res://item/Scissors.wav" id="35_jepfe"]
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="36_iopkm"]
 [ext_resource type="AudioStream" uid="uid://c8iibfmkxvcg4" path="res://characters/player/kill.wav" id="38_2qgir"]
-[ext_resource type="AudioStream" uid="uid://djj08x8gmrka8" path="res://water_fountain/WaterSlurp.wav" id="39_5rrwf"]
+[ext_resource type="AudioStream" uid="uid://djj08x8gmrka8" path="res://sounds/WaterSlurp.wav" id="39_5rrwf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
-radius = 0.10498047
-height = 0.6484375
+radius = 0.2
+height = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pj1p"]
 shading_mode = 0
@@ -195,83 +195,12 @@ animations = [{
 }]
 
 [sub_resource type="LabelSettings" id="LabelSettings_m2lrt"]
-font = ExtResource("14_pagxt")
+font = ExtResource("14_5rrwf")
 font_size = 48
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jh3y0"]
 radius = 71.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5rrwf"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(0, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gro5v"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(128, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dwr0q"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(256, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cosaq"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(384, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bakn2"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(0, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2xk8k"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(128, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qi0sd"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(256, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jysfx"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(384, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8tbpq"]
-atlas = ExtResource("22_o3aog")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_1d8oa"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5rrwf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gro5v")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dwr0q")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cosaq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bakn2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2xk8k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qi0sd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jysfx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8tbpq")
-}],
-"loop": 0,
-"name": &"shake",
-"speed": 12.0
-}]
 
 [sub_resource type="Animation" id="Animation_i1mdy"]
 length = 0.001
@@ -297,7 +226,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [4]
 }
 
 [sub_resource type="Animation" id="Animation_4hjhg"]
@@ -322,10 +251,10 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.06666666, 0.43333334, 1.4031163, 1.4275184),
+"times": PackedFloat32Array(0, 0.43333334, 1.5, 1.501),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [0, 7, 7, 8]
+"values": [4, 11, 11, 0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xvmlt"]
@@ -378,11 +307,11 @@ collision_mask = 3
 script = ExtResource("2_xxgcw")
 
 [node name="Collision" type="CollisionShape3D" parent="." index="0" unique_id=1306059409]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33589804, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="Sprite" type="Sprite3D" parent="." index="1" unique_id=279103075]
-transform = Transform3D(0.265, 0, 0, 0, 0.319, 0, 0, 0, 0.265, 0, 0.318, 0)
+transform = Transform3D(0.366, 0, 0, 0, 0.389, 0, 0, 0, 0.366, 0, 0.373, 0)
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -391,7 +320,7 @@ render_priority = -1
 texture = ExtResource("3_sbttr")
 
 [node name="Camera" parent="." index="2" unique_id=1168804949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51873744, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Darkness" type="MeshInstance3D" parent="Camera" index="0" unique_id=1361757480]
 top_level = true
@@ -399,7 +328,7 @@ visible = false
 mesh = SubResource("BoxMesh_6pj1p")
 
 [node name="Hand3D" type="Sprite3D" parent="Camera" index="1" unique_id=1821306592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, -0.15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.2)
 flip_h = true
 pixel_size = 0.0065
 shaded = true
@@ -431,7 +360,6 @@ public_visibility = false
 script = ExtResource("3_exd8k")
 
 [node name="UI" type="Control" parent="." index="9" unique_id=1681700583]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -655,6 +583,7 @@ action = "slot_5"
 visibility_mode = 1
 
 [node name="Notebook" type="AnimatedSprite2D" parent="UI" index="5" unique_id=861266042]
+position = Vector2(0, -22)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_jh3y0")
 animation = &"turn"
@@ -665,14 +594,42 @@ position = Vector2(-2, 484)
 scale = Vector2(2, 2)
 smooth_needle = true
 
-[node name="NotebookAmount" type="Label" parent="UI" index="7" unique_id=1571053740]
+[node name="Notebooks" type="Control" parent="UI" index="7" unique_id=2100593771]
+layout_mode = 1
+anchors_preset = 0
+
+[node name="Curr" type="Label" parent="UI/Notebooks" index="0" unique_id=1048047496]
 layout_mode = 0
 offset_left = 65.0
-offset_top = 30.0
-offset_right = 139.0
-offset_bottom = 97.0
-text = "0/7"
+offset_top = -2.0
+offset_right = 165.0
+offset_bottom = 68.0
+text = "0"
 label_settings = SubResource("LabelSettings_m2lrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slash" type="Label" parent="UI/Notebooks" index="1" unique_id=429817927]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -2.0
+offset_right = 192.0
+offset_bottom = 68.0
+text = "/"
+label_settings = SubResource("LabelSettings_m2lrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Total" type="Label" parent="UI/Notebooks" index="2" unique_id=2074741191]
+layout_mode = 0
+offset_left = 119.0
+offset_top = -2.0
+offset_right = 219.0
+offset_bottom = 68.0
+text = "0"
+label_settings = SubResource("LabelSettings_m2lrt")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Effects" type="VBoxContainer" parent="UI" index="8" unique_id=143944519]
 layout_mode = 1
@@ -747,11 +704,13 @@ shape_visible = false
 action = "use"
 visibility_mode = 1
 
-[node name="Baldicator" type="AnimatedSprite2D" parent="UI" index="13" unique_id=660504424]
+[node name="Baldicator" type="Sprite2D" parent="UI" index="13" unique_id=1288407725]
 position = Vector2(1041, 749)
 scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_1d8oa")
-animation = &"shake"
+texture = ExtResource("22_o3aog")
+hframes = 4
+vframes = 4
+frame = 4
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Baldicator" index="0" unique_id=520549430]
 libraries/ = SubResource("AnimationLibrary_xvmlt")

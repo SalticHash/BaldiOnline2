@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c4bckxfgketgk"]
+
+[ext_resource type="Texture2D" uid="uid://bvvxw2f7tqvba" path="res://school/deco/picnic_table/PicnicTableSide_Texture.png" id="1_jrork"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 2
+albedo_texture = ExtResource("1_jrork")
+texture_filter = 0

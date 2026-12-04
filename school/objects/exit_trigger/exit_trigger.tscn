@@ -4,18 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://5687xhbo5v3l" path="res://school/objects/exit_trigger/Gate.wav" id="2_dha6a"]
 [ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="3_jeq56"]
 [ext_resource type="Texture2D" uid="uid://vbj5b1pkk6py" path="res://school/objects/exit_trigger/Gate.png" id="4_fy6mf"]
-[ext_resource type="Script" uid="uid://dewpvxqup5dtd" path="res://school/objects/exit_trigger/timer_text.gd" id="5_xofqq"]
-[ext_resource type="Texture2D" uid="uid://htf7abo0vwth" path="res://font/timer/Segment_Sheet_0.png" id="6_uyusj"]
-[ext_resource type="Texture2D" uid="uid://cbgnavkiepqf" path="res://font/timer/Segment_Sheet_1.png" id="7_icwj2"]
-[ext_resource type="Texture2D" uid="uid://bo5uetel7w6gm" path="res://font/timer/Segment_Sheet_2.png" id="8_mf123"]
-[ext_resource type="Texture2D" uid="uid://ckqvbr04maeie" path="res://font/timer/Segment_Sheet_3.png" id="9_wu6jp"]
-[ext_resource type="Texture2D" uid="uid://c07wp3px1sck5" path="res://font/timer/Segment_Sheet_4.png" id="10_xgdaa"]
-[ext_resource type="Texture2D" uid="uid://c5b42v7os6a4w" path="res://font/timer/Segment_Sheet_5.png" id="11_wbfs2"]
-[ext_resource type="Texture2D" uid="uid://bsjf4ntsw5geg" path="res://font/timer/Segment_Sheet_6.png" id="12_pybdn"]
-[ext_resource type="Texture2D" uid="uid://e4o80nshslsu" path="res://font/timer/Segment_Sheet_7.png" id="13_1su8k"]
-[ext_resource type="Texture2D" uid="uid://bf4lqqk06sdnx" path="res://font/timer/Segment_Sheet_8.png" id="14_pict3"]
-[ext_resource type="Texture2D" uid="uid://ddbeg7x51f1e0" path="res://font/timer/Segment_Sheet_9.png" id="15_p6ovu"]
-[ext_resource type="Texture2D" uid="uid://sj6sx30ui3cu" path="res://font/timer/Segment_Sheet_10.png" id="16_5cye1"]
+[ext_resource type="PackedScene" uid="uid://coqorr4xu1vw3" path="res://school/deco/door_clock/door_clock.tscn" id="5_dha6a"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0dsus"]
 size = Vector3(2.75, 1, 1.1)
@@ -71,101 +60,6 @@ _data = {
 &"close": SubResource("Animation_s6qel")
 }
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jh3y0"]
-shading_mode = 2
-albedo_color = Color(0.15290776, 0.15290776, 0.15290776, 1)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_jh3y0"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("6_uyusj")
-}],
-"loop": 0,
-"name": &"0",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_icwj2")
-}],
-"loop": 0,
-"name": &"1",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("8_mf123")
-}],
-"loop": 0,
-"name": &"2",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("9_wu6jp")
-}],
-"loop": 0,
-"name": &"3",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10_xgdaa")
-}],
-"loop": 0,
-"name": &"4",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("11_wbfs2")
-}],
-"loop": 0,
-"name": &"5",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("12_pybdn")
-}],
-"loop": 0,
-"name": &"6",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("13_1su8k")
-}],
-"loop": 0,
-"name": &"7",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("14_pict3")
-}],
-"loop": 0,
-"name": &"8",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("15_p6ovu")
-}],
-"loop": 0,
-"name": &"9",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("16_5cye1")
-}],
-"loop": 0,
-"name": &":",
-"speed": 0.0
-}]
-
 [node name="ExitTrigger" type="Area3D" unique_id=1804688277]
 collision_layer = 0
 collision_mask = 512
@@ -197,86 +91,8 @@ disabled = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=430404125]
 libraries/ = SubResource("AnimationLibrary_0x8bt")
 
-[node name="Timer1" type="CSGPolygon3D" parent="." unique_id=1021546936]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1, 0.25)
-polygon = PackedVector2Array(0, -0.2, 0, 0, 0.2, 0)
-depth = 0.5
-material = SubResource("StandardMaterial3D_jh3y0")
+[node name="DoorClock1" parent="." unique_id=385524242 instance=ExtResource("5_dha6a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 0, 4.371139e-08)
 
-[node name="Text" type="Node3D" parent="Timer1" unique_id=253870250]
-transform = Transform3D(-2.4696934e-08, 0.39951533, 0.39951533, 0, 0.39951533, -0.39951533, -0.565, -1.746337e-08, -1.746337e-08, 0.102155775, -0.102155775, -0.25)
-script = ExtResource("5_xofqq")
-
-[node name="H" type="AnimatedSprite3D" parent="Timer1/Text" unique_id=461798994]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.22253793, 3.7470024e-16, 3.7470024e-16)
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"0"
-
-[node name="_" type="AnimatedSprite3D" parent="Timer1/Text" unique_id=1099562810]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.22253793, 3.7470024e-16, 3.7470024e-16)
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &":"
-
-[node name="M1" type="AnimatedSprite3D" parent="Timer1/Text" unique_id=930927567]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.050654955, 1.3877786e-16, 1.3877786e-16)
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"0"
-
-[node name="M2" type="AnimatedSprite3D" parent="Timer1/Text" unique_id=1745698216]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.28178295, -8.326672e-17, -8.326672e-17)
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"0"
-
-[node name="Timer2" type="CSGPolygon3D" parent="." unique_id=2010559657]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.5, 1, -0.25)
-polygon = PackedVector2Array(0, -0.2, 0, 0, 0.2, 0)
-depth = 0.5
-material = SubResource("StandardMaterial3D_jh3y0")
-
-[node name="Text" type="Node3D" parent="Timer2" unique_id=1060272810]
-transform = Transform3D(-2.4696934e-08, 0.39951533, 0.39951533, 0, 0.39951533, -0.39951533, -0.565, -1.746337e-08, -1.746337e-08, 0.102155775, -0.102155775, -0.25)
-script = ExtResource("5_xofqq")
-
-[node name="H" type="AnimatedSprite3D" parent="Timer2/Text" unique_id=20914785]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.22253793, 3.7470024e-16, 3.7470024e-16)
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"0"
-
-[node name="_" type="AnimatedSprite3D" parent="Timer2/Text" unique_id=1671756128]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.22253793, 3.7470024e-16, 3.7470024e-16)
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &":"
-
-[node name="M1" type="AnimatedSprite3D" parent="Timer2/Text" unique_id=563182144]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.050654955, 1.3877786e-16, 1.3877786e-16)
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"0"
-
-[node name="M2" type="AnimatedSprite3D" parent="Timer2/Text" unique_id=1433835132]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.28178295, -8.326672e-17, -8.326672e-17)
-double_sided = false
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"0"
+[node name="DoorClock2" parent="." unique_id=1988005114 instance=ExtResource("5_dha6a")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 1.3113416e-07)

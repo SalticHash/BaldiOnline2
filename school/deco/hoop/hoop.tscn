@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bvjqlt6ejpa2"]
+
+[ext_resource type="PackedScene" uid="uid://cprqkpshd0iso" path="res://school/deco/hoop/Hoop.glb" id="1_0qc7n"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8227c"]
+height = 0.8000001
+radius = 0.025
+
+[node name="Hoop" unique_id=741895483 instance=ExtResource("1_0qc7n")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1502341322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108, 0.4, 0)
+shape = SubResource("CylinderShape3D_8227c")

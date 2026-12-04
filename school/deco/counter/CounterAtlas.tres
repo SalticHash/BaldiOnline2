@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://psi0kdqbl0my"]
+
+[ext_resource type="Texture2D" uid="uid://dshjf6x61nrm6" path="res://school/deco/counter/CounterAtlas.png" id="1_6u07y"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_6u07y")
+texture_filter = 0

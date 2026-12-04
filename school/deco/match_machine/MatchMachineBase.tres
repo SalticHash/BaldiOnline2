@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ya25g52x8aig"]
+
+[ext_resource type="Texture2D" uid="uid://ce2y2wg3tgxck" path="res://school/deco/match_machine/MatchMachine_Base_Texture_Hole.png" id="1_354hd"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_354hd")
+texture_filter = 0

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c4pwpm818xtin"]
+
+[ext_resource type="PackedScene" uid="uid://0w0ghrhy5chn" path="res://school/deco/bookshelf/Bookshelf_Hole.glb" id="1_6t56x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2s1hm"]
+size = Vector3(0.7, 0.925, 0.3)
+
+[node name="BookshelfHole" unique_id=1035013964 instance=ExtResource("1_6t56x")]
+collision_layer = 5
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1173873434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4625, 0)
+shape = SubResource("BoxShape3D_2s1hm")

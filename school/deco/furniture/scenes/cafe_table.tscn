@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d25kvjbm2p6wi"]
+
+[ext_resource type="PackedScene" uid="uid://d37y8nmwowxx4" path="res://school/deco/furniture/mesh/CafeTable.glb" id="1_wqhfk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vu1su"]
+size = Vector3(3, 0.32000002, 1)
+
+[node name="CafeTable" unique_id=1766004142 instance=ExtResource("1_wqhfk")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=515705637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1601, 0)
+shape = SubResource("BoxShape3D_vu1su")

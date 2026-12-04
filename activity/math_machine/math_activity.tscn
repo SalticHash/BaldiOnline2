@@ -2,19 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cpw1w6amt13a1" path="res://activity/math_machine/math_activity.gd" id="1_mej2f"]
 [ext_resource type="Script" uid="uid://ca0iptq0ow0dc" path="res://activity/math_machine/math_machine.gd" id="1_sncx5"]
-[ext_resource type="Material" uid="uid://bf2q6iu302asy" path="res://activity/math_machine/default_material.tres" id="2_61fv6"]
+[ext_resource type="PackedScene" uid="uid://d0s70o5hv3m5b" path="res://school/deco/math_machine/math_machine.tscn" id="2_1fayl"]
 [ext_resource type="AudioStream" uid="uid://cqmoy8t27lngx" path="res://activity/Activity_Correct.wav" id="3_mej2f"]
-[ext_resource type="FontFile" uid="uid://c82nhh6cv1uqt" path="res://font/comic-sans-ms-font-family/COMIC.TTF" id="4_1fayl"]
 [ext_resource type="AudioStream" uid="uid://bp3c65d6pc4w6" path="res://activity/Activity_Incorrect.wav" id="4_7qd8x"]
+[ext_resource type="Material" uid="uid://ukp4kv7m0kqa" path="res://school/deco/math_machine/MM_Front_Right.tres" id="4_n1m8c"]
+[ext_resource type="Material" uid="uid://2mr64ema4pb4" path="res://school/deco/math_machine/MM_Front_Wrong.tres" id="5_82d8x"]
 [ext_resource type="PackedScene" uid="uid://cmmd7nf0kmdgy" path="res://activity/math_machine/balloons/number_balloon.tscn" id="6_7qd8x"]
+[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="6_n1m8c"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_1d8oa"]
-size = Vector3(1, 1, 0.492)
-
-[sub_resource type="BoxMesh" id="BoxMesh_jh3y0"]
-size = Vector3(1, 1, 0.492)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_7qd8x"]
 properties/0/path = NodePath(".:a")
@@ -39,88 +35,70 @@ script = ExtResource("1_mej2f")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_jh3y0")
 
-[node name="MathMachine" type="Area3D" parent="." unique_id=51746221 groups=["interact", "math_machine"]]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0, 0)
-collision_layer = 4
-collision_mask = 0
+[node name="MathMachine" parent="." unique_id=1788544865 instance=ExtResource("2_1fayl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
 script = ExtResource("1_sncx5")
-metadata/interact_id = &"math_machine"
-
-[node name="Collision" type="CollisionShape3D" parent="MathMachine" unique_id=313452461]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_1d8oa")
-
-[node name="Solid" type="StaticBody3D" parent="MathMachine" unique_id=1064823490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-
-[node name="Collision" type="CollisionShape3D" parent="MathMachine/Solid" unique_id=538060293]
-shape = SubResource("BoxShape3D_1d8oa")
-
-[node name="Mesh" type="MeshInstance3D" parent="MathMachine" unique_id=615138286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-material_override = ExtResource("2_61fv6")
-mesh = SubResource("BoxMesh_jh3y0")
+right_material = ExtResource("4_n1m8c")
+wrong_material = ExtResource("5_82d8x")
 
 [node name="Num1" type="Label3D" parent="MathMachine" unique_id=1071013989]
-transform = Transform3D(-1, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1, 0.367, 0.364, -0.247)
+transform = Transform3D(-0.9, 0, 7.86805e-08, 0, 0.9, 0, -8.7422784e-08, 0, -1, 0.35888815, 0.35770175, -0.201)
 pixel_size = 0.006
 double_sided = false
 alpha_cut = 1
 texture_filter = 0
 modulate = Color(0, 0, 0, 1)
-text = "5"
-font = ExtResource("4_1fayl")
-font_size = 40
+text = "0"
+font = ExtResource("6_n1m8c")
+font_size = 42
 outline_size = 0
 
 [node name="Op" type="Label3D" parent="MathMachine" unique_id=373757481]
-transform = Transform3D(-1, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1, 0.20046096, 0.364, -0.247)
+transform = Transform3D(-0.9, 0, 7.86805e-08, 0, 0.9, 0, -8.7422784e-08, 0, -1, 0.19310799, 0.3703145, -0.201)
 pixel_size = 0.006
 double_sided = false
 alpha_cut = 1
 texture_filter = 0
 modulate = Color(0, 0, 0, 1)
 text = "+"
-font = ExtResource("4_1fayl")
-font_size = 40
+font = ExtResource("6_n1m8c")
+font_size = 42
 outline_size = 0
 
 [node name="Num2" type="Label3D" parent="MathMachine" unique_id=1627085987]
-transform = Transform3D(-1, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1, 0.03041486, 0.364, -0.247)
+transform = Transform3D(-0.9, 0, 7.86805e-08, 0, 0.9, 0, -8.7422784e-08, 0, -1, 0.022389889, 0.35770175, -0.201)
 pixel_size = 0.006
 double_sided = false
 alpha_cut = 1
 texture_filter = 0
 modulate = Color(0, 0, 0, 1)
-text = "6"
-font = ExtResource("4_1fayl")
-font_size = 40
+text = "0"
+font = ExtResource("6_n1m8c")
+font_size = 42
 outline_size = 0
 
 [node name="Result" type="Label3D" parent="MathMachine" unique_id=394390894]
-transform = Transform3D(-1, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1, -0.35491654, 0.3726154, -0.24700004)
+transform = Transform3D(-0.9, 0, 7.86805e-08, 0, 0.9, 0, -8.7422784e-08, 0, -1, -0.3583817, 0.3494633, -0.201)
 pixel_size = 0.006
 double_sided = false
 alpha_cut = 1
 texture_filter = 0
 text = "?"
-font = ExtResource("4_1fayl")
-font_size = 40
+font = ExtResource("6_n1m8c")
+font_size = 42
 outline_size = 0
 
 [node name="Correct" type="AudioStreamPlayer3D" parent="MathMachine" unique_id=1820570075]
-transform = Transform3D(1.1111112, 0, 0, 0, 1.1111112, 0, 0, 0, 1.1111112, 0, 0, 0)
 stream = ExtResource("3_mej2f")
 
 [node name="Incorrect" type="AudioStreamPlayer3D" parent="MathMachine" unique_id=1469730976]
-transform = Transform3D(1.1111112, 0, 0, 0, 1.1111112, 0, 0, 0, 1.1111112, 0, 0, 0)
 stream = ExtResource("4_7qd8x")
 
 [node name="SP" type="Marker3D" parent="MathMachine" unique_id=140668744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0, -0.55)
 
 [node name="NotebookSpawn" type="Marker3D" parent="MathMachine" unique_id=787006777]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.519, -0.35)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0.4671, -0.35)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="MathMachine/NotebookSpawn" unique_id=183230373]
 _spawnable_scenes = PackedStringArray("uid://byl75xlecy6r4")
@@ -128,6 +106,7 @@ spawn_path = NodePath("..")
 spawn_limit = 1
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="MathMachine" unique_id=1267422789]
+root_path = NodePath("")
 replication_config = SubResource("SceneReplicationConfig_7qd8x")
 
 [node name="Balloons" type="Node3D" parent="." unique_id=247289829]

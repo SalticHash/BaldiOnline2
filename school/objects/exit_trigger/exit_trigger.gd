@@ -1,7 +1,6 @@
 extends Area3D
 
 var pulled_down: bool = false
-@export var block: Node3D
 func _ready() -> void:
 	$Gate.hide()
 	if !is_multiplayer_authority(): return

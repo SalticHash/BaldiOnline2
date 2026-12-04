@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://djerxvf78402h"]
+
+[ext_resource type="Texture2D" uid="uid://d37f6la3fbupd" path="res://school/deco/vending_machine/tex/BSODAMachine.png" id="1_5irxt"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_5irxt")
+texture_filter = 0

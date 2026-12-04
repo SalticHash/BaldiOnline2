@@ -67,11 +67,11 @@ func get_wall(grid_pos: Vector3i, rot: int) -> Node3D:
 	var pos1 = world_position(grid_pos)
 	var pos2 = world_position(grid_pos + get_rot_offset(rot))
 	
-	var rad1 = rot * -PI/2.0
-	var rad2 = wrapi(rot + 2, 0, 4) * -PI/2.0
+	var rad1 = wrapf(rot * -PI/2.0, 0.0, TAU)
+	var rad2 = wrapf((rot + 2) * -PI/2.0, 0.0, TAU)
 	for node: Node3D in get_children():
 		var pos = node.position
-		var rad = node.rotation.y
+		var rad = wrapf(node.rotation.y, 0.0, TAU)
 		if pos.is_equal_approx(pos1):
 			if !is_equal_approx(rad, rad1): continue
 		elif pos.is_equal_approx(pos2):

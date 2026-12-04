@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bwy1yawwgjecy"]
+
+[ext_resource type="PackedScene" uid="uid://dee3vnpuit4md" path="res://school/deco/water_fountain/WaterFountain.glb" id="1_5qfxo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xquo6"]
+size = Vector3(0.3, 0.7, 0.3)
+
+[node name="WaterFountain" unique_id=1336239719 groups=["interact"] instance=ExtResource("1_5qfxo")]
+collision_layer = 5
+metadata/interact_id = &"water_fountain"
+
+[node name="WaterFountain" parent="." index="0" unique_id=1481541432]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.35)
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1924432550]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.35, -0.35)
+shape = SubResource("BoxShape3D_xquo6")

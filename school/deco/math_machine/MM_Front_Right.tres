@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ukp4kv7m0kqa"]
+
+[ext_resource type="Texture2D" uid="uid://cfdcxo0ctw46x" path="res://school/deco/math_machine/MM_Front_Right.png" id="1_hxhau"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_hxhau")
+texture_filter = 0

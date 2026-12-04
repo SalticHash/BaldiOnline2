@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://b4qtvrrr8kdou" path="res://multiplayer/multiplayer.gd" id="1_jiv4u"]
 [ext_resource type="Texture2D" uid="uid://dpo8qfntyypp8" path="res://select_screen/Room Selection Screen.png" id="2_nhdnw"]
 [ext_resource type="Texture2D" uid="uid://cb8cpxqcgf4m3" path="res://select_screen/Room Selection Screen (Opened).png" id="3_uwdxy"]
-[ext_resource type="FontFile" uid="uid://c82nhh6cv1uqt" path="res://font/comic-sans-ms-font-family/COMIC.TTF" id="4_50t2w"]
+[ext_resource type="FontFile" uid="uid://ba5ll2yrxceo1" path="res://font/COMIC_24_Pro.fnt" id="4_0u810"]
+[ext_resource type="FontFile" uid="uid://b6d6nqyqnkk0c" path="res://font/COMIC_12_Pro.fnt" id="5_rw2oe"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uwdxy"]
 atlas = ExtResource("2_nhdnw")
@@ -78,7 +79,7 @@ offset_top = 505.0
 offset_right = 965.0
 offset_bottom = 569.0
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("4_50t2w")
+theme_override_fonts/font = ExtResource("4_0u810")
 theme_override_font_sizes/font_size = 24
 text = "192.168.50.11"
 placeholder_text = "Remote Host"
@@ -91,6 +92,7 @@ offset_left = 452.0
 offset_top = 580.0
 offset_right = 911.0
 offset_bottom = 601.0
+theme_override_fonts/font = ExtResource("5_rw2oe")
 text = "Paste from Clipboard"
 
 [connection signal="pressed" from="UI/Host" to="." method="_on_host_pressed"]

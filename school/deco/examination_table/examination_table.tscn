@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://kpxcsvpe81ma"]
+
+[ext_resource type="PackedScene" uid="uid://touq3c1cogc1" path="res://school/deco/examination_table/ExaminationTable.glb" id="1_nl62h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bgj1r"]
+size = Vector3(0.6015002, 0.4, 1.4250001)
+
+[node name="ExaminationTable" unique_id=723654389 instance=ExtResource("1_nl62h")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1646396865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00075009465, 0.2, -0.16215003)
+shape = SubResource("BoxShape3D_bgj1r")

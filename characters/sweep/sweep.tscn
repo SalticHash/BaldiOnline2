@@ -76,7 +76,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2773043, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="Camera" parent="." index="1" unique_id=1168804949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4219647, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 
 [node name="TopCamera" type="Camera3D" parent="." index="2" unique_id=1948724165]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.5, 0)
@@ -91,7 +91,8 @@ texture_filter = 0
 texture = ExtResource("4_erimn")
 
 [node name="Sprite" type="Sprite3D" parent="." index="3" unique_id=1696744588]
-transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 0.35436994, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35436994, 0)
+pixel_size = 0.00275
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -99,8 +100,9 @@ texture_filter = 0
 texture = ExtResource("3_mn2od")
 
 [node name="Riding" type="Sprite3D" parent="." index="4" unique_id=1385538683]
-transform = Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.38, 0, 0.48641214, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.492, 0)
 visible = false
+pixel_size = 0.0038462
 billboard = 2
 shaded = true
 alpha_cut = 1

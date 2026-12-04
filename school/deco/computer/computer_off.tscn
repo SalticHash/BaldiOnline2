@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://br6ssyfem43xr"]
+
+[ext_resource type="PackedScene" uid="uid://cci0btui8enux" path="res://school/deco/computer/MyComputer_Umodel.glb" id="1_8nwis"]
+[ext_resource type="Material" uid="uid://5ptwr7e2p45c" path="res://school/deco/computer/ComputerOff.tres" id="2_k1yxg"]
+
+[node name="ComputerOff" unique_id=1611134789 instance=ExtResource("1_8nwis")]
+
+[node name="MyComputer_Umodel" parent="." index="0" unique_id=947142445]
+surface_material_override/0 = ExtResource("2_k1yxg")

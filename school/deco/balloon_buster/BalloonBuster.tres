@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bvuxm4kmyvaep"]
+
+[ext_resource type="Texture2D" uid="uid://24w65yt4r5mi" path="res://school/deco/balloon_buster/BalloonBuster_Texture.png" id="1_q5dr5"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_q5dr5")
+texture_filter = 0

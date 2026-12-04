@@ -3,49 +3,13 @@
 [ext_resource type="Script" uid="uid://ne5372in4hs" path="res://item/item.gd" id="1_0yflk"]
 [ext_resource type="SpriteFrames" uid="uid://bdgqjvn5tfq3o" path="res://item/item.tres" id="2_6t40p"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1d8oa"]
-size = Vector3(0.25, 0.25, 0.25)
+[sub_resource type="SphereShape3D" id="SphereShape3D_tjhul"]
+radius = 0.2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0yflk"]
 properties/0/path = NodePath(".:visible")
 properties/0/spawn = true
 properties/0/replication_mode = 2
-
-[sub_resource type="Animation" id="Animation_0yflk"]
-length = 0.001
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:position:y")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-
-[sub_resource type="Animation" id="Animation_qlib2"]
-resource_name = "hover"
-length = 2.0
-loop_mode = 1
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:position:y")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(2, 0, 0),
-"points": PackedFloat32Array(-0.02, 0, 0, 0.4, 0, 0.02, -0.4, 0, 0.4, 0, -0.02, -0.4, 0, 0, 0),
-"times": PackedFloat32Array(0, 1, 2)
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_tso6w"]
-_data = {
-&"RESET": SubResource("Animation_0yflk"),
-&"hover": SubResource("Animation_qlib2")
-}
 
 [node name="Item" type="Area3D" unique_id=1310239658 groups=["interact"]]
 collision_layer = 4
@@ -54,10 +18,11 @@ script = ExtResource("1_0yflk")
 metadata/interact_id = &"item"
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1670937426]
-shape = SubResource("BoxShape3D_1d8oa")
+shape = SubResource("SphereShape3D_tjhul")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1463689509]
-pixel_size = 0.005
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+pixel_size = 0.002
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -67,6 +32,3 @@ animation = &"1"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1050767804]
 replication_config = SubResource("SceneReplicationConfig_0yflk")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=309078364]
-libraries/ = SubResource("AnimationLibrary_tso6w")

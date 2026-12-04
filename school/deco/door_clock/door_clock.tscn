@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://coqorr4xu1vw3"]
+
+[ext_resource type="PackedScene" uid="uid://xhlursopwlrm" path="res://school/deco/door_clock/DoorClock.glb" id="1_smq1j"]
+[ext_resource type="Script" uid="uid://dewpvxqup5dtd" path="res://school/deco/door_clock/timer_text.gd" id="2_1a8ma"]
+[ext_resource type="Texture2D" uid="uid://p4yt5k15j4pa" path="res://school/deco/door_clock/Segment_Sheet.png" id="3_d3nou"]
+
+[node name="DoorClock" unique_id=385524242 instance=ExtResource("1_smq1j")]
+
+[node name="DoorClock" parent="." index="0" unique_id=1232405094]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.88, -0.399)
+
+[node name="Display" type="Node3D" parent="." index="1" unique_id=425828579]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, -0.075, 0.925, -0.4)
+script = ExtResource("2_1a8ma")
+
+[node name="M1" type="Sprite3D" parent="Display" index="0" unique_id=1472632952]
+pixel_size = 0.0025
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_d3nou")
+hframes = 4
+vframes = 4
+
+[node name="M2" type="Sprite3D" parent="Display" index="1" unique_id=654555939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, 0)
+pixel_size = 0.0025
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_d3nou")
+hframes = 4
+vframes = 4
+
+[node name="Colon" type="Sprite3D" parent="Display" index="2" unique_id=2018970323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, 0)
+pixel_size = 0.0025
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_d3nou")
+hframes = 4
+vframes = 4
+frame = 10
+
+[node name="S1" type="Sprite3D" parent="Display" index="3" unique_id=1926972622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0, 0)
+pixel_size = 0.0025
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_d3nou")
+hframes = 4
+vframes = 4
+
+[node name="S2" type="Sprite3D" parent="Display" index="4" unique_id=27601587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.175, 0, 0)
+pixel_size = 0.0025
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_d3nou")
+hframes = 4
+vframes = 4

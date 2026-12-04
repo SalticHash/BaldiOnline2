@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dmc5t4xlu7tun"]
+
+[ext_resource type="PackedScene" uid="uid://drdnmb8meefb8" path="res://school/deco/counter/Counter.glb" id="1_tgkhd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tmkr2"]
+size = Vector3(0.6, 0.4, 1.8000001)
+
+[node name="Counter" unique_id=499492211 instance=ExtResource("1_tgkhd")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1385644610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_tmkr2")

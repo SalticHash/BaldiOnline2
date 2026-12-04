@@ -9,9 +9,9 @@
 [ext_resource type="Script" uid="uid://bogbdv33v4hjs" path="res://event_screen/mouth_control.gd" id="6_byi1y"]
 [ext_resource type="AudioStream" uid="uid://caduf2hia0aiv" path="res://event_screen/Mus_EventNotification_Low.wav" id="6_orgd3"]
 [ext_resource type="Texture2D" uid="uid://dm2uyuhnwtyso" path="res://event_screen/hair_back.png" id="7_0t46c"]
-[ext_resource type="FontFile" uid="uid://cc8lat0xjvoa4" path="res://event_screen/COMIC_36_Pro_godot (1)/COMIC_36_Pro.fnt" id="7_2sspo"]
 [ext_resource type="AudioStream" uid="uid://mue8yw74xu2n" path="res://event_screen/TimeLimitBell.wav" id="7_xht4h"]
 [ext_resource type="Texture2D" uid="uid://d3qm7cdlf1hbn" path="res://event_screen/hair_front.png" id="8_20acu"]
+[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="9_0t46c"]
 [ext_resource type="AudioStream" uid="uid://blns8of34hb8f" path="res://event_screen/BAL_TimeOut.wav" id="9_1npq8"]
 [ext_resource type="AudioStream" uid="uid://bd2x153leschv" path="res://event_screen/TimeLimitTicking.wav" id="9_drwix"]
 [ext_resource type="AudioStream" uid="uid://ujv1mjpoqbyd" path="res://event_screen/voice_clips/events/BAL_Event_BalderDash_New.wav" id="9_wwssp"]
@@ -196,7 +196,7 @@ animations = [{
 }]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jh3y0"]
-font = ExtResource("7_2sspo")
+font = ExtResource("9_0t46c")
 font_size = 30
 
 [sub_resource type="Animation" id="Animation_s5s0n"]

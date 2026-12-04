@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://0tp47th6wjny"]
+
+[ext_resource type="PackedScene" uid="uid://ba3cv7tb1y4ls" path="res://school/deco/storage_locker/StorageLocker_Open.glb" id="1_y627k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i71rq"]
+size = Vector3(0.8, 0.8, 0.2)
+
+[node name="StorageLockerOpen" unique_id=285077086 instance=ExtResource("1_y627k")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1678634441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_i71rq")

@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bela55vvg1rgf"
+path="res://.godot/imported/COMIC_12_Pro.fnt-fe22e9655a02e23eee2bcff062adf633.fontdata"
+
+[deps]
+
+source_file="res://font/COMIC_12_Pro.fnt"
+dest_files=["res://.godot/imported/COMIC_12_Pro.fnt-fe22e9655a02e23eee2bcff062adf633.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

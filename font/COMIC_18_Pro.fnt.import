@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://d0t7ilrd471b3"
+path="res://.godot/imported/COMIC_18_Pro.fnt-11e437730cc4e1fb20ad3c7b4c41eaf6.fontdata"
+
+[deps]
+
+source_file="res://font/COMIC_18_Pro.fnt"
+dest_files=["res://.godot/imported/COMIC_18_Pro.fnt-11e437730cc4e1fb20ad3c7b4c41eaf6.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

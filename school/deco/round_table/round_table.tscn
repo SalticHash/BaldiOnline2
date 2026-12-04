@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://n3kokigwouxt"]
+
+[ext_resource type="PackedScene" uid="uid://cdysrreteoy2g" path="res://school/deco/round_table/RoundTable.glb" id="1_e0y6f"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_iu75r"]
+height = 0.32000002
+radius = 0.4
+
+[node name="RoundTable" unique_id=1534285289 instance=ExtResource("1_e0y6f")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=2088584532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1601, 0)
+shape = SubResource("CylinderShape3D_iu75r")

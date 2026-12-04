@@ -17,6 +17,7 @@
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_00hn7")
+shader_parameter/billboard = false
 shader_parameter/albedo = SubResource("PlaceholderTexture2D_ddx2d")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("5_7j2wu")
@@ -26,6 +27,7 @@ shader_parameter/use_overlay = false
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_00hn7")
+shader_parameter/billboard = false
 shader_parameter/albedo = SubResource("PlaceholderTexture2D_yr5eb")
 shader_parameter/use_mask = true
 shader_parameter/mask = ExtResource("5_7j2wu")
@@ -38,10 +40,10 @@ size = Vector3(0.31730956, 0.88, 0.08)
 size = Vector3(0.084301755, 0.88, 0.08)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fuagg"]
-size = Vector3(0.3, 1, 0.01)
+size = Vector3(0.2, 1, 0.01)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wpxol"]
-size = Vector3(0.4, 1, 0.01)
+size = Vector3(1, 1, 0.01)
 
 [node name="Door" type="Area3D" unique_id=1711912784 groups=["interact"]]
 collision_layer = 4
@@ -74,11 +76,11 @@ collision_layer = 5
 collision_mask = 5
 
 [node name="Collision1" type="CollisionShape3D" parent="Collisions/Wall" unique_id=1198535818]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0)
 shape = SubResource("BoxShape3D_fuagg")
 
 [node name="Collision2" type="CollisionShape3D" parent="Collisions/Wall" unique_id=1806763639]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
 shape = SubResource("BoxShape3D_fuagg")
 
 [node name="Solid" type="StaticBody3D" parent="Collisions" unique_id=1922654142]
@@ -128,5 +130,5 @@ max_distance = 10.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 
 [node name="Timer" type="Timer" parent="." unique_id=998841527]
-wait_time = 1.5
+wait_time = 5.0
 one_shot = true

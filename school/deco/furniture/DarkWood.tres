@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bya6ivrm4ygd6"]
+
+[ext_resource type="Texture2D" uid="uid://jb13leppa6cy" path="res://school/deco/furniture/DarkWood.png" id="1_x50ig"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_x50ig")
+texture_filter = 0

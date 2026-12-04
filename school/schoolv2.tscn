@@ -17,14 +17,14 @@
 [ext_resource type="Texture2D" uid="uid://bvhipgqse8pp8" path="res://school/tiles/textures/wall/WallWithMolding.png" id="17_b3lev"]
 [ext_resource type="PackedScene" uid="uid://brqliosrylxfc" path="res://blue_locker/blue_locker.tscn" id="18_ha1j2"]
 [ext_resource type="PackedScene" uid="uid://dtx1y26nkvi51" path="res://school/objects/swingdoor/swingdoor.tscn" id="19_7y7ro"]
-[ext_resource type="PackedScene" uid="uid://b1a0o5ds5od65" path="res://vending_machine/vending_machine.tscn" id="19_brt38"]
+[ext_resource type="PackedScene" uid="uid://da0cvp0bsci3h" path="res://school/deco/vending_machine/vending_machine.tscn" id="19_brt38"]
 [ext_resource type="PackedScene" uid="uid://211rcoo2ehg7" path="res://tape_player/payphone.tscn" id="20_3qarg"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="21_b3lev"]
 [ext_resource type="Texture2D" uid="uid://bl8ihqj0ml5ox" path="res://school/tiles/textures/wall/WallFade.png" id="22_1i3yo"]
 [ext_resource type="Texture2D" uid="uid://ic5wy6u278wg" path="res://school/tiles/textures/wall/Woodfence.png" id="22_ha1j2"]
 [ext_resource type="PackedScene" uid="uid://bjbyy1bqe8lmu" path="res://storage_locker/storage_locker.tscn" id="22_ufn48"]
 [ext_resource type="Script" uid="uid://7gqtkpo0c8oc" path="res://school/travel_paths_line.gd" id="23_84c03"]
-[ext_resource type="PackedScene" uid="uid://dah6aj4f6adlo" path="res://water_fountain/water_fountain.tscn" id="23_brt38"]
+[ext_resource type="PackedScene" uid="uid://bwy1yawwgjecy" path="res://school/deco/water_fountain/water_fountain.tscn" id="23_brt38"]
 [ext_resource type="PackedScene" uid="uid://cbdcr8rgqnj2m" path="res://activity/math_machine/math_activity.tscn" id="24_v60wg"]
 [ext_resource type="PackedScene" uid="uid://cwyb64r7bm2k" path="res://school/bathroom/toilet/toilet.tscn" id="25_84c03"]
 [ext_resource type="PackedScene" uid="uid://gvqf7t301os" path="res://school/objects/exit_trigger/exit_trigger.tscn" id="26_3qarg"]
@@ -4450,7 +4450,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6773214, 0.17581889, -4.989
 present = true
 
 [node name="Item3" parent="Instances" unique_id=88073413 instance=ExtResource("21_b3lev")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2425833, 0.17581889, -2.2218096)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2425833, 0.17581889, -2.2218099)
 present = true
 
 [node name="Item4" parent="Instances" unique_id=1609106339 instance=ExtResource("21_b3lev")]
@@ -4486,11 +4486,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9678745, 0.17581984, -6.32
 present = true
 
 [node name="Item12" parent="Instances" unique_id=2048920423 instance=ExtResource("21_b3lev")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.086473, 0.17581984, -13.371025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0864735, 0.17581984, -13.371025)
 present = true
 
 [node name="Item13" parent="Instances" unique_id=1704181159 instance=ExtResource("21_b3lev")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4820433, 0.17581984, 11.63287)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9820433, 0.17581984, 11.63287)
 present = true
 
 [node name="Storage Locker" parent="Instances" unique_id=231120480 instance=ExtResource("22_ufn48")]

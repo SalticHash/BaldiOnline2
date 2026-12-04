@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rytsvsfsc6a6" path="res://characters/base/base.gd" id="1_o12hc"]
 [ext_resource type="Script" uid="uid://jrluwwa4866s" path="res://characters/base/voice_chat.gd" id="2_uatdk"]
+[ext_resource type="Texture2D" uid="uid://cpof5qthv3j8q" path="res://characters/base/Stick.png" id="3_2fb1k"]
 [ext_resource type="Texture2D" uid="uid://ef5ybmhyi5t5" path="res://characters/playtime/textures/JumpropeSheet.png" id="3_px8ho"]
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_jh3y0"]
@@ -71,6 +72,9 @@ _data = {
 &"show_warning": SubResource("Animation_px8ho"),
 &"wait": SubResource("Animation_2fb1k")
 }
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qaw7a"]
+texture = ExtResource("3_2fb1k")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iiah6"]
 atlas = ExtResource("3_px8ho")
@@ -300,6 +304,8 @@ anchor_right = 0.22600001
 anchor_bottom = 1.0
 offset_right = -0.35202026
 grow_vertical = 2
+theme_override_styles/normal_tip = SubResource("StyleBoxTexture_qaw7a")
+theme_override_styles/pressed_tip = SubResource("StyleBoxTexture_qaw7a")
 joystick_mode = 1
 joystick_size = 200.0
 tip_size = 100.0

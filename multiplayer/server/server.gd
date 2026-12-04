@@ -29,6 +29,7 @@ func get_time() -> String:
 	var minutes = floori(t/60)%60
 	return "%01d:%02d" % [minutes, seconds]
 
+
 var round_started: bool = false
 var countdown_finished: bool = false
 func start_round() -> void:

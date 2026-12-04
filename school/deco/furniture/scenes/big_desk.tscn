@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dmpe7fed8f0hq"]
+
+[ext_resource type="PackedScene" uid="uid://d3v1b6qobdlhv" path="res://school/deco/furniture/mesh/BigDesk.glb" id="1_xpem1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xpem1"]
+size = Vector3(1.2, 0.375, 0.4)
+
+[node name="BigDesk" unique_id=84701216 instance=ExtResource("1_xpem1")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1354632371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1875, 0)
+shape = SubResource("BoxShape3D_xpem1")

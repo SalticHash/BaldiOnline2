@@ -1,30 +1,5 @@
 extends BaseController
 
-enum ITEM {
-	NONE,
-	QUARTER,
-	BSODA,
-	DIET,
-	ZESTY,
-	LOCK,
-	GLOVE,
-	ANTI_HEARING_TAPE,
-	APPLE,
-	ALARM_CLOCK,
-	SCISSORS, #10
-	
-	LOST_BOOK,
-	LOST_CARDS,
-	LOST_CONTROLLER,
-	LOST_FIGURE,
-	LOST_FLOPPY,
-	LOST_MARKER,
-	LOST_PLUSH,
-	LOST_PUPPET,
-	LOST_TAPE,
-	LOST_TRAIN,
-}
-
 var lost: bool = false
 var cursor_pos: int = 0
 const SPEED_RUN: float = 2.5
@@ -231,72 +206,72 @@ func use_item(cursor):
 	var c = $Camera/InteractRay.get_collider()
 	var interact_id = c.get_meta(&"interact_id") if c and c.is_in_group("interact") else null
 	match item:
-		ITEM.NONE: return
-		ITEM.BSODA, ITEM.DIET:
-			var b = (bsoda if item == ITEM.BSODA else diet).instantiate()
+		ITEM.Type.NONE: return
+		ITEM.Type.BSODA, ITEM.Type.DIET:
+			var b = (bsoda if item == ITEM.Type.BSODA else diet).instantiate()
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			b.global_position = global_position
 			b.global_rotation = $Camera.global_rotation
 			play_sound.rpc("bsoda")
-			inventory[cursor] = ITEM.NONE
+			inventory[cursor] = ITEM.Type.NONE
 			return
-		ITEM.ALARM_CLOCK:
+		ITEM.Type.ALARM_CLOCK:
 			var cl = alarm_clock.instantiate()
 			get_parent().get_parent().get_node("Instances").add_child(cl, true)
 			cl.global_position = global_position
-			inventory[cursor] = ITEM.NONE
+			inventory[cursor] = ITEM.Type.NONE
 			return
-		ITEM.ZESTY:
+		ITEM.Type.ZESTY:
 			play_sound.rpc("zesty")
 			stamina = 2.0
-			inventory[cursor] = ITEM.NONE
+			inventory[cursor] = ITEM.Type.NONE
 			return
-		ITEM.LOCK:
+		ITEM.Type.LOCK:
 			if interact_id != &"swingdoor" or c.locked:
 				$InvalidUse.play()
 				return
-			inventory[cursor] = ITEM.NONE
+			inventory[cursor] = ITEM.Type.NONE
 			c.lock.rpc()
 			return
-		ITEM.GLOVE:
-			inventory[cursor] = ITEM.NONE
+		ITEM.Type.GLOVE:
+			inventory[cursor] = ITEM.Type.NONE
 			play_sound.rpc("glove")
 			glove_time = 60.0
 			return
-		ITEM.ANTI_HEARING_TAPE:
+		ITEM.Type.ANTI_HEARING_TAPE:
 			if interact_id != &"tape_player" or !c.open:
 				$InvalidUse.play()
 				return
-			inventory[cursor] = ITEM.NONE
+			inventory[cursor] = ITEM.Type.NONE
 			c.anti_hearing()
-		ITEM.QUARTER:
+		ITEM.Type.QUARTER:
 			if !interact_id:
 				$InvalidUse.play()
 				return
 			if interact_id == &"payphone":
-				inventory[cursor] = ITEM.NONE
+				inventory[cursor] = ITEM.Type.NONE
 				c.anti_hearing()
 				return
 			if interact_id == &"vending_machine" and c.uses > 0:
 				inventory[cursor] = c.get_item_id()
 				c.use()
 				return
-		ITEM.SCISSORS:
+		ITEM.Type.SCISSORS:
 			if interact_id != &"playtime" or (c.play_cooldown > 0.0 and !c.playing):
 				$InvalidUse.play()
 				return
 			play_sound.rpc("scissors")
 			c.cut_rope()
-			inventory[cursor] = ITEM.NONE
+			inventory[cursor] = ITEM.Type.NONE
 		_:
 			if item <= Server.MAX_ITEM: return
 			if interact_id == &"student" and c.item == item:
 				play_sound.rpc("quarter")
 				c.got_item()
-				inventory[cursor] = ITEM.NONE
-			elif interact_id == &"tape_player" and c.open and item == ITEM.LOST_TAPE:
+				inventory[cursor] = ITEM.Type.NONE
+			elif interact_id == &"tape_player" and c.open and item == ITEM.Type.LOST_TAPE:
 				c.funtime()
-				inventory[cursor] = ITEM.NONE
+				inventory[cursor] = ITEM.Type.NONE
 				return
 			else:
 				$InvalidUse.play()
@@ -310,13 +285,13 @@ func lose(b):
 	lost = true
 	got_by_baldi.rpc(b.get_path())
 
-func has_item(item: ITEM) -> int:
+func has_item(item: ITEM.Type) -> int:
 	if !is_multiplayer_authority():
 		push_error("Cant check as is not authority")
 		return false
 	return inventory.find(item)
 
-func set_item(slot: int, item: ITEM) -> void:
+func set_item(slot: int, item: ITEM.Type) -> void:
 	if !is_multiplayer_authority():
 		push_error("Cant set as is not authority")
 		return
@@ -344,7 +319,8 @@ func _process(delta: float) -> void:
 	$Camera/Darkness.show()
 	$Camera/Hand3D.hide()
 	$Camera/Darkness.global_position = $Camera.global_position
-	$UI/NotebookAmount.text = str(Server.notebooks) + "/" + str(Server.level_notebooks)
+	$UI/Notebooks/Curr.text = str(Server.notebooks)
+	$UI/Notebooks/Total.text = str(Server.level_notebooks)
 	
 	$UI/Stamina.value = stamina
 	

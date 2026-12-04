@@ -29,7 +29,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0.384, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(0.305, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 
@@ -44,7 +44,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.384, 0, 0, 0, 0, 0.663, -1.267, 0, 0, 0),
+"points": PackedFloat32Array(0.305, 0, 0, 0, 0, 0.305, -1.267, 0, 0, 0),
 "times": PackedFloat32Array(0, 1.83)
 }
 
@@ -94,36 +94,39 @@ shape = SubResource("CapsuleShape3D_jh3y0")
 [node name="Camera" parent="." index="1" unique_id=1168804949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51873744, 0)
 
-[node name="Sprite" type="AnimatedSprite3D" parent="." index="2" unique_id=334879170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.384, 0)
-pixel_size = 0.003
-billboard = 1
-alpha_cut = 1
-texture_filter = 0
-sprite_frames = ExtResource("17_cdqdi")
-animation = &"0_0"
-script = ExtResource("4_4jdhl")
-
-[node name="Cloud" type="Sprite3D" parent="." index="3" unique_id=2018603051]
-transform = Transform3D(0.431, 0, 0, 0, 0.431, 0, 0, 0, 0.431, 0, 0.8895227, 0)
+[node name="Cloud" type="Sprite3D" parent="." index="2" unique_id=2018603051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+pixel_size = 0.0033333
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("7_5du2e")
 script = ExtResource("6_tpk6k")
 
-[node name="Item" type="AnimatedSprite3D" parent="Cloud" index="0" unique_id=583841555]
-transform = Transform3D(0.70283014, 0, 0, 0, 0.70283014, 0, 0, 0, 0.70283014, 0, 0, 0.001)
+[node name="Cloud2" type="Sprite3D" parent="Cloud" index="0" unique_id=1040973631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.114652604, -0.12680268, 0)
+pixel_size = 0.0033333
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_tpk6k")
+script = ExtResource("6_tpk6k")
+
+[node name="Item" type="AnimatedSprite3D" parent="Cloud" index="1" unique_id=583841555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+pixel_size = 0.002
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = ExtResource("8_emmfn")
 animation = &"4"
 
-[node name="Cloud" type="Sprite3D" parent="Cloud" index="1" unique_id=1040973631]
-transform = Transform3D(0.797, 0, 0, 0, 0.797, 0, 0, 0, 0.797, 0.3300758, -0.37370646, 0)
+[node name="Sprite" type="AnimatedSprite3D" parent="." index="3" unique_id=334879170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.305, 0)
+pixel_size = 0.002381
+billboard = 2
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("9_tpk6k")
-script = ExtResource("6_tpk6k")
+sprite_frames = ExtResource("17_cdqdi")
+animation = &"0_0"
+script = ExtResource("4_4jdhl")
 
 [node name="NameLabel" parent="." index="4" unique_id=1285109512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7688177, 0)

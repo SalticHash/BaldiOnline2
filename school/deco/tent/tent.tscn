@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cgjlhm8u5u1wc"]
+
+[ext_resource type="PackedScene" uid="uid://yj350brkg1ls" path="res://school/deco/tent/Tent.glb" id="1_da1dr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7l7s8"]
+
+[node name="Tent" unique_id=342074172 instance=ExtResource("1_da1dr")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=35195886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_7l7s8")

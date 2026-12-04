@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://4bm10tqsav0o"]
+
+[ext_resource type="PackedScene" uid="uid://cbqoi3j2jlg3a" path="res://school/deco/furniture/mesh/Table.glb" id="1_0w10e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1nda4"]
+size = Vector3(0.2, 0.27000007, 0.15000004)
+
+[node name="Table" unique_id=1672437235 instance=ExtResource("1_0w10e")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1920637889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901161e-08, 0.13500002, 0)
+shape = SubResource("BoxShape3D_1nda4")

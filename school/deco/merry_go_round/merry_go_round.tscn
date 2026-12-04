@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ct7ddcmloorfk"]
+
+[ext_resource type="PackedScene" uid="uid://dnajr16xc6gpv" path="res://school/deco/merry_go_round/MerryGoRound.glb" id="1_2ls6a"]
+
+[node name="MerryGoRound" unique_id=1040834352 instance=ExtResource("1_2ls6a")]

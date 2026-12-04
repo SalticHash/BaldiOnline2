@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bxy8cmn87fvou"]
+
+[ext_resource type="Texture2D" uid="uid://bhlmocl88ywl6" path="res://school/deco/match_machine/MatchMachine_Shaft_Texture.png" id="1_bstih"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_bstih")
+texture_filter = 0

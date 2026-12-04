@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bjmrktmfr5hg4"]
+
+[ext_resource type="PackedScene" uid="uid://cci0btui8enux" path="res://school/deco/computer/MyComputer_Umodel.glb" id="1_ndfyg"]
+
+[node name="ComputerOn" unique_id=1611134789 instance=ExtResource("1_ndfyg")]

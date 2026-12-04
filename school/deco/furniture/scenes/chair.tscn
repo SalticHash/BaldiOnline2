@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://db435vq71sspx"]
+
+[ext_resource type="PackedScene" uid="uid://bw52prvoer8pn" path="res://school/deco/furniture/mesh/Chair.glb" id="1_tm8ru"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_45ouc"]
+size = Vector3(0.12500027, 0.3200002, 0.12500009)
+
+[node name="Chair" unique_id=14002548 instance=ExtResource("1_tm8ru")]
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=531350368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901161e-08, 0.16000003, 9.313226e-08)
+shape = SubResource("BoxShape3D_45ouc")

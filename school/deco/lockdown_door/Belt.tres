@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c7dhiu00w13ly"]
+
+[ext_resource type="Texture2D" uid="uid://csi0gt3fcbi0r" path="res://school/deco/lockdown_door/belt.png" id="1_lcqqv"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_lcqqv")
+texture_filter = 0

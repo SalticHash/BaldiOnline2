@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bgxc8abxlpf0w"]
+
+[ext_resource type="Texture2D" uid="uid://ddvw86sperldl" path="res://school/deco/vending_machine/tex/DietBsodaMachineArt_Out.png" id="1_k5s7y"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_k5s7y")
+texture_filter = 0

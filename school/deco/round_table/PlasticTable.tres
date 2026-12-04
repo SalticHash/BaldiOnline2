@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://psx1anbsrf37"]
+
+[ext_resource type="Texture2D" uid="uid://ca4aji2hv51c2" path="res://school/deco/round_table/PlasticTable.png" id="1_xchli"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_xchli")
+texture_filter = 0

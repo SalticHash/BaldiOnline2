@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://2sac6rdndjem"
+path="res://.godot/imported/COMIC_24_Smooth_Pro.fnt-5e2823c210e261945f6813c902e5901a.fontdata"
+
+[deps]
+
+source_file="res://font/smooth/COMIC_24_Smooth_Pro.fnt"
+dest_files=["res://.godot/imported/COMIC_24_Smooth_Pro.fnt-5e2823c210e261945f6813c902e5901a.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

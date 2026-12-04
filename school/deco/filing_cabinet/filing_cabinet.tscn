@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ce6dwfcuwl7cn"]
+
+[ext_resource type="PackedScene" uid="uid://pr8nc50b8e8o" path="res://school/deco/filing_cabinet/FilingCabinet_Umodel.glb" id="1_7je7u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nvl8k"]
+size = Vector3(0.2, 0.8, 0.30001003)
+
+[node name="FilingCabinet" unique_id=271205202 instance=ExtResource("1_7je7u")]
+collision_layer = 5
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1827945424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 5.00679e-06)
+shape = SubResource("BoxShape3D_nvl8k")

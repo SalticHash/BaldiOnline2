@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://baouccuqaptso"]
+
+[ext_resource type="Texture2D" uid="uid://bis6q3i3y61k3" path="res://school/deco/filing_cabinet/FilingCabinetFront.png" id="1_cfd7h"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_cfd7h")
+texture_filter = 0

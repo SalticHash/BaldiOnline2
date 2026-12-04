@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b5jmjrfpbgamd"]
+
+[ext_resource type="Texture2D" uid="uid://m0nutrghm0f" path="res://school/deco/computer/Computer.png" id="1_474mc"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_474mc")
+texture_filter = 0

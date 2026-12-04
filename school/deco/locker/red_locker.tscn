@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cha8o80jxjpjq"]
+
+[ext_resource type="PackedScene" uid="uid://dtr1akritkxnl" path="res://school/deco/locker/DetailedLocker.glb" id="1_exyyp"]
+[ext_resource type="Material" uid="uid://c6ythq8u7v1qf" path="res://school/deco/locker/LockerRed.tres" id="2_f71qp"]
+[ext_resource type="Material" uid="uid://b1nfamclertb3" path="res://school/deco/locker/LockerRedSide.tres" id="3_20o7e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tq354"]
+size = Vector3(0.2, 0.8, 0.2)
+
+[node name="RedLocker" unique_id=468843969 instance=ExtResource("1_exyyp")]
+collision_layer = 5
+
+[node name="DetailedLocker" parent="." index="0" unique_id=431259223]
+surface_material_override/0 = ExtResource("2_f71qp")
+surface_material_override/1 = ExtResource("3_20o7e")
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1982925359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_tq354")

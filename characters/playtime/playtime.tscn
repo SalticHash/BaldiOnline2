@@ -22,8 +22,8 @@
 [ext_resource type="AudioStream" uid="uid://dqb6t256yaugn" path="res://characters/playtime/sounds/PT_5.wav" id="22_8yyib"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
-radius = 0.10498047
-height = 0.72509766
+radius = 0.2
+height = 0.8
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mh7w7"]
 atlas = ExtResource("3_80mf8")
@@ -153,14 +153,15 @@ skin = 0
 metadata/interact_id = &"playtime"
 
 [node name="Collision" type="CollisionShape3D" parent="." index="0" unique_id=1306059409]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37422812, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="Camera" parent="." index="1" unique_id=1168804949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4219647, 0)
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." index="2" unique_id=334879170]
-transform = Transform3D(0.103, 0, 0, 0, 0.103, 0, 0, 0, 0.103, 0, 0.28883916, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28883916, 0)
+pixel_size = 0.001
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -279,7 +280,7 @@ collision_layer = 0
 collision_mask = 256
 
 [node name="Collision" type="CollisionShape3D" parent="Area" index="0" unique_id=842794016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2773043, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
 [connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]

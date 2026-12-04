@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://b8e63m4h7dxpw"]
+
+[ext_resource type="PackedScene" uid="uid://bqiq4y7n2araf" path="res://school/deco/balloon_buster/balloon_buster.tscn" id="1_bbf6n"]
+[ext_resource type="PackedScene" uid="uid://dft05axfx0dck" path="res://school/deco/bookshelf/bookshelf.tscn" id="2_5amc3"]
+[ext_resource type="PackedScene" uid="uid://c4pwpm818xtin" path="res://school/deco/bookshelf/bookshelf_hole.tscn" id="3_k8m6c"]
+[ext_resource type="PackedScene" uid="uid://bjmrktmfr5hg4" path="res://school/deco/computer/computer_on.tscn" id="4_cwkmr"]
+[ext_resource type="PackedScene" uid="uid://br6ssyfem43xr" path="res://school/deco/computer/computer_off.tscn" id="5_jp8yq"]
+[ext_resource type="PackedScene" uid="uid://coqorr4xu1vw3" path="res://school/deco/door_clock/door_clock.tscn" id="6_o5oip"]
+[ext_resource type="PackedScene" uid="uid://kpxcsvpe81ma" path="res://school/deco/examination_table/examination_table.tscn" id="7_yb2dm"]
+[ext_resource type="PackedScene" uid="uid://ce6dwfcuwl7cn" path="res://school/deco/filing_cabinet/filing_cabinet.tscn" id="8_wfv7a"]
+[ext_resource type="PackedScene" uid="uid://dmpe7fed8f0hq" path="res://school/deco/furniture/scenes/big_desk.tscn" id="9_x3xrc"]
+[ext_resource type="PackedScene" uid="uid://d25kvjbm2p6wi" path="res://school/deco/furniture/scenes/cafe_table.tscn" id="10_2gefp"]
+[ext_resource type="PackedScene" uid="uid://db435vq71sspx" path="res://school/deco/furniture/scenes/chair.tscn" id="11_dmi21"]
+[ext_resource type="PackedScene" uid="uid://4bm10tqsav0o" path="res://school/deco/furniture/scenes/table.tscn" id="12_l81i5"]
+[ext_resource type="PackedScene" uid="uid://j71y826u48ik" path="res://school/deco/furniture/scenes/round_desk.tscn" id="13_4iwqk"]
+[ext_resource type="PackedScene" uid="uid://bvjqlt6ejpa2" path="res://school/deco/hoop/hoop.tscn" id="14_sfq2l"]
+[ext_resource type="PackedScene" uid="uid://gc5pqxo5i1jc" path="res://school/deco/lockdown_door/lockdown_door.tscn" id="15_0hwqy"]
+[ext_resource type="PackedScene" uid="uid://ba513wbktdsxx" path="res://school/deco/locker/blue_locker.tscn" id="16_wjdld"]
+[ext_resource type="PackedScene" uid="uid://cha8o80jxjpjq" path="res://school/deco/locker/red_locker.tscn" id="17_kek4p"]
+[ext_resource type="PackedScene" uid="uid://u7kh7mnclfv1" path="res://school/deco/match_machine/MatchMachine.glb" id="18_82n6g"]
+[ext_resource type="PackedScene" uid="uid://c6e8xdk6rgsae" path="res://school/deco/match_machine/MatchMachine_Base_Umodel.glb" id="19_e0ube"]
+[ext_resource type="PackedScene" uid="uid://c5x1wvbslsyr6" path="res://school/deco/math_machine/MathMachine_Final.glb" id="20_10drc"]
+[ext_resource type="PackedScene" uid="uid://ct7ddcmloorfk" path="res://school/deco/merry_go_round/merry_go_round.tscn" id="21_icqcn"]
+[ext_resource type="PackedScene" uid="uid://e23xkwejcc4m" path="res://school/deco/picnic_table/PicnicTable.tscn" id="22_te5ty"]
+[ext_resource type="PackedScene" uid="uid://n3kokigwouxt" path="res://school/deco/round_table/round_table.tscn" id="23_xq7f8"]
+[ext_resource type="PackedScene" uid="uid://0tp47th6wjny" path="res://school/deco/storage_locker/storage_locker_open.tscn" id="24_jmuoi"]
+[ext_resource type="PackedScene" uid="uid://condoyacivvsi" path="res://school/deco/storage_locker/storage_locker_closed.tscn" id="25_e0dsk"]
+[ext_resource type="PackedScene" uid="uid://cgjlhm8u5u1wc" path="res://school/deco/tent/tent.tscn" id="26_i1dh3"]
+[ext_resource type="PackedScene" uid="uid://da0cvp0bsci3h" path="res://school/deco/vending_machine/vending_machine.tscn" id="27_g36pv"]
+[ext_resource type="PackedScene" uid="uid://bwy1yawwgjecy" path="res://school/deco/water_fountain/water_fountain.tscn" id="28_s1lc3"]
+[ext_resource type="PackedScene" uid="uid://dmc5t4xlu7tun" path="res://school/deco/counter/counter.tscn" id="29_cajry"]
+
+[node name="Node3D" type="Node3D" unique_id=1702486795]
+
+[node name="BalloonBuster" parent="." unique_id=1036901747 instance=ExtResource("1_bbf6n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40416372, 0, -0.42995262)
+
+[node name="Bookshelf" parent="." unique_id=460810684 instance=ExtResource("2_5amc3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="BookshelfHole" parent="." unique_id=1035013964 instance=ExtResource("3_k8m6c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.5)
+
+[node name="ComputerOn" parent="." unique_id=1611134789 instance=ExtResource("4_cwkmr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.25, 0, -0.5)
+
+[node name="ComputerOff" parent="." unique_id=36335379 instance=ExtResource("5_jp8yq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.75, 0, -0.5)
+
+[node name="DoorClock" parent="." unique_id=385524242 instance=ExtResource("6_o5oip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.75)
+
+[node name="ExaminationTable" parent="." unique_id=723654389 instance=ExtResource("7_yb2dm")]
+transform = Transform3D(-0.86602545, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, -0.86602545, -1.25, 0, -1)
+
+[node name="FilingCabinet" parent="." unique_id=271205202 instance=ExtResource("8_wfv7a")]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 3.25, 0, -0.5)
+
+[node name="BigDesk" parent="." unique_id=84701216 instance=ExtResource("9_x3xrc")]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -0.25, 0, -1.75)
+
+[node name="CafeTable" parent="." unique_id=1766004142 instance=ExtResource("10_2gefp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2)
+
+[node name="Chair" parent="." unique_id=14002548 instance=ExtResource("11_dmi21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -1.75)
+
+[node name="Table" parent="." unique_id=1672437235 instance=ExtResource("12_l81i5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -1.5)
+
+[node name="RoundDesk" parent="." unique_id=2095827294 instance=ExtResource("13_4iwqk")]
+transform = Transform3D(-0.8660254, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, -0.8660254, -2.25, 0, -2.75)
+
+[node name="Hoop" parent="." unique_id=741895483 instance=ExtResource("14_sfq2l")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, 0.5)
+
+[node name="LockdownDoor" parent="." unique_id=1180980974 instance=ExtResource("15_0hwqy")]
+transform = Transform3D(-0.86602545, 0, -0.4999999, 0, 1, 0, 0.4999999, 0, -0.86602545, 3.5, 1, 1.25)
+
+[node name="BlueLocker" parent="." unique_id=468843969 instance=ExtResource("16_wjdld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -0.5)
+
+[node name="RedLocker" parent="." unique_id=780116637 instance=ExtResource("17_kek4p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -0.5)
+
+[node name="MatchMachineShaft" parent="." unique_id=566732820 instance=ExtResource("18_82n6g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -2)
+
+[node name="MatchMachine" parent="." unique_id=545117020 instance=ExtResource("19_e0ube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2)
+
+[node name="MathMachine" parent="." unique_id=1757534388 instance=ExtResource("20_10drc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.25, 0.25, -2.75)
+
+[node name="MerryGoRound" parent="." unique_id=1040834352 instance=ExtResource("21_icqcn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 3.5)
+
+[node name="PicnicTable" parent="." unique_id=932765933 instance=ExtResource("22_te5ty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, -3.25)
+
+[node name="RoundTable" parent="." unique_id=1534285289 instance=ExtResource("23_xq7f8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.25, -2.75)
+
+[node name="StorageLockerOpen" parent="." unique_id=285077086 instance=ExtResource("24_jmuoi")]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -2.75, 0, -1)
+
+[node name="StorageLockerClosed" parent="." unique_id=87963381 instance=ExtResource("25_e0dsk")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1.75, 0, 0.25)
+
+[node name="Tent" parent="." unique_id=342074172 instance=ExtResource("26_i1dh3")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -3, 0, 1.75)
+
+[node name="VendingMachine" parent="." unique_id=1001376569 instance=ExtResource("27_g36pv")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1.75, 0, -2.25)
+
+[node name="WaterFountain" parent="." unique_id=1336239719 instance=ExtResource("28_s1lc3")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.75, 0, -0.75)
+
+[node name="Counter" parent="." unique_id=499492211 instance=ExtResource("29_cajry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0729566, -2.3841858e-07, -0.4922862)
