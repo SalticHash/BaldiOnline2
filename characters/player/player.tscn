@@ -14,7 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://c5khv4abga2ld" path="res://item/ItemPickup.wav" id="9_rpf03"]
 [ext_resource type="Texture2D" uid="uid://b4nu4m3rm0b6t" path="res://characters/player/NotebookIcon_Sheet.png" id="12_gqopd"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="13_8v65i"]
-[ext_resource type="FontFile" uid="uid://ba5ll2yrxceo1" path="res://font/COMIC_24_Pro.fnt" id="14_5rrwf"]
+[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="14_5rrwf"]
 [ext_resource type="AudioStream" uid="uid://bnr1df7405ua" path="res://characters/player/NotebookCollect.wav" id="14_icpky"]
 [ext_resource type="Texture2D" uid="uid://cn0pr8dixu5p4" path="res://item/textures/thumb/StretchyGloveIcon_Small.png" id="14_sbttr"]
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="15_4cx7u"]
@@ -199,9 +199,6 @@ font = ExtResource("14_5rrwf")
 font_size = 48
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_jh3y0"]
-radius = 71.0
-
 [sub_resource type="Animation" id="Animation_i1mdy"]
 length = 0.001
 tracks/0/type = "value"
@@ -214,7 +211,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1041, 749)]
+"values": [Vector2(-111, 101)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -242,7 +239,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25, 2.25, 2.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1041, 749), Vector2(1041, 541), Vector2(1041, 541), Vector2(1041, 749)]
+"values": [Vector2(-111, 101), Vector2(-111, -107), Vector2(-111, -107), Vector2(-111, 101)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -262,6 +259,9 @@ _data = {
 &"RESET": SubResource("Animation_i1mdy"),
 &"popup": SubResource("Animation_4hjhg")
 }
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jh3y0"]
+radius = 71.0
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jh3y0"]
 streams_count = 8
@@ -368,7 +368,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="LockerOverlay" type="TextureRect" parent="UI" index="0" unique_id=1100426683]
+[node name="LockerOverlay" type="HBoxContainer" parent="UI" index="0" unique_id=462757907]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -376,29 +376,34 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_4cx7u")
-stretch_mode = 5
+theme_override_constants/separation = 0
 
-[node name="Left" type="ColorRect" parent="UI/LockerOverlay" index="0" unique_id=1462657815]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 174.0
-grow_vertical = 2
+[node name="Left" type="ColorRect" parent="UI/LockerOverlay" index="0" unique_id=974661752]
+layout_mode = 2
+size_flags_horizontal = 3
 color = Color(0, 0, 0, 1)
 
-[node name="Right" type="ColorRect" parent="UI/LockerOverlay" index="1" unique_id=208816107]
+[node name="Locker" type="TextureRect" parent="UI/LockerOverlay" index="1" unique_id=1640540059]
+layout_mode = 2
+texture = ExtResource("4_4cx7u")
+expand_mode = 3
+
+[node name="Right" type="ColorRect" parent="UI/LockerOverlay" index="2" unique_id=483492927]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
+
+[node name="Darkness" type="ColorRect" parent="UI" index="1" unique_id=1840972214]
+visible = false
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -168.0
-grow_horizontal = 0
+grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Cursor" type="ColorRect" parent="UI" index="1" unique_id=1540905466]
+[node name="Cursor" type="ColorRect" parent="UI" index="2" unique_id=1540905466]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -411,18 +416,23 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Baldi" type="TextureRect" parent="UI" index="2" unique_id=1374844110]
+[node name="Baldi" type="TextureRect" parent="UI" index="3" unique_id=1374844110]
 visible = false
 layout_mode = 1
-offset_left = 232.0
-offset_top = -14.0
-offset_right = 952.0
-offset_bottom = 1769.0
+anchors_preset = -1
+anchor_left = 0.514
+anchor_top = 1.0
+anchor_right = 0.514
+anchor_bottom = 1.0
+offset_left = -360.128
+offset_top = -662.0
+offset_right = 359.872
+offset_bottom = 1121.0
 texture = ExtResource("6_6pj1p")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Hand" type="TextureRect" parent="UI" index="3" unique_id=494472546]
+[node name="Hand" type="TextureRect" parent="UI" index="4" unique_id=494472546]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -438,7 +448,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_5dc8e")
 
-[node name="Inventory" type="HBoxContainer" parent="UI" index="4" unique_id=1917340847]
+[node name="Inventory" type="HBoxContainer" parent="UI" index="5" unique_id=1917340847]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -582,56 +592,7 @@ passby_press = true
 action = "slot_5"
 visibility_mode = 1
 
-[node name="Notebook" type="AnimatedSprite2D" parent="UI" index="5" unique_id=861266042]
-position = Vector2(0, -22)
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"turn"
-centered = false
-
-[node name="Stamina" parent="UI" index="6" unique_id=1606940395 instance=ExtResource("13_8v65i")]
-position = Vector2(-2, 484)
-scale = Vector2(2, 2)
-smooth_needle = true
-
-[node name="Notebooks" type="Control" parent="UI" index="7" unique_id=2100593771]
-layout_mode = 1
-anchors_preset = 0
-
-[node name="Curr" type="Label" parent="UI/Notebooks" index="0" unique_id=1048047496]
-layout_mode = 0
-offset_left = 65.0
-offset_top = -2.0
-offset_right = 165.0
-offset_bottom = 68.0
-text = "0"
-label_settings = SubResource("LabelSettings_m2lrt")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Slash" type="Label" parent="UI/Notebooks" index="1" unique_id=429817927]
-layout_mode = 0
-offset_left = 92.0
-offset_top = -2.0
-offset_right = 192.0
-offset_bottom = 68.0
-text = "/"
-label_settings = SubResource("LabelSettings_m2lrt")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Total" type="Label" parent="UI/Notebooks" index="2" unique_id=2074741191]
-layout_mode = 0
-offset_left = 119.0
-offset_top = -2.0
-offset_right = 219.0
-offset_bottom = 68.0
-text = "0"
-label_settings = SubResource("LabelSettings_m2lrt")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Effects" type="VBoxContainer" parent="UI" index="8" unique_id=143944519]
+[node name="Effects" type="VBoxContainer" parent="UI" index="6" unique_id=143944519]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -664,18 +625,96 @@ max_value = 60.0
 value = 60.0
 show_percentage = false
 
-[node name="Darkness" type="ColorRect" parent="UI" index="9" unique_id=1840972214]
-visible = false
+[node name="Stamina" type="Control" parent="UI" index="7" unique_id=1128644711]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Bar" parent="UI/Stamina" index="0" unique_id=1606940395 instance=ExtResource("13_8v65i")]
+position = Vector2(-1, -124)
+scale = Vector2(1.5, 1.5)
+smooth_needle = true
+
+[node name="Notebooks" type="Control" parent="UI" index="8" unique_id=2100593771]
+layout_mode = 1
+anchors_preset = 0
+
+[node name="Notebook" type="AnimatedSprite2D" parent="UI/Notebooks" index="0" unique_id=861266042]
+position = Vector2(0, -22)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_jh3y0")
+animation = &"turn"
+centered = false
+
+[node name="Curr" type="Label" parent="UI/Notebooks" index="1" unique_id=1048047496]
+layout_mode = 0
+offset_left = 65.0
+offset_top = -2.0
+offset_right = 165.0
+offset_bottom = 68.0
+text = "0"
+label_settings = SubResource("LabelSettings_m2lrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slash" type="Label" parent="UI/Notebooks" index="2" unique_id=429817927]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -2.0
+offset_right = 192.0
+offset_bottom = 68.0
+text = "/"
+label_settings = SubResource("LabelSettings_m2lrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Total" type="Label" parent="UI/Notebooks" index="3" unique_id=2074741191]
+layout_mode = 0
+offset_left = 119.0
+offset_top = -2.0
+offset_right = 219.0
+offset_bottom = 68.0
+text = "0"
+label_settings = SubResource("LabelSettings_m2lrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Baldicator" type="Control" parent="UI" index="9" unique_id=1509650755]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
+grow_horizontal = 0
+grow_vertical = 0
 
-[node name="FlipButton" type="TouchScreenButton" parent="UI" index="10" unique_id=887444409]
-position = Vector2(763, 507)
+[node name="Sprite" type="Sprite2D" parent="UI/Baldicator" index="0" unique_id=1288407725]
+position = Vector2(-111, 101)
+scale = Vector2(2, 2)
+texture = ExtResource("22_o3aog")
+hframes = 4
+vframes = 4
+frame = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Baldicator" index="1" unique_id=520549430]
+root_node = NodePath("../Sprite")
+libraries/ = SubResource("AnimationLibrary_xvmlt")
+
+[node name="Buttons" type="Control" parent="UI" index="10" unique_id=107808009]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="FlipButton" type="TouchScreenButton" parent="UI/Buttons" index="0" unique_id=887444409]
+position = Vector2(-389, -141)
 scale = Vector2(0.716, 0.716)
 texture_normal = ExtResource("17_2qgir")
 texture_pressed = ExtResource("18_o3aog")
@@ -684,8 +723,8 @@ shape_visible = false
 action = "flip"
 visibility_mode = 1
 
-[node name="RunButton" type="TouchScreenButton" parent="UI" index="11" unique_id=1819168067]
-position = Vector2(894.00006, 506.00003)
+[node name="RunButton" type="TouchScreenButton" parent="UI/Buttons" index="1" unique_id=1819168067]
+position = Vector2(-257.99994, -141.99997)
 scale = Vector2(0.716, 0.716)
 texture_normal = ExtResource("19_5rrwf")
 texture_pressed = ExtResource("20_gro5v")
@@ -694,8 +733,8 @@ shape_visible = false
 action = "run"
 visibility_mode = 1
 
-[node name="UseButton" type="TouchScreenButton" parent="UI" index="12" unique_id=231205043]
-position = Vector2(1017.00006, 502.00003)
+[node name="UseButton" type="TouchScreenButton" parent="UI/Buttons" index="2" unique_id=231205043]
+position = Vector2(-134.99994, -145.99997)
 scale = Vector2(0.716, 0.716)
 texture_normal = ExtResource("23_bakn2")
 texture_pressed = ExtResource("24_2xk8k")
@@ -703,17 +742,6 @@ shape = SubResource("CircleShape2D_jh3y0")
 shape_visible = false
 action = "use"
 visibility_mode = 1
-
-[node name="Baldicator" type="Sprite2D" parent="UI" index="13" unique_id=1288407725]
-position = Vector2(1041, 749)
-scale = Vector2(2, 2)
-texture = ExtResource("22_o3aog")
-hframes = 4
-vframes = 4
-frame = 4
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Baldicator" index="0" unique_id=520549430]
-libraries/ = SubResource("AnimationLibrary_xvmlt")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." index="10" unique_id=49951168]
 stream = ExtResource("9_rpf03")

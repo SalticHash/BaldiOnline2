@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfhuwh84b71hw"
-path.s3tc="res://.godot/imported/Locker_Blue_Detailed.png-4874dfba955ce4bfd41054e1dff1145b.s3tc.ctex"
-path.etc2="res://.godot/imported/Locker_Blue_Detailed.png-4874dfba955ce4bfd41054e1dff1145b.etc2.ctex"
+uid="uid://b3p5muwk5am00"
+path.s3tc="res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.s3tc.ctex"
+path.etc2="res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://school/deco/locker/Locker_Blue_Detailed.png"
-dest_files=["res://.godot/imported/Locker_Blue_Detailed.png-4874dfba955ce4bfd41054e1dff1145b.s3tc.ctex", "res://.godot/imported/Locker_Blue_Detailed.png-4874dfba955ce4bfd41054e1dff1145b.etc2.ctex"]
+source_file="res://school/deco/chalkboard/chk_baldisays.png"
+dest_files=["res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.s3tc.ctex", "res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.etc2.ctex"]
 
 [params]
 

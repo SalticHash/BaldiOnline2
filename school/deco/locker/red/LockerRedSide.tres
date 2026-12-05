@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b1nfamclertb3"]
 
-[ext_resource type="Texture2D" uid="uid://bvqj68lrn08bf" path="res://school/deco/locker/Locker_Detailed_Side.png" id="1_pliw1"]
+[ext_resource type="Texture2D" uid="uid://bvqj68lrn08bf" path="res://school/deco/locker/red/Locker_Detailed_Side.png" id="1_pliw1"]
 
 [resource]
 shading_mode = 2

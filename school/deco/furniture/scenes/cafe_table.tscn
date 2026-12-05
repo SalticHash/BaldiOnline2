@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d37y8nmwowxx4" path="res://school/deco/furniture/mesh/CafeTable.glb" id="1_wqhfk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vu1su"]
-size = Vector3(3, 0.32000002, 1)
+size = Vector3(3, 0.32000002, 0.90000004)
 
 [node name="CafeTable" unique_id=1766004142 instance=ExtResource("1_wqhfk")]
 

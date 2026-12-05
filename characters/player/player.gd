@@ -151,8 +151,8 @@ func interact() -> void:
 			obj.pickup.rpc_id(1, cursor_pos)
 		&"notebook":
 			$NotebookPickupSound.play()
-			$UI/Notebook.stop()
-			$UI/Notebook.play("turn")
+			$UI/Notebooks/Notebook.stop()
+			$UI/Notebooks/Notebook.play("turn")
 			obj.pickup.rpc_id(1)
 		&"number_balloon":
 			grab.rpc_id(1)
@@ -300,6 +300,7 @@ func set_item(slot: int, item: ITEM.Type) -> void:
 #region OWNER
 @rpc("authority", "call_local", "reliable")
 func baldi_heard():
+	$UI/Baldicator/AnimationPlayer.stop()
 	$UI/Baldicator/AnimationPlayer.play(&"popup")
 func _process(delta: float) -> void:
 	if multiplayer.get_unique_id() != id: return
@@ -322,7 +323,7 @@ func _process(delta: float) -> void:
 	$UI/Notebooks/Curr.text = str(Server.notebooks)
 	$UI/Notebooks/Total.text = str(Server.level_notebooks)
 	
-	$UI/Stamina.value = stamina
+	$UI/Stamina/Bar.value = stamina
 	
 	if glove_time > 0.0:
 		$UI/Effects/Glove.show()

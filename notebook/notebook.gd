@@ -2,10 +2,14 @@ extends Area3D
 
 @export var color: int = 0
 func _ready() -> void:
-	$AnimationPlayer.play("hover")
 	$Sprite.play(str(color))
 
-func _process(_delta: float) -> void:
+var time: float = 0.0
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint(): return
+	$Collision.disabled = !visible
+	time += delta
+	$Sprite.position.y = sin(time * 5.0) / 20.0
 	$Collision.disabled = !visible
 
 @rpc("any_peer", "call_local", "reliable")

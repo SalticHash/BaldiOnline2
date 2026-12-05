@@ -61,11 +61,11 @@ surface_material_override/0 = SubResource("ShaderMaterial_88qk0")
 surface_material_override/1 = SubResource("ShaderMaterial_abs07")
 
 [node name="DoorFrame" type="CollisionShape3D" parent="." unique_id=392822068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041345224, 0.44, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0.44, -0.5)
 shape = SubResource("BoxShape3D_n1w0f")
 
 [node name="Hinge" type="CollisionShape3D" parent="." unique_id=1880402942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15784912, 0.44, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.158, 0.44, -0.5)
 shape = SubResource("BoxShape3D_il1vu")
 
 [node name="Collisions" type="Node3D" parent="." unique_id=735002324]
@@ -130,5 +130,5 @@ max_distance = 10.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 
 [node name="Timer" type="Timer" parent="." unique_id=998841527]
-wait_time = 5.0
+wait_time = 3.0
 one_shot = true

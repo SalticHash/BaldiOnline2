@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://yww68xr6xvxu"]
+
+[ext_resource type="Texture2D" uid="uid://1lclel5le4gb" path="res://school/deco/chalkboard/chk_mathh.png" id="1_7qqsy"]
+[ext_resource type="Script" uid="uid://d0q88qn1nb3vh" path="res://school/deco/chalkboard/chalkboard.gd" id="1_oqc3a"]
+
+[node name="Chalkboard" type="Node3D" unique_id=1818549185]
+script = ExtResource("1_oqc3a")
+sprite = ExtResource("1_7qqsy")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=2109909945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.01)
+pixel_size = 0.0039063
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_7qqsy")

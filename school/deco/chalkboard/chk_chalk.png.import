@@ -2,22 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bq06rauqjlmeu"
-path.s3tc="res://.godot/imported/Locker_Detailed.png-d754c28b76832f832f63ed997ee6f131.s3tc.ctex"
-path.etc2="res://.godot/imported/Locker_Detailed.png-d754c28b76832f832f63ed997ee6f131.etc2.ctex"
+uid="uid://s434gf38dvxh"
+path="res://.godot/imported/chk_chalk.png-70a6e466df7f45ce38a20cfa784f01a7.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://school/deco/locker/Locker_Detailed.png"
-dest_files=["res://.godot/imported/Locker_Detailed.png-d754c28b76832f832f63ed997ee6f131.s3tc.ctex", "res://.godot/imported/Locker_Detailed.png-d754c28b76832f832f63ed997ee6f131.etc2.ctex"]
+source_file="res://school/deco/chalkboard/chk_chalk.png"
+dest_files=["res://.godot/imported/chk_chalk.png-70a6e466df7f45ce38a20cfa784f01a7.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -25,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -39,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

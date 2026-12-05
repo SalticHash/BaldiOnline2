@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b14ydhccvdtie"
-path.s3tc="res://.godot/imported/Locker_Blue_Detailed_Side.png-6688c4e107b67ee52d5a31a1530b1d91.s3tc.ctex"
-path.etc2="res://.godot/imported/Locker_Blue_Detailed_Side.png-6688c4e107b67ee52d5a31a1530b1d91.etc2.ctex"
+uid="uid://d0u8liwqetrfc"
+path.s3tc="res://.godot/imported/chk_chalk_old.png-51c6d93e0a88ed27b6d4948531dd8f1e.s3tc.ctex"
+path.etc2="res://.godot/imported/chk_chalk_old.png-51c6d93e0a88ed27b6d4948531dd8f1e.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://school/deco/locker/Locker_Blue_Detailed_Side.png"
-dest_files=["res://.godot/imported/Locker_Blue_Detailed_Side.png-6688c4e107b67ee52d5a31a1530b1d91.s3tc.ctex", "res://.godot/imported/Locker_Blue_Detailed_Side.png-6688c4e107b67ee52d5a31a1530b1d91.etc2.ctex"]
+source_file="res://school/deco/chalkboard/chk_chalk_old.png"
+dest_files=["res://.godot/imported/chk_chalk_old.png-51c6d93e0a88ed27b6d4948531dd8f1e.s3tc.ctex", "res://.godot/imported/chk_chalk_old.png-51c6d93e0a88ed27b6d4948531dd8f1e.etc2.ctex"]
 
 [params]
 

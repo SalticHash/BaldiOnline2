@@ -14,7 +14,7 @@ func select_screen():
 func start_game():
 	var game = preload("res://level/map1.tscn").instantiate()
 	add_child(game)
-	playerSpawner = $World/MultiplayerSpawner
+	playerSpawner = $World/PlayerSpawner
 	playerSpawner.spawn_function = _spawn_player
 	
 

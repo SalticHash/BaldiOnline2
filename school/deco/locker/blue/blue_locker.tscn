@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ba513wbktdsxx"]
+
+[ext_resource type="PackedScene" uid="uid://dtr1akritkxnl" path="res://school/deco/locker/DetailedLocker.glb" id="1_a23sf"]
+[ext_resource type="Material" uid="uid://b2yxfwdfh3wpg" path="res://school/deco/locker/blue/LockerBlue.tres" id="2_a23sf"]
+[ext_resource type="Material" uid="uid://dvic6t0p028se" path="res://school/deco/locker/blue/LockerBlueSide.tres" id="3_bry45"]
+[ext_resource type="AudioStream" uid="uid://blpj728rp3tv2" path="res://storage_locker/Doors_Locker.wav" id="4_df0dc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tq354"]
+size = Vector3(0.2, 0.8, 0.2)
+
+[node name="BlueLocker" unique_id=468843969 instance=ExtResource("1_a23sf")]
+collision_layer = 5
+
+[node name="DetailedLocker" parent="." index="0" unique_id=431259223]
+surface_material_override/0 = ExtResource("2_a23sf")
+surface_material_override/1 = ExtResource("3_bry45")
+
+[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1982925359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_tq354")
+
+[node name="Camera" type="Camera3D" parent="." index="2" unique_id=1990971230]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -8.742278e-09, 0.6, 0)
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="." index="3" unique_id=493863481]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.742278e-09, 0, 0)
+stream = ExtResource("4_df0dc")
+
+[node name="SP" type="Marker3D" parent="." index="4" unique_id=366132581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4969112e-08, 0, -0.25)

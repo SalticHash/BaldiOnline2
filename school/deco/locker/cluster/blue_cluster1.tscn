@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dceq7guu0kcnr"]
+
+[ext_resource type="PackedScene" uid="uid://cha8o80jxjpjq" path="res://school/deco/locker/red_locker.tscn" id="1_15aop"]
+[ext_resource type="PackedScene" uid="uid://ba513wbktdsxx" path="res://school/deco/locker/blue/blue_locker.tscn" id="1_t1je1"]
+
+[node name="RedCluster" type="Node3D" unique_id=1668095034]
+
+[node name="BlueLocker1" parent="." unique_id=468843969 instance=ExtResource("1_t1je1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.4, 0, -0.4)
+
+[node name="RedLocker2" parent="." unique_id=148496784 instance=ExtResource("1_15aop")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.2, 0, -0.4)
+
+[node name="RedLocker3" parent="." unique_id=449091693 instance=ExtResource("1_15aop")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.4)
+
+[node name="RedLocker4" parent="." unique_id=1714101277 instance=ExtResource("1_15aop")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.2, 0, -0.4)
+
+[node name="RedLocker5" parent="." unique_id=341498297 instance=ExtResource("1_15aop")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.4, 0, -0.4)

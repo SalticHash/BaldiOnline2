@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cha8o80jxjpjq"]
 
 [ext_resource type="PackedScene" uid="uid://dtr1akritkxnl" path="res://school/deco/locker/DetailedLocker.glb" id="1_exyyp"]
-[ext_resource type="Material" uid="uid://c6ythq8u7v1qf" path="res://school/deco/locker/LockerRed.tres" id="2_f71qp"]
-[ext_resource type="Material" uid="uid://b1nfamclertb3" path="res://school/deco/locker/LockerRedSide.tres" id="3_20o7e"]
+[ext_resource type="Material" uid="uid://c6ythq8u7v1qf" path="res://school/deco/locker/red/LockerRed.tres" id="2_f71qp"]
+[ext_resource type="Material" uid="uid://b1nfamclertb3" path="res://school/deco/locker/red/LockerRedSide.tres" id="3_20o7e"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tq354"]
 size = Vector3(0.2, 0.8, 0.2)

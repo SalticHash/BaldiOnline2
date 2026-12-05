@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://j71y826u48ik" path="res://school/deco/furniture/scenes/round_desk.tscn" id="13_4iwqk"]
 [ext_resource type="PackedScene" uid="uid://bvjqlt6ejpa2" path="res://school/deco/hoop/hoop.tscn" id="14_sfq2l"]
 [ext_resource type="PackedScene" uid="uid://gc5pqxo5i1jc" path="res://school/deco/lockdown_door/lockdown_door.tscn" id="15_0hwqy"]
-[ext_resource type="PackedScene" uid="uid://ba513wbktdsxx" path="res://school/deco/locker/blue_locker.tscn" id="16_wjdld"]
+[ext_resource type="PackedScene" uid="uid://ba513wbktdsxx" path="res://school/deco/locker/blue/blue_locker.tscn" id="16_wjdld"]
 [ext_resource type="PackedScene" uid="uid://cha8o80jxjpjq" path="res://school/deco/locker/red_locker.tscn" id="17_kek4p"]
 [ext_resource type="PackedScene" uid="uid://u7kh7mnclfv1" path="res://school/deco/match_machine/MatchMachine.glb" id="18_82n6g"]
 [ext_resource type="PackedScene" uid="uid://c6e8xdk6rgsae" path="res://school/deco/match_machine/MatchMachine_Base_Umodel.glb" id="19_e0ube"]
