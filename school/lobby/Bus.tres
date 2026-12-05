@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://kucdis5qpq2y"]
+
+[ext_resource type="Texture2D" uid="uid://cfyxdsm11wiwk" path="res://school/lobby/BaldisBus_Empty.png" id="1_jpldc"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 2
+albedo_texture = ExtResource("1_jpldc")
+texture_filter = 0

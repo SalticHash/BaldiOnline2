@@ -12,6 +12,7 @@ func is_owner() -> bool:
 var override_velocity: Node3D = null
 var id: int = 0
 var username: String = ""
+
 @onready var camera: Camera3D = $Camera
 func _enter_tree() -> void:
 	$InputSync.set_multiplayer_authority(id)

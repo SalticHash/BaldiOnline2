@@ -7,15 +7,12 @@ func _ready() -> void:
 	if OS.get_name() == "Android":
 		OS.request_permissions()
 
-func select_screen():
-	var game = preload("res://select_screen/select_screen.tscn").instantiate()
-	add_child(game)
 
-func start_game():
-	var game = preload("res://level/map1.tscn").instantiate()
-	add_child(game)
-	playerSpawner = $World/PlayerSpawner
-	playerSpawner.spawn_function = _spawn_player
+
+@onready var level1 = preload("res://level/classic_map.tscn")
+@onready var level2 = preload("res://school/schoolv2.tscn")
+@onready var lobby = preload("res://level/lobby.tscn")
+
 	
 
 #################### HOST ######################
@@ -25,35 +22,13 @@ func _on_host_pressed() -> void:
 	peer.create_server(8080, 4)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
-	select_screen()
-	#player_connected(1, %Username.text, int(%Type.text), randi_range(0, 11))
+	#select_screen()
+	$World.change_map(lobby)
+	
+	connected.rpc_id(1)
 
 
-@rpc("any_peer", "call_local", "reliable")
-func player_connected(id: int, username: String, type: int, skin: int = 0):
-	if !is_multiplayer_authority():
-		push_error("CONNECT should be called by AUTHORITY ONLY")
-		return
-	Server.players[id] = {"name": username, "type": type}
-	playerSpawner.spawn({"id": id, "name": username, "type": type, "skin": skin})
 
-
-const entities = [
-	preload("res://characters/player/player.tscn"),
-	preload("res://characters/baldi/baldi.tscn"),
-	preload("res://characters/student/student.tscn"),
-	preload("res://characters/playtime/playtime.tscn"),
-	preload("res://characters/sweep/sweep.tscn"),
-]
-
-func _spawn_player(data) -> Node:
-	var type = data.get("type")
-	var player = entities[type].instantiate()
-	player.id = data.get("id")
-	player.name = str(data.get("id"))
-	player.username = data.get("username")
-	if type == 2: player.skin = data.get("skin")
-	return player
 
 
 #################### CLIENT ######################
@@ -64,13 +39,60 @@ func _on_connect_pressed() -> void:
 	peer.create_client(%Remote.text, 8080)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
+	print(1)
 	await multiplayer.connected_to_server
-	select_screen()
-	
-	#player_connected.rpc_id(1, multiplayer.get_unique_id(), %Username.text, int(%Type.text), randi_range(0, 11))
+	print(2)
+	connected.rpc_id(1)
 	
 	multiplayer.server_disconnected.connect(get_tree().quit)
 
 
 func _on_button_pressed() -> void:
 	%Remote.text = DisplayServer.clipboard_get().strip_edges()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@rpc("any_peer", "call_local", "reliable")
+func connected():
+	if !is_multiplayer_authority(): return
+	var sender_id = multiplayer.get_remote_sender_id()
+	var player = {
+		"id": sender_id,
+		"username": "Player #" + str(sender_id),
+		"type": 0,
+		"skin": -1
+	}
+	Server.players[sender_id] = player
+	print("caleed")
+	$World/PlayerSpawner.spawn(player)
+	
+	$SelectScreen.player_list_changed.rpc(Server.players)
+	
+
+
+@rpc("any_peer", "call_local", "reliable")
+func selected_name(username: String):
+	if !is_multiplayer_authority(): return
+	var sender_id = multiplayer.get_remote_sender_id()
+	Server.players[sender_id]["username"] = username
+	$SelectScreen.player_list_changed.rpc(Server.players)
+
+@rpc("any_peer", "call_local", "reliable")
+func selected_character(type: int, skin: int = -1):
+	if !is_multiplayer_authority(): return
+	var sender_id = multiplayer.get_remote_sender_id()
+	Server.players[sender_id]["type"] = type
+	Server.players[sender_id]["skin"] = skin
+	$SelectScreen.player_list_changed.rpc(Server.players)

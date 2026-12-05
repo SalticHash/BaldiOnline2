@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://b4qtvrrr8kdou" path="res://multiplayer/multiplayer.gd" id="1_jiv4u"]
 [ext_resource type="Texture2D" uid="uid://dpo8qfntyypp8" path="res://select_screen/Room Selection Screen.png" id="2_nhdnw"]
 [ext_resource type="Texture2D" uid="uid://cb8cpxqcgf4m3" path="res://select_screen/Room Selection Screen (Opened).png" id="3_uwdxy"]
-[ext_resource type="FontFile" uid="uid://ba5ll2yrxceo1" path="res://font/COMIC_24_Pro.fnt" id="4_0u810"]
-[ext_resource type="FontFile" uid="uid://b6d6nqyqnkk0c" path="res://font/COMIC_12_Pro.fnt" id="5_rw2oe"]
+[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="4_0u810"]
+[ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="5_rw2oe"]
+[ext_resource type="PackedScene" uid="uid://cukouf10ripje" path="res://select_screen/select_screen.tscn" id="6_rw2oe"]
+[ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/map1.tscn" id="7_pg840"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uwdxy"]
 atlas = ExtResource("2_nhdnw")
@@ -43,57 +45,85 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_nhdnw")
-stretch_mode = 4
 
 [node name="Host" type="TextureButton" parent="UI" unique_id=1137681370]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 509.0
-offset_top = 41.0
-offset_right = 754.0
-offset_bottom = 382.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.44200003
+anchor_top = 0.063
+anchor_right = 0.61700004
+anchor_bottom = 0.59000003
+offset_left = -0.184021
+offset_top = 0.17599869
+offset_right = -0.3640747
+offset_bottom = -0.32000732
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = SubResource("AtlasTexture_uwdxy")
 texture_pressed = SubResource("AtlasTexture_rw2oe")
 texture_hover = SubResource("AtlasTexture_rw2oe")
 texture_focused = SubResource("AtlasTexture_rw2oe")
-stretch_mode = 4
+stretch_mode = 0
 
 [node name="Connect" type="TextureButton" parent="UI" unique_id=231251671]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 221.0
-offset_top = 41.0
-offset_right = 414.0
-offset_bottom = 376.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.192
+anchor_top = 0.087000005
+anchor_right = 0.35300002
+anchor_bottom = 0.58000004
+offset_left = -0.18400574
+offset_top = -15.376003
+offset_right = 0.45495605
+offset_bottom = 0.15997314
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = SubResource("AtlasTexture_50t2w")
 texture_pressed = SubResource("AtlasTexture_0u810")
 texture_hover = SubResource("AtlasTexture_0u810")
 texture_focused = SubResource("AtlasTexture_0u810")
-stretch_mode = 4
+stretch_mode = 0
 
 [node name="Remote" type="LineEdit" parent="UI" unique_id=849003175]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 398.0
-offset_top = 505.0
-offset_right = 965.0
-offset_bottom = 569.0
+anchors_preset = -1
+anchor_left = 0.34500003
+anchor_top = 0.77900004
+anchor_right = 0.83800006
+anchor_bottom = 0.878
+offset_left = 0.55996704
+offset_top = 0.2079773
+offset_right = -0.37609863
+offset_bottom = 0.05596924
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("4_0u810")
 theme_override_font_sizes/font_size = 24
-text = "192.168.50.11"
+text = "127.0.0.1"
 placeholder_text = "Remote Host"
 caret_blink = true
 caret_blink_interval = 0.5
 
 [node name="PasteIP" type="Button" parent="UI" unique_id=717989808]
-layout_mode = 0
-offset_left = 452.0
-offset_top = 580.0
-offset_right = 911.0
-offset_bottom = 601.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39200002
+anchor_top = 0.89500004
+anchor_right = 0.791
+anchor_bottom = 0.938
+offset_left = 0.4159851
+offset_top = 0.039978027
+offset_right = -0.23199463
+offset_bottom = -6.8240356
 theme_override_fonts/font = ExtResource("5_rw2oe")
 text = "Paste from Clipboard"
+
+[node name="SelectScreen" parent="." unique_id=138034390 instance=ExtResource("6_rw2oe")]
+visible = false
+
+[node name="World" parent="." unique_id=330580091 instance=ExtResource("7_pg840")]
 
 [connection signal="pressed" from="UI/Host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="UI/Connect" to="." method="_on_connect_pressed"]

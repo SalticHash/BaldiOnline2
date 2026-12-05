@@ -28,7 +28,6 @@ MeshHelper="*uid://buvddv1q6t8cb"
 
 [display]
 
-window/stretch/mode="canvas_items"
 window/stretch/aspect="ignore"
 
 [editor_plugins]

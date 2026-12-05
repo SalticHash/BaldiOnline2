@@ -56,6 +56,7 @@ func lock():
 
 func _on_body_entered(body: Node3D) -> void:
 	if !is_multiplayer_authority(): return
+	if locked: return
 	if !body.is_in_group("player"): return
 	if open: return
 	

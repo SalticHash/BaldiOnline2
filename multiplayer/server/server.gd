@@ -47,7 +47,7 @@ func start_round() -> void:
 		countdown_finished = true
 
 func _process(delta: float) -> void:
-	if !multiplayer.has_multiplayer_peer() or !is_multiplayer_authority(): return
+	if !multiplayer.has_multiplayer_peer() and !is_multiplayer_authority(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
 	if anti_hearing > 0.0: anti_hearing -= delta

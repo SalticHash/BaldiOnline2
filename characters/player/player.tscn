@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="4_5dc8e"]
 [ext_resource type="Texture2D" uid="uid://rgm44vm7qmbx" path="res://characters/player/ItemSlotLeft.png" id="5_idpv6"]
 [ext_resource type="Texture2D" uid="uid://dfpm731ou8wm8" path="res://characters/baldi/sprites/baldiSlap4.png" id="6_6pj1p"]
+[ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="6_gro5v"]
 [ext_resource type="SpriteFrames" uid="uid://by1mdtlm1aavo" path="res://characters/player/items.tres" id="6_rpf03"]
 [ext_resource type="Texture2D" uid="uid://0iq5jvqurwn5" path="res://characters/player/ItemSlotMiddle.png" id="7_x5dtk"]
 [ext_resource type="Texture2D" uid="uid://ue3cjeqybias" path="res://characters/player/ItemSlotRight.png" id="8_3t07l"]
@@ -321,6 +322,7 @@ texture = ExtResource("3_sbttr")
 
 [node name="Camera" parent="." index="2" unique_id=1168804949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+frustum_offset = Vector2(-0.696, 0.003)
 
 [node name="Darkness" type="MeshInstance3D" parent="Camera" index="0" unique_id=1361757480]
 top_level = true
@@ -367,6 +369,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("6_gro5v")
 
 [node name="LockerOverlay" type="HBoxContainer" parent="UI" index="0" unique_id=462757907]
 visible = false

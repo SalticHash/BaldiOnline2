@@ -2,12 +2,14 @@ extends Area3D
 
 var time: float = 30.0
 var rang: bool = false
+
+
 func _process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
 	if rang:
-		$Sprite.animation = "3"
+		$Sprite.frame = 3
 		return
-	$Sprite.animation = str(get_frame())
+	$Sprite.frame = get_frame()
 	if time <= 0.0:
 		rang = true
 		play_sound.rpc()

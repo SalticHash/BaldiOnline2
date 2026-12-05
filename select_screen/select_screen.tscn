@@ -37,7 +37,6 @@ script = ExtResource("1_k31k0")
 [node name="Character" type="ItemList" parent="." unique_id=1815475621]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
 theme = SubResource("Theme_uwdxy")
 auto_width = true
 item_count = 5
@@ -60,6 +59,7 @@ metadata/_custom_type_script = "uid://by6a43f414ugt"
 [node name="Left" type="VBoxContainer" parent="." unique_id=740086614]
 custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Username" type="LineEdit" parent="Left" unique_id=830418023]
 unique_name_in_owner = true
@@ -80,12 +80,6 @@ item_0/selectable = false
 [node name="ScrollMobile" type="Node" parent="Left/PlayerList" unique_id=671973272]
 script = ExtResource("7_5513x")
 metadata/_custom_type_script = "uid://by6a43f414ugt"
-
-[node name="Start" type="Button" parent="Left" unique_id=153007221]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-text = "Start"
 
 [node name="Deselect" type="Button" parent="Left" unique_id=284780371]
 unique_name_in_owner = true
@@ -123,6 +117,5 @@ metadata/_custom_type_script = "uid://by6a43f414ugt"
 
 [connection signal="item_selected" from="Character" to="." method="_on_character_item_selected"]
 [connection signal="text_submitted" from="Left/Username" to="." method="_on_username_text_submitted"]
-[connection signal="pressed" from="Left/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Left/Deselect" to="." method="_on_deselect_pressed"]
 [connection signal="item_selected" from="Left/StudentSkin" to="." method="_on_student_skin_item_selected"]

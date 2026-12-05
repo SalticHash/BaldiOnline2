@@ -210,15 +210,16 @@ func use_item(cursor):
 		ITEM.Type.BSODA, ITEM.Type.DIET:
 			var b = (bsoda if item == ITEM.Type.BSODA else diet).instantiate()
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
-			b.global_position = global_position
-			b.global_rotation = $Camera.global_rotation
+			b.position = global_position
+			b.rotation = $Camera.global_rotation
 			play_sound.rpc("bsoda")
 			inventory[cursor] = ITEM.Type.NONE
 			return
 		ITEM.Type.ALARM_CLOCK:
 			var cl = alarm_clock.instantiate()
-			get_parent().get_parent().get_node("Instances").add_child(cl, true)
-			cl.global_position = global_position
+			cl.position = global_position
+			get_parent().get_parent().get_node("Instances")\
+				.call_deferred("add_child", cl, true)
 			inventory[cursor] = ITEM.Type.NONE
 			return
 		ITEM.Type.ZESTY:
@@ -302,6 +303,7 @@ func set_item(slot: int, item: ITEM.Type) -> void:
 func baldi_heard():
 	$UI/Baldicator/AnimationPlayer.stop()
 	$UI/Baldicator/AnimationPlayer.play(&"popup")
+
 func _process(delta: float) -> void:
 	if multiplayer.get_unique_id() != id: return
 	super(delta)

@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cikdgvk2q3p30"
-path="res://.godot/imported/COMIC_36_Pro.png-0a91d6800e812a6cf6454ea3b588fddd.ctex"
+uid="uid://dr55so8u4n33q"
+path.s3tc="res://.godot/imported/StoreNeon_3.png-9dfec6a707d7e0c2fc14e6de44c38fa9.s3tc.ctex"
+path.etc2="res://.godot/imported/StoreNeon_3.png-9dfec6a707d7e0c2fc14e6de44c38fa9.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://event_screen/COMIC_36_Pro_godot (1)/COMIC_36_Pro.png"
-dest_files=["res://.godot/imported/COMIC_36_Pro.png-0a91d6800e812a6cf6454ea3b588fddd.ctex"]
+source_file="res://school/lobby/neon/StoreNeon_3.png"
+dest_files=["res://.godot/imported/StoreNeon_3.png-9dfec6a707d7e0c2fc14e6de44c38fa9.s3tc.ctex", "res://.godot/imported/StoreNeon_3.png-9dfec6a707d7e0c2fc14e6de44c38fa9.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +39,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
