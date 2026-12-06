@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b312phmaiikah"]
+
+[ext_resource type="Script" uid="uid://c6x21h3hdio7m" path="res://button/button.gd" id="1_p16c8"]
+[ext_resource type="Shader" uid="uid://ccegnqsgoj0lm" path="res://button/button.gdshader" id="2_6ewp6"]
+[ext_resource type="Texture2D" uid="uid://bw8up2adjqvhs" path="res://button/Button_Standard_Unpressed_Guide.png" id="3_p16c8"]
+[ext_resource type="Texture2D" uid="uid://bwrva4c13xoo5" path="res://button/Button_Standard_Unpressed_NoColor.png" id="4_ekjhl"]
+[ext_resource type="Texture2D" uid="uid://be018ne65lrnk" path="res://button/Button_Standard_Pressed_Guide.png" id="5_hwv1a"]
+[ext_resource type="Texture2D" uid="uid://cf61s5qhywgb" path="res://button/Button_Standard_Pressed_NoColor.png" id="6_ghkbw"]
+[ext_resource type="AudioStream" uid="uid://24wob2b2aosa" path="res://button/Sfx_Button_Unpress.wav" id="7_ekjhl"]
+[ext_resource type="AudioStream" uid="uid://bfk6eokmkl1vy" path="res://button/Sfx_Button_Press.wav" id="8_hwv1a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(0.25, 0.2, 0.045)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1d8oa"]
+render_priority = 0
+shader = ExtResource("2_6ewp6")
+shader_parameter/pressed = false
+shader_parameter/normal_tex = ExtResource("4_ekjhl")
+shader_parameter/pressed_tex = ExtResource("6_ghkbw")
+shader_parameter/normal_mask = ExtResource("3_p16c8")
+shader_parameter/pressed_mask = ExtResource("5_hwv1a")
+shader_parameter/color = Color(1, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
+material = SubResource("ShaderMaterial_1d8oa")
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ghkbw"]
+
+[node name="Button" type="Area3D" unique_id=1598093960]
+script = ExtResource("1_p16c8")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1610142542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.475)
+shape = SubResource("BoxShape3D_jh3y0")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1482780349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.499)
+mesh = SubResource("QuadMesh_jh3y0")
+
+[node name="Unpress" type="AudioStreamPlayer3D" parent="." unique_id=526575283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("7_ekjhl")
+
+[node name="Press" type="AudioStreamPlayer3D" parent="." unique_id=62140519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("8_hwv1a")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1447417353]
+replication_config = SubResource("SceneReplicationConfig_ghkbw")

@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 func get_frame() -> int:
 	return clampi(floori(time / 60.0 * 4.0), 0, 3)
 
-@rpc("authority", "call_local", "reliable")
+@rpc("any_peer", "call_local", "reliable")
 func wind() -> void:
 	if !is_multiplayer_authority(): return
 	if rang: return
