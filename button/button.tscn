@@ -13,6 +13,7 @@
 size = Vector3(0.25, 0.2, 0.045)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1d8oa"]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_6ewp6")
 shader_parameter/pressed = false
@@ -20,15 +21,20 @@ shader_parameter/normal_tex = ExtResource("4_ekjhl")
 shader_parameter/pressed_tex = ExtResource("6_ghkbw")
 shader_parameter/normal_mask = ExtResource("3_p16c8")
 shader_parameter/pressed_mask = ExtResource("5_hwv1a")
-shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/color = Color(0, 1, 0, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
 material = SubResource("ShaderMaterial_1d8oa")
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ghkbw"]
+properties/0/path = NodePath(".:is_pressed")
+properties/0/spawn = true
+properties/0/replication_mode = 1
 
-[node name="Button" type="Area3D" unique_id=1598093960]
+[node name="Button" type="Area3D" unique_id=1598093960 groups=["interact"]]
+collision_layer = 5
 script = ExtResource("1_p16c8")
+metadata/interact_id = &"button"
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1610142542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.475)
@@ -48,3 +54,7 @@ stream = ExtResource("8_hwv1a")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1447417353]
 replication_config = SubResource("SceneReplicationConfig_ghkbw")
+
+[node name="Timer" type="Timer" parent="." unique_id=464876064]
+wait_time = 0.12
+one_shot = true

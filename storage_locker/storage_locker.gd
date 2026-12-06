@@ -29,28 +29,25 @@ func request_state():
 func change_state(state: bool, request: bool = false):
 	open = state
 	
+	
+	$StorageLockerClosed.visible = !state
+	$StorageLockerOpen.visible = state
+	$Collision.set_deferred("disabled", state)
+	$OpenCollision.set_deferred("disabled", !state)
 	if state == false:
-		$AnimationPlayer.play("close")
 		if !request: $CloseSound.play()
 	if state == true:
-		$AnimationPlayer.play("open")
 		if !request: $OpenSound.play()
 
 # Anyone can try and toggle the locker
 @rpc("any_peer", "call_local", "reliable")
-func toggle_locker(id: int = -1):
+func toggle_locker(character: BaseController):
 	if !is_multiplayer_authority():
 		push_error("OPEN DOOR REQUEST should be to AUTHORITY ONLY")
 		return
-	var sender_id = multiplayer.get_remote_sender_id() if id == -1 else id
-	var is_player = Server.get_id_type(sender_id) == Server.TYPE.PLAYER
+	var is_player = character.type == Server.TYPE.PLAYER
 	if !is_player: return
 	
-	var sender_inst = Server.get_id_instance(sender_id)
-	var locker_dist = sender_inst.global_position.distance_squared_to(global_position)
-	if locker_dist > sender_inst.reach_squared():
-		push_error("Unreachable locker togled")
-		return
 	
-	if open: Server.alert_baldi(78, sender_inst, $SP.global_position)
+	if open: Server.alert_baldi(78, character, $SP.global_position)
 	change_state.rpc(!open)

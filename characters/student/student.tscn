@@ -85,6 +85,7 @@ collision_layer = 2304
 collision_mask = 11
 script = ExtResource("2_yr61q")
 skin = null
+type = 4
 metadata/interact_id = &"student"
 
 [node name="Collision" type="CollisionShape3D" parent="." index="0" unique_id=1306059409]

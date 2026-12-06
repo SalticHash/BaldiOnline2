@@ -116,7 +116,7 @@ func update_inventory():
 	cursor_pos = wrapi(cursor_pos, 0, inventory.size())
 
 var hovered_balloon: Node3D = null
-var interactions = [&"door", &"storage_locker", &"blue_locker", &"alarm_clock", &"item", &"notebook", &"number_balloon", &"math_machine", &"water_fountain"]
+var interactions = [&"door", &"storage_locker", &"blue_locker", &"alarm_clock", &"item", &"notebook", &"number_balloon", &"math_machine", &"water_fountain", &"button"]
 func interact() -> void:
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
@@ -140,29 +140,33 @@ func interact() -> void:
 		hovered_balloon.hovered = false
 		hovered_balloon = null
 	if !Input.is_action_just_pressed("click"): return
+	interacted.rpc_id(1)
 	match interact_id:
-		&"door": obj.open_door.rpc_id(1)
-		&"storage_locker": obj.get_parent().toggle_locker.rpc_id(1)
-		&"blue_locker": enter_locker.rpc_id(1, obj.get_path())
-		&"alarm_clock": obj.wind.rpc_id(1)
 		&"item":
 			var empty = obj.item_id == 0 and inventory[cursor_pos] == 0
 			if !obj.storage_slot or !empty: $PickupSound.play()
-			obj.pickup.rpc_id(1, cursor_pos)
 		&"notebook":
 			$NotebookPickupSound.play()
 			$UI/Notebooks/Notebook.stop()
 			$UI/Notebooks/Notebook.play("turn")
-			obj.pickup.rpc_id(1)
-		&"number_balloon":
-			grab.rpc_id(1)
-		&"math_machine":
-			give_balloon.rpc_id(1)
-		&"water_fountain":
-			drink_water.rpc_id(1)
 
-var balloon: Node3D = null
 @rpc("any_peer", "call_local", "reliable")
+func interacted():
+	if !is_multiplayer_authority(): return
+	var obj: Node3D = $Camera/InteractRay.get_collider()
+	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
+	match interact_id:
+		&"door": obj.open_door(self)
+		&"storage_locker": obj.toggle_locker(self)
+		&"blue_locker": enter_locker(obj.get_path())
+		&"alarm_clock": obj.wind.rpc_id(1)
+		&"item": obj.pickup(self)
+		&"notebook": obj.pickup(self)
+		&"number_balloon": grab()
+		&"math_machine": give_balloon()
+		&"water_fountain": drink_water()
+		&"button": obj.press(multiplayer.get_remote_sender_id())
+var balloon: Node3D = null
 func grab():
 	if !is_multiplayer_authority(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
@@ -177,7 +181,6 @@ func grab():
 	if !balloon: return
 	balloon.grab(self)
 
-@rpc("any_peer", "call_local", "reliable")
 func give_balloon():
 	if !is_multiplayer_authority(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
@@ -186,7 +189,6 @@ func give_balloon():
 	
 	obj.solve(balloon)
 
-@rpc("any_peer", "call_local", "reliable")
 func drink_water():
 	if !is_multiplayer_authority(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()

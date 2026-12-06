@@ -32,6 +32,7 @@ func change_map(map: PackedScene) -> void:
 	for instance in $Instances.get_children(): instance.queue_free()
 	var node = map.instantiate()
 	$Map.add_child(node)
+	if !node.is_node_ready(): await node.ready
 
 
 
@@ -50,6 +51,5 @@ func _spawn_player(data) -> Node:
 	player.name = str(data.get("id"))
 	player.username = data.get("username")
 	player.position = $Map.get_child(0).get_node("SpawnPos").global_position
-	print(($Map.get_child(0).get_node("SpawnPos").global_position))
 	if type == 2: player.skin = data.get("skin")
 	return player

@@ -48,33 +48,27 @@ func _ready() -> void:
 
 var time: float = 0.0
 func _process(delta: float) -> void:
-	if Engine.is_editor_hint(): return
+	if Engine.is_editor_hint() or storage_slot: return
 	time += delta
 	$Sprite.position.y = sin(time * 5.0) / 20.0
 	$Collision.disabled = !visible
 
 @rpc("any_peer", "call_local", "reliable")
-func pickup(cursor_pos: int = -1) -> void:
+func pickup(character: BaseController) -> void:
 	if !visible: return
 	
 	if !is_multiplayer_authority():
 		push_error("Not received by authority")
 		return
-	var sender_id = multiplayer.get_remote_sender_id()
-	var player_type = Server.get_id_type(sender_id) as Server.TYPE
-	var sender_inst = Server.get_id_instance(sender_id)
-	var item_dist = sender_inst.global_position.distance_squared_to(global_position)
-	if item_dist > sender_inst.reach_squared():
-		push_error("Unreachable item picked up")
-		return
-	if player_type == Server.TYPE.STUDENT:
-		sender_inst.got_item()
+	if character.type == Server.TYPE.STUDENT:
+		character.got_item()
 		hide()
 		return
-	if player_type != Server.TYPE.PLAYER and player_type != Server.TYPE.STUDENT:
+	if character.type != Server.TYPE.PLAYER and character.type != Server.TYPE.STUDENT:
 		push_error("Non player or student picked up")
 		return
-	var inv = sender_inst.inventory
+	var inv = character.inventory
+	var cursor_pos = character.cursor_pos
 	if storage_slot:
 		var held_item = inv[cursor_pos]
 		inv[cursor_pos] = item_id

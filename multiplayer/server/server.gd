@@ -64,12 +64,15 @@ var notebooks: int = 0 :
 
 var level_notebooks: int = 0
 var exits: int = 0
-const GROUPS: Array[StringName] = [&"player", &"baldi", &"student", &"playtime"]
+const GROUPS: Array[StringName] = [&"", &"spectator", &"player", &"baldi", &"student", &"playtime", &"sweep"]
 enum TYPE {
+	NONE,
+	SPECTATOR,
 	PLAYER,
 	BALDI,
 	STUDENT,
-	PLAYTIME
+	PLAYTIME,
+	SWEEP
 }
 func get_type_id(type: int) -> int:
 	for player_id in players.keys():

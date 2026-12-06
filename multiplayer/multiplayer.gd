@@ -17,13 +17,21 @@ func _ready() -> void:
 
 #################### HOST ######################
 var playerSpawner: MultiplayerSpawner
+func start_round() -> void:
+	$World.change_map(level1)
+	for player in Server.players.values():
+		$World/PlayerSpawner.spawn(player)
+	
 func _on_host_pressed() -> void:
 	
 	peer.create_server(8080, 4)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
 	#select_screen()
-	$World.change_map(lobby)
+	await $World.change_map(lobby)
+	$World/Map/Lobby/Button.pressed.connect(func(id):
+		if id == 1: start_round()
+	)
 	
 	connected.rpc_id(1)
 
@@ -39,9 +47,7 @@ func _on_connect_pressed() -> void:
 	peer.create_client(%Remote.text, 8080)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
-	print(1)
 	await multiplayer.connected_to_server
-	print(2)
 	connected.rpc_id(1)
 	
 	multiplayer.server_disconnected.connect(get_tree().quit)
@@ -75,7 +81,6 @@ func connected():
 		"skin": -1
 	}
 	Server.players[sender_id] = player
-	print("caleed")
 	$World/PlayerSpawner.spawn(player)
 	
 	$SelectScreen.player_list_changed.rpc(Server.players)

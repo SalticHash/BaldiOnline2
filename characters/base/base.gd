@@ -1,5 +1,6 @@
 extends CharacterBody3D
 class_name BaseController
+@export var type: Server.TYPE = Server.TYPE.NONE
 
 #region HELPERS
 func is_server() -> bool:

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/StorageLocker_Closed.glb-ee849400fa4bf4fdb482
 
 [params]
 
-nodes/root_type="StaticBody3D"
+nodes/root_type="Node3D"
 nodes/root_name="StorageLockerClosed"
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
