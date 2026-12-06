@@ -27,16 +27,19 @@ func _on_host_pressed() -> void:
 	peer.create_server(8080, 4)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
-	#select_screen()
+	Server.player_exited.connect(player_exited)
+	await enter_lobby()
+	connected.rpc_id(1)
+	
+func enter_lobby():
 	await $World.change_map(lobby)
 	$World/Map/Lobby/Button.pressed.connect(func(id):
 		if id == 1: start_round()
 	)
-	
-	connected.rpc_id(1)
 
 
-
+func player_exited():
+    enter_lobby()
 
 
 #################### CLIENT ######################
@@ -57,15 +60,12 @@ func _on_button_pressed() -> void:
 	%Remote.text = DisplayServer.clipboard_get().strip_edges()
 
 
+func _input(event: InputEvent):
+    if Input.is_action_just_pressed("flip"):
+	    $SelectScreen.visible = !$SelectScreen.visible
 
 
-
-
-
-
-
-
-
+# Multiplayer connection and info mamager
 
 
 

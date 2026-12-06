@@ -20,21 +20,9 @@ func _process(delta: float) -> void:
 func get_frame() -> int:
 	return clampi(floori(time / 60.0 * 4.0), 0, 3)
 
-@rpc("any_peer", "call_local", "reliable")
 func wind() -> void:
 	if !is_multiplayer_authority(): return
 	if rang: return
-	var sender_id = multiplayer.get_remote_sender_id()
-	var is_player = Server.get_id_type(sender_id) == Server.TYPE.PLAYER
-	var sender_inst = Server.get_id_instance(sender_id)
-	var item_dist = sender_inst.global_position.distance_squared_to(global_position)
-	if !is_player:
-		push_error("Non player wind up alarm clock")
-		return
-	if item_dist > sender_inst.reach_squared():
-		push_error("Unreachable alarm clock interacted")
-		return
-	
 	
 	var new_frame = wrapi(get_frame() - 1, 0, 4)
 	var new_time = (new_frame + 1) * 15

@@ -8,7 +8,7 @@ const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
 var inventory: Array[int] = [0, 0, 0, 0, 0]
-var locker: NodePath = NodePath("")
+var locker: Node3D = null
 var glove_time: float = 0.0
 var stamina: float = 1.0 :
 	set(value):
@@ -57,17 +57,12 @@ func _physics_process(delta: float) -> void:
 	global_position.y = max(global_position.y, 0.0)
 
 #region LOCKER
-@rpc("any_peer","call_local","reliable")
-func enter_locker(path):
+func enter_locker(new_locker):
 	if !is_multiplayer_authority(): return
-	if !has_node(path): return
+	if !new_locker: return
 	
-	var locker_inst = get_node(path)
-	var locker_pos = locker_inst.global_position
-	if locker_pos.distance_squared_to(global_position) > reach_squared():
-		return
-	locker_inst.enter_locker.rpc()
-	locker = path
+	new_locker.play_sound.rpc()
+	locker = new_locker
 	entered_locker.rpc()
 
 @rpc("authority","call_local","reliable")
@@ -76,12 +71,10 @@ func entered_locker():
 	hide()
 	$Collision.disabled = true
 
-@rpc("any_peer","call_local","reliable")
 func exit_locker():
 	if !is_multiplayer_authority(): return
-	var locker_inst = get_node(locker)
-	locker_inst.enter_locker.rpc()
-	locker = NodePath("")
+	locker.play_sound.rpc()
+	locker = null
 	exited_locker.rpc()
 
 @rpc("authority","call_local","reliable")
@@ -90,6 +83,9 @@ func exited_locker():
 	show()
 	$Collision.disabled = false
 
+func inspected_locker(ilocker):
+    if ilocker == locker:
+	    exit_locker()
 #endregion
 
 func update_inventory():
@@ -159,7 +155,7 @@ func interacted():
 		&"door": obj.open_door(self)
 		&"storage_locker": obj.toggle_locker(self)
 		&"blue_locker": enter_locker(obj.get_path())
-		&"alarm_clock": obj.wind.rpc_id(1)
+		&"alarm_clock": obj.wind()
 		&"item": obj.pickup(self)
 		&"notebook": obj.pickup(self)
 		&"number_balloon": grab()

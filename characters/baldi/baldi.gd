@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	if !start_countdown: return
 	
 	if anger > 0.0: anger -= delta / 8.0
-	if $Area.has_overlapping_bodies() and !has_node(locker) and apple <= 0.0 and praise_time <= 0.0:
+	if $Area.has_overlapping_bodies() and !locker and apple <= 0.0 and praise_time <= 0.0:
 		for b in $Area.get_overlapping_bodies():
 			if b.lost: break
 			var i = b.has_item(b.ITEM.APPLE)
@@ -69,7 +69,7 @@ func _physics_process(delta: float) -> void:
 		praise_time -= delta
 		if praise_time <= 0.0:
 			slap_effect.rpc(true)
-	if has_node(locker) or apple > 0.0 or praise_time > 0.0:
+	if locker or apple > 0.0 or praise_time > 0.0:
 		slap_buffer = 0.0
 		slap_interval = SLAP_INTERVAL
 		velocity.x = 0
@@ -99,22 +99,19 @@ func move(delta: float):
 		velocity.x = 0
 		velocity.z = 0
 
-var locker: NodePath = NodePath("")
+var locker: Node3D = null
 @rpc("any_peer", "call_local", "reliable")
-func inspect_locker(path):
+func inspect_locker(new_locker):
 	if !is_multiplayer_authority(): return
 	if locker: return
-	if !has_node(path): return
-	if get_node(path).global_position.distance_squared_to(global_position) > reach_squared():
-		return
-	locker = path
+	if !new_locker: return
+	locker = new_locker
 	$InspectLockerTimer.start()
 	check_locker.rpc()
 	await $InspectLockerTimer.timeout
 	var player = Server.get_type_instance(Server.TYPE.PLAYER)
-	if player and player.locker == locker:
-		player.exit_locker.rpc_id(1)
-	locker = NodePath("")
+	get_tree().call_group(&"player", &"inspected_locker", locker)
+	locker = null
 	slap_effect.rpc(true)
 
 @rpc("authority", "call_local", "reliable")
@@ -177,8 +174,14 @@ func _process(delta: float) -> void:
 	if  apple <= 0.0 and praise_time <= 0.0 and obj and obj.is_in_group("interact") and obj.get_meta(&"interact_id") == &"blue_locker":
 		$UI/Hand.show()
 		if Input.is_action_just_pressed("click"):
-			inspect_locker.rpc_id(1, obj.get_path())
+			interacted.rpc_id(1)
 	else: $UI/Hand.hide()
+
+@rpc("any_peer", "call_local", "reliable")
+func interacted():
+    var obj = $Camera/InteractRay.get_collider()
+	if !obj or !obj.is_in_group("interact") or obj.get_meta(&"interact_id") != &"blue_locker": return
+	inspect_locker(obj)
 
 @onready var player_hightlight = preload("res://characters/baldi/player_highlight.tscn")
 @rpc("authority", "call_local", "reliable")

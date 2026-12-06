@@ -1,6 +1,7 @@
 extends Node
 var players: Dictionary = {}
 
+signal player_exited
 var alert_times = []
 var time_out: bool = false
 var time_left: float = 0.0 :

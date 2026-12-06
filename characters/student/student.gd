@@ -64,15 +64,25 @@ func _process(delta: float) -> void:
 		else: $UI/Hand.hide()
 
 		if Input.is_action_just_pressed("click"):
+		    interacted.rpc(1)
 			match interact_id:
-				&"door": obj.open_door.rpc_id(1)
 				&"item":
 					if obj.item_id == item:
 						$PickupSound.play()
-						obj.pickup.rpc_id(1)
 					else:
 						$ErrorSound.play()
 	else: $UI/Hand.hide()
+
+@rpc("any_peer", "call_local", "reliable")
+func interacted():
+    var obj = $Camera/InteractRay.get_collider()
+	if (!obj or !obj.is_in_group("interact")): return
+	var interact_id = obj.get_meta(&"interact_id")
+	match interact_id:
+	    &"door": obj.open_door(self)
+		&"item":
+		    if obj.item_id == item:
+			    obj.pickup(self)
 
 
 @rpc("authority", "call_local", "reliable")
