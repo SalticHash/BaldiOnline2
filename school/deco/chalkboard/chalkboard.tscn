@@ -10,6 +10,7 @@ sprite = ExtResource("1_7qqsy")
 [node name="Sprite" type="Sprite3D" parent="." unique_id=2109909945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.01)
 pixel_size = 0.0039063
+shaded = true
 double_sided = false
 alpha_cut = 1
 texture_filter = 0

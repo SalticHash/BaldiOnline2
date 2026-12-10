@@ -1,5 +1,11 @@
 extends BaseController
 
+var selecting_cooldown: float = 0.0
+var selecting: bool = false :
+	set(v):
+		selecting = v
+		if selecting: selecting_cooldown = 0.5
+
 var lost: bool = false
 var cursor_pos: int = 0
 const SPEED_RUN: float = 2.5
@@ -8,14 +14,24 @@ const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
 var inventory: Array[int] = [0, 0, 0, 0, 0]
-var locker: Node3D = null
+
+var in_locker: bool = false
+var locker_path: NodePath = ^""
+var locker: Node3D = null :
+	set(v):
+		locker = v
+		in_locker = locker != null
+		if !locker: locker_path = ^""
+		else: locker_path = locker.get_path()
+
+
 var glove_time: float = 0.0
 var stamina: float = 1.0 :
 	set(value):
 		stamina = clampf(value, 0.0, 2.0)
 
 func can_interact() -> bool:
-	return !lost and !has_node(locker)
+	return !lost and !locker
 
 # Pasto
 # Duracion regenerar (descansando): 3.3s
@@ -40,12 +56,12 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	if lost: return
 	if glove_time > 0.0: glove_time -= delta
-	if (!input_dir or has_node(locker)) and stamina < 1.0:
+	if (!input_dir or locker) and stamina < 1.0:
 		stamina += delta * STAM_GAIN_SPEED
 	elif running and input_dir:
 		stamina -= delta * STAM_LOSS_SPEED
 	
-	if has_node(locker) or (jumping_rope and !jumping): return
+	if locker or (jumping_rope and !jumping): return
 	var speed = SPEED_RUN if running and stamina > 0.0 else SPEED_WALK
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	velocity.x = direction.x * speed
@@ -84,8 +100,8 @@ func exited_locker():
 	$Collision.disabled = false
 
 func inspected_locker(ilocker):
-    if ilocker == locker:
-	    exit_locker()
+	if ilocker == locker:
+		exit_locker()
 #endregion
 
 func update_inventory():
@@ -135,7 +151,7 @@ func interact() -> void:
 	elif hovered_balloon:
 		hovered_balloon.hovered = false
 		hovered_balloon = null
-	if !Input.is_action_just_pressed("click"): return
+	if !Input.is_action_just_pressed("click") or selecting_cooldown > 0.0: return
 	interacted.rpc_id(1)
 	match interact_id:
 		&"item":
@@ -275,7 +291,6 @@ func use_item(cursor):
 			else:
 				$InvalidUse.play()
 				
-			
 
 
 func lose(b):
@@ -304,6 +319,13 @@ func baldi_heard():
 
 func _process(delta: float) -> void:
 	if multiplayer.get_unique_id() != id: return
+	if selecting:
+		$Touch/VirtualJoystick.hide()
+		$UI.hide()
+		return
+	else:
+		$Touch/VirtualJoystick.show()
+		$UI.show()
 	super(delta)
 	if lost:
 		get_node("/root/Game/World/Skybox").hide()
@@ -331,8 +353,8 @@ func _process(delta: float) -> void:
 	else:
 		$UI/Effects/Glove.hide()
 	
-	if has_node(locker):
-		get_node(locker).get_node("Camera").make_current()
+	if in_locker:
+		get_node(locker_path).get_node("Camera").make_current()
 		$UI/Hand.hide()
 		$UI/Cursor.hide()
 		$UI/LockerOverlay.show()
@@ -350,6 +372,8 @@ func _process(delta: float) -> void:
 	
 	# Update inventory
 	update_inventory()
+	
+	if !selecting: selecting_cooldown -= delta
 	
 	interact()
 	

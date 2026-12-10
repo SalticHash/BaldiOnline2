@@ -1,6 +1,8 @@
 extends Node
 var players: Dictionary = {}
 
+
+@warning_ignore("unused_signal")
 signal player_exited
 var alert_times = []
 var time_out: bool = false

@@ -93,3 +93,13 @@ func finish_jumping_rope(): # Called by auth
 func reach_squared() -> float:
 	var v = (-$Camera/InteractRay.target_position.z + 1.0)
 	return v * v
+
+func prepare_exit_server() -> void:
+	$OwnerSync.set_visibility_for(id, false)
+	$ServerSync.public_visibility = false
+	$Jumprope/RopeSync.set_visibility_for(id, false)
+
+@rpc("authority","call_local", "reliable")
+func prepare_exit_client() -> void:
+	$InputSync.set_visibility_for(1, false)
+	$PeerSync.public_visibility = false

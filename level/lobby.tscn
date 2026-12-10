@@ -21,7 +21,10 @@
 [ext_resource type="Texture2D" uid="uid://dr55so8u4n33q" path="res://school/lobby/neon/StoreNeon_3.png" id="22_mt8so"]
 [ext_resource type="PackedScene" uid="uid://b312phmaiikah" path="res://button/button.tscn" id="23_rfmgs"]
 [ext_resource type="Texture2D" uid="uid://bjomdfamrd18c" path="res://school/lobby/neon/StoreNeon_4.png" id="23_sa33f"]
+[ext_resource type="PackedScene" uid="uid://yww68xr6xvxu" path="res://school/deco/chalkboard/chalkboard.tscn" id="24_y0sfh"]
 [ext_resource type="PackedScene" uid="uid://bjbyy1bqe8lmu" path="res://storage_locker/storage_locker.tscn" id="25_3ip83"]
+[ext_resource type="Texture2D" uid="uid://hnejaftbm0d" path="res://school/deco/chalkboard/chk_blank.png" id="25_mt8so"]
+[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="26_sa33f"]
 [ext_resource type="Script" uid="uid://7gqtkpo0c8oc" path="res://school/travel_paths_line.gd" id="40_wfey8"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ktfth"]
@@ -806,6 +809,23 @@ mat1 = SubResource("StandardMaterial3D_l6ptf")
 [node name="SpawnPos" type="Marker3D" parent="." unique_id=588972635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 7.5)
 
-[node name="Button" parent="." unique_id=1598093960 instance=ExtResource("23_rfmgs")]
+[node name="StartButton" parent="." unique_id=1598093960 instance=ExtResource("23_rfmgs")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.5, 0, 7.5)
 color = Color(0, 1, 0, 1)
+
+[node name="SelectButton" parent="." unique_id=906484891 instance=ExtResource("23_rfmgs")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 1.5)
+
+[node name="Chalkboard" parent="." unique_id=1818549185 instance=ExtResource("24_y0sfh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6, 0, 0.7)
+sprite = ExtResource("25_mt8so")
+
+[node name="Label3D" type="Label3D" parent="Chalkboard" unique_id=358137278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0.01999998)
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+text = "Character
+Select"
+font = ExtResource("26_sa33f")

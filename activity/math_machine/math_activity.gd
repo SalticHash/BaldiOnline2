@@ -7,6 +7,7 @@ func _ready() -> void:
 		b.position = random_pos()
 
 func balloon_exited(body: Node3D):
+	if !body.is_inside_tree(): return
 	if body.popped or body.removed or !body.can_grab: return
 	if body.get_parent() != $Balloons: return
 	body.pop(random_pos())

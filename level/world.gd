@@ -27,12 +27,22 @@ func _process(_delta: float) -> void:
 
 
 func change_map(map: PackedScene) -> void:
-	for level in $Map.get_children(): level.queue_free()
-	for player in $Players.get_children(): player.queue_free()
-	for instance in $Instances.get_children(): instance.queue_free()
+	for player in $Players.get_children():
+		player.prepare_exit_client.rpc_id(int(player.name))
+		player.prepare_exit_server()
+	await get_tree().create_timer(0.5).timeout
+	for level in $Map.get_children():
+		$Map.remove_child(level)
+		level.queue_free()
+	for player in $Players.get_children():
+		$Players.remove_child(player)
+		player.queue_free()
+	for instance in $Instances.get_children():
+		$Instances.remove_child(instance)
+		instance.queue_free()
 	var node = map.instantiate()
 	$Map.add_child(node)
-	if !node.is_node_ready(): await node.ready
+	if !node.is_inside_tree(): await node.tree_entered
 
 
 

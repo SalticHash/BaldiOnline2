@@ -13,9 +13,10 @@ func _ready() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func pulldown():
+	Server.player_exited.emit()
 	if pulled_down or Server.notebooks < Server.level_notebooks: return
 	if Server.exits == 3:
-	    Server.player_exited.emit()
+		Server.player_exited.emit()
 	$Gate.show()
 	Server.exits += 1
 	pulled_down = true

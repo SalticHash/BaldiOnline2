@@ -21,10 +21,9 @@ shader_parameter/normal_tex = ExtResource("4_ekjhl")
 shader_parameter/pressed_tex = ExtResource("6_ghkbw")
 shader_parameter/normal_mask = ExtResource("3_p16c8")
 shader_parameter/pressed_mask = ExtResource("5_hwv1a")
-shader_parameter/color = Color(0, 1, 0, 1)
+shader_parameter/color = Color(1, 0, 0, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
-material = SubResource("ShaderMaterial_1d8oa")
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ghkbw"]
 properties/0/path = NodePath(".:is_pressed")
@@ -42,6 +41,7 @@ shape = SubResource("BoxShape3D_jh3y0")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1482780349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.499)
+material_override = SubResource("ShaderMaterial_1d8oa")
 mesh = SubResource("QuadMesh_jh3y0")
 
 [node name="Unpress" type="AudioStreamPlayer3D" parent="." unique_id=526575283]

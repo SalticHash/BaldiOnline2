@@ -44,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://bjnw62qquhbop" path="res://school/deco/chalkboard/chk_world.png" id="36_6qmqb"]
 [ext_resource type="Texture2D" uid="uid://b3v6lbr1665jv" path="res://school/deco/chalkboard/chk_hangman.png" id="37_6qmqb"]
 [ext_resource type="Texture2D" uid="uid://civwge3hb56e2" path="res://school/deco/sprites/food.png" id="39_5upfu"]
+[ext_resource type="PackedScene" uid="uid://gvqf7t301os" path="res://school/objects/exit_trigger/exit_trigger.tscn" id="42_yca0w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6ptf"]
 transparency = 3
@@ -6909,6 +6910,18 @@ shape = SubResource("BoxShape3D_75ojj")
 
 [node name="Exits" type="Node3D" parent="." unique_id=817089622]
 
+[node name="ExitTrigger" parent="Exits" unique_id=1804688277 instance=ExtResource("42_yca0w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -17.5)
+
+[node name="ExitTrigger2" parent="Exits" unique_id=1148515649 instance=ExtResource("42_yca0w")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.5, 0, -1.5)
+
+[node name="ExitTrigger3" parent="Exits" unique_id=1944059014 instance=ExtResource("42_yca0w")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 0, 17.5)
+
+[node name="ExitTrigger4" parent="Exits" unique_id=1363008066 instance=ExtResource("42_yca0w")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -12.5, 0, -2.5)
+
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1866584984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.501, 0, 0)
 visible = false
@@ -6930,6 +6943,9 @@ transform = Transform3D(4.852, 0, 0, 0, -2.4128687e-07, 5.736, 0, -5.52, -2.5072
 visible = false
 texture_filter = 0
 texture = ExtResource("32_f6g6s")
+
+[node name="SpawnPos" type="Marker3D" parent="." unique_id=1123847728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 15.5)
 
 [editable path="MathMachine/MathActivity"]
 [editable path="MathMachine/MathActivity2"]

@@ -109,7 +109,6 @@ func inspect_locker(new_locker):
 	$InspectLockerTimer.start()
 	check_locker.rpc()
 	await $InspectLockerTimer.timeout
-	var player = Server.get_type_instance(Server.TYPE.PLAYER)
 	get_tree().call_group(&"player", &"inspected_locker", locker)
 	locker = null
 	slap_effect.rpc(true)
@@ -179,7 +178,7 @@ func _process(delta: float) -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func interacted():
-    var obj = $Camera/InteractRay.get_collider()
+	var obj = $Camera/InteractRay.get_collider()
 	if !obj or !obj.is_in_group("interact") or obj.get_meta(&"interact_id") != &"blue_locker": return
 	inspect_locker(obj)
 

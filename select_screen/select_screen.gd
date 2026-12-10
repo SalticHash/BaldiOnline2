@@ -22,6 +22,7 @@ func player_list_changed(up_players: Dictionary):
 	%PlayerList.clear()
 	for player in up_players.values():
 		var id = player.get("id")
+
 		var username = player.get("username")
 		var character = player.get("type")
 		var skin = player.get("skin")
@@ -32,6 +33,12 @@ func player_list_changed(up_players: Dictionary):
 			icon = load("res://select_screen/thumb/students/%d.png" % skin)
 		else:
 			icon = load(icons[character])
+		var c = Server.get_id_instance(id)
+		c.get_node("NameLabel").text = username
+		c.get_node("NameLabel").show()
+		c.get_node("NameLabel/Character").texture = icon
+		c.get_node("UI/SelectedCharacter").texture = icon
+		c.get_node("UI/SelectedCharacter").show()
 		%PlayerList.add_item(text, icon, false)
 
 
@@ -43,6 +50,10 @@ func _on_character_item_selected(index: int) -> void:
 	%StudentSkin.visible = index == 2
 	%Deselect.disabled = false
 	get_parent().selected_character.rpc_id(1, index, get_student_skin() if index == 2 else -1)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Server.get_id_instance(multiplayer.get_unique_id()).selecting = false
+
+	hide()
 
 func _on_deselect_pressed() -> void:
 	%Deselect.disabled = true

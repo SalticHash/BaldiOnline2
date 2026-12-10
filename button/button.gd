@@ -13,11 +13,11 @@ var is_pressed: bool = false :
 		is_pressed = v
 		if is_pressed: $Press.play()
 		else: $Unpress.play()
-		$Mesh.mesh.material.set_shader_parameter(&"pressed", is_pressed)
+		$Mesh.material_override.set_shader_parameter(&"pressed", is_pressed)
 
 func updated() -> void:
 	if !is_node_ready(): return
-	$Mesh.mesh.material.set_shader_parameter(&"color", color)
+	$Mesh.material_override.set_shader_parameter(&"color", color)
 
 func _ready() -> void:
 	updated()
@@ -29,6 +29,7 @@ func press(id: int):
 	if !is_multiplayer_authority(): return
 	is_pressed = true
 	pressed.emit(id)
+	if !is_inside_tree(): return
 	$Timer.start()
 
 func release():

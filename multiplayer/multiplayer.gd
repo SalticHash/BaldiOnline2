@@ -17,29 +17,47 @@ func _ready() -> void:
 
 #################### HOST ######################
 var playerSpawner: MultiplayerSpawner
-func start_round() -> void:
-	$World.change_map(level1)
+func load_world() -> void:
+	await $World.change_map(level1)
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
+
+func load_lobby() -> void:
+	await $World.change_map(lobby)
+	for player in Server.players.values():
+		var p = player.duplicate()
+		p.set("type", 0)
+		$World/PlayerSpawner.spawn(p)
 	
+	if !is_multiplayer_authority(): return
+	$World/Map/Lobby/StartButton.pressed.connect(func(id):
+		if id == 1: load_world()
+	)
+	$World/Map/Lobby/SelectButton.pressed.connect(func(id):
+		show_select_screen.rpc_id(id)
+	)
+
 func _on_host_pressed() -> void:
 	
 	peer.create_server(8080, 4)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
 	Server.player_exited.connect(player_exited)
-	await enter_lobby()
+	await load_lobby()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	connected.rpc_id(1)
 	
-func enter_lobby():
-	await $World.change_map(lobby)
-	$World/Map/Lobby/Button.pressed.connect(func(id):
-		if id == 1: start_round()
-	)
 
+
+
+@rpc("authority", "call_local", "reliable")
+func show_select_screen():
+	$SelectScreen.show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Server.get_id_instance(multiplayer.get_unique_id()).selecting = true
 
 func player_exited():
-    enter_lobby()
+	load_lobby.call_deferred()
 
 
 #################### CLIENT ######################
@@ -59,10 +77,6 @@ func _on_connect_pressed() -> void:
 func _on_button_pressed() -> void:
 	%Remote.text = DisplayServer.clipboard_get().strip_edges()
 
-
-func _input(event: InputEvent):
-    if Input.is_action_just_pressed("flip"):
-	    $SelectScreen.visible = !$SelectScreen.visible
 
 
 # Multiplayer connection and info mamager
