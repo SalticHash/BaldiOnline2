@@ -53,9 +53,9 @@ func _physics_process(delta: float) -> void:
 	if $Area.has_overlapping_bodies() and !locker and apple <= 0.0 and praise_time <= 0.0:
 		for b in $Area.get_overlapping_bodies():
 			if b.lost: break
-			var i = b.has_item(b.ITEM.APPLE)
+			var i = b.has_item(ITEM.Type.APPLE)
 			if i != -1:
-				b.set_item(i, b.ITEM.NONE)
+				b.set_item(i, ITEM.Type.NONE)
 				apple = 15.0
 				get_apple.rpc()
 				break
@@ -141,6 +141,7 @@ func bad_math():
 
 func praise(activity: StringName):
 	if !is_multiplayer_authority(): return
+	if !finished_countdown: return
 	match activity:
 		&"math":
 			praise_effect.rpc(randi_range(0, 5))

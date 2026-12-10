@@ -19,6 +19,9 @@ properties/3/replication_mode = 2
 properties/4/path = NodePath(".:countdown_finished")
 properties/4/spawn = true
 properties/4/replication_mode = 2
+properties/5/path = NodePath(".:level_notebooks")
+properties/5/spawn = true
+properties/5/replication_mode = 2
 
 [node name="Server" type="MultiplayerSynchronizer" unique_id=626286801]
 root_path = NodePath(".")
