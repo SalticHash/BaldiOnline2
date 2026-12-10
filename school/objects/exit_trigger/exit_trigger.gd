@@ -7,18 +7,21 @@ func _ready() -> void:
 	body_entered.connect(func(body):
 		if !body.is_in_group("player"): return
 		if pulled_down: return
-		pulldown.rpc()
+		pulldown()
 	)
 	$Exit.body_entered.connect(func(body):
 		if !body.is_in_group("player"): return
 		Server.player_exited.emit()
-		)
+	)
 		
 
-@rpc("authority", "call_local", "reliable")
 func pulldown():
 	if pulled_down or Server.notebooks < Server.level_notebooks: return
 	if Server.exits == 3: return
+	effect.rpc()
+
+@rpc("authority", "call_local", "reliable")
+func effect():
 	$Gate.show()
 	Server.exits += 1
 	pulled_down = true

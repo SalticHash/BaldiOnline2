@@ -18,6 +18,7 @@ func _process(_delta: float) -> void:
 		if $EscapeMusic.playing: $EscapeMusic.stop()
 	elif Server.notebooks >= Server.level_notebooks:
 		if !$EscapeMusic.playing: $EscapeMusic.play()
+	elif $EscapeMusic.playing: $EscapeMusic.stop()
 	
 	if !Server.countdown_finished:
 		if !$SchoolMusic.playing: $SchoolMusic.play()

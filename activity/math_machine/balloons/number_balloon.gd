@@ -89,7 +89,7 @@ func release(new_pos: Vector3):
 
 var spawn_pos: Vector3
 func pop(new_position: Vector3, restore: bool = true):
-	if !is_inside_tree(): return
+	if erased: return
 	if !is_multiplayer_authority(): return
 	if popped or removed:
 		if !restore: $PopTimer.stop()
@@ -110,11 +110,12 @@ func _on_pop_timer_timeout() -> void:
 	position = spawn_pos
 	update.rpc(&"restore")
 
+var erased: bool = false
 func _exit_tree() -> void:
-	removed = true
+	erased = true
 @rpc("authority", "call_local", "reliable")
 func update(effect: StringName) -> void:
-	if removed: return
+	if erased: return
 	match effect:
 		&"no_interact":
 			can_grab = false

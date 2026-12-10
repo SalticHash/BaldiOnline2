@@ -2,7 +2,7 @@ extends MultiplayerSynchronizer
 class_name BaseInputSync
 
 @onready var player: BaseController = get_parent()
-var DPI: float = 0.01
+var DPI: float = 0.005
 
 func _ready() -> void:
 	if !is_multiplayer_authority():

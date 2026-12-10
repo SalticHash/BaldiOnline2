@@ -32,6 +32,7 @@ func load_lobby() -> void:
 	if !is_multiplayer_authority(): return
 	$World/Map/Lobby/StartButton.pressed.connect(func(id):
 		if id == 1: load_world()
+		Server.start_round()
 	)
 	$World/Map/Lobby/SelectButton.pressed.connect(func(id):
 		show_select_screen.rpc_id(id)
