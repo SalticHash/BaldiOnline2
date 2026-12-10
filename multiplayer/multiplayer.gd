@@ -31,8 +31,9 @@ func load_lobby() -> void:
 	
 	if !is_multiplayer_authority(): return
 	$World/Map/Lobby/StartButton.pressed.connect(func(id):
-		if id == 1: load_world()
-		Server.start_round()
+		if id == 1:
+			await load_world()
+			Server.start_round()
 	)
 	$World/Map/Lobby/SelectButton.pressed.connect(func(id):
 		show_select_screen.rpc_id(id)
@@ -58,7 +59,17 @@ func show_select_screen():
 	Server.get_id_instance(multiplayer.get_unique_id()).selecting = true
 
 func player_exited():
-	load_lobby.call_deferred()
+	await load_lobby()
+	Server.countdown_finished = false
+	Server.anti_hearing = 0.0
+	Server.alert_times = []
+	Server.time_left = 1.0
+	Server.time_out = false
+	Server.notebooks = 0
+	Server.level_notebooks = 0
+	Server.round_started = false
+	Server.exits = 0
+	Server.level_exits = 0
 
 
 #################### CLIENT ######################

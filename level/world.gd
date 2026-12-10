@@ -29,23 +29,26 @@ func change_map(map: PackedScene) -> void:
 	for player in $Players.get_children():
 		player.prepare_exit_client.rpc_id(int(player.name))
 		player.prepare_exit_server()
-	await get_tree().create_timer(0.5).timeout
+	
 	for level in $Map.get_children():
-		$Map.remove_child(level)
-		level.queue_free()
+		level.queue_free.call_deferred()
+		if level.is_inside_tree(): await level.tree_exited
 	for player in $Players.get_children():
 		$Players.remove_child(player)
 		player.queue_free()
 	for instance in $Instances.get_children():
 		$Instances.remove_child(instance)
 		instance.queue_free()
+	
 	var node = map.instantiate()
 	$Map.add_child(node)
 	if !node.is_inside_tree(): await node.tree_entered
-	if $Map.get_child_count() == 1:
-		var mms = $Map.get_child(0).get_node_or_null("MathMachine")
-		if mms:
-			Server.level_notebooks = mms.get_child_count()
+	
+	var mms = $Map.get_child(0).get_node_or_null("MathMachine")
+	if mms: Server.level_notebooks = mms.get_child_count()
+	
+	var exits = $Map.get_child(0).get_node_or_null("Exits")
+	if exits: Server.level_exits = exits.get_child_count()
 	
 
 

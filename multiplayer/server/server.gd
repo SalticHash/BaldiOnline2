@@ -1,4 +1,4 @@
-extends Node
+extends MultiplayerSynchronizer
 var players: Dictionary = {}
 
 
@@ -37,6 +37,8 @@ var round_started: bool = false
 var countdown_finished: bool = false
 func start_round() -> void:
 	time_left = 421
+	notebooks = 0
+	exits = 0
 	alert_times = []
 	if time_left > 60:
 		alert_times.push_back(60)
@@ -45,7 +47,6 @@ func start_round() -> void:
 	if time_left > 300:
 		alert_times.push_back(300)
 	round_started = true
-	await get_tree().create_timer(0.25).timeout
 	if get_tree().get_node_count_in_group(&"baldi") == 0:
 		countdown_finished = true
 
@@ -67,6 +68,7 @@ var notebooks: int = 0 :
 
 var level_notebooks: int = 0
 var exits: int = 0
+var level_exits: int = 0
 const GROUPS: Array[StringName] = [&"", &"spectator", &"player", &"baldi", &"student", &"playtime", &"sweep"]
 enum TYPE {
 	NONE,
@@ -120,6 +122,7 @@ func get_player_reach() -> float:
 
 func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 	if !countdown_finished: return
+	if get_tree().get_node_count_in_group(&"baldi") == 0: return
 	if position == Vector3.INF: position = player.global_position
 	rpc_type(Server.TYPE.BALDI, "spawn_highlight", position, noise)
 	if player:

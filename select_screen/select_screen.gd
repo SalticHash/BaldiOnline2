@@ -44,6 +44,7 @@ func player_list_changed(up_players: Dictionary):
 
 func _ready() -> void:
 	%StudentSkin.select(0)
+	await multiplayer.connected_to_server
 	%Username.text = "Player #" + str(multiplayer.get_unique_id())
 
 func _on_character_item_selected(index: int) -> void:

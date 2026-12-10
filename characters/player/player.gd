@@ -298,7 +298,7 @@ func lose(b):
 	if lost: return
 	lost = true
 	got_by_baldi.rpc(b.get_path())
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(3.0).timeout
 	Server.player_exited.emit()
 
 func has_item(item: ITEM.Type) -> int:

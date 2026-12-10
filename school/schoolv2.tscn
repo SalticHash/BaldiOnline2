@@ -4834,18 +4834,18 @@ transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 11, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999666, 0.5, -2)
 shape = SubResource("BoxShape3D_5g0kj")
 
-[node name="Node3D" type="Node3D" parent="." unique_id=817089622]
+[node name="Exits" type="Node3D" parent="." unique_id=817089622]
 
-[node name="ExitTrigger1" parent="Node3D" unique_id=1804688277 instance=ExtResource("26_3qarg")]
+[node name="ExitTrigger1" parent="Exits" unique_id=1804688277 instance=ExtResource("26_3qarg")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 0, 14.5)
 
-[node name="ExitTrigger2" parent="Node3D" unique_id=1079625051 instance=ExtResource("26_3qarg")]
+[node name="ExitTrigger2" parent="Exits" unique_id=1079625051 instance=ExtResource("26_3qarg")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.5, 0, 2.5)
 
-[node name="ExitTrigger3" parent="Node3D" unique_id=83935402 instance=ExtResource("26_3qarg")]
+[node name="ExitTrigger3" parent="Exits" unique_id=83935402 instance=ExtResource("26_3qarg")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -11.5, 0, -7.5)
 
-[node name="ExitTrigger4" parent="Node3D" unique_id=309309194 instance=ExtResource("26_3qarg")]
+[node name="ExitTrigger4" parent="Exits" unique_id=309309194 instance=ExtResource("26_3qarg")]
 transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, -0.5, 0, -11.5)
 
 [node name="SpawnPos" type="Marker3D" parent="." unique_id=2000770114]
