@@ -9,14 +9,16 @@ func _ready() -> void:
 		if pulled_down: return
 		pulldown.rpc()
 	)
+	$Exit.body_entered.connect(func(body):
+		if !body.is_in_group("player"): return
+		Server.player_exited.emit()
+		)
 		
 
 @rpc("authority", "call_local", "reliable")
 func pulldown():
-	Server.player_exited.emit()
 	if pulled_down or Server.notebooks < Server.level_notebooks: return
-	if Server.exits == 3:
-		Server.player_exited.emit()
+	if Server.exits == 3: return
 	$Gate.show()
 	Server.exits += 1
 	pulled_down = true

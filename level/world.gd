@@ -1,9 +1,7 @@
 extends Node3D
-signal round_started
+
 func _ready() -> void:
 	$PlayerSpawner.spawn_function = _spawn_player
-	await round_started
-	Server.level_notebooks = $School/MathMachine.get_child_count()
 
 func _process(_delta: float) -> void:
 	if !Server.round_started: return
@@ -43,6 +41,11 @@ func change_map(map: PackedScene) -> void:
 	var node = map.instantiate()
 	$Map.add_child(node)
 	if !node.is_inside_tree(): await node.tree_entered
+	if $Map.get_child_count() == 1:
+		var mms = $Map.get_child(0).get_node_or_null("MathMachine")
+		if mms:
+			Server.level_notebooks = mms.get_child_count()
+	
 
 
 
