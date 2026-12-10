@@ -70,6 +70,7 @@ func _on_connect_pressed() -> void:
 	$UI.hide()
 	await multiplayer.connected_to_server
 	connected.rpc_id(1)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	multiplayer.server_disconnected.connect(get_tree().quit)
 
