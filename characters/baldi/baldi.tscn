@@ -90,6 +90,7 @@
 [ext_resource type="AudioStream" uid="uid://blhqfihtbk6wt" path="res://characters/baldi/sounds/intro/BAL_IntroKL2.wav" id="84_he2ao"]
 [ext_resource type="AudioStream" uid="uid://c3oxaurrfgfvp" path="res://characters/baldi/sounds/intro/BAL_IntroKL3.wav" id="85_3coe5"]
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="87_b70en"]
+[ext_resource type="Texture2D" uid="uid://pcjvaoye7ckt" path="res://characters/baldi/sprites/UI/fg.png" id="90_6vv2e"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.2
@@ -599,6 +600,7 @@ grow_vertical = 0
 position = Vector2(-2, -164)
 scale = Vector2(2, 2)
 overflow_max = 1.0
+fg_texture = ExtResource("90_6vv2e")
 
 [node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="15" unique_id=374456494]
 replication_config = SubResource("SceneReplicationConfig_mgn76")

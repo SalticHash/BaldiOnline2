@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cbk0rssn6nw02"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eru78"]
+shading_mode = 0
+albedo_color = Color(1, 0.463739, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jh3y0"]
+material = SubResource("StandardMaterial3D_eru78")
+size = Vector3(0.333, 0.333, 0.333)
+
+[node name="SweepMeshScene" type="Node3D" unique_id=1566459500]
+
+[node name="Conection" type="MeshInstance3D" parent="." unique_id=506358987]
+mesh = SubResource("BoxMesh_jh3y0")

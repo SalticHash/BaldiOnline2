@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 var interactions: Array[StringName] = [&"door", &"item"]
 func _process(delta: float) -> void:
 	if multiplayer.get_unique_id() != id: return
-	$UI/Stamina.value = play_cooldown
+	$UI/Stamina/Bar.value = 15.0 - play_cooldown
 	$Music.stop()
 	$UI.show()
 	super(delta)

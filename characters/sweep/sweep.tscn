@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d1dche16ewejm" path="res://characters/sweep/riding_filled.png" id="4_erimn"]
 [ext_resource type="Script" uid="uid://cx7aapysxox6r" path="res://characters/sweep/input_sync.gd" id="5_d6syc"]
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="6_a43dg"]
+[ext_resource type="Texture2D" uid="uid://bbhtst4a7tat0" path="res://characters/sweep/textures/ui/fg.png" id="8_q5ix5"]
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="10_578nf"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="10_erimn"]
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="11_ob37t"]
@@ -165,10 +166,18 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_a43dg")
 
-[node name="Stamina" parent="UI" index="2" unique_id=1606940395 instance=ExtResource("10_erimn")]
-position = Vector2(-2, 484)
+[node name="Stamina" type="Control" parent="UI" index="2" unique_id=833292055]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Bar" parent="UI/Stamina" index="0" unique_id=1606940395 instance=ExtResource("10_erimn")]
+position = Vector2(-2, -164)
 scale = Vector2(2, 2)
 smooth_needle = true
+fg_texture = ExtResource("8_q5ix5")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." index="12" unique_id=49951168]
 stream = ExtResource("10_578nf")

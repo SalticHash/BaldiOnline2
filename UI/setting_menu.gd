@@ -1,0 +1,89 @@
+extends Control
+
+
+var screen_sensitivity: float = 1.0
+
+
+
+func _ready() -> void:
+	hide()
+	%Sensitivity.value_changed.connect(sensitivity_value_changed)
+	%Close.pressed.connect(close)
+	gui_scale_signals()
+	size_changed()
+
+func open() -> void:
+	show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func close() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	hide()
+
+func _process(_delta: float) -> void:
+	update_timer_text()
+	if Input.is_action_just_pressed("open_settings"):
+		if visible: close()
+		else: open()
+
+func sensitivity_value_changed(value: float) -> void:
+	%SensitivityValue.text = "(%.3f)" % value
+	screen_sensitivity = value
+
+
+#region GUI_SCALE
+var warning: bool = false
+var last_gui_scale: float = 1.0
+signal gui_scale_changed
+var gui_scale: float = 1.0 :
+	set(v): 
+		if v == gui_scale: return
+		gui_scale = v
+		gui_scale_changed.emit()
+
+func gui_scale_signals() -> void:
+	%GUIScale.drag_ended.connect(drag_gui_scale)
+	%ApplyGUIScale.pressed.connect(apply_gui_scale)
+	%GUITimer.timeout.connect(revert_gui_scale)
+	%RevertGUIScale.pressed.connect(revert_gui_scale)
+	
+	gui_scale_changed.connect(size_changed)
+	get_window().size_changed.connect(size_changed)
+
+func size_changed() -> void:
+	var window_size = get_window().size
+	size = window_size / gui_scale
+	scale = gui_scale * Vector2.ONE
+
+func drag_gui_scale(value_changed: bool) -> void:
+	if !value_changed: return
+	if warning: return
+	var v = %GUIScale.value
+	var rv = (v - 2) if v >= 3 else (1.0 / ((2 - v) + 2))
+	last_gui_scale = gui_scale
+	gui_scale = rv
+	%GUIScaleText.text = "Set to: %.2fx" % rv
+	$GUIScaleWarning.show()
+	warning = true
+	$UI.hide()
+	%GUITimer.start()
+
+func apply_gui_scale() -> void:
+	warning = false
+	%GUIScaleWarning.hide()
+	%GUITimer.stop()
+	$UI.show()
+
+func revert_gui_scale() -> void:
+	warning = false
+	gui_scale = last_gui_scale
+	var lv = last_gui_scale
+	%GUIScale.value = (lv + 2) if lv >= 1.0 else (2.0 - (1.0 / (lv))) + 2
+	%GUIScaleWarning.hide()
+	%GUITimer.stop()
+	$UI.show()
+	
+
+func update_timer_text() -> void:
+	%GUIScaleRevertTime.text = "%ds" % (%GUITimer.time_left + 1.0)
+#endregion

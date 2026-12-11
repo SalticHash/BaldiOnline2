@@ -5,8 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://b8fi5qwquucsa" path="res://characters/playtime/textures/sheet.png" id="3_80mf8"]
 [ext_resource type="Texture2D" uid="uid://cfikttbrlspru" path="res://characters/playtime/textures/PLAY_Sad.png" id="4_kb3h4"]
 [ext_resource type="Script" uid="uid://djbcap3ggr2om" path="res://characters/student/input_sync.gd" id="5_bqidt"]
+[ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="6_6s481"]
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="6_tepko"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="7_pjaxm"]
+[ext_resource type="Texture2D" uid="uid://wijljmkdmwlb" path="res://characters/playtime/textures/fg.png" id="9_80mf8"]
 [ext_resource type="AudioStream" uid="uid://h71ooppyxiyg" path="res://characters/playtime/sounds/PT_Sad.wav" id="11_kb3h4"]
 [ext_resource type="AudioStream" uid="uid://dj0vs40v2gkd3" path="res://characters/playtime/sounds/Mus_Playtime.wav" id="12_gmsb5"]
 [ext_resource type="AudioStream" uid="uid://d3agotdltfuxd" path="res://characters/playtime/sounds/PT_Oops.wav" id="12_mh7w7"]
@@ -189,7 +191,6 @@ public_visibility = false
 script = ExtResource("5_bqidt")
 
 [node name="UI" type="Control" parent="." index="9" unique_id=1681700583]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -197,6 +198,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("6_6s481")
 
 [node name="Cursor" type="ColorRect" parent="UI" index="0" unique_id=1540905466]
 layout_mode = 1
@@ -227,12 +229,20 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_tepko")
 
-[node name="Stamina" parent="UI" index="2" unique_id=1606940395 instance=ExtResource("7_pjaxm")]
-position = Vector2(-2, 484)
+[node name="Stamina" type="Control" parent="UI" index="2" unique_id=841039255]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Bar" parent="UI/Stamina" index="0" unique_id=1606940395 instance=ExtResource("7_pjaxm")]
+position = Vector2(-2, -164)
 scale = Vector2(2, 2)
-value = 2.0
+value = 0.0
 max_value = 15.0
 overflow_max = 15.0
+fg_texture = ExtResource("9_80mf8")
 
 [node name="Music" type="AudioStreamPlayer3D" parent="." index="10" unique_id=1448333397]
 stream = ExtResource("12_gmsb5")

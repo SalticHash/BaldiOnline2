@@ -15,7 +15,7 @@ var path_dir: float = 1.0
 var direction: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var target_sweep_angle: float = 0.0
-var sweeping: bool = true
+var sweeping: bool = false
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
 	super(delta)
