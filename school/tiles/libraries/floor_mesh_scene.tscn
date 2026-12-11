@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dknwcupgyka5c" path="res://school/tiles/textures/floor/BasicFloor.png" id="4_4ku2x"]
 [ext_resource type="Texture2D" uid="uid://defi15egswmrp" path="res://school/tiles/textures/floor/TileFloor.png" id="4_xvp5w"]
 [ext_resource type="Texture2D" uid="uid://yex5wruqqkp" path="res://school/tiles/textures/floor/Carpet.png" id="5_nyjth"]
+[ext_resource type="Texture2D" uid="uid://o333q8qp3op" path="res://school/tiles/textures/floor/ElFloor.png" id="5_xvp5w"]
 [ext_resource type="Texture2D" uid="uid://b77nercllwndp" path="res://school/tiles/textures/floor/ActualTileFloor.png" id="6_xvp5w"]
 [ext_resource type="Texture2D" uid="uid://d4af6vn66od2m" path="res://school/tiles/textures/floor/Grass.png" id="7_dtjyf"]
 
@@ -17,6 +18,11 @@ shader_parameter/albedo = ExtResource("4_xvp5w")
 render_priority = 0
 shader = ExtResource("3_nyjth")
 shader_parameter/albedo = ExtResource("4_4ku2x")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7vm68"]
+render_priority = 0
+shader = ExtResource("3_nyjth")
+shader_parameter/albedo = ExtResource("5_xvp5w")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_led04"]
 render_priority = 0
@@ -47,6 +53,11 @@ surface_material_override/0 = SubResource("ShaderMaterial_xxdpe")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
 mesh = ExtResource("2_knpjo")
 surface_material_override/0 = SubResource("ShaderMaterial_dtjyf")
+
+[node name="BasicFloor2" type="MeshInstance3D" parent="." unique_id=515696904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.5)
+mesh = ExtResource("2_knpjo")
+surface_material_override/0 = SubResource("ShaderMaterial_7vm68")
 
 [node name="Carpet" type="MeshInstance3D" parent="." unique_id=1037544929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)

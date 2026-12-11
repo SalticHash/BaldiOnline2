@@ -89,6 +89,7 @@
 [ext_resource type="AudioStream" uid="uid://canqktk8vd08s" path="res://characters/baldi/sounds/intro/BAL_HideSeek.wav" id="83_vfhus"]
 [ext_resource type="AudioStream" uid="uid://blhqfihtbk6wt" path="res://characters/baldi/sounds/intro/BAL_IntroKL2.wav" id="84_he2ao"]
 [ext_resource type="AudioStream" uid="uid://c3oxaurrfgfvp" path="res://characters/baldi/sounds/intro/BAL_IntroKL3.wav" id="85_3coe5"]
+[ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="87_b70en"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.2
@@ -539,7 +540,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="UI" type="Control" parent="." index="14" unique_id=1409917834]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -547,6 +547,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("87_b70en")
 
 [node name="Cursor" type="ColorRect" parent="UI" index="0" unique_id=1811380097]
 layout_mode = 1
@@ -577,12 +578,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("15_hgsi0")
 
-[node name="Stamina" parent="UI" index="2" unique_id=1606940395 instance=ExtResource("15_vfqcy")]
-position = Vector2(-2, 484)
-scale = Vector2(2, 2)
-overflow_max = 1.0
-
-[node name="Dark" type="ColorRect" parent="UI" index="3" unique_id=1416993606]
+[node name="Dark" type="ColorRect" parent="UI" index="2" unique_id=1416993606]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -591,6 +587,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Stamina" type="Control" parent="UI" index="3" unique_id=700999060]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Bar" parent="UI/Stamina" index="0" unique_id=1606940395 instance=ExtResource("15_vfqcy")]
+position = Vector2(-2, -164)
+scale = Vector2(2, 2)
+overflow_max = 1.0
 
 [node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="15" unique_id=374456494]
 replication_config = SubResource("SceneReplicationConfig_mgn76")

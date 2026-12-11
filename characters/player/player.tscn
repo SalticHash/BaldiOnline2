@@ -386,7 +386,6 @@ public_visibility = false
 script = ExtResource("3_exd8k")
 
 [node name="UI" type="Control" parent="." index="9" unique_id=1681700583]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -674,8 +673,8 @@ anchor_bottom = 1.0
 grow_vertical = 0
 
 [node name="Bar" parent="UI/Stamina" index="0" unique_id=1606940395 instance=ExtResource("13_8v65i")]
-position = Vector2(-1, -124)
-scale = Vector2(1.5, 1.5)
+position = Vector2(-2, -165)
+scale = Vector2(2, 2)
 smooth_needle = true
 
 [node name="Notebooks" type="Control" parent="UI" index="9" unique_id=2100593771]

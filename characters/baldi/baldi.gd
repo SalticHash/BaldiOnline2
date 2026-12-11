@@ -167,7 +167,7 @@ func _process(delta: float) -> void:
 		$UI/Dark.hide()
 	else:
 		$UI/Dark.show()
-	$UI/Stamina.value = remap(slap_interval, 0.0, SLAP_INTERVAL, 1.0, 0.0)
+	$UI/Stamina/Bar.value = remap(slap_interval, 0.0, SLAP_INTERVAL, 1.0, 0.0)
 	$UI.show()
 	
 	var obj = $Camera/InteractRay.get_collider()

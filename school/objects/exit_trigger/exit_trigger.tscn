@@ -5,6 +5,12 @@
 [ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="3_jeq56"]
 [ext_resource type="Texture2D" uid="uid://vbj5b1pkk6py" path="res://school/objects/exit_trigger/Gate.png" id="4_fy6mf"]
 [ext_resource type="PackedScene" uid="uid://coqorr4xu1vw3" path="res://school/deco/door_clock/door_clock.tscn" id="5_dha6a"]
+[ext_resource type="PackedScene" uid="uid://b312phmaiikah" path="res://button/button.tscn" id="6_jeq56"]
+[ext_resource type="Texture2D" uid="uid://o333q8qp3op" path="res://school/tiles/textures/floor/ElFloor.png" id="7_0x8bt"]
+[ext_resource type="Texture2D" uid="uid://dnxrvf6mxj7cf" path="res://school/tiles/textures/ceiling/ElCeiling.png" id="8_cxujn"]
+[ext_resource type="Texture2D" uid="uid://c4im7yu17tpc5" path="res://school/tiles/textures/wall/ElBack.png" id="9_jn5o6"]
+[ext_resource type="Texture2D" uid="uid://cdhef3w63h0vb" path="res://school/tiles/textures/wall/ElLWall.png" id="10_1axqq"]
+[ext_resource type="Texture2D" uid="uid://dtq4km5ud55g3" path="res://school/tiles/textures/wall/ElRWall.png" id="11_476kk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0dsus"]
 size = Vector3(2.75, 1, 1.1)
@@ -60,8 +66,35 @@ _data = {
 &"close": SubResource("Animation_s6qel")
 }
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1d8oa"]
-size = Vector3(1, 1, 0.65000004)
+[sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1d8oa"]
+shading_mode = 2
+albedo_texture = ExtResource("7_0x8bt")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xofqq"]
+shading_mode = 2
+albedo_texture = ExtResource("8_cxujn")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_uyusj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_icwj2"]
+shading_mode = 2
+albedo_texture = ExtResource("9_jn5o6")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mf123"]
+shading_mode = 2
+albedo_texture = ExtResource("10_1axqq")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wu6jp"]
+shading_mode = 2
+albedo_texture = ExtResource("11_476kk")
+texture_filter = 0
 
 [node name="ExitTrigger" type="Area3D" unique_id=1804688277]
 collision_layer = 0
@@ -100,11 +133,31 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 
 [node name="DoorClock2" parent="." unique_id=1988005114 instance=ExtResource("5_dha6a")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 1.3113416e-07)
 
-[node name="Exit" type="Area3D" parent="." unique_id=1208596038]
+[node name="ExitButton" parent="." unique_id=1598093960 instance=ExtResource("6_jeq56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
-collision_layer = 0
-collision_mask = 256
+color = Color(0, 1, 0, 1)
 
-[node name="Collision" type="CollisionShape3D" parent="Exit" unique_id=793466440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.17500007)
-shape = SubResource("BoxShape3D_1d8oa")
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2043993762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+mesh = SubResource("QuadMesh_jh3y0")
+surface_material_override/0 = SubResource("StandardMaterial3D_1d8oa")
+
+[node name="Ceiling" type="MeshInstance3D" parent="." unique_id=623967099]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, 1, -1)
+mesh = SubResource("QuadMesh_jh3y0")
+surface_material_override/0 = SubResource("StandardMaterial3D_xofqq")
+
+[node name="Back" type="MeshInstance3D" parent="." unique_id=497801160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
+mesh = SubResource("QuadMesh_uyusj")
+surface_material_override/0 = SubResource("StandardMaterial3D_icwj2")
+
+[node name="Left" type="MeshInstance3D" parent="." unique_id=942263900]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.49999997, 0.5, -1)
+mesh = SubResource("QuadMesh_uyusj")
+surface_material_override/0 = SubResource("StandardMaterial3D_mf123")
+
+[node name="Right" type="MeshInstance3D" parent="." unique_id=832226830]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -0.5, 0.5, -1.0000001)
+mesh = SubResource("QuadMesh_uyusj")
+surface_material_override/0 = SubResource("StandardMaterial3D_wu6jp")

@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://4od3mtne2oyl" path="res://school/tiles/textures/wall/SaloonWall.png" id="10_usaii"]
 [ext_resource type="ArrayMesh" uid="uid://c512bsabmr2eb" path="res://school/tiles/wall/WallMesh.tres" id="10_wcdcb"]
 [ext_resource type="Texture2D" uid="uid://gheqg1f4r3wj" path="res://school/tiles/textures/wall/JohnnyWall.png" id="11_1mpj3"]
+[ext_resource type="Texture2D" uid="uid://c4im7yu17tpc5" path="res://school/tiles/textures/wall/ElBack.png" id="12_auxut"]
+[ext_resource type="Texture2D" uid="uid://cdhef3w63h0vb" path="res://school/tiles/textures/wall/ElLWall.png" id="13_kkyv4"]
+[ext_resource type="Texture2D" uid="uid://dtq4km5ud55g3" path="res://school/tiles/textures/wall/ElRWall.png" id="14_rxjlu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1qm4f"]
 render_priority = 0
@@ -52,6 +55,21 @@ shader_parameter/albedo = ExtResource("10_dww1e")
 render_priority = 0
 shader = ExtResource("4_jqnad")
 shader_parameter/albedo = ExtResource("11_1mpj3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7e4o4"]
+render_priority = 0
+shader = ExtResource("4_jqnad")
+shader_parameter/albedo = ExtResource("12_auxut")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n8hqx"]
+render_priority = 0
+shader = ExtResource("4_jqnad")
+shader_parameter/albedo = ExtResource("13_kkyv4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_16cw6"]
+render_priority = 0
+shader = ExtResource("4_jqnad")
+shader_parameter/albedo = ExtResource("14_rxjlu")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ddksw"]
 render_priority = 0
@@ -123,6 +141,21 @@ surface_material_override/0 = SubResource("ShaderMaterial_xpg5l")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 0)
 mesh = ExtResource("10_wcdcb")
 surface_material_override/0 = SubResource("ShaderMaterial_3cpri")
+
+[node name="JohnnyWall2" type="MeshInstance3D" parent="." unique_id=990586566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.5, 0)
+mesh = ExtResource("10_wcdcb")
+surface_material_override/0 = SubResource("ShaderMaterial_7e4o4")
+
+[node name="JohnnyWall3" type="MeshInstance3D" parent="." unique_id=1447519869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+mesh = ExtResource("10_wcdcb")
+surface_material_override/0 = SubResource("ShaderMaterial_n8hqx")
+
+[node name="JohnnyWall4" type="MeshInstance3D" parent="." unique_id=462207184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+mesh = ExtResource("10_wcdcb")
+surface_material_override/0 = SubResource("ShaderMaterial_16cw6")
 
 [node name="WoodenDoor" type="MeshInstance3D" parent="." unique_id=696445457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.5, 0)
