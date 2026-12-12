@@ -52,7 +52,11 @@ func gui_scale_signals() -> void:
 
 func size_changed() -> void:
 	var window_size = get_window().size
-	size = window_size / gui_scale
+	anchor_bottom = 0.0
+	anchor_left = 0.0
+	anchor_right = 0.0
+	anchor_top = 0.0
+	set_deferred(&"size", window_size / gui_scale)
 	scale = gui_scale * Vector2.ONE
 
 func drag_gui_scale(value_changed: bool) -> void:

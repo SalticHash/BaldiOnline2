@@ -23,5 +23,7 @@ func pickup(character: BaseController) -> void:
 		push_error("Non player picked up notebook")
 		return
 	Server.notebooks += 1
+	get_tree().call_group(&"baldi", &"anger_baldi", 1)
+
 
 	hide()

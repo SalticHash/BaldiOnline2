@@ -87,6 +87,7 @@ func entered_locker():
 	hide()
 	$Collision.disabled = true
 
+@rpc("any_peer","call_local","reliable")
 func exit_locker():
 	if !is_multiplayer_authority(): return
 	locker.play_sound.rpc()
@@ -170,7 +171,7 @@ func interacted():
 	match interact_id:
 		&"door": obj.open_door(self)
 		&"storage_locker": obj.toggle_locker(self)
-		&"blue_locker": enter_locker(obj.get_path())
+		&"blue_locker": enter_locker(obj)
 		&"alarm_clock": obj.wind()
 		&"item": obj.pickup(self)
 		&"notebook": obj.pickup(self)

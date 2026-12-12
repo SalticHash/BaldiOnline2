@@ -104,12 +104,14 @@ func connected():
 	var player = {
 		"id": sender_id,
 		"username": "Player #" + str(sender_id),
-		"type": 0,
+		"type": 1, #TODO return
 		"skin": -1
 	}
 	Server.players[sender_id] = player
-	$World/PlayerSpawner.spawn(player)
-	
+	var p = player.duplicate()
+	if $World/Map.has_node("Lobby"):
+		p.set("type", 0)
+	$World/PlayerSpawner.spawn(p)
 	$SelectScreen.player_list_changed.rpc(Server.players)
 	
 

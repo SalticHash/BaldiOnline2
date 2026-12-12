@@ -47,7 +47,7 @@ func solve(balloon: Node3D) -> void:
 		set_state.rpc(true)
 	else:
 		set_state.rpc(false)
-		get_tree().call_group(&"baldi", &"bad_math")
+		get_tree().call_group(&"baldi", &"anger_baldi", 1, false)
 		Server.alert_baldi(126, player, $SP.global_position)
 	balloon.remove()
 	var inst = notebook.instantiate()

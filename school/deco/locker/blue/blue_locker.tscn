@@ -2,14 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://dtr1akritkxnl" path="res://school/deco/locker/DetailedLocker.glb" id="1_a23sf"]
 [ext_resource type="Material" uid="uid://b2yxfwdfh3wpg" path="res://school/deco/locker/blue/LockerBlue.tres" id="2_a23sf"]
+[ext_resource type="Script" uid="uid://b3620xanlnymo" path="res://school/deco/locker/blue/blue_locker.gd" id="2_x0jj7"]
 [ext_resource type="Material" uid="uid://dvic6t0p028se" path="res://school/deco/locker/blue/LockerBlueSide.tres" id="3_bry45"]
 [ext_resource type="AudioStream" uid="uid://blpj728rp3tv2" path="res://storage_locker/Doors_Locker.wav" id="4_df0dc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tq354"]
 size = Vector3(0.2, 0.8, 0.2)
 
-[node name="BlueLocker" unique_id=468843969 instance=ExtResource("1_a23sf")]
+[node name="BlueLocker" unique_id=468843969 groups=["interact"] instance=ExtResource("1_a23sf")]
 collision_layer = 5
+script = ExtResource("2_x0jj7")
+metadata/interact_id = &"blue_locker"
 
 [node name="DetailedLocker" parent="." index="0" unique_id=431259223]
 surface_material_override/0 = ExtResource("2_a23sf")
