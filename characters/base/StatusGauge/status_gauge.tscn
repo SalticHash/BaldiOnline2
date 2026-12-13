@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dnbxsfvxfgoa"]
+
+[ext_resource type="Script" uid="uid://cu24815ok0amw" path="res://characters/base/StatusGauge/status_gauge.gd" id="1_xrur4"]
+[ext_resource type="Texture2D" uid="uid://c651ao1ec15of" path="res://characters/base/StatusGauge/GaugeBg_Sprite.png" id="2_mf0fk"]
+[ext_resource type="Texture2D" uid="uid://btojixowu3h5q" path="res://characters/base/StatusGauge/StatusGauge_Base.png" id="3_ok07s"]
+[ext_resource type="Texture2D" uid="uid://bbfomsxsenspk" path="res://characters/base/StatusGauge/StatusGauge_Sheet.png" id="4_o46su"]
+[ext_resource type="Texture2D" uid="uid://b0vjvsv7kwetp" path="res://item/textures/thumb/AppleIcon_Small.png" id="5_ok07s"]
+[ext_resource type="Texture2D" uid="uid://c3sce85a2tsk8" path="res://characters/base/StatusGauge/Hourglass_GaugeIcon.png" id="5_rjscf"]
+[ext_resource type="Texture2D" uid="uid://cn0pr8dixu5p4" path="res://item/textures/thumb/StretchyGloveIcon_Small.png" id="6_o46su"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jh3y0"]
+atlas = ExtResource("4_o46su")
+region = Rect2(0, 0, 240, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jh3y0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ok07s")
+}],
+"loop": 1,
+"name": &"apple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_o46su")
+}],
+"loop": 1,
+"name": &"glove",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_rjscf")
+}],
+"loop": 1,
+"name": &"time",
+"speed": 5.0
+}]
+
+[node name="StatusGauge" type="Node2D" unique_id=201092279]
+script = ExtResource("1_xrur4")
+
+[node name="GaugeBgSprite" type="Sprite2D" parent="." unique_id=1643427389]
+position = Vector2(-56, -18)
+texture = ExtResource("2_mf0fk")
+
+[node name="StatusGaugeBase" type="Sprite2D" parent="." unique_id=549449043]
+position = Vector2(-20, -20)
+texture = ExtResource("3_ok07s")
+flip_h = true
+
+[node name="Needle" type="Sprite2D" parent="." unique_id=1895569656]
+position = Vector2(-60, -20)
+texture = SubResource("AtlasTexture_jh3y0")
+flip_h = true
+hframes = 6
+vframes = 6
+frame = 30
+
+[node name="Icon" type="AnimatedSprite2D" parent="." unique_id=608798501]
+position = Vector2(-19, -21)
+sprite_frames = SubResource("SpriteFrames_jh3y0")
+animation = &"time"
