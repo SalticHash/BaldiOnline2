@@ -11,6 +11,8 @@ var current_value: float = 0.0
 		if !is_node_ready(): return
 		$Icon.animation = icon
 
+func _ready() -> void:
+	$Icon.animation = icon
 func _process(delta: float) -> void:
 	current_value = move_toward(current_value, value, delta * 1.5)
 	$Needle.frame = snappedi(remap(current_value, 0.0, 1.0, 30, 0), 1)

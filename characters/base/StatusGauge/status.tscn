@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dnbxsfvxfgoa" path="res://characters/base/StatusGauge/status_gauge.tscn" id="1_7taqn"]
 
-[node name="Control" type="Control" unique_id=1758046243]
+[node name="Status" type="Control" unique_id=1758046243]
 layout_mode = 3
 anchors_preset = 3
 anchor_left = 1.0
@@ -12,7 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1572393230]
+[node name="Gauges" type="VBoxContainer" parent="." unique_id=1572393230]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -26,22 +26,29 @@ grow_vertical = 0
 theme_override_constants/separation = 88
 alignment = 2
 
-[node name="Time" type="Control" parent="VBoxContainer" unique_id=1883465924]
+[node name="Time" type="Control" parent="Gauges" unique_id=1883465924]
 layout_mode = 2
 
-[node name="Gauge" parent="VBoxContainer/Time" unique_id=201092279 instance=ExtResource("1_7taqn")]
+[node name="Gauge" parent="Gauges/Time" unique_id=201092279 instance=ExtResource("1_7taqn")]
 scale = Vector2(2, 2)
 
-[node name="Glove" type="Control" parent="VBoxContainer" unique_id=1852133497]
+[node name="Glove" type="Control" parent="Gauges" unique_id=1852133497]
 layout_mode = 2
 
-[node name="Gauge" parent="VBoxContainer/Glove" unique_id=2054222307 instance=ExtResource("1_7taqn")]
+[node name="Gauge" parent="Gauges/Glove" unique_id=2054222307 instance=ExtResource("1_7taqn")]
 scale = Vector2(2, 2)
 icon = &"glove"
 
-[node name="Apple" type="Control" parent="VBoxContainer" unique_id=1715063494]
+[node name="Apple" type="Control" parent="Gauges" unique_id=1715063494]
 layout_mode = 2
 
-[node name="Gauge" parent="VBoxContainer/Apple" unique_id=864078581 instance=ExtResource("1_7taqn")]
+[node name="Gauge" parent="Gauges/Apple" unique_id=864078581 instance=ExtResource("1_7taqn")]
 scale = Vector2(2, 2)
 icon = &"apple"
+
+[node name="Praise" type="Control" parent="Gauges" unique_id=1806749021]
+layout_mode = 2
+
+[node name="Gauge" parent="Gauges/Praise" unique_id=2143330945 instance=ExtResource("1_7taqn")]
+scale = Vector2(2, 2)
+icon = &"praise"

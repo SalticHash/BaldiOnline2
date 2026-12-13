@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b0vjvsv7kwetp" path="res://item/textures/thumb/AppleIcon_Small.png" id="5_ok07s"]
 [ext_resource type="Texture2D" uid="uid://c3sce85a2tsk8" path="res://characters/base/StatusGauge/Hourglass_GaugeIcon.png" id="5_rjscf"]
 [ext_resource type="Texture2D" uid="uid://cn0pr8dixu5p4" path="res://item/textures/thumb/StretchyGloveIcon_Small.png" id="6_o46su"]
+[ext_resource type="Texture2D" uid="uid://b4ngvv3cebndk" path="res://characters/base/StatusGauge/Praise_GaugeIcon.png" id="7_o46su"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jh3y0"]
 atlas = ExtResource("4_o46su")
@@ -28,6 +29,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"glove",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_o46su")
+}],
+"loop": 1,
+"name": &"praise",
 "speed": 5.0
 }, {
 "frames": [{
