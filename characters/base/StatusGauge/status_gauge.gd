@@ -1,10 +1,11 @@
 @tool
 extends Node2D
 
+@export var max_value: float = 1.0
 var current_value: float = 0.0
-@export_range(0.0, 1.0) var value: float = 0.0 :
+@export var value: float = 0.0 :
 	set(v):
-		value = clampf(v, 0.0, 1.0)
+		value = clampf(v, 0.0, max_value)
 @export var icon: StringName = &"time" :
 	set(v):
 		icon = v
@@ -14,5 +15,5 @@ var current_value: float = 0.0
 func _ready() -> void:
 	$Icon.animation = icon
 func _process(delta: float) -> void:
-	current_value = move_toward(current_value, value, delta * 1.5)
-	$Needle.frame = snappedi(remap(current_value, 0.0, 1.0, 30, 0), 1)
+	current_value = move_toward(current_value, value, delta * 1.5 * max_value)
+	$Needle.frame = snappedi(remap(current_value, 0.0, max_value, 30, 0), 1)

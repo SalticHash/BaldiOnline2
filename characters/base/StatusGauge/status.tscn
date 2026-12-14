@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ptv8gcr4h5fy"]
 
 [ext_resource type="PackedScene" uid="uid://dnbxsfvxfgoa" path="res://characters/base/StatusGauge/status_gauge.tscn" id="1_7taqn"]
+[ext_resource type="Script" uid="uid://bje11lqvnkkhd" path="res://characters/base/StatusGauge/status.gd" id="1_qohxo"]
 
 [node name="Status" type="Control" unique_id=1758046243]
 layout_mode = 3
@@ -11,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
+script = ExtResource("1_qohxo")
 
 [node name="Gauges" type="VBoxContainer" parent="." unique_id=1572393230]
 layout_mode = 1
@@ -26,29 +28,37 @@ grow_vertical = 0
 theme_override_constants/separation = 88
 alignment = 2
 
-[node name="Time" type="Control" parent="Gauges" unique_id=1883465924]
+[node name="time" type="Control" parent="Gauges" unique_id=1883465924]
 layout_mode = 2
 
-[node name="Gauge" parent="Gauges/Time" unique_id=201092279 instance=ExtResource("1_7taqn")]
+[node name="Gauge" parent="Gauges/time" unique_id=201092279 instance=ExtResource("1_7taqn")]
+top_level = true
 scale = Vector2(2, 2)
+max_value = 15.0
 
-[node name="Glove" type="Control" parent="Gauges" unique_id=1852133497]
+[node name="glove" type="Control" parent="Gauges" unique_id=1852133497]
 layout_mode = 2
 
-[node name="Gauge" parent="Gauges/Glove" unique_id=2054222307 instance=ExtResource("1_7taqn")]
+[node name="Gauge" parent="Gauges/glove" unique_id=2054222307 instance=ExtResource("1_7taqn")]
+top_level = true
 scale = Vector2(2, 2)
+max_value = 60.0
 icon = &"glove"
 
-[node name="Apple" type="Control" parent="Gauges" unique_id=1715063494]
+[node name="apple" type="Control" parent="Gauges" unique_id=1715063494]
 layout_mode = 2
 
-[node name="Gauge" parent="Gauges/Apple" unique_id=864078581 instance=ExtResource("1_7taqn")]
+[node name="Gauge" parent="Gauges/apple" unique_id=864078581 instance=ExtResource("1_7taqn")]
+top_level = true
 scale = Vector2(2, 2)
+max_value = 15.0
 icon = &"apple"
 
-[node name="Praise" type="Control" parent="Gauges" unique_id=1806749021]
+[node name="praise" type="Control" parent="Gauges" unique_id=1806749021]
 layout_mode = 2
 
-[node name="Gauge" parent="Gauges/Praise" unique_id=2143330945 instance=ExtResource("1_7taqn")]
+[node name="Gauge" parent="Gauges/praise" unique_id=2143330945 instance=ExtResource("1_7taqn")]
+top_level = true
 scale = Vector2(2, 2)
+max_value = 5.0
 icon = &"praise"
