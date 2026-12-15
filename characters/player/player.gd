@@ -13,7 +13,7 @@ const SPEED_WALK: float = 1.67
 const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
-var inventory: Array[int] = [0, 0, 0, 0, 0]
+var inventory: Array[int] = [11, 12, 13, 14, 0]
 
 var in_locker: bool = false
 var locker_path: NodePath = ^""
@@ -24,14 +24,13 @@ var locker: Node3D = null :
 		if !locker: locker_path = ^""
 		else: locker_path = locker.get_path()
 
-
+var faculty_time: float = 0.0
 var glove_time: float = 0.0
 var stamina: float = 1.0 :
 	set(value):
 		stamina = clampf(value, 0.0, 2.0)
 
-func can_interact() -> bool:
-	return !lost and !locker
+
 
 # Pasto
 # Duracion regenerar (descansando): 3.3s
@@ -43,9 +42,15 @@ func can_interact() -> bool:
 #Duracion usar (corriendo): 10s
 # Uso al caminar: 0
 
+
+
 func _enter_tree() -> void:
 	super()
 	$OwnerSync.set_visibility_for(id, true)
+
+#region SERVER
+func can_interact() -> bool:
+	return !lost and !locker
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
@@ -56,6 +61,7 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	if lost: return
 	if glove_time > 0.0: glove_time -= delta
+	if faculty_time > 0.0: faculty_time -= delta
 	if (!input_dir or locker) and stamina < 1.0:
 		stamina += delta * STAM_GAIN_SPEED
 	elif running and input_dir:
@@ -105,63 +111,6 @@ func inspected_locker(ilocker):
 		exit_locker()
 #endregion
 
-func update_inventory():
-	for i in range(inventory.size()):
-		var slot = $UI/Inventory.get_child(i)
-		
-		var bg: ColorRect = slot.get_node("BG")
-		bg.color = Color.RED if cursor_pos == i else Color.WHITE
-		
-		var anim: AnimatedSprite2D = slot.get_node("Item")
-		var it = inventory[i]
-		var lost_i = it > Server.MAX_ITEM
-		var rid = it - (Server.MAX_ITEM + 1) if lost_i else it
-		anim.animation = ("l" if lost_i else "") + str(rid)
-	
-	if !can_interact(): return
-	if Input.is_action_just_pressed("scroll_up"): cursor_pos -= 1
-	if Input.is_action_just_pressed("scroll_down"): cursor_pos += 1
-	if Input.is_action_just_pressed("slot_1"): cursor_pos = 0
-	if Input.is_action_just_pressed("slot_2"): cursor_pos = 1
-	if Input.is_action_just_pressed("slot_3"): cursor_pos = 2
-	if Input.is_action_just_pressed("slot_4"): cursor_pos = 3
-	if Input.is_action_just_pressed("slot_5"): cursor_pos = 4
-	cursor_pos = wrapi(cursor_pos, 0, inventory.size())
-
-var hovered_balloon: Node3D = null
-var interactions = [&"door", &"storage_locker", &"blue_locker", &"alarm_clock", &"item", &"notebook", &"number_balloon", &"math_machine", &"water_fountain", &"button"]
-func interact() -> void:
-	var obj: Node3D = $Camera/InteractRay.get_collider()
-	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
-	if !interact_id \
-		or interact_id not in interactions \
-		or !can_interact():
-		$UI/Hand.hide()
-		
-		if hovered_balloon:
-			hovered_balloon.hovered = false
-			hovered_balloon = null
-		return
-	$UI/Hand.show()
-	if interact_id == &"number_balloon":
-		if hovered_balloon and hovered_balloon != obj:
-			hovered_balloon.hovered = false
-			hovered_balloon = null
-		hovered_balloon = obj
-		hovered_balloon.hovered = true
-	elif hovered_balloon:
-		hovered_balloon.hovered = false
-		hovered_balloon = null
-	if !Input.is_action_just_pressed("click") or selecting_cooldown > 0.0: return
-	interacted.rpc_id(1)
-	match interact_id:
-		&"item":
-			var empty = obj.item_id == 0 and inventory[cursor_pos] == 0
-			if !obj.storage_slot or !empty: $PickupSound.play()
-		&"notebook":
-			$NotebookPickupSound.play()
-			$UI/Notebooks/Notebook.stop()
-			$UI/Notebooks/Notebook.play("turn")
 
 @rpc("any_peer", "call_local", "reliable")
 func interacted():
@@ -214,6 +163,7 @@ func drink_water():
 @onready var bsoda = preload("res://bsoda/bsoda.tscn")
 @onready var diet = preload("res://bsoda/diet.tscn")
 @onready var alarm_clock = preload("res://alarm_clock/alarm_clock.tscn")
+@onready var spray_cloud = preload("res://spray_cloud/spray_cloud.tscn")
 @rpc("any_peer", "call_local", "reliable")
 func use_item(cursor):
 	if !is_multiplayer_authority(): return
@@ -237,6 +187,14 @@ func use_item(cursor):
 				.call_deferred("add_child", cl, true)
 			inventory[cursor] = ITEM.Type.NONE
 			return
+		ITEM.Type.WD40:
+			var wd = spray_cloud.instantiate()
+			wd.position = global_position
+			get_parent().get_parent().get_node("Instances")\
+				.call_deferred("add_child", wd, true)
+			inventory[cursor] = ITEM.Type.NONE
+			play_sound.rpc("spray")
+			return
 		ITEM.Type.ZESTY:
 			play_sound.rpc("zesty")
 			stamina = 2.0
@@ -249,11 +207,22 @@ func use_item(cursor):
 			inventory[cursor] = ITEM.Type.NONE
 			c.lock.rpc()
 			return
+		ITEM.Type.PORTAL_POSTER:
+			if interact_id != &"tile" or !c.can_poster:
+				$InvalidUse.play()
+				return
+			inventory[cursor] = ITEM.Type.NONE
+			c.open_portal()
+			play_sound.rpc("poster")
+			return
 		ITEM.Type.GLOVE:
 			inventory[cursor] = ITEM.Type.NONE
 			play_sound.rpc("glove")
 			glove_time = 60.0
 			return
+		ITEM.Type.FACULTY_NAME_TAG:
+			inventory[cursor] = ITEM.Type.NONE
+			faculty_time = 30.0
 		ITEM.Type.ANTI_HEARING_TAPE:
 			if interact_id != &"tape_player" or !c.open:
 				$InvalidUse.play()
@@ -272,6 +241,10 @@ func use_item(cursor):
 				inventory[cursor] = c.get_item_id()
 				c.use()
 				return
+		ITEM.Type.TELEPORTER:
+			teleport()
+			inventory[cursor] = 0
+			return
 		ITEM.Type.SCISSORS:
 			if interact_id != &"playtime" or (c.play_cooldown > 0.0 and !c.playing):
 				$InvalidUse.play()
@@ -280,7 +253,7 @@ func use_item(cursor):
 			c.cut_rope()
 			inventory[cursor] = ITEM.Type.NONE
 		_:
-			if item <= Server.MAX_ITEM: return
+			if item <= ITEM.MAX: return
 			if interact_id == &"student" and c.item == item:
 				play_sound.rpc("quarter")
 				c.got_item()
@@ -313,6 +286,7 @@ func set_item(slot: int, item: ITEM.Type) -> void:
 		push_error("Cant set as is not authority")
 		return
 	inventory[slot] = item
+#endregion
 
 #region OWNER
 @rpc("authority", "call_local", "reliable")
@@ -338,8 +312,9 @@ func _process(delta: float) -> void:
 			$UI/Darkness.show()
 			$Lose.stop()
 			return
-		s = clampf(s - (delta * 80 / 1.2), l, 80.5)
+		s = clampf(s - (delta * 80 / 2.0), l, 80.5)
 		$Camera/Darkness.mesh.size = Vector3(s, 80.5, s)
+		return
 	
 	$UI.show()
 	$Camera/Darkness.show()
@@ -350,11 +325,8 @@ func _process(delta: float) -> void:
 	
 	$UI/Stamina/Bar.value = stamina
 	
-	if glove_time > 0.0:
-		$UI/Effects/Glove.show()
-		$UI/Effects/Glove/Time.value = glove_time
-	else:
-		$UI/Effects/Glove.hide()
+	$UI/Status.update_gauge("glove", glove_time)
+	$UI/Status.update_gauge("faculty", faculty_time)
 	
 	if in_locker:
 		get_node(locker_path).get_node("Camera").make_current()
@@ -383,6 +355,74 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("use"):
 		use_item.rpc_id(1, cursor_pos)
 
+func teleport() -> void:
+	var g: GridMap = get_node("/root/Game/World/Map").get_child(0).get_node("Floor")
+	var floor_cells: Array[Vector3i] = g.get_used_cells().filter(func(v): return v.y == 0)
+	var cell: Vector3i = floor_cells.pick_random()
+	var p: Vector3 = Vector3(cell) + Vector3(0.5, 0.0, 0.5)
+	global_position = p
+	play_sound.rpc("teleport", p)
+
+var hovered_balloon: Node3D = null
+var interactions = [&"door", &"storage_locker", &"blue_locker", &"alarm_clock", &"item", &"notebook", &"number_balloon", &"math_machine", &"water_fountain", &"button"]
+func interact() -> void:
+	var obj: Node3D = $Camera/InteractRay.get_collider()
+	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
+	if !interact_id \
+		or interact_id not in interactions \
+		or !can_interact():
+		$UI/Hand.hide()
+		
+		if hovered_balloon:
+			hovered_balloon.hovered = false
+			hovered_balloon = null
+		return
+	$UI/Hand.show()
+	if interact_id == &"number_balloon":
+		if hovered_balloon and hovered_balloon != obj:
+			hovered_balloon.hovered = false
+			hovered_balloon = null
+		hovered_balloon = obj
+		hovered_balloon.hovered = true
+	elif hovered_balloon:
+		hovered_balloon.hovered = false
+		hovered_balloon = null
+	if !Input.is_action_just_pressed("click") or selecting_cooldown > 0.0: return
+	interacted.rpc_id(1)
+	match interact_id:
+		&"item":
+			var empty = obj.item_id == 0 and inventory[cursor_pos] == 0
+			if !obj.storage_slot or !empty: $PickupSound.play()
+		&"notebook":
+			$NotebookPickupSound.play()
+			$UI/Notebooks/Notebook.stop()
+			$UI/Notebooks/Notebook.play("turn")
+
+
+func update_inventory():
+	for i in range(inventory.size()):
+		var slot = $UI/Inventory.get_child(i)
+		
+		var bg: ColorRect = slot.get_node("BG")
+		bg.color = Color.RED if cursor_pos == i else Color.WHITE
+		
+		var anim: AnimatedSprite2D = slot.get_node("Item")
+		var it = inventory[i]
+		var lost_i = it > ITEM.MAX
+		var rid = it - (ITEM.MAX + 1) if lost_i else it
+		anim.animation = ("l" if lost_i else "") + str(rid)
+	
+	if !can_interact(): return
+	if Input.is_action_just_pressed("scroll_up"): cursor_pos -= 1
+	if Input.is_action_just_pressed("scroll_down"): cursor_pos += 1
+	if Input.is_action_just_pressed("slot_1"): cursor_pos = 0
+	if Input.is_action_just_pressed("slot_2"): cursor_pos = 1
+	if Input.is_action_just_pressed("slot_3"): cursor_pos = 2
+	if Input.is_action_just_pressed("slot_4"): cursor_pos = 3
+	if Input.is_action_just_pressed("slot_5"): cursor_pos = 4
+	cursor_pos = wrapi(cursor_pos, 0, inventory.size())
+
+
 @rpc("authority", "call_local", "reliable")
 func got_by_baldi(path):
 	if multiplayer.get_unique_id() != id:
@@ -392,15 +432,41 @@ func got_by_baldi(path):
 		$Camera/Hand3D.hide()
 		return
 	$VoiceChat.stop()
-	$UI/Baldi.show()
 	$Lose.play()
-	get_node(path).hide()
+	
+	# Hide baldi and duplicate it's sprite
+	var baldi = get_node(path)
+	if baldi.global_position != global_position:
+		look_at(baldi.global_position)
+	rotation.x = 0.0
+	rotation.z = 0.0
+	$Camera.global_position.y += 0.2
+	$Camera.rotation.y = 0.0 #Remove flip
+	baldi.hide()
+	
+	# Decoy sprite
+	var p = baldi.get_node("Sprite").global_position
+	var d = baldi.get_node("Sprite").duplicate()
+	add_child(d)
+	d.play("ruler")
+	d.top_level = true
+	d.global_position = p
+
 
 #endregion
 
-#region CLIENT
+#region PEER
 
 @rpc("authority", "call_local", "reliable")
-func play_sound(sound):
+func play_sound(sound: String, p: Vector3 = Vector3.INF):
+	if p != Vector3.INF:
+		var s: AudioStreamPlayer3D = $Sounds.get_node(sound).duplicate()
+		s.top_level = true
+		s.finished.connect(func(): s.queue_free())
+		s.name = "_temp_%s_%d" % [sound, randi()]
+		$Sounds.add_child(s)
+		s.global_position = p
+		s.play()
+		return
 	$Sounds.get_node(sound).play()
 #endregion

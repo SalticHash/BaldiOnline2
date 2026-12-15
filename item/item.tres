@@ -1,13 +1,18 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bdgqjvn5tfq3o"]
 
 [ext_resource type="Texture2D" uid="uid://3qhgwaf4glt0" path="res://item/textures/BsodaIcon_Large.png" id="1_44m42"]
+[ext_resource type="Texture2D" uid="uid://k4o4wjbnh4m1" path="res://item/textures/NoItem.png" id="1_bkoo6"]
 [ext_resource type="Texture2D" uid="uid://ck20c2jlksqn6" path="res://item/textures/ZestyBarIcon_Large.png" id="2_ordqi"]
 [ext_resource type="Texture2D" uid="uid://b2ulscfq8umul" path="res://item/textures/SafetyScissorsIcon_Large.png" id="2_paljm"]
 [ext_resource type="Texture2D" uid="uid://sp1myqq5gwy" path="res://item/textures/DietBsodaIcon_Large.png" id="3_ddeht"]
 [ext_resource type="Texture2D" uid="uid://ddvlm3ffme3is" path="res://item/textures/SwingingDoorLockIcon_Large.png" id="3_q60qp"]
+[ext_resource type="Texture2D" uid="uid://dpk5enl3kd4cp" path="res://item/textures/PortalPosterIcon_Larger.png" id="3_u4tud"]
 [ext_resource type="Texture2D" uid="uid://ci1mwfobbfv73" path="res://item/textures/StretchyGloveIcon_Large.png" id="4_ddeht"]
+[ext_resource type="Texture2D" uid="uid://cihkpe5ldwka5" path="res://item/textures/NoSqueeIcon_Large.png" id="5_cuxsp"]
 [ext_resource type="Texture2D" uid="uid://ttve7o38d461" path="res://item/textures/TapeIcon_Large.png" id="5_q60qp"]
+[ext_resource type="Texture2D" uid="uid://bvm8ibs2ho6fk" path="res://item/textures/NametagIcon_Large.png" id="6_cuxsp"]
 [ext_resource type="Texture2D" uid="uid://46penww83jmm" path="res://item/textures/QuarterIcon_Large.png" id="6_ddeht"]
+[ext_resource type="Texture2D" uid="uid://mi1vjdweka07" path="res://item/textures/TeleporterIcon_Large.png" id="7_js1bq"]
 [ext_resource type="Texture2D" uid="uid://biyjnubnsenn5" path="res://item/textures/AppleIcon_Large.png" id="8_jt2wj"]
 [ext_resource type="Texture2D" uid="uid://ce6kiwwwy0aec" path="res://item/textures/Present.png" id="8_jx6qj"]
 [ext_resource type="Texture2D" uid="uid://bsr0wg0ldkgju" path="res://item/textures/AlarmClockIcon_Large.png" id="9_bhfwg"]
@@ -26,7 +31,7 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("1_bkoo6")
 }],
 "loop": 1,
 "name": &"0",
@@ -46,6 +51,38 @@ animations = [{
 }],
 "loop": 1,
 "name": &"10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_u4tud")
+}],
+"loop": 1,
+"name": &"11",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_cuxsp")
+}],
+"loop": 1,
+"name": &"12",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_cuxsp")
+}],
+"loop": 1,
+"name": &"13",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_js1bq")
+}],
+"loop": 1,
+"name": &"14",
 "speed": 5.0
 }, {
 "frames": [{

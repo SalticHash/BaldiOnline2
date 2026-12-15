@@ -18,9 +18,9 @@ func _ready() -> void:
 func set_item() -> void:
 	var last_item = item
 	var lost = randi_range(1, 10)
-	item = Server.MAX_ITEM + lost
+	item = ITEM.MAX + lost
 	if item == last_item:
-		item = wrapi(item - lost, 0, 9) + Server.MAX_ITEM + 1
+		item = wrapi(item - lost, 0, 9) + ITEM.MAX + 1
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 	$Sprite.yay = $Sounds/yay.playing
 	if !$Sounds/yay.playing: $AnimationPlayer.play("RESET")
 	$Sprite.walking = walking
-	var anim = "l" + str(item - (Server.MAX_ITEM + 1))
+	var anim = "l" + str(item - (ITEM.MAX + 1))
 	$Cloud/Item.animation = anim
 	if multiplayer.get_unique_id() != id: return
 	super(delta)

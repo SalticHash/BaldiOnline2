@@ -82,9 +82,9 @@ func _on_connect_pressed() -> void:
 	$UI.hide()
 	await multiplayer.connected_to_server
 	connected.rpc_id(1)
+	multiplayer.server_disconnected.connect(get_tree().quit)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
-	multiplayer.server_disconnected.connect(get_tree().quit)
 
 
 func _on_button_pressed() -> void:
@@ -104,7 +104,7 @@ func connected():
 	var player = {
 		"id": sender_id,
 		"username": "Player #" + str(sender_id),
-		"type": 1, #TODO return
+		"type": 1 if sender_id != 1 else 0, #TODO return
 		"skin": -1
 	}
 	Server.players[sender_id] = player

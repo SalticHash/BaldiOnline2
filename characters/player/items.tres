@@ -6,9 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://cca7dlhvanqp8" path="res://item/textures/thumb/ZestyBarIcon_Small.png" id="3_f2voh"]
 [ext_resource type="Texture2D" uid="uid://b71nircbyaguw" path="res://item/textures/thumb/DietBsodaIcon_Small.png" id="4_4c5gf"]
 [ext_resource type="Texture2D" uid="uid://bif1gkopehvow" path="res://item/textures/thumb/SwingingDoorLockIcon_Small.png" id="4_h3mna"]
+[ext_resource type="Texture2D" uid="uid://bsmtovimqq48v" path="res://item/textures/thumb/PortalPosterIcon_Small.png" id="4_yo6fy"]
+[ext_resource type="Texture2D" uid="uid://c0kkms12qu86w" path="res://item/textures/thumb/NoSqueeIcon_Small.png" id="5_0hjd1"]
 [ext_resource type="Texture2D" uid="uid://cn0pr8dixu5p4" path="res://item/textures/thumb/StretchyGloveIcon_Small.png" id="5_4c5gf"]
+[ext_resource type="Texture2D" uid="uid://bm137lol01bd3" path="res://item/textures/thumb/NametagIcon_Small.png" id="6_a1bju"]
 [ext_resource type="Texture2D" uid="uid://c8w4ec56lbxw2" path="res://item/textures/thumb/TapeIcon_Small.png" id="6_h3mna"]
 [ext_resource type="Texture2D" uid="uid://b67r4drxo8s6m" path="res://item/textures/thumb/QuarterIcon_Small.png" id="7_4c5gf"]
+[ext_resource type="Texture2D" uid="uid://bf5rbcd3170rx" path="res://item/textures/thumb/TeleporterIcon_Small.png" id="7_eu1du"]
 [ext_resource type="Texture2D" uid="uid://b0vjvsv7kwetp" path="res://item/textures/thumb/AppleIcon_Small.png" id="9_mbvmy"]
 [ext_resource type="Texture2D" uid="uid://dkapr6c6uu4wl" path="res://item/textures/thumb/AlarmClockIcon_Small.png" id="10_k4ryp"]
 [ext_resource type="Texture2D" uid="uid://bm0wmarv2yklq" path="res://item/textures/lost/thumb/Lost_Book_Icon_Small.png" id="11_c40oj"]
@@ -46,6 +50,38 @@ animations = [{
 }],
 "loop": 1,
 "name": &"10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_yo6fy")
+}],
+"loop": 1,
+"name": &"11",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0hjd1")
+}],
+"loop": 1,
+"name": &"12",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_a1bju")
+}],
+"loop": 1,
+"name": &"13",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_eu1du")
+}],
+"loop": 1,
+"name": &"14",
 "speed": 5.0
 }, {
 "frames": [{

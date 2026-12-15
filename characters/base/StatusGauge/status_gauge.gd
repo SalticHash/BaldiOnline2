@@ -15,5 +15,9 @@ var current_value: float = 0.0
 func _ready() -> void:
 	$Icon.animation = icon
 func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		scale = Vector2(2.0, 2.0)
+	else:
+		scale = Settings.gui_scale * Vector2(2.0, 2.0)
 	current_value = move_toward(current_value, value, delta * 1.5 * max_value)
 	$Needle.frame = snappedi(remap(current_value, 0.0, max_value, 30, 0), 1)

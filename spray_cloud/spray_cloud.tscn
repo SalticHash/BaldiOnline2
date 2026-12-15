@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://v81stkclkwdf"]
+
+[ext_resource type="Script" uid="uid://da0pptgm1uyxg" path="res://spray_cloud/spray_cloud.gd" id="1_olg4n"]
+[ext_resource type="Texture2D" uid="uid://nj4fiu036dnm" path="res://spray_cloud/Sparkle.png" id="2_677gp"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jh3y0"]
+emission_shape_offset = Vector3(0, 0.5, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 2.5
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+spread = 180.0
+initial_velocity_min = 0.01
+initial_velocity_max = 0.01
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.79999995
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1d8oa"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("2_677gp")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
+material = SubResource("StandardMaterial3D_1d8oa")
+size = Vector2(0.32, 0.32)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qv4v4"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jh3y0"]
+height = 1.0
+radius = 2.5
+
+[node name="SprayCloud" type="Node3D" unique_id=840647546 groups=["spray_cloud"]]
+script = ExtResource("1_olg4n")
+
+[node name="Particles" type="GPUParticles3D" parent="." unique_id=880215750]
+amount = 35
+lifetime = 20.0
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_jh3y0")
+draw_pass_1 = SubResource("QuadMesh_jh3y0")
+
+[node name="Timer" type="Timer" parent="." unique_id=1668655256]
+wait_time = 300.0
+one_shot = true
+autostart = true
+
+[node name="ParticleTimer" type="Timer" parent="." unique_id=1253910158]
+wait_time = 280.0
+one_shot = true
+autostart = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=352170731]
+replication_config = SubResource("SceneReplicationConfig_qv4v4")
+
+[node name="SilenceArea" type="Area3D" parent="." unique_id=1822068223]
+collision_layer = 32
+collision_mask = 0
+audio_bus_override = true
+audio_bus_name = &"Silent"
+
+[node name="Collision" type="CollisionShape3D" parent="SilenceArea" unique_id=1004302478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_jh3y0")

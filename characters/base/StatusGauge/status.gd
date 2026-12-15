@@ -1,37 +1,11 @@
 extends Control
 
-
-var time: float = 0.0
-var glove: float = 0.0
-var apple: float = 0.0
-var praise: float = 0.0
-
 func _ready() -> void:
 	for g: Control in $Gauges.get_children():
 		var gg: Node2D = g.get_node("Gauge")
-		print(g.position)
 		gg.global_position = g.global_position + Vector2(80 * gg.global_scale.x, 0.0)
 
-var tur
 func _process(delta: float) -> void:
-	time -= delta
-	glove -= delta
-	apple -= delta
-	praise -= delta
-	if Input.is_key_pressed(KEY_1):
-		time = 15.0
-	if Input.is_key_pressed(KEY_2):
-		glove = 60.0
-	if Input.is_key_pressed(KEY_3):
-		apple = 15.0
-	if Input.is_key_pressed(KEY_4):
-		praise = 5.0
-	update_gauge("time", time)
-	update_gauge("glove", glove)
-	update_gauge("apple", apple)
-	update_gauge("praise", praise)
-	
-
 	for g in $Gauges.get_children():
 		#$Gauges.move_child(g, order.find(g))
 		var gg = g.get_node("Gauge")

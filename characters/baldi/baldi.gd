@@ -1,7 +1,7 @@
 extends BaseController
 
 var slapping: bool = false
-var apple: float = 15.0
+var apple: float = 0.5
 var praise_time: float = 0.0
 
 
@@ -247,6 +247,9 @@ func owner_logic():
 	else:
 		$UI/Dark.show()
 	$UI/Stamina/Bar.value = bar_value
+	$UI/Status.update_gauge("apple", apple)
+	$UI/Status.update_gauge("praise", praise_time)
+
 	if Server.time_out:
 		$UI/Stamina/Anger.text = ("%d" % roundi(anger))
 	else:

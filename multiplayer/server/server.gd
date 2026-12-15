@@ -18,7 +18,6 @@ var time_left: float = 0.0 :
 			time_out = true
 			queue_event.rpc(BaldiTV.AnnouncementType.TIME_OUT)
 		
-const MAX_ITEM = 10
 var anti_hearing: float = 0.0 :
 	set(value):
 		anti_hearing = value
@@ -124,6 +123,8 @@ func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 	if !countdown_finished: return
 	if get_tree().get_node_count_in_group(&"baldi") == 0: return
 	if position == Vector3.INF: position = player.global_position
+	for spray in get_tree().get_nodes_in_group(&"spray_cloud"):
+		if spray.inside_cloud(position): return
 	rpc_type(Server.TYPE.BALDI, "spawn_highlight", position, noise)
 	if player:
 		player.rpc_id(player.id, "baldi_heard")

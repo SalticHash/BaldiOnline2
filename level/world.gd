@@ -26,6 +26,8 @@ func _process(_delta: float) -> void:
 
 
 func change_map(map: PackedScene) -> void:
+	$Skybox.show()
+
 	for player in $Players.get_children():
 		player.prepare_exit_client.rpc_id(int(player.name))
 		player.prepare_exit_server()

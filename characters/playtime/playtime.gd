@@ -48,6 +48,7 @@ func _on_area_body_entered(body: Node3D) -> void:
 	if !is_multiplayer_authority(): return
 	if body == self: return
 	if play_cooldown > 0.0: return
+	if body.is_in_group("player") and body.faculty_time > 0.0: return
 	if body.jumping_rope: return
 	if body.is_in_group("sweep") and body.sweeping: return
 	play_cooldown = 15.0

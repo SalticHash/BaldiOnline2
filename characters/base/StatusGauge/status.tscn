@@ -33,15 +33,21 @@ layout_mode = 2
 
 [node name="Gauge" parent="Gauges/time" unique_id=201092279 instance=ExtResource("1_7taqn")]
 top_level = true
-scale = Vector2(2, 2)
 max_value = 15.0
+
+[node name="faculty" type="Control" parent="Gauges" unique_id=599582581]
+layout_mode = 2
+
+[node name="Gauge" parent="Gauges/faculty" unique_id=208448696 instance=ExtResource("1_7taqn")]
+top_level = true
+max_value = 30.0
+icon = &"faculty"
 
 [node name="glove" type="Control" parent="Gauges" unique_id=1852133497]
 layout_mode = 2
 
 [node name="Gauge" parent="Gauges/glove" unique_id=2054222307 instance=ExtResource("1_7taqn")]
 top_level = true
-scale = Vector2(2, 2)
 max_value = 60.0
 icon = &"glove"
 
@@ -50,7 +56,6 @@ layout_mode = 2
 
 [node name="Gauge" parent="Gauges/apple" unique_id=864078581 instance=ExtResource("1_7taqn")]
 top_level = true
-scale = Vector2(2, 2)
 max_value = 15.0
 icon = &"apple"
 
@@ -59,6 +64,5 @@ layout_mode = 2
 
 [node name="Gauge" parent="Gauges/praise" unique_id=2143330945 instance=ExtResource("1_7taqn")]
 top_level = true
-scale = Vector2(2, 2)
 max_value = 5.0
 icon = &"praise"

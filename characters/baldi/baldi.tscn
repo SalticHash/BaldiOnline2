@@ -95,6 +95,7 @@
 [ext_resource type="Texture2D" uid="uid://corsbhcervcs5" path="res://characters/player/textures/BaldicatorSheet.png" id="89_b70en"]
 [ext_resource type="Texture2D" uid="uid://pcjvaoye7ckt" path="res://characters/baldi/sprites/UI/fg.png" id="90_6vv2e"]
 [ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="93_wmbhr"]
+[ext_resource type="PackedScene" uid="uid://ptv8gcr4h5fy" path="res://characters/base/StatusGauge/status.tscn" id="95_d8b2c"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.2
@@ -832,6 +833,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Status" parent="UI" index="5" unique_id=1758046243 instance=ExtResource("95_d8b2c")]
+layout_mode = 1
 
 [node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="15" unique_id=374456494]
 replication_config = SubResource("SceneReplicationConfig_mgn76")
