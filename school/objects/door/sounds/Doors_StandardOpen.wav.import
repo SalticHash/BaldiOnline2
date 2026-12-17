@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dflu630q30eqi"
-path="res://.godot/imported/Doors_StandardOpen.wav-83be5cf33072190ed8675e21f5313f56.sample"
+path="res://.godot/imported/Doors_StandardOpen.wav-158b85110d350a6fe34fd07ef3a60a06.sample"
 
 [deps]
 
-source_file="res://school/objects/door/Doors_StandardOpen.wav"
-dest_files=["res://.godot/imported/Doors_StandardOpen.wav-83be5cf33072190ed8675e21f5313f56.sample"]
+source_file="res://school/objects/door/sounds/Doors_StandardOpen.wav"
+dest_files=["res://.godot/imported/Doors_StandardOpen.wav-158b85110d350a6fe34fd07ef3a60a06.sample"]
 
 [params]
 

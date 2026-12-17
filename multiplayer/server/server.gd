@@ -76,7 +76,8 @@ enum TYPE {
 	BALDI,
 	STUDENT,
 	PLAYTIME,
-	SWEEP
+	SWEEP,
+	FIRST_PRIZE
 }
 func get_type_id(type: int) -> int:
 	for player_id in players.keys():

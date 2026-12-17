@@ -66,3 +66,19 @@ layout_mode = 2
 top_level = true
 max_value = 5.0
 icon = &"praise"
+
+[node name="potion" type="Control" parent="Gauges" unique_id=1250572133]
+layout_mode = 2
+
+[node name="Gauge" parent="Gauges/potion" unique_id=962020522 instance=ExtResource("1_7taqn")]
+top_level = true
+max_value = 30.0
+icon = &"potion"
+
+[node name="boots" type="Control" parent="Gauges" unique_id=1020147612]
+layout_mode = 2
+
+[node name="Gauge" parent="Gauges/boots" unique_id=1151825354 instance=ExtResource("1_7taqn")]
+top_level = true
+max_value = 60.0
+icon = &"boots"

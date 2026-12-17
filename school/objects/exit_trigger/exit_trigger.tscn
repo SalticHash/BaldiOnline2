@@ -96,6 +96,8 @@ shading_mode = 2
 albedo_texture = ExtResource("11_476kk")
 texture_filter = 0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_1d8oa"]
+
 [node name="ExitTrigger" type="Area3D" unique_id=1804688277]
 collision_layer = 0
 collision_mask = 512
@@ -161,3 +163,17 @@ surface_material_override/0 = SubResource("StandardMaterial3D_mf123")
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -0.5, 0.5, -1.0000001)
 mesh = SubResource("QuadMesh_uyusj")
 surface_material_override/0 = SubResource("StandardMaterial3D_wu6jp")
+
+[node name="Walls" type="StaticBody3D" parent="." unique_id=1632906883]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls" unique_id=83888823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -1)
+shape = SubResource("BoxShape3D_1d8oa")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls" unique_id=1782476934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -1)
+shape = SubResource("BoxShape3D_1d8oa")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls" unique_id=610018546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
+shape = SubResource("BoxShape3D_1d8oa")

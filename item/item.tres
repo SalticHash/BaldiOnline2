@@ -13,16 +13,24 @@
 [ext_resource type="Texture2D" uid="uid://bvm8ibs2ho6fk" path="res://item/textures/NametagIcon_Large.png" id="6_cuxsp"]
 [ext_resource type="Texture2D" uid="uid://46penww83jmm" path="res://item/textures/QuarterIcon_Large.png" id="6_ddeht"]
 [ext_resource type="Texture2D" uid="uid://mi1vjdweka07" path="res://item/textures/TeleporterIcon_Large.png" id="7_js1bq"]
+[ext_resource type="Texture2D" uid="uid://dwevm2bfgmnv3" path="res://item/textures/ChalkEraserIcon_Large.png" id="8_eqh27"]
 [ext_resource type="Texture2D" uid="uid://biyjnubnsenn5" path="res://item/textures/AppleIcon_Large.png" id="8_jt2wj"]
 [ext_resource type="Texture2D" uid="uid://ce6kiwwwy0aec" path="res://item/textures/Present.png" id="8_jx6qj"]
 [ext_resource type="Texture2D" uid="uid://bsr0wg0ldkgju" path="res://item/textures/AlarmClockIcon_Large.png" id="9_bhfwg"]
+[ext_resource type="Texture2D" uid="uid://cejw4oqfjsu0j" path="res://item/textures/InvisibilityElixirIcon_Large_Transparent.png" id="9_t0wdw"]
+[ext_resource type="Texture2D" uid="uid://mgbslv1x3s5a" path="res://item/textures/TechnoBootsIcon_Large.png" id="10_lfgc1"]
 [ext_resource type="Texture2D" uid="uid://cqkvvu7fotip6" path="res://item/textures/lost/Lost_Book_Icon_Large.png" id="10_t2k7p"]
+[ext_resource type="Texture2D" uid="uid://b65cr3eiv05ed" path="res://item/textures/KeyIcon_Large.png" id="11_o31bn"]
 [ext_resource type="Texture2D" uid="uid://cdvhkjxw3kkt" path="res://item/textures/lost/Lost_Cards_Icon_Large.png" id="11_paljm"]
 [ext_resource type="Texture2D" uid="uid://bf6gp27umwnq" path="res://item/textures/lost/Lost_Controller_Icon_Large.png" id="12_u4tud"]
+[ext_resource type="Texture2D" uid="uid://0kvv324lq5fi" path="res://item/textures/WhistleIcon_Large.png" id="12_wvjxq"]
 [ext_resource type="Texture2D" uid="uid://yct2dlihudg2" path="res://item/textures/lost/Lost_Figure_Icon_Large.png" id="13_e523l"]
 [ext_resource type="Texture2D" uid="uid://vui71xk8lvv6" path="res://item/textures/lost/Lost_Floppy_Icon_Large.png" id="14_bkoo6"]
+[ext_resource type="Texture2D" uid="uid://c2chs0aerrr8w" path="res://item/textures/GrapplingHookIcon_Large.png" id="14_n6ffp"]
+[ext_resource type="Texture2D" uid="uid://bkv0fh4m4kfi" path="res://item/textures/Banana_Large_Transparent.png" id="15_2aos4"]
 [ext_resource type="Texture2D" uid="uid://cc60goh73lp5k" path="res://item/textures/lost/Lost_Marker_Icon_Large.png" id="15_cuxsp"]
 [ext_resource type="Texture2D" uid="uid://bfreacu3p4njo" path="res://item/textures/lost/Lost_Plush_Icon_Large.png" id="16_js1bq"]
+[ext_resource type="Texture2D" uid="uid://vqsv6uuovdrl" path="res://item/textures/BusPassIcon_Large.png" id="16_pqnqt"]
 [ext_resource type="Texture2D" uid="uid://ckjae3auryvye" path="res://item/textures/lost/Lost_Puppet_Icon_Large.png" id="17_jwp3f"]
 [ext_resource type="Texture2D" uid="uid://dbl8kwh4u72px" path="res://item/textures/lost/Lost_Tape_Icon_Large.png" id="18_d3q0a"]
 [ext_resource type="Texture2D" uid="uid://cycndgsdjo87k" path="res://item/textures/lost/Lost_Train_Icon_Large.png" id="19_eyxom"]
@@ -87,10 +95,74 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("8_eqh27")
+}],
+"loop": 1,
+"name": &"15",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_t0wdw")
+}],
+"loop": 1,
+"name": &"16",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_lfgc1")
+}],
+"loop": 1,
+"name": &"17",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_o31bn")
+}],
+"loop": 1,
+"name": &"18",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_wvjxq")
+}],
+"loop": 1,
+"name": &"19",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("1_44m42")
 }],
 "loop": 1,
 "name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_n6ffp")
+}],
+"loop": 1,
+"name": &"20",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_2aos4")
+}],
+"loop": 1,
+"name": &"21",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_pqnqt")
+}],
+"loop": 1,
+"name": &"22",
 "speed": 5.0
 }, {
 "frames": [{

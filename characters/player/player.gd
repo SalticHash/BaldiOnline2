@@ -13,16 +13,10 @@ const SPEED_WALK: float = 1.67
 const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
-var inventory: Array[int] = [11, 12, 13, 14, 0]
+#var inventory: Array[int] = [20, 21, 0, 0, 0]
+var inventory: Array[int] = [14, 16, 17, 18, 19]
 
-var in_locker: bool = false
-var locker_path: NodePath = ^""
-var locker: Node3D = null :
-	set(v):
-		locker = v
-		in_locker = locker != null
-		if !locker: locker_path = ^""
-		else: locker_path = locker.get_path()
+
 
 var faculty_time: float = 0.0
 var glove_time: float = 0.0
@@ -49,6 +43,13 @@ func _enter_tree() -> void:
 	$OwnerSync.set_visibility_for(id, true)
 
 #region SERVER
+var boot_time: float = 0.0
+var invisibility_potion_time: float = 0.0
+var in_chalk: bool = false
+func visibility():
+	in_chalk = $ChalkArea.get_overlapping_areas().size() > 0
+	visible = !(in_locker or in_chalk or invisibility_potion_time > 0.0)
+
 func can_interact() -> bool:
 	return !lost and !locker
 
@@ -62,23 +63,42 @@ func _physics_process(delta: float) -> void:
 	if lost: return
 	if glove_time > 0.0: glove_time -= delta
 	if faculty_time > 0.0: faculty_time -= delta
+	if boot_time > 0.0: boot_time -= delta
+	if invisibility_potion_time > 0.0: invisibility_potion_time -= delta
 	if (!input_dir or locker) and stamina < 1.0:
 		stamina += delta * STAM_GAIN_SPEED
 	elif running and input_dir:
 		stamina -= delta * STAM_LOSS_SPEED
+	visibility()
 	
 	if locker or (jumping_rope and !jumping): return
 	var speed = SPEED_RUN if running and stamina > 0.0 else SPEED_WALK
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if teleporting: direction *= 0
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 
 	if override_velocity:
-		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
+		var overrided_vel = override_velocity.velocity * 0.99 + velocity * 0.3
+		if boot_time <= 0.0: velocity = overrided_vel
+		else:
+			# Is going faster
+			if overrided_vel.length_squared() > velocity.length_squared() and \
+				velocity.normalized().dot(overrided_vel.normalized()) > 0.5:
+					velocity = direction * overrided_vel.length()
 	move_and_slide()
 	global_position.y = max(global_position.y, 0.0)
 
 #region LOCKER
+var in_locker: bool = false
+var locker_path: NodePath = ^""
+var locker: Node3D = null :
+	set(v):
+		locker = v
+		in_locker = locker != null
+		if !locker: locker_path = ^""
+		else: locker_path = locker.get_path()
+
 func enter_locker(new_locker):
 	if !is_multiplayer_authority(): return
 	if !new_locker: return
@@ -90,7 +110,6 @@ func enter_locker(new_locker):
 @rpc("authority","call_local","reliable")
 func entered_locker():
 	$VoiceChat/Voice.bus = &"Muffled"
-	hide()
 	$Collision.disabled = true
 
 @rpc("any_peer","call_local","reliable")
@@ -103,7 +122,6 @@ func exit_locker():
 @rpc("authority","call_local","reliable")
 func exited_locker():
 	$VoiceChat/Voice.bus = &"Master"
-	show()
 	$Collision.disabled = false
 
 func inspected_locker(ilocker):
@@ -115,6 +133,7 @@ func inspected_locker(ilocker):
 @rpc("any_peer", "call_local", "reliable")
 func interacted():
 	if !is_multiplayer_authority(): return
+	if teleporting: return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	match interact_id:
@@ -164,9 +183,13 @@ func drink_water():
 @onready var diet = preload("res://bsoda/diet.tscn")
 @onready var alarm_clock = preload("res://alarm_clock/alarm_clock.tscn")
 @onready var spray_cloud = preload("res://spray_cloud/spray_cloud.tscn")
+@onready var chalk_cloud = preload("res://chalk_cloud/chalk_cloud.tscn")
+
+var teleporting: bool = false
 @rpc("any_peer", "call_local", "reliable")
 func use_item(cursor):
 	if !is_multiplayer_authority(): return
+	if teleporting: return
 	var item = inventory[cursor]
 	var c = $Camera/InteractRay.get_collider()
 	var interact_id = c.get_meta(&"interact_id") if c and c.is_in_group("interact") else null
@@ -195,6 +218,14 @@ func use_item(cursor):
 			inventory[cursor] = ITEM.Type.NONE
 			play_sound.rpc("spray")
 			return
+		ITEM.Type.CHALK_ERASER:
+			var chalk = chalk_cloud.instantiate()
+			chalk.position = global_position
+			get_parent().get_parent().get_node("Instances")\
+				.call_deferred("add_child", chalk, true)
+			inventory[cursor] = ITEM.Type.NONE
+			play_sound.rpc("chalk")
+			return
 		ITEM.Type.ZESTY:
 			play_sound.rpc("zesty")
 			stamina = 2.0
@@ -215,6 +246,18 @@ func use_item(cursor):
 			c.open_portal()
 			play_sound.rpc("poster")
 			return
+		ITEM.Type.KEYS:
+			if interact_id != &"door" or !c.locked:
+				$InvalidUse.play()
+				return
+			inventory[cursor] = ITEM.Type.NONE
+			c.unlock()
+			return
+		ITEM.Type.WHISTLE:
+			inventory[cursor] = ITEM.Type.NONE
+			play_sound.rpc("whistle")
+			get_tree().call_group(&"principal", &"call_whistle", global_position)
+			return
 		ITEM.Type.GLOVE:
 			inventory[cursor] = ITEM.Type.NONE
 			play_sound.rpc("glove")
@@ -223,6 +266,13 @@ func use_item(cursor):
 		ITEM.Type.FACULTY_NAME_TAG:
 			inventory[cursor] = ITEM.Type.NONE
 			faculty_time = 30.0
+		ITEM.Type.INVISIBILITY_POTION:
+			inventory[cursor] = ITEM.Type.NONE
+			play_sound.rpc("drink_elixir")
+			invisibility_potion_time = 30.0
+		ITEM.Type.TECHNO_BOOTS:
+			inventory[cursor] = ITEM.Type.NONE
+			boot_time = 60.0
 		ITEM.Type.ANTI_HEARING_TAPE:
 			if interact_id != &"tape_player" or !c.open:
 				$InvalidUse.play()
@@ -242,8 +292,16 @@ func use_item(cursor):
 				c.use()
 				return
 		ITEM.Type.TELEPORTER:
-			teleport()
 			inventory[cursor] = 0
+			teleporting = true
+			var t = 0.2
+			var tp_c = randi_range(12, 16)
+			while (tp_c > 0):
+				tp_c -= 1
+				teleport()
+				await get_tree().create_timer(t).timeout
+				t *= 1.1
+			teleporting = false
 			return
 		ITEM.Type.SCISSORS:
 			if interact_id != &"playtime" or (c.play_cooldown > 0.0 and !c.playing):
@@ -296,6 +354,7 @@ func baldi_heard():
 
 func _process(delta: float) -> void:
 	if multiplayer.get_unique_id() != id: return
+	$UI/Color.color = Color.DIM_GRAY if !visible else Color.WHITE
 	if selecting:
 		$Touch/VirtualJoystick.hide()
 		$UI.hide()
@@ -327,6 +386,8 @@ func _process(delta: float) -> void:
 	
 	$UI/Status.update_gauge("glove", glove_time)
 	$UI/Status.update_gauge("faculty", faculty_time)
+	$UI/Status.update_gauge("boots", boot_time)
+	$UI/Status.update_gauge("potion", invisibility_potion_time)
 	
 	if in_locker:
 		get_node(locker_path).get_node("Camera").make_current()
@@ -456,6 +517,7 @@ func got_by_baldi(path):
 #endregion
 
 #region PEER
+
 
 @rpc("authority", "call_local", "reliable")
 func play_sound(sound: String, p: Vector3 = Vector3.INF):

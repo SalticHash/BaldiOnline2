@@ -25,9 +25,12 @@
 [ext_resource type="AudioStream" uid="uid://b1u4pcxfc3q2w" path="res://characters/player/ChipCrunch.wav" id="15_8l73k"]
 [ext_resource type="AudioStream" uid="uid://me6wjnst5hn1" path="res://sounds/Teleport.wav" id="15_qi0sd"]
 [ext_resource type="AudioStream" uid="uid://df3jsjkyi0hyv" path="res://characters/player/BsodaSpray.wav" id="16_aqrcq"]
+[ext_resource type="AudioStream" uid="uid://c1icsbfl50lhv" path="res://characters/player/sounds/DrinkElixir.ogg" id="16_jysfx"]
 [ext_resource type="Texture2D" uid="uid://dgftj0xpsykbf" path="res://characters/player/textures/UI/mirror_non.png" id="17_2qgir"]
+[ext_resource type="AudioStream" uid="uid://dpff1rk43122v" path="res://characters/player/sounds/ChalkEraser.wav" id="17_8tbpq"]
 [ext_resource type="AudioStream" uid="uid://dlmodd1aeoqp5" path="res://characters/player/sounds/lose/Lose_Buzz.wav" id="17_jgd8i"]
 [ext_resource type="AudioStream" uid="uid://cguh6iiolpr4" path="res://characters/player/sounds/lose/Lose_Corruption2.wav" id="18_7b6hw"]
+[ext_resource type="AudioStream" uid="uid://cmhov1ulap5ba" path="res://characters/player/sounds/PriWhistle.wav" id="18_i1mdy"]
 [ext_resource type="Texture2D" uid="uid://buhggptwbnodg" path="res://characters/player/textures/UI/mirror_press.png" id="18_o3aog"]
 [ext_resource type="AudioStream" uid="uid://df6l3pfs36lio" path="res://characters/player/sounds/lose/Lose_Corruption.wav" id="19_4cx7u"]
 [ext_resource type="Texture2D" uid="uid://cpbb8trm053s" path="res://characters/player/textures/UI/run_non.png" id="19_5rrwf"]
@@ -279,9 +282,9 @@ stream_7/weight = 200.0
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
-properties/1/path = NodePath(".:locker")
+properties/1/path = NodePath(".:visible")
 properties/1/spawn = true
-properties/1/replication_mode = 2
+properties/1/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_exd8k"]
 properties/0/path = NodePath(".:stamina")
@@ -296,15 +299,21 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:lost")
 properties/3/spawn = true
 properties/3/replication_mode = 2
-properties/4/path = NodePath(".:in_locker")
+properties/4/path = NodePath(".:locker_path")
 properties/4/spawn = true
 properties/4/replication_mode = 2
-properties/5/path = NodePath(".:locker_path")
+properties/5/path = NodePath(".:faculty_time")
 properties/5/spawn = true
-properties/5/replication_mode = 2
-properties/6/path = NodePath(".:faculty_time")
+properties/5/replication_mode = 1
+properties/6/path = NodePath(".:in_locker")
 properties/6/spawn = true
-properties/6/replication_mode = 1
+properties/6/replication_mode = 2
+properties/7/path = NodePath(".:invisibility_potion_time")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath(".:boot_time")
+properties/8/spawn = true
+properties/8/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5dc8e"]
 properties/0/path = NodePath(".:rotation")
@@ -413,6 +422,15 @@ stream = ExtResource("14_2xk8k")
 
 [node name="teleport" type="AudioStreamPlayer3D" parent="Sounds" index="8" unique_id=2071887398]
 stream = ExtResource("15_qi0sd")
+
+[node name="drink_elixir" type="AudioStreamPlayer3D" parent="Sounds" index="9" unique_id=3822640]
+stream = ExtResource("16_jysfx")
+
+[node name="chalk" type="AudioStreamPlayer3D" parent="Sounds" index="10" unique_id=146278245]
+stream = ExtResource("17_8tbpq")
+
+[node name="whistle" type="AudioStreamPlayer3D" parent="Sounds" index="11" unique_id=1612406815]
+stream = ExtResource("18_i1mdy")
 
 [node name="Kill" type="AudioStreamPlayer3D" parent="." index="6" unique_id=200184756]
 stream = ExtResource("38_2qgir")
@@ -814,6 +832,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="Color" type="CanvasModulate" parent="UI" index="12" unique_id=968577940]
+
 [node name="PickupSound" type="AudioStreamPlayer" parent="." index="11" unique_id=49951168]
 stream = ExtResource("9_rpf03")
 max_polyphony = 2
@@ -844,3 +864,11 @@ replication_config = SubResource("SceneReplicationConfig_5dc8e")
 replication_config = SubResource("SceneReplicationConfig_xxgcw")
 public_visibility = false
 script = ExtResource("3_exd8k")
+
+[node name="ChalkArea" type="Area3D" parent="." index="19" unique_id=67160696]
+collision_layer = 0
+collision_mask = 64
+
+[node name="Collision" type="CollisionShape3D" parent="ChalkArea" index="0" unique_id=1366939403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CapsuleShape3D_jh3y0")

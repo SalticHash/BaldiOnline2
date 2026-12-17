@@ -1,6 +1,7 @@
 @tool
 extends Area3D
 
+var locked: bool = false
 var open: bool = false
 @export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor", "stall") var door_front: String = "normal" :
 	set(v):
@@ -30,9 +31,10 @@ func _ready() -> void:
 	updated()
 	if Engine.is_editor_hint(): return
 	request_state.rpc_id(1)
-	if is_multiplayer_authority():
-		$Timer.timeout.connect(close_door)
-		body_entered.connect(_on_body_entered)
+	if !is_multiplayer_authority(): return
+	$Timer.timeout.connect(close_door)
+	$UnlockTimer.timeout.connect(unlock)
+	body_entered.connect(_on_body_entered)
 
 # Client requests the current state.
 @rpc("any_peer", "call_local", "reliable")
@@ -41,29 +43,44 @@ func request_state():
 		push_error("REQUEST STATE call should be to AUTHORITY ONLY")
 		return
 	var sender = multiplayer.get_remote_sender_id()
-	change_state.rpc_id(sender, open, true)
+	change_state.rpc_id(sender, open, false)
 
 
 # ONLY AUTHORITY can change state
 @rpc("authority", "call_local", "reliable")
-func change_state(state: bool, request: bool = false):
+func change_state(state: bool, play_sound: bool = true):
 	var old_state = open
 	open = state
 	%Collision.set_deferred("disabled", open)
 	$DoorFrame.set_deferred("disabled", open)
 	
 	if state == false:
-		if !request: $Sounds/Close.play()
+		if play_sound: $Sounds/Close.play()
 		%Front.play(door_front + "_close")
 		%Back.play(door_back + "_close")
 	if state == true && old_state == false:
-		if !request: $Sounds/Open.play()
+		if play_sound: $Sounds/Open.play()
 		%Front.play(door_front + "_open")
 		%Back.play(door_front + "_open")
+
+@rpc("authority", "call_local", "reliable")
+func rattle():
+	$Sounds/Rattle.play()
+
+@rpc("authority", "call_local", "reliable")
+func lock_sound():
+	$Sounds/Lock.play()
+
+@rpc("authority", "call_local", "reliable")
+func unlock_sound():
+	$Sounds/Unlock.play()
 
 func open_door(character: BaseController):
 	if !is_multiplayer_authority():
 		push_error("OPEN DOOR REQUEST should be to AUTHORITY ONLY")
+		return
+	if locked:
+		rattle.rpc()
 		return
 	var is_player = character.type == Server.TYPE.PLAYER
 	if is_player and !open:
@@ -71,6 +88,19 @@ func open_door(character: BaseController):
 	change_state.rpc(true)
 	$Timer.start()
 
+func lock(time: float):
+	if locked: return
+	locked = true
+	change_state.rpc(false, false)
+	lock_sound.rpc()
+	$UnlockTimer.time_left = time
+	$UnlockTimer.start()
+
+func unlock():
+	if !locked: return
+	locked = false
+	unlock_sound.rpc()
+	$UnlockTimer.stop()
 # Called when door timer closes (ON SERVER)
 func close_door():
 	change_state.rpc(false)

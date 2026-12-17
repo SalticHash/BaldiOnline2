@@ -6,9 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://bbfomsxsenspk" path="res://characters/base/StatusGauge/StatusGauge_Sheet.png" id="4_o46su"]
 [ext_resource type="Texture2D" uid="uid://b0vjvsv7kwetp" path="res://item/textures/thumb/AppleIcon_Small.png" id="5_ok07s"]
 [ext_resource type="Texture2D" uid="uid://c3sce85a2tsk8" path="res://characters/base/StatusGauge/Hourglass_GaugeIcon.png" id="5_rjscf"]
+[ext_resource type="Texture2D" uid="uid://cxg5oba7iqx73" path="res://item/textures/thumb/TechnoBootsIcon_Small.png" id="6_1rawg"]
 [ext_resource type="Texture2D" uid="uid://cn0pr8dixu5p4" path="res://item/textures/thumb/StretchyGloveIcon_Small.png" id="6_o46su"]
 [ext_resource type="Texture2D" uid="uid://bm137lol01bd3" path="res://item/textures/thumb/NametagIcon_Small.png" id="6_rjscf"]
 [ext_resource type="Texture2D" uid="uid://b4ngvv3cebndk" path="res://characters/base/StatusGauge/Praise_GaugeIcon.png" id="7_o46su"]
+[ext_resource type="Texture2D" uid="uid://dttymd6c4ffvw" path="res://item/textures/thumb/InvisibilityElixirIcon_Small.png" id="9_itvsw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jh3y0"]
 atlas = ExtResource("4_o46su")
@@ -26,6 +28,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("6_1rawg")
+}],
+"loop": 1,
+"name": &"boots",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("6_rjscf")
 }],
 "loop": 1,
@@ -38,6 +48,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"glove",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_itvsw")
+}],
+"loop": 1,
+"name": &"potion",
 "speed": 5.0
 }, {
 "frames": [{
@@ -81,4 +99,4 @@ frame = 30
 [node name="Icon" type="AnimatedSprite2D" parent="." unique_id=608798501]
 position = Vector2(-19, -21)
 sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"faculty"
+animation = &"time"
