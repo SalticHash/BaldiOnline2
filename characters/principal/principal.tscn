@@ -40,6 +40,9 @@ properties/0/spawn = true
 properties/0/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_exd8k"]
+properties/0/path = NodePath(".:knock_time")
+properties/0/spawn = true
+properties/0/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5dc8e"]
 properties/0/path = NodePath(".:rotation")
@@ -55,7 +58,7 @@ properties/0/replication_mode = 1
 collision_layer = 65792
 collision_mask = 139
 script = ExtResource("2_4bddw")
-metadata/interact_id = &"student"
+type=9
 
 [node name="Collision" type="CollisionShape3D" parent="." index="0" unique_id=1306059409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33589804, 0)

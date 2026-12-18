@@ -372,7 +372,7 @@ texture_filter = 0
 texture = ExtResource("4_5dc8e")
 
 [node name="InteractRay" parent="Camera" index="2" unique_id=395788229]
-collision_mask = 6148
+collision_mask = 22532
 hit_from_inside = true
 collide_with_bodies = true
 

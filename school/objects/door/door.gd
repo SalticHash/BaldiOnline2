@@ -61,7 +61,7 @@ func change_state(state: bool, play_sound: bool = true):
 	if state == true && old_state == false:
 		if play_sound: $Sounds/Open.play()
 		%Front.play(door_front + "_open")
-		%Back.play(door_front + "_open")
+		%Back.play(door_back + "_open")
 
 @rpc("authority", "call_local", "reliable")
 func rattle():

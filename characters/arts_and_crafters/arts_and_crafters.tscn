@@ -36,8 +36,7 @@ properties/0/replication_mode = 1
 collision_layer = 33024
 collision_mask = 137
 script = ExtResource("2_3xcj6")
-type = 4
-metadata/interact_id = &"student"
+type = 8
 
 [node name="Collision" type="CollisionShape3D" parent="." index="0" unique_id=1306059409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33589804, 0)
