@@ -50,7 +50,7 @@ size = Vector3(1, 1, 0.01)
 
 [node name="Door" type="Area3D" unique_id=1711912784 groups=["interact"]]
 collision_layer = 4
-collision_mask = 29696
+collision_mask = 62464
 script = ExtResource("1_i13wh")
 front_texture = SubResource("PlaceholderTexture2D_ddx2d")
 back_texture = SubResource("PlaceholderTexture2D_yr5eb")

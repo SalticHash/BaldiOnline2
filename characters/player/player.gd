@@ -37,10 +37,6 @@ var stamina: float = 1.0 :
 
 
 
-func _enter_tree() -> void:
-	super()
-	$OwnerSync.set_visibility_for(id, true)
-
 #region SERVER
 var boot_time: float = 0.0
 var invisibility_potion_time: float = 0.0

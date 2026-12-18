@@ -8,7 +8,6 @@ var item: int = -1
 
 func _enter_tree() -> void:
 	super()
-	$OwnerSync.set_visibility_for(id, true)
 	$Sprite.skin = skin
 
 func _ready() -> void:

@@ -1,9 +1,20 @@
 extends Control
 
-func _ready() -> void:
+
+
+
+func size_changed() -> void:
+	await get_tree().process_frame
 	for g: Control in $Gauges.get_children():
 		var gg: Node2D = g.get_node("Gauge")
-		gg.global_position = g.global_position + Vector2(80 * gg.global_scale.x, 0.0)
+		var offset = (160 * Settings.gui_scale) if gg.value <= 0.0 else 0.0
+		gg.global_position = g.global_position + Vector2(offset, 0.0)
+
+func _ready() -> void:
+	Settings.gui_scale_changed.connect(size_changed)
+	get_window().size_changed.connect(size_changed)
+	size_changed()
+
 
 func _process(delta: float) -> void:
 	for g in $Gauges.get_children():
@@ -12,12 +23,12 @@ func _process(delta: float) -> void:
 		gg.global_position.x = move_toward(
 			gg.global_position.x,
 			g.global_position.x if gg.value > 0.0 else g.global_position.x + 80 * gg.global_scale.x,
-			delta * 320
+			delta * 320 * Settings.gui_scale
 		)
 		gg.global_position.y = move_toward(
 			gg.global_position.y,
 			g.global_position.y,
-			delta * 320
+			delta * 320 * Settings.gui_scale
 		)
 
 func update_gauge(gauge: String, value: float) -> void:

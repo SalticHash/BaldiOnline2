@@ -10,9 +10,6 @@ const DECEL: float = 3.0
 const TURN_SPEED: float = 0.39269908169872414 # 22.5
 var speed: float = 0.0
 var cut_time: float = 0.0
-func _enter_tree() -> void:
-	super()
-	$OwnerSync.set_visibility_for(id, true)
 
 func _ready() -> void:
 	if !is_multiplayer_authority(): return

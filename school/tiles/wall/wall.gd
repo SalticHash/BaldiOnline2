@@ -13,14 +13,15 @@ extends StaticBody3D
 func _ready() -> void:
 	updated()
 	
-
+@export var poster_able: bool = true
 var can_poster: bool = false
+@export var crash_game: bool = false
 func updated():
 	if !is_node_ready(): return
 	
 	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
 	
-	can_poster = (front_texture is not PlaceholderTexture2D and back_texture is not PlaceholderTexture2D) and !portal_open
+	can_poster = (front_texture is not PlaceholderTexture2D and back_texture is not PlaceholderTexture2D) and !portal_open and poster_able
 
 var portal_open: bool = false
 func open_portal():
@@ -33,3 +34,7 @@ func open_portal_client():
 	portal_open = true
 	MeshHelper.set_params($Mesh, &"use_mask", true, &"use_overlay", true)
 	$Collision.set_deferred("disabled", true)
+	if crash_game:
+		$Crash.play()
+		await get_tree().create_timer(5.0).timeout
+		get_tree().quit()

@@ -47,6 +47,8 @@
 [ext_resource type="Texture2D" uid="uid://civwge3hb56e2" path="res://school/deco/sprites/food.png" id="39_5upfu"]
 [ext_resource type="PackedScene" uid="uid://gvqf7t301os" path="res://school/objects/exit_trigger/exit_trigger.tscn" id="42_yca0w"]
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_a1fu7"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6ptf"]
 transparency = 3
 alpha_hash_scale = 2.0
@@ -86,6 +88,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="GridMap" type="GridMap" parent="." unique_id=980458511]
+visible = false
 mesh_library = ExtResource("2_pvssi")
 cell_size = Vector3(0.333, 0.333, 0.333)
 data = {
@@ -141,22 +144,27 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall9" parent="Walls" unique_id=215984785 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 0, 8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall10" parent="Walls" unique_id=772775545 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5, 0, 8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall11" parent="Walls" unique_id=917302606 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.5, 0, 8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall12" parent="Walls" unique_id=387848584 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5, 0, 8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall13" parent="Walls" unique_id=1213906355 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5, 0, 8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall14" parent="Walls" unique_id=991591819 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 0.5, 0, 8.5)
@@ -201,22 +209,27 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall21" parent="Walls" unique_id=1468987799 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall22" parent="Walls" unique_id=1318304870 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall23" parent="Walls" unique_id=29954181 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall24" parent="Walls" unique_id=955771230 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall25" parent="Walls" unique_id=1303982642 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall26" parent="Walls" unique_id=549467297 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.5, 0, 12.5)
@@ -346,22 +359,27 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall49" parent="Walls" unique_id=2112300715 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall50" parent="Walls" unique_id=831204099 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall51" parent="Walls" unique_id=929985067 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall52" parent="Walls" unique_id=1692560835 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall53" parent="Walls" unique_id=257984323 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall54" parent="Walls" unique_id=541043986 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 16.5)
@@ -492,34 +510,42 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall76" parent="Walls" unique_id=2132895904 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, 11.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall77" parent="Walls" unique_id=434485861 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 0, 9.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall78" parent="Walls" unique_id=239551719 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 0, 10.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall79" parent="Walls" unique_id=964211117 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 0, 11.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall80" parent="Walls" unique_id=1203260368 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 0, 9.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall81" parent="Walls" unique_id=2115926164 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 0, 10.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall82" parent="Walls" unique_id=1715058562 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 0, 11.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall83" parent="Walls" unique_id=1862861355 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, 11.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall84" parent="Walls" unique_id=845557901 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, 9.5)
@@ -529,22 +555,27 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall64" parent="Walls" unique_id=2006981035 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 9.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall85" parent="Walls" unique_id=489187833 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 9.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall86" parent="Walls" unique_id=1672800232 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 9.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall87" parent="Walls" unique_id=1140884814 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 9.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall88" parent="Walls" unique_id=719287357 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 9.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall89" parent="Walls" unique_id=86799915 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 0, 9.5)
@@ -554,42 +585,52 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall90" parent="Walls" unique_id=1632866153 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall91" parent="Walls" unique_id=1608777128 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall92" parent="Walls" unique_id=506322520 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall93" parent="Walls" unique_id=1303935373 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall94" parent="Walls" unique_id=914499771 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall95" parent="Walls" unique_id=300350 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 0, 8.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall96" parent="Walls" unique_id=1861896338 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 0, 7.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall97" parent="Walls" unique_id=2138412351 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 0, 6.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall98" parent="Walls" unique_id=1384506304 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 0, 5.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall99" parent="Walls" unique_id=966466021 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 0, 4.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall100" parent="Walls" unique_id=595631473 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -1.5)
@@ -604,14 +645,17 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall102" parent="Walls" unique_id=1152728966 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -1.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall103" parent="Walls" unique_id=590752807 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -1.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall104" parent="Walls" unique_id=420460795 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -1.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall105" parent="Walls" unique_id=30887469 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 0, -1.5)
@@ -671,22 +715,27 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall116" parent="Walls" unique_id=164009968 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.5, 0, 2.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall117" parent="Walls" unique_id=1188091949 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.5, 0, 1.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall118" parent="Walls" unique_id=1819977230 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.5, 0, 0.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall119" parent="Walls" unique_id=699930964 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.5, 0, -0.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall120" parent="Walls" unique_id=768957924 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.5, 0, -1.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall121" parent="Walls" unique_id=1730068733 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -1.5)
@@ -778,22 +827,27 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall131" parent="Walls" unique_id=1934580328 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall132" parent="Walls" unique_id=1169597519 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall133" parent="Walls" unique_id=2044310791 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall134" parent="Walls" unique_id=954274411 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall135" parent="Walls" unique_id=1967487006 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall136" parent="Walls" unique_id=1500003640 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.5)
@@ -858,54 +912,67 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall148" parent="Walls" unique_id=1740286043 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 0, -2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall149" parent="Walls" unique_id=656160372 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 0, -3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall150" parent="Walls" unique_id=505746366 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 0, -4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall151" parent="Walls" unique_id=1653496269 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 0, -5.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall152" parent="Walls" unique_id=1476886563 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 0, -6.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall153" parent="Walls" unique_id=254650843 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall154" parent="Walls" unique_id=269738710 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall155" parent="Walls" unique_id=1965024572 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall156" parent="Walls" unique_id=1376048719 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, -6.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall157" parent="Walls" unique_id=235261002 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, -5.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall158" parent="Walls" unique_id=94923458 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, -4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall159" parent="Walls" unique_id=522379340 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, -3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall160" parent="Walls" unique_id=1003795892 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, -2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Door8" parent="Walls" unique_id=1967637843 instance=ExtResource("8_2cmbs")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, 0.5)
@@ -998,110 +1065,137 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall161" parent="Walls" unique_id=209675956 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall162" parent="Walls" unique_id=605099947 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall163" parent="Walls" unique_id=1603005174 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -7.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall164" parent="Walls" unique_id=1771859484 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall165" parent="Walls" unique_id=742458150 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall166" parent="Walls" unique_id=1736892587 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall167" parent="Walls" unique_id=294191397 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -11.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall168" parent="Walls" unique_id=1774120553 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall169" parent="Walls" unique_id=541051332 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall170" parent="Walls" unique_id=416460307 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall171" parent="Walls" unique_id=1192891881 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall172" parent="Walls" unique_id=847966401 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall173" parent="Walls" unique_id=605375582 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 11.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall174" parent="Walls" unique_id=450033033 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 10.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall175" parent="Walls" unique_id=966161436 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 9.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall176" parent="Walls" unique_id=1899871448 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 8.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall177" parent="Walls" unique_id=1388468531 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall178" parent="Walls" unique_id=1761821838 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 6.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall179" parent="Walls" unique_id=1831625495 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 5.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall180" parent="Walls" unique_id=1552803888 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall181" parent="Walls" unique_id=1199026969 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall182" parent="Walls" unique_id=1566587705 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, 8.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall183" parent="Walls" unique_id=1346413230 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, 7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall184" parent="Walls" unique_id=1570190696 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, 6.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall185" parent="Walls" unique_id=453257921 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, 5.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall186" parent="Walls" unique_id=1615372937 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, 4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall187" parent="Walls" unique_id=1572096170 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.5, 0, 3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall188" parent="Walls" unique_id=178058321 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.5, 0, 3.5)
@@ -1121,82 +1215,102 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall191" parent="Walls" unique_id=1495227096 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 0, 3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall192" parent="Walls" unique_id=1598059021 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, 4.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall193" parent="Walls" unique_id=1576641906 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, 5.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall194" parent="Walls" unique_id=1111050273 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, 6.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall195" parent="Walls" unique_id=1150773483 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -7.5, 0, 6.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall196" parent="Walls" unique_id=1035225513 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.5, 0, 6.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall197" parent="Walls" unique_id=499967692 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.5, 0, 6.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall198" parent="Walls" unique_id=1426003792 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -9.5, 0, 6.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall199" parent="Walls" unique_id=2042099836 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -9.5, 0, 5.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall200" parent="Walls" unique_id=1044269030 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -9.5, 0, 4.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall201" parent="Walls" unique_id=1742855973 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall202" parent="Walls" unique_id=1081406709 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 1.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall203" parent="Walls" unique_id=1227350572 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, 0.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall204" parent="Walls" unique_id=1032103821 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -0.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall205" parent="Walls" unique_id=1520297395 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.5, 0, -1.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall206" parent="Walls" unique_id=144423635 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall207" parent="Walls" unique_id=838538156 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall208" parent="Walls" unique_id=532646406 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -5.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall209" parent="Walls" unique_id=1970119713 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -6.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall210" parent="Walls" unique_id=225700501 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall211" parent="Walls" unique_id=1725380952 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -8.5)
@@ -1221,38 +1335,47 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall215" parent="Walls" unique_id=122938127 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall216" parent="Walls" unique_id=1507312880 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall217" parent="Walls" unique_id=1826694677 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall218" parent="Walls" unique_id=1944223493 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall219" parent="Walls" unique_id=2144440195 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall220" parent="Walls" unique_id=1028539092 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -11.5, 0, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall221" parent="Walls" unique_id=929771572 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall222" parent="Walls" unique_id=582567288 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall223" parent="Walls" unique_id=1634906891 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, -17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall224" parent="Walls" unique_id=538432879 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.5, 0, -16.5)
@@ -1357,50 +1480,62 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall245" parent="Walls" unique_id=1626987597 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall246" parent="Walls" unique_id=1542585438 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall247" parent="Walls" unique_id=370677780 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall248" parent="Walls" unique_id=502210734 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall249" parent="Walls" unique_id=1377914382 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall250" parent="Walls" unique_id=2122144839 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 0, -17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall251" parent="Walls" unique_id=979866351 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 0, -17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall252" parent="Walls" unique_id=202130839 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall253" parent="Walls" unique_id=833114979 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall254" parent="Walls" unique_id=456848790 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall255" parent="Walls" unique_id=2058531414 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall256" parent="Walls" unique_id=2144794718 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall257" parent="Walls" unique_id=2029672055 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 0, -16.5)
@@ -1445,198 +1580,247 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall265" parent="Walls" unique_id=1642203720 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall266" parent="Walls" unique_id=554368779 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall267" parent="Walls" unique_id=1706456240 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall268" parent="Walls" unique_id=258557397 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall269" parent="Walls" unique_id=721124710 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall270" parent="Walls" unique_id=1079089049 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall271" parent="Walls" unique_id=1584016968 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall272" parent="Walls" unique_id=881718927 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall273" parent="Walls" unique_id=2098014835 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall274" parent="Walls" unique_id=1557147966 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall275" parent="Walls" unique_id=26448912 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall276" parent="Walls" unique_id=1416382843 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall277" parent="Walls" unique_id=363673286 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall278" parent="Walls" unique_id=1025052614 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall279" parent="Walls" unique_id=481610452 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -11.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall280" parent="Walls" unique_id=1306672488 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -10.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall281" parent="Walls" unique_id=2048629155 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -9.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall282" parent="Walls" unique_id=668072304 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -8.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall283" parent="Walls" unique_id=720447305 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall284" parent="Walls" unique_id=2089341302 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -6.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall285" parent="Walls" unique_id=505955123 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -5.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall286" parent="Walls" unique_id=1284119312 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall287" parent="Walls" unique_id=791344696 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall288" parent="Walls" unique_id=1954717475 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 0.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall289" parent="Walls" unique_id=1241085695 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 1.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall290" parent="Walls" unique_id=1057208316 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall291" parent="Walls" unique_id=1949823292 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall292" parent="Walls" unique_id=377796159 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall293" parent="Walls" unique_id=331023222 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 5.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall294" parent="Walls" unique_id=460902425 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 6.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall295" parent="Walls" unique_id=1707083348 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall296" parent="Walls" unique_id=206694060 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 8.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall297" parent="Walls" unique_id=670221088 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 9.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall298" parent="Walls" unique_id=1420222897 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 10.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall299" parent="Walls" unique_id=1234720334 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 11.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall300" parent="Walls" unique_id=332273168 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall301" parent="Walls" unique_id=969170119 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall302" parent="Walls" unique_id=1544489025 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall303" parent="Walls" unique_id=1786411103 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall304" parent="Walls" unique_id=1588587676 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall305" parent="Walls" unique_id=184824570 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 11.5, 0, -0.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall306" parent="Walls" unique_id=72071664 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall307" parent="Walls" unique_id=1768879670 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall308" parent="Walls" unique_id=1689220388 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall309" parent="Walls" unique_id=1241278160 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall310" parent="Walls" unique_id=1478406765 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall311" parent="Walls" unique_id=733855511 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall312" parent="Walls" unique_id=830855393 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall313" parent="Walls" unique_id=1855835783 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 10.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall314" parent="Walls" unique_id=1163411048 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, 10.5)
@@ -1686,10 +1870,12 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall323" parent="Walls" unique_id=54429519 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, -10.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall324" parent="Walls" unique_id=157311999 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, -9.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall325" parent="Walls" unique_id=102343389 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, -8.5)
@@ -1714,10 +1900,12 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall330" parent="Walls" unique_id=1977857801 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, -3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall331" parent="Walls" unique_id=1992357387 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, -2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall332" parent="Walls" unique_id=710974061 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, -1.5)
@@ -1742,82 +1930,102 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall336" parent="Walls" unique_id=747890758 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, 3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall337" parent="Walls" unique_id=1373685362 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, 4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall338" parent="Walls" unique_id=530958592 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, 11.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall339" parent="Walls" unique_id=2007181829 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, 12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall340" parent="Walls" unique_id=1591562680 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, 13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall341" parent="Walls" unique_id=1931940017 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, 14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall342" parent="Walls" unique_id=885043386 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 10.5, 0, 15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall343" parent="Walls" unique_id=97806031 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall344" parent="Walls" unique_id=326288623 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall345" parent="Walls" unique_id=1538113324 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5, 0, 13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall346" parent="Walls" unique_id=1190029928 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, 13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall347" parent="Walls" unique_id=2139202826 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.5, 0, 13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall348" parent="Walls" unique_id=1335346438 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall349" parent="Walls" unique_id=415678679 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall350" parent="Walls" unique_id=464711506 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall351" parent="Walls" unique_id=1636223365 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall352" parent="Walls" unique_id=1072784703 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall353" parent="Walls" unique_id=95500944 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall354" parent="Walls" unique_id=13360995 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall355" parent="Walls" unique_id=2014364825 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 11.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall356" parent="Walls" unique_id=1724913809 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 10.5)
@@ -1847,10 +2055,12 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall361" parent="Walls" unique_id=2070403825 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall362" parent="Walls" unique_id=1481018955 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall364" parent="Walls" unique_id=1656677319 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 3.5)
@@ -1890,10 +2100,12 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall371" parent="Walls" unique_id=405313117 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, -2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall372" parent="Walls" unique_id=648697722 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, -3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall373" parent="Walls" unique_id=589326102 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, -4.5)
@@ -1918,10 +2130,12 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall377" parent="Walls" unique_id=1464794193 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, -9.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall378" parent="Walls" unique_id=1330243 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, -10.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall379" parent="Walls" unique_id=447412543 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, -11.5)
@@ -1986,46 +2200,57 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall391" parent="Walls" unique_id=1974755449 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall392" parent="Walls" unique_id=1971374240 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall393" parent="Walls" unique_id=1814243539 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall394" parent="Walls" unique_id=1917152042 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5, 0, -7.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall395" parent="Walls" unique_id=1371253577 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, -2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall396" parent="Walls" unique_id=333622861 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, -3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall397" parent="Walls" unique_id=220612200 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, -4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall398" parent="Walls" unique_id=995690840 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, -5.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall399" parent="Walls" unique_id=1688037685 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, -6.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall400" parent="Walls" unique_id=867018798 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.5, 0, -4.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall401" parent="Walls" unique_id=66401059 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.5, 0, -4.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall402" parent="Walls" unique_id=1629548118 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, -4.5)
@@ -2040,58 +2265,72 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall404" parent="Walls" unique_id=1703860796 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.5, 0, -4.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall405" parent="Walls" unique_id=699077675 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 0, -4.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall406" parent="Walls" unique_id=1170982298 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5, 0, -4.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall407" parent="Walls" unique_id=1695588426 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -8.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall408" parent="Walls" unique_id=782725119 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -8.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall409" parent="Walls" unique_id=419873132 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -8.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall410" parent="Walls" unique_id=1548459262 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -8.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall411" parent="Walls" unique_id=1877392582 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -8.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall412" parent="Walls" unique_id=1854849679 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -8.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall413" parent="Walls" unique_id=462137484 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -8.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall414" parent="Walls" unique_id=343069528 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 6.5, 0, -2.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall415" parent="Walls" unique_id=1063675623 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 6.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall416" parent="Walls" unique_id=2041054916 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall417" parent="Walls" unique_id=461456898 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5, 0, -2.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall418" parent="Walls" unique_id=2009594864 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, -2.5)
@@ -2106,70 +2345,87 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall420" parent="Walls" unique_id=2082238034 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall421" parent="Walls" unique_id=1073941827 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall422" parent="Walls" unique_id=487962131 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall423" parent="Walls" unique_id=1998909110 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall424" parent="Walls" unique_id=1612914921 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -1.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall425" parent="Walls" unique_id=152434297 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.5, 0, 2.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall426" parent="Walls" unique_id=465212019 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.5, 0, 2.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall427" parent="Walls" unique_id=2001550255 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, 2.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall428" parent="Walls" unique_id=1947791672 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.5, 0, 2.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall429" parent="Walls" unique_id=1838623567 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall430" parent="Walls" unique_id=385262459 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall431" parent="Walls" unique_id=2065071953 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall432" parent="Walls" unique_id=780394880 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.5, 0, 10.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall433" parent="Walls" unique_id=715455282 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 5.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall434" parent="Walls" unique_id=1828837232 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 5.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall435" parent="Walls" unique_id=80371952 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 5.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall436" parent="Walls" unique_id=419096100 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 5.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Window6" parent="Walls" unique_id=140781007 instance=ExtResource("11_m3f4p")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 6.5, 0, 7.5)
@@ -2190,74 +2446,92 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall238" parent="Walls" unique_id=223951077 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.5, 0, -8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall437" parent="Walls" unique_id=460736628 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13.5, 0, -8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall438" parent="Walls" unique_id=307032707 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14.5, 0, -8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall439" parent="Walls" unique_id=483792530 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -15.5, 0, -8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall440" parent="Walls" unique_id=2113081137 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -16.5, 0, -8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall441" parent="Walls" unique_id=1758571894 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -8.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall442" parent="Walls" unique_id=1252244739 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -9.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall443" parent="Walls" unique_id=1964882923 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -10.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall444" parent="Walls" unique_id=436127023 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -11.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall445" parent="Walls" unique_id=1018226096 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall446" parent="Walls" unique_id=189138104 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall447" parent="Walls" unique_id=278833553 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, -12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall448" parent="Walls" unique_id=74773388 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0, -12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall449" parent="Walls" unique_id=224696730 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall450" parent="Walls" unique_id=368856616 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -12.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall451" parent="Walls" unique_id=881881602 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -6.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall452" parent="Walls" unique_id=1662182530 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -5.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall453" parent="Walls" unique_id=527761951 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -4.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall454" parent="Walls" unique_id=1886206072 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -3.5)
@@ -2267,86 +2541,107 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall455" parent="Walls" unique_id=1183878876 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall456" parent="Walls" unique_id=608293651 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall457" parent="Walls" unique_id=322755859 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall458" parent="Walls" unique_id=127595317 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall459" parent="Walls" unique_id=622757305 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall460" parent="Walls" unique_id=1237870261 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall461" parent="Walls" unique_id=428546099 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -3.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall462" parent="Walls" unique_id=840750620 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall463" parent="Walls" unique_id=1143686699 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, 2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall464" parent="Walls" unique_id=334555591 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, 1.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall465" parent="Walls" unique_id=1161850212 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, 0.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall466" parent="Walls" unique_id=245208587 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, -0.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall467" parent="Walls" unique_id=604731721 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, -1.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall468" parent="Walls" unique_id=1721252053 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 0, -2.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall469" parent="Walls" unique_id=1704598821 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.5, 0, -11.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall470" parent="Walls" unique_id=104500613 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.5, 0, -11.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall471" parent="Walls" unique_id=1492340887 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, -11.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall472" parent="Walls" unique_id=1394662173 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.5, 0, -11.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall473" parent="Walls" unique_id=1944455785 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.5, 0, -11.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall474" parent="Walls" unique_id=631512367 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 0, -11.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall475" parent="Walls" unique_id=1991535592 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5, 0, -11.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Swinging Door9" parent="Walls" unique_id=2024243568 instance=ExtResource("19_a8c03")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 0, 17.5)
@@ -2396,34 +2691,42 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall476" parent="Walls" unique_id=1480819244 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall477" parent="Walls" unique_id=15642057 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall478" parent="Walls" unique_id=608434180 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall479" parent="Walls" unique_id=1121261922 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5, 0, 17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall480" parent="Walls" unique_id=228206473 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -1.5, 0, 17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall481" parent="Walls" unique_id=333940419 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall482" parent="Walls" unique_id=226861313 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall483" parent="Walls" unique_id=1184246891 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 0, 16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Swinging Door12" parent="Walls" unique_id=296302068 instance=ExtResource("19_a8c03")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.5, 0, -1.5)
@@ -2443,242 +2746,302 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall484" parent="Walls" unique_id=1953474627 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 12.5, 0, 0.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall485" parent="Walls" unique_id=1227967772 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.5, 0, 0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall486" parent="Walls" unique_id=1544540323 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 13.5, 0, 0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall487" parent="Walls" unique_id=95534029 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 14.5, 0, 0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall488" parent="Walls" unique_id=1617316885 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.5, 0, 0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall489" parent="Walls" unique_id=501201328 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.5, 0, 0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall490" parent="Walls" unique_id=1019797358 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.5, 0, -0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall491" parent="Walls" unique_id=571563407 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.5, 0, -1.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall492" parent="Walls" unique_id=485940342 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.5, 0, -2.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall493" parent="Walls" unique_id=217301949 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.5, 0, -3.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall494" parent="Walls" unique_id=1623721280 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -3.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall495" parent="Walls" unique_id=85898605 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -3.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall496" parent="Walls" unique_id=1019184209 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -3.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall497" parent="Walls" unique_id=619032863 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -3.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall498" parent="Walls" unique_id=43167113 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 12.5, 0, -3.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall499" parent="Walls" unique_id=2070647576 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 0, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall500" parent="Walls" unique_id=766663024 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 0, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall501" parent="Walls" unique_id=550441182 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -6.5, 0, -18.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall502" parent="Walls" unique_id=747756131 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -6.5, 0, -19.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall503" parent="Walls" unique_id=1723599988 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -6.5, 0, -20.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall504" parent="Walls" unique_id=2131905479 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -6.5, 0, -21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall505" parent="Walls" unique_id=739427558 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall506" parent="Walls" unique_id=37858478 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall507" parent="Walls" unique_id=933333206 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall508" parent="Walls" unique_id=1306753723 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall509" parent="Walls" unique_id=213692710 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall510" parent="Walls" unique_id=1542030143 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall511" parent="Walls" unique_id=1244679227 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -20.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall512" parent="Walls" unique_id=1914173982 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -19.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall513" parent="Walls" unique_id=210828909 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, -18.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall514" parent="Walls" unique_id=1354461448 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.5, 0, -4.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall515" parent="Walls" unique_id=1702254569 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.5, 0, -0.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall516" parent="Walls" unique_id=1689568592 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13.5, 0, -0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall517" parent="Walls" unique_id=1135580340 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14.5, 0, -0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall518" parent="Walls" unique_id=438563786 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -15.5, 0, -0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall519" parent="Walls" unique_id=1937313980 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -16.5, 0, -0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall520" parent="Walls" unique_id=804338289 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -0.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall521" parent="Walls" unique_id=1987145020 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -1.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall522" parent="Walls" unique_id=1102227338 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -2.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall523" parent="Walls" unique_id=162690847 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -3.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall524" parent="Walls" unique_id=661269375 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -16.5, 0, -4.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall525" parent="Walls" unique_id=2092301554 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -4.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall526" parent="Walls" unique_id=252522449 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, -4.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall527" parent="Walls" unique_id=2045355914 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0, -4.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall528" parent="Walls" unique_id=563745837 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -4.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall529" parent="Walls" unique_id=1059688894 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall530" parent="Walls" unique_id=1276854613 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall531" parent="Walls" unique_id=1840223958 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 0, 18.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall532" parent="Walls" unique_id=1709078496 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 0, 19.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall533" parent="Walls" unique_id=2080848774 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 0, 20.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall534" parent="Walls" unique_id=602079678 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 0, 21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall535" parent="Walls" unique_id=476741594 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5, 0, 21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall536" parent="Walls" unique_id=233372727 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5, 0, 21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall537" parent="Walls" unique_id=1933330272 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 0, 21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall538" parent="Walls" unique_id=1412631515 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5, 0, 21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall539" parent="Walls" unique_id=267101385 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 0, 21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall540" parent="Walls" unique_id=265789622 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, 21.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall541" parent="Walls" unique_id=1039405726 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, 20.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall542" parent="Walls" unique_id=1702593969 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, 19.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall543" parent="Walls" unique_id=641007187 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -2.5, 0, 18.5)
 front_texture = ExtResource("21_funde")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall544" parent="Walls" unique_id=1433284479 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 1, -16.5)
@@ -3553,162 +3916,202 @@ back_texture = ExtResource("22_5upfu")
 [node name="Wall659" parent="Walls" unique_id=1415909973 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall668" parent="Walls" unique_id=185210297 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall720" parent="Walls" unique_id=37306265 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall721" parent="Walls" unique_id=825002693 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall722" parent="Walls" unique_id=1304443376 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall723" parent="Walls" unique_id=117685045 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall724" parent="Walls" unique_id=296771682 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall725" parent="Walls" unique_id=321412146 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall726" parent="Walls" unique_id=2099014138 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall727" parent="Walls" unique_id=1370310902 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -31.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall728" parent="Walls" unique_id=220184931 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -30.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall729" parent="Walls" unique_id=1005088221 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall730" parent="Walls" unique_id=1691178112 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -28.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall731" parent="Walls" unique_id=1307870705 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -27.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall732" parent="Walls" unique_id=1482880452 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall733" parent="Walls" unique_id=934425944 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -25.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall734" parent="Walls" unique_id=1154597192 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -24.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall735" parent="Walls" unique_id=2075143621 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -23.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall736" parent="Walls" unique_id=845579676 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -22.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall737" parent="Walls" unique_id=2044414778 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -21.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall738" parent="Walls" unique_id=593662517 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall739" parent="Walls" unique_id=445439887 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall740" parent="Walls" unique_id=649188569 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall741" parent="Walls" unique_id=2088195198 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall742" parent="Walls" unique_id=1003884400 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall743" parent="Walls" unique_id=327743013 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall744" parent="Walls" unique_id=841960742 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall745" parent="Walls" unique_id=920167775 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 3, -13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall746" parent="Walls" unique_id=1527895680 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall747" parent="Walls" unique_id=2084618364 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall748" parent="Walls" unique_id=912047383 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall749" parent="Walls" unique_id=730640012 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall750" parent="Walls" unique_id=1144388988 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall751" parent="Walls" unique_id=2129554987 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall752" parent="Walls" unique_id=204399688 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall753" parent="Walls" unique_id=1182379059 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -21.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall754" parent="Walls" unique_id=640121508 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -22.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall755" parent="Walls" unique_id=1952588895 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -23.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall756" parent="Walls" unique_id=1758216593 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -24.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall757" parent="Walls" unique_id=1347579281 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -25.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall758" parent="Walls" unique_id=486593659 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -27.5)
@@ -3733,14 +4136,17 @@ back_texture = ExtResource("10_f6g6s")
 [node name="Wall761" parent="Walls" unique_id=739999474 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -31.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall762" parent="Walls" unique_id=460116113 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 5.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall763" parent="Walls" unique_id=78780167 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall764" parent="Walls" unique_id=1307050714 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 3, -27.5)
@@ -3770,70 +4176,87 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall769" parent="Walls" unique_id=244216413 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 0.5, 3, -27.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall770" parent="Walls" unique_id=134260327 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 0.5, 3, -28.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall771" parent="Walls" unique_id=1079184718 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 0.5, 3, -29.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall772" parent="Walls" unique_id=1462932304 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 0.5, 3, -30.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall773" parent="Walls" unique_id=1796365772 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3, -30.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall774" parent="Walls" unique_id=852355164 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3, -30.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall775" parent="Walls" unique_id=1364900734 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3, -30.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall776" parent="Walls" unique_id=2147104730 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3, -30.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall777" parent="Walls" unique_id=1001485535 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3, -30.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall778" parent="Walls" unique_id=1111664448 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall779" parent="Walls" unique_id=1998542685 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall780" parent="Walls" unique_id=1489365992 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall781" parent="Walls" unique_id=1910457265 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall782" parent="Walls" unique_id=1395018289 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall783" parent="Walls" unique_id=294188892 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall784" parent="Walls" unique_id=1710947268 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall785" parent="Walls" unique_id=1903093348 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Door17" parent="Walls" unique_id=954174239 instance=ExtResource("8_2cmbs")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -1.5, 3, -28.5)
@@ -3858,18 +4281,22 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall786" parent="Walls" unique_id=690412161 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5, 3, -27.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall787" parent="Walls" unique_id=398727826 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5, 3, -28.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall788" parent="Walls" unique_id=1029141391 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall789" parent="Walls" unique_id=669646214 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall790" parent="Walls" unique_id=1557843267 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -1.5, 3, -29.5)
@@ -3919,102 +4346,127 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall799" parent="Walls" unique_id=1029888860 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, -30.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall800" parent="Walls" unique_id=27848887 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -30.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall801" parent="Walls" unique_id=1358015297 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall802" parent="Walls" unique_id=2083976300 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -28.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall803" parent="Walls" unique_id=1299899981 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -27.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall804" parent="Walls" unique_id=1920390708 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall805" parent="Walls" unique_id=317205840 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall806" parent="Walls" unique_id=847071334 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall807" parent="Walls" unique_id=463225889 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall808" parent="Walls" unique_id=875236985 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall809" parent="Walls" unique_id=740475166 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall810" parent="Walls" unique_id=2072217821 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 3, -33.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall811" parent="Walls" unique_id=334307519 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 3, -34.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall812" parent="Walls" unique_id=251136979 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 3, -35.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall813" parent="Walls" unique_id=1000655249 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall814" parent="Walls" unique_id=1230579527 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall815" parent="Walls" unique_id=276683848 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall816" parent="Walls" unique_id=616276923 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall817" parent="Walls" unique_id=622285608 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall818" parent="Walls" unique_id=1917005170 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -35.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall819" parent="Walls" unique_id=2110100512 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -34.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall820" parent="Walls" unique_id=1336202304 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -33.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall821" parent="Walls" unique_id=2026394816 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall822" parent="Walls" unique_id=593255414 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall823" parent="Walls" unique_id=1280471648 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall824" parent="Walls" unique_id=733774978 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3, -36.5)
@@ -4024,14 +4476,17 @@ back_texture = ExtResource("23_75ojj")
 [node name="Wall825" parent="Walls" unique_id=444751936 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 3, -37.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall826" parent="Walls" unique_id=46634217 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 3, -37.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall827" parent="Walls" unique_id=401228307 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -4.5, 3, -31.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall828" parent="Walls" unique_id=350559688 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5, 3, -31.5)
@@ -4046,110 +4501,137 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall830" parent="Walls" unique_id=1340194453 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -31.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall831" parent="Walls" unique_id=518495503 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -38.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall832" parent="Walls" unique_id=1911170264 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -39.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall833" parent="Walls" unique_id=1736886286 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -40.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall834" parent="Walls" unique_id=498017883 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -41.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall835" parent="Walls" unique_id=1614328232 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -42.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall836" parent="Walls" unique_id=1067477480 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, -42.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall837" parent="Walls" unique_id=232019128 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3, -42.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall838" parent="Walls" unique_id=338520318 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3, -42.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall839" parent="Walls" unique_id=676792389 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3, -42.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall840" parent="Walls" unique_id=483862525 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3, -42.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall841" parent="Walls" unique_id=161242328 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 3, -42.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall842" parent="Walls" unique_id=35275005 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 3, -41.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall843" parent="Walls" unique_id=1392870480 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 3, -40.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall844" parent="Walls" unique_id=715190381 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 3, -39.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall845" parent="Walls" unique_id=894942042 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 3, -38.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall846" parent="Walls" unique_id=916031874 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 3, -38.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall847" parent="Walls" unique_id=1170612294 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5, 3, -38.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall848" parent="Walls" unique_id=628276963 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 3, -38.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall849" parent="Walls" unique_id=1489944535 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -7.5, 3, -38.5)
 front_texture = ExtResource("10_f6g6s")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall850" parent="Walls" unique_id=2141866787 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3, -22.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall851" parent="Walls" unique_id=681055190 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3, -22.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall852" parent="Walls" unique_id=719366735 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3, -22.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall853" parent="Walls" unique_id=1786389281 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3, -22.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall854" parent="Walls" unique_id=1613278409 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3, -22.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall855" parent="Walls" unique_id=1551838694 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -22.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall856" parent="Walls" unique_id=205765914 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -21.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Door21" parent="Walls" unique_id=27350251 instance=ExtResource("8_2cmbs")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -1.5, 3, -20.5)
@@ -4159,26 +4641,32 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall857" parent="Walls" unique_id=1605781042 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -19.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall858" parent="Walls" unique_id=1615436483 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 3, -19.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall859" parent="Walls" unique_id=111677685 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 3, -19.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall860" parent="Walls" unique_id=1032656827 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5, 3, -19.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall861" parent="Walls" unique_id=1576792323 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.5, 3, -19.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall862" parent="Walls" unique_id=667606857 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 3, -19.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall863" parent="Walls" unique_id=1145584936 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -6.5, 3, -19.5)
@@ -4198,234 +4686,292 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall867" parent="Walls" unique_id=1336023591 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall868" parent="Walls" unique_id=496314119 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall869" parent="Walls" unique_id=330136550 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall870" parent="Walls" unique_id=1642766620 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall871" parent="Walls" unique_id=1009627960 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall872" parent="Walls" unique_id=2095255153 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall873" parent="Walls" unique_id=2118871088 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall874" parent="Walls" unique_id=1919789352 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall875" parent="Walls" unique_id=570337636 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall876" parent="Walls" unique_id=1896623110 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall877" parent="Walls" unique_id=1241446272 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall878" parent="Walls" unique_id=1278388881 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall879" parent="Walls" unique_id=709129315 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall880" parent="Walls" unique_id=1418655531 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall881" parent="Walls" unique_id=119525713 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3, -30.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall882" parent="Walls" unique_id=1665065680 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3, -30.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall883" parent="Walls" unique_id=922438615 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 3, -30.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall884" parent="Walls" unique_id=1711694023 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall885" parent="Walls" unique_id=136816605 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall886" parent="Walls" unique_id=290765251 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall887" parent="Walls" unique_id=2136821327 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall888" parent="Walls" unique_id=363159365 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall889" parent="Walls" unique_id=455349529 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall890" parent="Walls" unique_id=1665391970 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall891" parent="Walls" unique_id=2102729941 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall892" parent="Walls" unique_id=493751813 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall894" parent="Walls" unique_id=886167232 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall895" parent="Walls" unique_id=1785523481 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall897" parent="Walls" unique_id=2045670474 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall898" parent="Walls" unique_id=831261580 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall899" parent="Walls" unique_id=445705002 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall900" parent="Walls" unique_id=358740133 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -11.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall901" parent="Walls" unique_id=1767340973 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall902" parent="Walls" unique_id=1263282671 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall903" parent="Walls" unique_id=1812741102 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall904" parent="Walls" unique_id=647744531 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -15.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall905" parent="Walls" unique_id=1888414517 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -16.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall906" parent="Walls" unique_id=2117110703 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -17.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall907" parent="Walls" unique_id=1422337094 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -18.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall908" parent="Walls" unique_id=1726021018 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -19.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall909" parent="Walls" unique_id=573629065 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -20.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall896" parent="Walls" unique_id=622059665 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -26.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall910" parent="Walls" unique_id=1178537618 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -27.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall911" parent="Walls" unique_id=2096598175 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -28.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall912" parent="Walls" unique_id=80625237 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall913" parent="Walls" unique_id=1329031475 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -30.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall914" parent="Walls" unique_id=1743910204 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -31.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall915" parent="Walls" unique_id=1172968307 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall916" parent="Walls" unique_id=563785751 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -33.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall917" parent="Walls" unique_id=1857576189 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -34.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall918" parent="Walls" unique_id=125194310 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -35.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall919" parent="Walls" unique_id=1035418781 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall920" parent="Walls" unique_id=2088749007 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -37.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall921" parent="Walls" unique_id=775311106 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -38.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall922" parent="Walls" unique_id=476213330 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -20.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall923" parent="Walls" unique_id=1348473161 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.5, 3, -38.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall924" parent="Walls" unique_id=1096270407 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.5, 3, -37.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall925" parent="Walls" unique_id=902457159 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall926" parent="Walls" unique_id=1607920325 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.5, 3, -35.5)
@@ -4455,254 +5001,317 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall930" parent="Walls" unique_id=842326475 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.5, 3, -30.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall931" parent="Walls" unique_id=1699606913 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall932" parent="Walls" unique_id=2127998599 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.5, 3, -28.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall933" parent="Walls" unique_id=1351709221 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.5, 3, -27.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall934" parent="Walls" unique_id=1736706207 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -11.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall936" parent="Walls" unique_id=1193791354 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall937" parent="Walls" unique_id=405644401 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall938" parent="Walls" unique_id=868214112 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -15.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall939" parent="Walls" unique_id=1480453101 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -16.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall940" parent="Walls" unique_id=1750528697 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -17.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall941" parent="Walls" unique_id=687106098 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -18.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall942" parent="Walls" unique_id=606319544 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -19.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall943" parent="Walls" unique_id=444849367 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -30.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall944" parent="Walls" unique_id=170899221 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -31.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall945" parent="Walls" unique_id=1558494951 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall946" parent="Walls" unique_id=3928036 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -33.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall947" parent="Walls" unique_id=1069141845 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -34.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall948" parent="Walls" unique_id=175634034 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -35.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall949" parent="Walls" unique_id=1467753791 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall950" parent="Walls" unique_id=1847655728 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -37.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall951" parent="Walls" unique_id=1625826860 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -10.5, 3, -38.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall952" parent="Walls" unique_id=1941647022 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall953" parent="Walls" unique_id=1988008178 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall954" parent="Walls" unique_id=1974271116 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall955" parent="Walls" unique_id=1893822060 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall956" parent="Walls" unique_id=1073703707 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall957" parent="Walls" unique_id=781883901 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall958" parent="Walls" unique_id=1780138032 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall959" parent="Walls" unique_id=915741573 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -17.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall960" parent="Walls" unique_id=1537682421 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -17.5, 3, -28.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall961" parent="Walls" unique_id=1897507935 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -17.5, 3, -27.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall962" parent="Walls" unique_id=949970022 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -17.5, 3, -27.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall963" parent="Walls" unique_id=1739719081 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -17.5, 3, -28.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall964" parent="Walls" unique_id=807878263 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -16.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall965" parent="Walls" unique_id=1755631222 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -15.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall966" parent="Walls" unique_id=2049473152 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall967" parent="Walls" unique_id=2007713813 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall968" parent="Walls" unique_id=282954813 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall969" parent="Walls" unique_id=2135771227 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -11.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall970" parent="Walls" unique_id=1448161409 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall971" parent="Walls" unique_id=456088231 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -29.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall972" parent="Walls" unique_id=1057956065 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -30.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall973" parent="Walls" unique_id=1179922682 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -31.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall974" parent="Walls" unique_id=1023213282 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall975" parent="Walls" unique_id=1960921958 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -33.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall976" parent="Walls" unique_id=621851893 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -34.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall977" parent="Walls" unique_id=1103113887 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -35.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall978" parent="Walls" unique_id=932763984 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -36.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall979" parent="Walls" unique_id=1088476813 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -37.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall980" parent="Walls" unique_id=38305734 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -38.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall981" parent="Walls" unique_id=1803034815 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall982" parent="Walls" unique_id=85502961 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall983" parent="Walls" unique_id=961294009 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall984" parent="Walls" unique_id=357550973 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall985" parent="Walls" unique_id=313986841 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall986" parent="Walls" unique_id=2090363964 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall987" parent="Walls" unique_id=382525555 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall988" parent="Walls" unique_id=1578517724 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall989" parent="Walls" unique_id=1368894403 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall990" parent="Walls" unique_id=1884455963 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall991" parent="Walls" unique_id=365270324 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall992" parent="Walls" unique_id=2117222466 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall935" parent="Walls" unique_id=558689796 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.5, 3, -39.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Swinging Door13" parent="Walls" unique_id=214863788 instance=ExtResource("19_a8c03")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -17.5, 3, -27.5)
@@ -4712,62 +5321,77 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall893" parent="Walls" unique_id=1309595241 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.5, 3, -35.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall993" parent="Walls" unique_id=880738176 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.5, 3, -34.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall994" parent="Walls" unique_id=789156815 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.5, 3, -33.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall995" parent="Walls" unique_id=2052668032 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.5, 3, -32.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall996" parent="Walls" unique_id=1900957982 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.5, 3, -31.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall997" parent="Walls" unique_id=847505307 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -15.5, 3, -31.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall998" parent="Walls" unique_id=1790370852 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -16.5, 3, -31.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall999" parent="Walls" unique_id=1124565812 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -17.5, 3, -31.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1000" parent="Walls" unique_id=1058801134 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -18.5, 3, -31.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1001" parent="Walls" unique_id=1858310020 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -19.5, 3, -31.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1002" parent="Walls" unique_id=1758783787 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 3, -35.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1003" parent="Walls" unique_id=723883876 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 3, -35.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1004" parent="Walls" unique_id=956134670 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 3, -35.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1005" parent="Walls" unique_id=565332453 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 3, -35.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1006" parent="Walls" unique_id=1778481775 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 3, -35.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Door23" parent="Walls" unique_id=1754462822 instance=ExtResource("8_2cmbs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3, -19.5)
@@ -4792,206 +5416,257 @@ back_texture = ExtResource("7_trahp")
 [node name="Wall1010" parent="Walls" unique_id=790529725 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -13.5, 3, -20.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1011" parent="Walls" unique_id=39518399 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -13.5, 3, -21.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1012" parent="Walls" unique_id=1409302791 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -13.5, 3, -22.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1013" parent="Walls" unique_id=1376447862 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -13.5, 3, -23.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1014" parent="Walls" unique_id=49025999 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -13.5, 3, -24.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1015" parent="Walls" unique_id=1284203816 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3, -24.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1016" parent="Walls" unique_id=36725030 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3, -24.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1017" parent="Walls" unique_id=2055699324 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 3, -24.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1018" parent="Walls" unique_id=2073716028 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 3, -24.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1019" parent="Walls" unique_id=883067780 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -24.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1020" parent="Walls" unique_id=15663038 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -23.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1021" parent="Walls" unique_id=10488027 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -22.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1022" parent="Walls" unique_id=1486949523 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -21.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1023" parent="Walls" unique_id=1814472181 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 3, -20.5)
 front_texture = ExtResource("6_ne6f7")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1024" parent="Walls" unique_id=2100996922 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -11.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1025" parent="Walls" unique_id=41912887 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1026" parent="Walls" unique_id=470972894 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1027" parent="Walls" unique_id=1457351131 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1028" parent="Walls" unique_id=1325076685 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1029" parent="Walls" unique_id=1008387455 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14.5, 3, -13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1030" parent="Walls" unique_id=1485037706 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14.5, 3, -14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1031" parent="Walls" unique_id=873665386 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14.5, 3, -15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1032" parent="Walls" unique_id=2101818514 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14.5, 3, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1033" parent="Walls" unique_id=257650511 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14.5, 3, -17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1034" parent="Walls" unique_id=2008630676 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14.5, 3, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1035" parent="Walls" unique_id=465631158 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1036" parent="Walls" unique_id=392891212 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1037" parent="Walls" unique_id=1171793748 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1038" parent="Walls" unique_id=1731834612 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3, -12.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1039" parent="Walls" unique_id=1084565635 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.5, 3, -13.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1040" parent="Walls" unique_id=1866509915 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.5, 3, -14.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1041" parent="Walls" unique_id=1083534014 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.5, 3, -15.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1042" parent="Walls" unique_id=785124350 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.5, 3, -16.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1043" parent="Walls" unique_id=1735894518 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.5, 3, -17.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1044" parent="Walls" unique_id=492512745 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.5, 3, -18.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1045" parent="Walls" unique_id=1293074499 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1046" parent="Walls" unique_id=1207195652 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1047" parent="Walls" unique_id=1558349405 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -11.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1048" parent="Walls" unique_id=397905258 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1049" parent="Walls" unique_id=523314962 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1050" parent="Walls" unique_id=735562707 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1051" parent="Walls" unique_id=72555899 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -7.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1052" parent="Walls" unique_id=1813404487 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1053" parent="Walls" unique_id=66768642 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1054" parent="Walls" unique_id=110167895 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3, -19.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1059" parent="Walls" unique_id=1559653736 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -25.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1060" parent="Walls" unique_id=2142391410 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -24.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1061" parent="Walls" unique_id=382922525 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -23.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1062" parent="Walls" unique_id=119910080 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -22.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1063" parent="Walls" unique_id=1034932777 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -21.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1064" parent="Walls" unique_id=1781212260 instance=ExtResource("4_grtg7")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 3, -20.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall866" parent="Walls" unique_id=375793271 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 3, -22.5)
@@ -5001,18 +5676,22 @@ back_texture = ExtResource("6_ne6f7")
 [node name="Wall1055" parent="Walls" unique_id=1216931745 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 3, -23.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1056" parent="Walls" unique_id=360225541 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 3, -24.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1057" parent="Walls" unique_id=1964505162 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 3, -25.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Wall1058" parent="Walls" unique_id=2045241096 instance=ExtResource("4_grtg7")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.5, 3, -32.5)
 front_texture = ExtResource("7_trahp")
+back_texture = SubResource("PlaceholderTexture2D_a1fu7")
 
 [node name="Window17" parent="Walls" unique_id=649916120 instance=ExtResource("11_m3f4p")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 0, -4.5)

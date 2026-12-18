@@ -7,7 +7,8 @@ const characters: Dictionary[int, String] = {
 	2: "Student",
 	3: "Playtime",
 	4: "Gotta Sweep",
-	5: "1st Prize"
+	5: "1st Prize",
+	6: "Arts & Crafters"
 }
 
 const icons = {
@@ -17,6 +18,7 @@ const icons = {
 	3: "res://select_screen/thumb/playtime.png",
 	4: "res://select_screen/thumb/sweep.png",
 	5: "res://select_screen/thumb/1st_prize.png",
+	6: "res://select_screen/thumb/arts_and_crafters.png",
 }
 
 @rpc("authority", "call_local", "reliable")

@@ -5,15 +5,17 @@
 [ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="4_n11nb"]
 [ext_resource type="Texture2D" uid="uid://b62n8f715uo0a" path="res://school/tiles/wall/PortalMask.png" id="5_53b15"]
 [ext_resource type="Texture2D" uid="uid://bqieg7hwby1r3" path="res://school/tiles/wall/PortalOverlay.png" id="6_3oyco"]
+[ext_resource type="AudioStream" uid="uid://dlmodd1aeoqp5" path="res://characters/player/sounds/lose/Lose_Buzz.wav" id="6_n11nb"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_u74yd"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ktfth"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bjwaq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_i4ihd"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_n11nb")
+shader_parameter/billboard = false
 shader_parameter/albedo = SubResource("PlaceholderTexture2D_u74yd")
 shader_parameter/use_mask = false
 shader_parameter/mask = ExtResource("5_53b15")
@@ -24,7 +26,8 @@ shader_parameter/overlay = ExtResource("6_3oyco")
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_n11nb")
-shader_parameter/albedo = SubResource("PlaceholderTexture2D_ktfth")
+shader_parameter/billboard = false
+shader_parameter/albedo = SubResource("PlaceholderTexture2D_bjwaq")
 shader_parameter/use_mask = false
 shader_parameter/mask = ExtResource("5_53b15")
 shader_parameter/use_overlay = false
@@ -37,7 +40,9 @@ size = Vector3(1, 1, 0.01)
 collision_layer = 5
 script = ExtResource("1_or4aw")
 front_texture = SubResource("PlaceholderTexture2D_u74yd")
-back_texture = SubResource("PlaceholderTexture2D_ktfth")
+back_texture = SubResource("PlaceholderTexture2D_bjwaq")
+poster_able = null
+crash_game = null
 metadata/interact_id = &"tile"
 metadata/cell_type = &"Wall"
 
@@ -50,3 +55,7 @@ surface_material_override/1 = SubResource("ShaderMaterial_01y0w")
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=431725253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 shape = SubResource("BoxShape3D_jh3y0")
+
+[node name="Crash" type="AudioStreamPlayer" parent="." unique_id=1199424853]
+stream = ExtResource("6_n11nb")
+pitch_scale = 0.28

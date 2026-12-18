@@ -50,6 +50,7 @@ func start_round() -> void:
 		countdown_finished = true
 
 func _process(delta: float) -> void:
+	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE
 	if !multiplayer.has_multiplayer_peer() and !is_multiplayer_authority(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
@@ -68,7 +69,7 @@ var notebooks: int = 0 :
 var level_notebooks: int = 0
 var exits: int = 0
 var level_exits: int = 0
-const GROUPS: Array[StringName] = [&"", &"spectator", &"player", &"baldi", &"student", &"playtime", &"sweep"]
+const GROUPS: Array[StringName] = [&"", &"spectator", &"player", &"baldi", &"student", &"playtime", &"sweep", &"1st_prize", &"arts_and_crafters"]
 enum TYPE {
 	NONE,
 	SPECTATOR,
@@ -77,7 +78,8 @@ enum TYPE {
 	STUDENT,
 	PLAYTIME,
 	SWEEP,
-	FIRST_PRIZE
+	FIRST_PRIZE,
+	ARTS_AND_CRAFTERS
 }
 func get_type_id(type: int) -> int:
 	for player_id in players.keys():
