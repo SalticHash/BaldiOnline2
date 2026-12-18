@@ -2,7 +2,7 @@ extends BaseController
 
 
 var knock_time: float = 0.0
-const SPEED_WALK: float = 5.0
+const SPEED_WALK: float = 2.6
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:

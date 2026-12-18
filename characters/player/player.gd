@@ -8,8 +8,8 @@ var selecting: bool = false :
 
 var lost: bool = false
 var cursor_pos: int = 0
-const SPEED_RUN: float = 2.5
-const SPEED_WALK: float = 1.67
+const SPEED_RUN: float = 2.4
+const SPEED_WALK: float = 1.6
 const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
