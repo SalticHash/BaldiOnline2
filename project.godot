@@ -170,13 +170,14 @@ open_settings={
 3d_physics/layer_5="Balloon"
 3d_physics/layer_6="SilenceLayer"
 3d_physics/layer_7="chalk_cloud"
-3d_physics/layer_8="Layer 8"
+3d_physics/layer_8="1st Prize Push"
 3d_physics/layer_9="Character"
 3d_physics/layer_10="Player"
 3d_physics/layer_11="Baldi"
 3d_physics/layer_12="Student"
 3d_physics/layer_13="Playtime"
 3d_physics/layer_14="Sweep"
+3d_physics/layer_15="1st Prize"
 
 [rendering]
 

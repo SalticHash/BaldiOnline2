@@ -1,7 +1,9 @@
 extends Sprite3D
 
-
-func _process(_delta: float) -> void:
+var cut: bool = false
+var spin_speed: float = 3.9269908169872414 # 225rad/s
+func _process(delta: float) -> void:
+	if cut: rotation.y += spin_speed * delta
 	var cam = get_viewport().get_camera_3d()
 	if !cam: return
 	var cam_pos = cam.global_position

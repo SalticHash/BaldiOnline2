@@ -606,7 +606,7 @@ properties/3/replication_mode = 1
 
 [node name="Baldi" unique_id=991214998 groups=["baldi"] instance=ExtResource("1_pfkde")]
 collision_layer = 1280
-collision_mask = 9
+collision_mask = 137
 script = ExtResource("2_1rn1s")
 speed_curve = ExtResource("4_wmbhr")
 slap_curve = ExtResource("3_ns5x3")

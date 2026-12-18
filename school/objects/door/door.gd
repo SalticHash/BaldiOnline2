@@ -107,5 +107,5 @@ func close_door():
 
 
 func _on_body_entered(body: Node3D) -> void:
-	if body.is_in_group(&"baldi") or body.is_in_group(&"sweep"):
+	if body.is_in_group(&"baldi") or body.is_in_group(&"sweep") or body.is_in_group(&"1st_prize") or body.is_in_group(&"playtime"):
 		open_door(body)

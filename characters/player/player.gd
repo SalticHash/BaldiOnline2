@@ -13,9 +13,8 @@ const SPEED_WALK: float = 1.67
 const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
-#var inventory: Array[int] = [20, 21, 0, 0, 0]
-var inventory: Array[int] = [14, 16, 17, 18, 19]
-
+var inventory: Array[int] = [10, 10, 11, 0, 0]
+#var inventory: Array[int] = [14, 16, 17, 18, 19]
 
 
 var faculty_time: float = 0.0
@@ -304,12 +303,17 @@ func use_item(cursor):
 			teleporting = false
 			return
 		ITEM.Type.SCISSORS:
-			if interact_id != &"playtime" or (c.play_cooldown > 0.0 and !c.playing):
+			if interact_id == &"1st_prize" and c.cut_time <= 0.0:
+				c.cut()
+				inventory[cursor] = ITEM.Type.NONE
+				play_sound.rpc("scissors")
+			elif interact_id == &"playtime" and (c.play_cooldown >= 0.0 or c.playing):
+				play_sound.rpc("scissors")
+				c.cut_rope()
+				inventory[cursor] = ITEM.Type.NONE
+			else:
 				$InvalidUse.play()
 				return
-			play_sound.rpc("scissors")
-			c.cut_rope()
-			inventory[cursor] = ITEM.Type.NONE
 		_:
 			if item <= ITEM.MAX: return
 			if interact_id == &"student" and c.item == item:

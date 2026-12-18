@@ -16,7 +16,7 @@ const icons = {
 	1: "res://select_screen/thumb/baldi.png",
 	3: "res://select_screen/thumb/playtime.png",
 	4: "res://select_screen/thumb/sweep.png",
-	5: "res://select_screen/thumb/sweep.png",
+	5: "res://select_screen/thumb/1st_prize.png",
 }
 
 @rpc("authority", "call_local", "reliable")

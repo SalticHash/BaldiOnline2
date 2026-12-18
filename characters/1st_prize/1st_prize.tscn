@@ -4,16 +4,23 @@
 [ext_resource type="Script" uid="uid://ru2m54uo13yd" path="res://characters/1st_prize/1st_prize.gd" id="2_ec5tx"]
 [ext_resource type="Texture2D" uid="uid://c1en6nrv7ypf2" path="res://characters/1st_prize/1PrizeSprites.png" id="3_a2yqn"]
 [ext_resource type="AudioStream" uid="uid://b3f6128ayanpo" path="res://characters/1st_prize/sounds/1PR_Motor.wav" id="5_gw6cx"]
+[ext_resource type="AudioStream" uid="uid://d101drvj66sq3" path="res://characters/1st_prize/sounds/1PR_Reverse.wav" id="6_nqfqr"]
+[ext_resource type="AudioStream" uid="uid://b0v3x7rbj2mqq" path="res://characters/1st_prize/sounds/Bang.wav" id="6_oabyg"]
 [ext_resource type="Script" uid="uid://cs4cbc6cle8y6" path="res://characters/1st_prize/sprite.gd" id="8_jlchs"]
 [ext_resource type="Texture2D" uid="uid://cxom6anclqpeb" path="res://characters/sweep/textures/ui/left_nopress.png" id="8_m3fdn"]
 [ext_resource type="Texture2D" uid="uid://s1oslmvk51as" path="res://characters/sweep/textures/ui/left_press.png" id="9_oabyg"]
 [ext_resource type="Texture2D" uid="uid://c278ar8w1sx0f" path="res://characters/sweep/textures/ui/right_nopress.png" id="10_nqfqr"]
+[ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="10_vvex1"]
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="11_boac2"]
 [ext_resource type="Texture2D" uid="uid://iuu0fk21lwht" path="res://characters/sweep/textures/ui/right_press.png" id="11_d40g3"]
+[ext_resource type="Texture2D" uid="uid://btpdrvaeg4pk1" path="res://characters/1st_prize/bar_fg.png" id="11_obmvh"]
 [ext_resource type="Texture2D" uid="uid://csmpjb2t4p0o2" path="res://characters/sweep/textures/ui/up_nopress.png" id="12_bp4ru"]
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="12_sib04"]
 [ext_resource type="Script" uid="uid://bn1v2ty6typ7u" path="res://characters/1st_prize/input_sync.gd" id="13_krpk4"]
 [ext_resource type="Texture2D" uid="uid://b848kpdpfxd1l" path="res://characters/sweep/textures/ui/up_press.png" id="13_vvex1"]
+[ext_resource type="Texture2D" uid="uid://dgftj0xpsykbf" path="res://characters/player/textures/UI/mirror_non.png" id="14_m3fdn"]
+[ext_resource type="Texture2D" uid="uid://buhggptwbnodg" path="res://characters/player/textures/UI/mirror_press.png" id="15_oabyg"]
+[ext_resource type="PackedScene" uid="uid://ptv8gcr4h5fy" path="res://characters/base/StatusGauge/status.tscn" id="18_d40g3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.10498047
@@ -32,6 +39,9 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath(".:rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath(".:cut_time")
+properties/3/spawn = true
+properties/3/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_exd8k"]
 
@@ -45,13 +55,15 @@ properties/1/path = NodePath(".:accelerating")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
-[node name="1stPrize" unique_id=991214998 groups=["interact", "student"] instance=ExtResource("1_n2dte")]
-collision_layer = 2304
-collision_mask = 11
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(0.8, 1, 0)
+
+[node name="1stPrize" unique_id=991214998 groups=["1st_prize", "interact"] instance=ExtResource("1_n2dte")]
+collision_layer = 16644
+collision_mask = 9
 script = ExtResource("2_ec5tx")
-skin = 0
 type = 4
-metadata/interact_id = &"student"
+metadata/interact_id = &"1st_prize"
 
 [node name="Collision" type="CollisionShape3D" parent="." index="0" unique_id=1306059409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33589804, 0)
@@ -59,6 +71,11 @@ shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="Camera" parent="." index="1" unique_id=1168804949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51873744, 0)
+
+[node name="InteractRay" parent="Camera" index="0" unique_id=395788229]
+target_position = Vector3(0, 0, -0.5)
+collision_mask = 5
+collide_with_bodies = true
 
 [node name="Sprite" type="Sprite3D" parent="." index="2" unique_id=2062004087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36422092, 0)
@@ -78,9 +95,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7688177, 0)
 stream = ExtResource("5_gw6cx")
 autoplay = true
 
-[node name="Sounds" type="Node3D" parent="." index="6" unique_id=1235062783]
+[node name="Reverse" type="AudioStreamPlayer3D" parent="." index="6" unique_id=1728746743]
+stream = ExtResource("6_nqfqr")
 
-[node name="UI" type="Control" parent="." index="7" unique_id=1681700583]
+[node name="Sounds" type="Node3D" parent="." index="7" unique_id=1235062783]
+
+[node name="bang" type="AudioStreamPlayer3D" parent="Sounds" index="0" unique_id=1126703652]
+stream = ExtResource("6_oabyg")
+
+[node name="UI" type="Control" parent="." index="8" unique_id=1681700583]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -119,7 +143,24 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("12_sib04")
 
-[node name="Buttons" type="Control" parent="UI" index="2" unique_id=1119588190]
+[node name="Stamina" type="Control" parent="UI" index="2" unique_id=825048199]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Bar" parent="UI/Stamina" index="0" unique_id=1606940395 instance=ExtResource("10_vvex1")]
+position = Vector2(-2, -164)
+scale = Vector2(2, 2)
+value = 0.0
+max_value = 5.0
+overflow_max = 10.0
+smooth_needle = true
+needle_speed = 800.0
+fg_texture = ExtResource("11_obmvh")
+
+[node name="Buttons" type="Control" parent="UI" index="3" unique_id=1119588190]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -149,7 +190,7 @@ shape_visible = false
 action = "right"
 visibility_mode = 1
 
-[node name="Advance" type="Control" parent="UI" index="3" unique_id=99266837]
+[node name="Advance" type="Control" parent="UI" index="4" unique_id=99266837]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -167,27 +208,39 @@ action = "forward"
 visibility_mode = 1
 
 [node name="ForwardButton2" type="TouchScreenButton" parent="UI/Advance" index="1" unique_id=1775712927]
-modulate = Color(1, 0, 0, 1)
 position = Vector2(150.00006, -141.99997)
 scale = Vector2(0.716, 0.716)
-texture_normal = ExtResource("12_bp4ru")
-texture_pressed = ExtResource("13_vvex1")
+texture_normal = ExtResource("14_m3fdn")
+texture_pressed = ExtResource("15_oabyg")
 shape = SubResource("CircleShape2D_lhviu")
 shape_visible = false
 action = "run"
 visibility_mode = 1
 
-[node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="10" unique_id=1932033064]
+[node name="Status" parent="UI" index="5" unique_id=1758046243 instance=ExtResource("18_d40g3")]
+layout_mode = 1
+
+[node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="11" unique_id=1932033064]
 replication_config = SubResource("SceneReplicationConfig_yr61q")
 
-[node name="OwnerSync" type="MultiplayerSynchronizer" parent="." index="11" unique_id=1385016999]
+[node name="OwnerSync" type="MultiplayerSynchronizer" parent="." index="12" unique_id=1385016999]
 replication_config = SubResource("SceneReplicationConfig_exd8k")
 public_visibility = false
 
-[node name="PeerSync" type="MultiplayerSynchronizer" parent="." index="12" unique_id=951314133]
+[node name="PeerSync" type="MultiplayerSynchronizer" parent="." index="13" unique_id=951314133]
 replication_config = SubResource("SceneReplicationConfig_5dc8e")
 
-[node name="InputSync" type="MultiplayerSynchronizer" parent="." index="13" unique_id=650982977]
+[node name="InputSync" type="MultiplayerSynchronizer" parent="." index="14" unique_id=650982977]
 replication_config = SubResource("SceneReplicationConfig_xxgcw")
 public_visibility = false
 script = ExtResource("13_krpk4")
+
+[node name="Wall" type="StaticBody3D" parent="." index="15" unique_id=690401032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+collision_layer = 128
+collision_mask = 0
+collision_priority = 0.5
+
+[node name="Collision" type="CollisionShape3D" parent="Wall" index="0" unique_id=253984235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_jh3y0")

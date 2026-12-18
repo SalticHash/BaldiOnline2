@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://gvqf7t301os" path="res://school/objects/exit_trigger/exit_trigger.tscn" id="26_3qarg"]
 [ext_resource type="PackedScene" uid="uid://ci2q6l3uljvrk" path="res://school/bathroom/sink/sink.tscn" id="26_v60wg"]
 [ext_resource type="PackedScene" uid="uid://burny52o71r5k" path="res://school/bathroom/urinal/urinal.tscn" id="29_n7bo6"]
+[ext_resource type="PackedScene" uid="uid://l2rvbld2oa7n" path="res://characters/player/player.tscn" id="31_v60wg"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ktfth"]
 
@@ -3365,6 +3366,7 @@ back_texture = ExtResource("22_ha1j2")
 
 [node name="WoodenDoor" parent="Walls" unique_id=1475381490 instance=ExtResource("13_bur5g")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 13.5, 0, 5.5)
+collision_mask = 9216
 
 [node name="Wall545" parent="Walls" unique_id=2009716637 instance=ExtResource("5_8lnci")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.5, 0, -22.5)
@@ -4268,16 +4270,19 @@ back_texture = ExtResource("15_l6ptf")
 
 [node name="WoodenDoor2" parent="Walls" unique_id=252824727 instance=ExtResource("13_bur5g")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, 12.5)
+collision_mask = 9216
 door_front = "stall"
 door_back = "stall"
 
 [node name="WoodenDoor3" parent="Walls" unique_id=2059126532 instance=ExtResource("13_bur5g")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, 11.5)
+collision_mask = 9216
 door_front = "stall"
 door_back = "stall"
 
 [node name="WoodenDoor4" parent="Walls" unique_id=974805469 instance=ExtResource("13_bur5g")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, 10.5)
+collision_mask = 9216
 door_front = "stall"
 door_back = "stall"
 
@@ -4303,11 +4308,13 @@ back_texture = ExtResource("15_l6ptf")
 
 [node name="WoodenDoor5" parent="Walls" unique_id=1133483127 instance=ExtResource("13_bur5g")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -12.5)
+collision_mask = 9216
 door_front = "stall"
 door_back = "stall"
 
 [node name="WoodenDoor6" parent="Walls" unique_id=1643234850 instance=ExtResource("13_bur5g")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -11.5)
+collision_mask = 9216
 door_front = "stall"
 door_back = "stall"
 
@@ -4333,11 +4340,13 @@ back_texture = ExtResource("15_l6ptf")
 
 [node name="WoodenDoor8" parent="Walls" unique_id=1797733501 instance=ExtResource("13_bur5g")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -7.5, 0, -12.5)
+collision_mask = 9216
 door_front = "stall"
 door_back = "stall"
 
 [node name="WoodenDoor9" parent="Walls" unique_id=333388527 instance=ExtResource("13_bur5g")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.5, 0, -12.5)
+collision_mask = 9216
 door_front = "stall"
 door_back = "stall"
 
@@ -4858,6 +4867,9 @@ transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, -0.5, 
 
 [node name="SpawnPos" type="Marker3D" parent="." unique_id=2000770114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 12.5)
+
+[node name="Player" parent="." unique_id=991214998 instance=ExtResource("31_v60wg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 10.5)
 
 [editable path="MathMachine/MathActivity1"]
 [editable path="MathMachine/MathActivity2"]

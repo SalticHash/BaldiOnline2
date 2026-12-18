@@ -83,7 +83,7 @@ properties/0/replication_mode = 1
 
 [node name="Student" unique_id=991214998 groups=["interact", "student"] instance=ExtResource("1_2u6e6")]
 collision_layer = 2304
-collision_mask = 11
+collision_mask = 139
 script = ExtResource("2_yr61q")
 skin = null
 type = 4

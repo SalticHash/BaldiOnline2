@@ -68,7 +68,7 @@ size = Vector3(0.9, 1, 0.9)
 
 [node name="Sweep" unique_id=991214998 groups=["sweep"] instance=ExtResource("1_03p66")]
 collision_layer = 8448
-collision_mask = 9
+collision_mask = 137
 script = ExtResource("2_eh4ew")
 skin = 0
 

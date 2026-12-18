@@ -69,6 +69,8 @@ func count_jump(): # Connected to frame_changed in auth
 	else:
 		jump_count = 0
 		playtime_inst.play_sound.rpc("oops")
+		if is_in_group(&"player"):
+			Server.alert_baldi(10, self)
 
 @rpc("authority", "call_local", "reliable")
 func jump_rope(): # Invoked by auth, run in owner
