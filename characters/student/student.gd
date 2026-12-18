@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 		else: $UI/Hand.hide()
 
 		if Input.is_action_just_pressed("click"):
-			interacted.rpc(1)
+			interacted.rpc_id(1)
 			match interact_id:
 				&"item":
 					if obj.item_id == item:

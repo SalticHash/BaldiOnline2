@@ -32,7 +32,7 @@ properties/0/path = NodePath(".:input_dir")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="ArtsAndCrafters" unique_id=991214998 groups=["arts_and_crafters", "interact"] instance=ExtResource("1_0fkrm")]
+[node name="ArtsAndCrafters" unique_id=991214998 groups=["arts_and_crafters"] instance=ExtResource("1_0fkrm")]
 collision_layer = 33024
 collision_mask = 137
 script = ExtResource("2_3xcj6")

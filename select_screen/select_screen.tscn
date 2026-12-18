@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dwuukkejjrrp5" path="res://select_screen/thumb/students/5.png" id="8_3jqfj"]
 [ext_resource type="Texture2D" uid="uid://bcss5l772rrfk" path="res://select_screen/thumb/arts_and_crafters.png" id="8_207ym"]
 [ext_resource type="Texture2D" uid="uid://drhdmhf4qqggg" path="res://select_screen/thumb/students/6.png" id="9_4vf0k"]
+[ext_resource type="Texture2D" uid="uid://dkd1qtva0qky1" path="res://select_screen/thumb/principal.png" id="9_207ym"]
 [ext_resource type="Texture2D" uid="uid://br8hroncdbc1y" path="res://select_screen/thumb/students/7.png" id="10_3jqfj"]
 [ext_resource type="Texture2D" uid="uid://bub7e511h3gdj" path="res://select_screen/thumb/students/8.png" id="11_k31k0"]
 [ext_resource type="Texture2D" uid="uid://cusiavn77bf6y" path="res://select_screen/thumb/students/9.png" id="12_ddba0"]
@@ -41,7 +42,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme = SubResource("Theme_uwdxy")
 auto_width = true
-item_count = 7
+item_count = 8
 fixed_icon_size = Vector2i(192, 192)
 item_0/text = "Player"
 item_0/icon = ExtResource("1_7mrjn")
@@ -57,6 +58,8 @@ item_5/text = "1st Prize"
 item_5/icon = ExtResource("7_ihi0d")
 item_6/text = "Arts & Crafters"
 item_6/icon = ExtResource("8_207ym")
+item_7/text = "Principal of the Thing"
+item_7/icon = ExtResource("9_207ym")
 
 [node name="ScrollMobile" type="Node" parent="Character" unique_id=1129583439]
 script = ExtResource("7_5513x")

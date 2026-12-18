@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://cdhef3w63h0vb" path="res://school/tiles/textures/wall/ElLWall.png" id="10_m0vj4"]
 [ext_resource type="PackedScene" uid="uid://dtx1y26nkvi51" path="res://school/objects/swingdoor/swingdoor.tscn" id="10_wvjlo"]
 [ext_resource type="Texture2D" uid="uid://bojjhyd5baymu" path="res://school/tiles/textures/wall/Fence.png" id="11_wgd1h"]
-[ext_resource type="Script" uid="uid://ymdhcdqiquhr" path="res://school/tiles/wall/wall.gd" id="12_hvofo"]
 [ext_resource type="Texture2D" uid="uid://bl8ihqj0ml5ox" path="res://school/tiles/textures/wall/WallFade.png" id="13_3q7vd"]
 [ext_resource type="Texture2D" uid="uid://cq7v7tbsv3meo" path="res://school/textures/fence.png" id="13_j2pt6"]
 [ext_resource type="PackedScene" uid="uid://7oebi5ia8eap" path="res://window/window.tscn" id="13_oajn8"]
@@ -23,7 +22,6 @@
 [ext_resource type="Material" uid="uid://kucdis5qpq2y" path="res://school/lobby/Bus.tres" id="17_rfmgs"]
 [ext_resource type="PackedScene" uid="uid://dmc5t4xlu7tun" path="res://school/deco/counter/counter.tscn" id="18_xufcl"]
 [ext_resource type="Texture2D" uid="uid://vd6qcsbbx2r6" path="res://school/lobby/neon/StoreNeon_0.png" id="19_47vkq"]
-[ext_resource type="Script" uid="uid://cw55tgnkm71d2" path="res://school/objects/door/door.gd" id="19_fhiyp"]
 [ext_resource type="Texture2D" uid="uid://b3bp7motylv8r" path="res://school/lobby/neon/StoreNeon_1.png" id="20_3ip83"]
 [ext_resource type="Texture2D" uid="uid://dyymbgd1lv7qc" path="res://school/lobby/neon/StoreNeon_2.png" id="21_y0sfh"]
 [ext_resource type="Texture2D" uid="uid://dr55so8u4n33q" path="res://school/lobby/neon/StoreNeon_3.png" id="22_mt8so"]
@@ -1449,421 +1447,285 @@ front_texture = ExtResource("13_3q7vd")
 poster_able = true
 crash_game = false
 
-[node name="Wall191" type="StaticBody3D" parent="Walls" unique_id=211377396 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall191" parent="Walls" unique_id=211377396 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -1, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall192" type="StaticBody3D" parent="Walls" unique_id=1714831836 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall192" parent="Walls" unique_id=1714831836 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -1, 0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall193" type="StaticBody3D" parent="Walls" unique_id=1274670609 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall193" parent="Walls" unique_id=1274670609 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -1, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall194" type="StaticBody3D" parent="Walls" unique_id=601616397 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall194" parent="Walls" unique_id=601616397 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -1, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall195" type="StaticBody3D" parent="Walls" unique_id=1750310203 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall195" parent="Walls" unique_id=1750310203 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, -1, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall196" type="StaticBody3D" parent="Walls" unique_id=1804230602 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall196" parent="Walls" unique_id=1804230602 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, -1, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall197" type="StaticBody3D" parent="Walls" unique_id=383881954 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall197" parent="Walls" unique_id=383881954 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -1, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall198" type="StaticBody3D" parent="Walls" unique_id=508939900 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall198" parent="Walls" unique_id=508939900 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -1, 0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall199" type="StaticBody3D" parent="Walls" unique_id=1296122926 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall199" parent="Walls" unique_id=1296122926 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -1, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall200" type="StaticBody3D" parent="Walls" unique_id=1180366279 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall200" parent="Walls" unique_id=1180366279 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.5, -1, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall201" type="StaticBody3D" parent="Walls" unique_id=1095673750 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall201" parent="Walls" unique_id=1095673750 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.5, -1, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall202" type="StaticBody3D" parent="Walls" unique_id=580234261 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall202" parent="Walls" unique_id=580234261 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 19.5, -1, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall203" type="StaticBody3D" parent="Walls" unique_id=1680054757 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall203" parent="Walls" unique_id=1680054757 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -2, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall204" type="StaticBody3D" parent="Walls" unique_id=650863361 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall204" parent="Walls" unique_id=650863361 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -2, 0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall205" type="StaticBody3D" parent="Walls" unique_id=1498889749 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall205" parent="Walls" unique_id=1498889749 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -2, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall206" type="StaticBody3D" parent="Walls" unique_id=1887252375 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall206" parent="Walls" unique_id=1887252375 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -2, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall207" type="StaticBody3D" parent="Walls" unique_id=1486623857 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall207" parent="Walls" unique_id=1486623857 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, -2, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall208" type="StaticBody3D" parent="Walls" unique_id=761990846 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall208" parent="Walls" unique_id=761990846 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, -2, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall209" type="StaticBody3D" parent="Walls" unique_id=1115598607 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall209" parent="Walls" unique_id=1115598607 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -2, -0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall210" type="StaticBody3D" parent="Walls" unique_id=408743963 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall210" parent="Walls" unique_id=408743963 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -2, 0.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall211" type="StaticBody3D" parent="Walls" unique_id=9282790 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall211" parent="Walls" unique_id=9282790 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -2, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall212" type="StaticBody3D" parent="Walls" unique_id=1283059381 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall212" parent="Walls" unique_id=1283059381 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.5, -2, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall213" type="StaticBody3D" parent="Walls" unique_id=34438174 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall213" parent="Walls" unique_id=34438174 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.5, -2, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Wall214" type="StaticBody3D" parent="Walls" unique_id=938238715 groups=["interact"] instance=ExtResource("4_kmpcy")]
+[node name="Wall214" parent="Walls" unique_id=938238715 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 19.5, -2, 1.5)
-collision_layer = 5
-script = ExtResource("12_hvofo")
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Door2" type="Area3D" parent="Walls" unique_id=616367074 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door2" parent="Walls" unique_id=616367074 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door3" type="Area3D" parent="Walls" unique_id=179288203 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door3" parent="Walls" unique_id=179288203 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door4" type="Area3D" parent="Walls" unique_id=1115413280 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door4" parent="Walls" unique_id=1115413280 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door5" type="Area3D" parent="Walls" unique_id=2015975530 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door5" parent="Walls" unique_id=2015975530 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door6" type="Area3D" parent="Walls" unique_id=1284562159 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door6" parent="Walls" unique_id=1284562159 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door7" type="Area3D" parent="Walls" unique_id=1310893029 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door7" parent="Walls" unique_id=1310893029 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door8" type="Area3D" parent="Walls" unique_id=1345358175 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door8" parent="Walls" unique_id=1345358175 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door9" type="Area3D" parent="Walls" unique_id=1306672779 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door9" parent="Walls" unique_id=1306672779 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door10" type="Area3D" parent="Walls" unique_id=1971230666 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door10" parent="Walls" unique_id=1971230666 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door11" type="Area3D" parent="Walls" unique_id=1192815177 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door11" parent="Walls" unique_id=1192815177 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door12" type="Area3D" parent="Walls" unique_id=848572452 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door12" parent="Walls" unique_id=848572452 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door13" type="Area3D" parent="Walls" unique_id=790565283 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door13" parent="Walls" unique_id=790565283 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door14" type="Area3D" parent="Walls" unique_id=2046562500 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door14" parent="Walls" unique_id=2046562500 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door15" type="Area3D" parent="Walls" unique_id=1651626772 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door15" parent="Walls" unique_id=1651626772 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door16" type="Area3D" parent="Walls" unique_id=1032991014 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door16" parent="Walls" unique_id=1032991014 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="Door17" type="Area3D" parent="Walls" unique_id=1091380289 groups=["interact"] instance=ExtResource("7_wx3wp")]
+[node name="Door17" parent="Walls" unique_id=1091380289 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.5, 0, -1.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="WoodenDoor2" type="Area3D" parent="Walls" unique_id=1948983391 groups=["interact"] instance=ExtResource("13_phhue")]
+[node name="WoodenDoor2" parent="Walls" unique_id=1948983391 instance=ExtResource("13_phhue")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.5, 0, 2.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
-door_front = "wooden"
-door_back = "wooden"
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="WoodenDoor3" type="Area3D" parent="Walls" unique_id=1439278502 groups=["interact"] instance=ExtResource("13_phhue")]
+[node name="WoodenDoor3" parent="Walls" unique_id=1439278502 instance=ExtResource("13_phhue")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.5, 0, 2.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
-door_front = "wooden"
-door_back = "wooden"
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="WoodenDoor4" type="Area3D" parent="Walls" unique_id=1328809505 groups=["interact"] instance=ExtResource("13_phhue")]
+[node name="WoodenDoor4" parent="Walls" unique_id=1328809505 instance=ExtResource("13_phhue")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.5, 0, 2.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
-door_front = "wooden"
-door_back = "wooden"
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
-[node name="WoodenDoor5" type="Area3D" parent="Walls" unique_id=975632858 groups=["interact"] instance=ExtResource("13_phhue")]
+[node name="WoodenDoor5" parent="Walls" unique_id=975632858 instance=ExtResource("13_phhue")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.5, 0, 2.5)
-collision_layer = 4
 collision_mask = 29696
-script = ExtResource("19_fhiyp")
-door_front = "wooden"
-door_back = "wooden"
-metadata/interact_id = &"door"
-metadata/cell_type = &"Door"
 
 [node name="Ceiling" type="GridMap" parent="." unique_id=1429734711]
 mesh_library = ExtResource("14_68m5q")
@@ -2190,6 +2052,7 @@ texture = ExtResource("29_2igmk")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Instances/Sprite3D" unique_id=1372783350]
 stream = ExtResource("30_oajn8")
+attenuation_model = 1
 autoplay = true
 max_distance = 13.76
 

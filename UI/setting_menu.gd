@@ -9,9 +9,15 @@ func _ready() -> void:
 	hide()
 	%Sensitivity.value_changed.connect(sensitivity_value_changed)
 	%Close.pressed.connect(close)
+	%Exit.pressed.connect(exit)
 	gui_scale_signals()
 	size_changed()
 
+func exit() -> void:
+	Server.round_started = false
+	hide()
+	multiplayer.multiplayer_peer.close()
+	get_tree().reload_current_scene()
 func open() -> void:
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

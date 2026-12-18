@@ -90,6 +90,7 @@ func open_door(character: BaseController):
 
 func lock(time: float):
 	if locked: return
+	$Collisions/Solid.set_collision_layer_value(1, true)
 	locked = true
 	change_state.rpc(false, false)
 	lock_sound.rpc()
@@ -100,6 +101,7 @@ func unlock():
 	if !locked: return
 	locked = false
 	unlock_sound.rpc()
+	$Collisions/Solid.set_collision_layer_value(1, false)
 	$UnlockTimer.stop()
 # Called when door timer closes (ON SERVER)
 func close_door():
