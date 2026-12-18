@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c71pp7is6udoq"]
+
+[ext_resource type="Texture2D" uid="uid://ba5verwaqh74p" path="res://school/deco/sprites/Notebooks.png" id="1_23nv5"]
+
+[node name="Deco" type="Sprite3D" unique_id=1283785433]
+pixel_size = 0.004
+billboard = 2
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_23nv5")

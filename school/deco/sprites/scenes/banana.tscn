@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b53kjavesc6f8"]
+
+[ext_resource type="Texture2D" uid="uid://d2oq48fuxr653" path="res://school/deco/sprites/Banana.png" id="1_2vpyk"]
+
+[node name="Deco" type="Sprite3D" unique_id=24574940]
+offset = Vector2(0, 16)
+billboard = 2
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_2vpyk")

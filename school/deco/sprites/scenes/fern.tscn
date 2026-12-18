@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://jfwhlpx8swve"]
+
+[ext_resource type="Texture2D" uid="uid://b5j2a4tactufx" path="res://school/deco/sprites/Plant.png" id="1_0a6vc"]
+
+[node name="Sprite3D" type="Sprite3D" unique_id=990017649]
+offset = Vector2(0, 64)
+pixel_size = 0.0066667
+billboard = 2
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_0a6vc")

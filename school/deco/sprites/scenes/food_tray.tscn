@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cjontg8s85rm3"]
+
+[ext_resource type="Texture2D" uid="uid://civwge3hb56e2" path="res://school/deco/sprites/food.png" id="1_s3h1u"]
+
+[node name="Deco" type="Sprite3D" unique_id=1621795064]
+pixel_size = 0.0025
+billboard = 2
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_s3h1u")

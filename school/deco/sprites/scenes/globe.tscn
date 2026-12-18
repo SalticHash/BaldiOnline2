@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c7guwg1iujj86"]
+
+[ext_resource type="Texture2D" uid="uid://cy6rbpvy8nboi" path="res://school/deco/sprites/Globe.png" id="1_nqbn1"]
+
+[node name="Deco" type="Sprite3D" unique_id=2051660024]
+offset = Vector2(0, 51)
+pixel_size = 0.004
+billboard = 2
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_nqbn1")
