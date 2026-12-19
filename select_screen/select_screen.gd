@@ -23,8 +23,12 @@ const icons = {
 	7: "res://select_screen/thumb/principal.png"
 }
 
+
+var lastp
 @rpc("authority", "call_local", "reliable")
 func player_list_changed(up_players: Dictionary):
+	if Server.round_started: return
+	lastp = up_players
 	%PlayerList.clear()
 	for player in up_players.values():
 		var id = player.get("id")

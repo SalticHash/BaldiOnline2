@@ -23,6 +23,7 @@ func load_world() -> void:
 		$World/PlayerSpawner.spawn(player)
 
 func load_lobby() -> void:
+	Server.end_round()
 	await $World.change_map(lobby)
 	for player in Server.players.values():
 		var p = player.duplicate()
@@ -104,7 +105,7 @@ func connected():
 	var player = {
 		"id": sender_id,
 		"username": "Player #" + str(sender_id),
-		"type": 0 if sender_id != 1 else 7, #TODO return
+		"type": 0 if sender_id != 1 else 4,#7, #TODO return
 		"skin": -1
 	}
 	Server.players[sender_id] = player

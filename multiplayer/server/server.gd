@@ -49,8 +49,17 @@ func start_round() -> void:
 	if get_tree().get_node_count_in_group(&"baldi") == 0:
 		countdown_finished = true
 
+func end_round() -> void:
+	time_left = 0.0
+	notebooks = 0
+	exits = 0
+	alert_times = []
+	round_started = false
+	countdown_finished = false
+
+
 func _process(delta: float) -> void:
-	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE
+	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE * 1.5
 	if !multiplayer.has_multiplayer_peer() and !is_multiplayer_authority(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
