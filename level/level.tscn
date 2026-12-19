@@ -4,6 +4,7 @@
 [ext_resource type="MeshLibrary" uid="uid://cr1bamjty2gmh" path="res://school/tiles/libraries/sweep_mesh_library.tres" id="2_ktfr2"]
 [ext_resource type="MeshLibrary" uid="uid://hu8pvsoy0gtv" path="res://school/tiles/libraries/wall_mesh_library.tres" id="2_p0hrr"]
 [ext_resource type="Script" uid="uid://63xi7bgfsquj" path="res://school/grid_map.gd" id="3_5ffqt"]
+[ext_resource type="PackedScene" uid="uid://0tt12vdek8u2" path="res://school/objects/sweep_trigger/sweep_trigger.tscn" id="3_44x8d"]
 [ext_resource type="MeshLibrary" uid="uid://o11ofqkkduu8" path="res://school/tiles/libraries/ceiling_mesh_library.tres" id="16_qp8pk"]
 
 [node name="School" type="Node3D" unique_id=1693636796]
@@ -18,9 +19,14 @@ mesh_library = ExtResource("1_gylpi")
 cell_size = Vector3(1, 1, 1)
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="GridMap" type="GridMap" parent="." unique_id=1225751043]
+[node name="Sweep" type="GridMap" parent="." unique_id=1225751043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.332, 0)
+visible = false
 mesh_library = ExtResource("2_ktfr2")
 cell_size = Vector3(0.333, 0.333, 0.333)
+metadata/trigger_tile = Vector3i(0, 0, 0)
+
+[node name="SweepTrigger" parent="." unique_id=481440116 instance=ExtResource("3_44x8d")]
 
 [node name="Walls" type="GridMap" parent="." unique_id=582951073]
 mesh_library = ExtResource("2_p0hrr")
@@ -39,3 +45,5 @@ metadata/_editor_floor_ = Vector3(0, 3, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 
 [node name="Exits" type="Node3D" parent="." unique_id=817089622]
+
+[node name="SpawnPos" type="Marker3D" parent="." unique_id=1698494324]

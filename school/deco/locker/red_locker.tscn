@@ -28,6 +28,7 @@ surface_material_override/0 = ExtResource("3_20o7e")
 
 [node name="Back" type="MeshInstance3D" parent="." index="2" unique_id=2083502133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.1)
+visible = false
 mesh = SubResource("QuadMesh_f71qp")
 surface_material_override/0 = ExtResource("3_20o7e")
 

@@ -95,8 +95,9 @@ func paint_cell(cell: String, pos: Vector3i, rot: int):
 	var cell_node = get_wall(pos, rot)
 	if cell_node:
 		if type == &"Wall":
-			var rad = rot * -PI/2.0
-			if is_equal_approx(cell_node.rotation.y, rad):
+			var rad = wrapf(rot * -PI/2.0, 0.0, TAU)
+			var cell_rot = wrapf(cell_node.rotation.y, 0.0, TAU)
+			if rad_to_deg(abs(cell_rot - rad)) < 1.0:
 				cell_node.front_texture = tex
 				print("Changed material to %s at %s front face" % [cell, str(pos)])
 			else:

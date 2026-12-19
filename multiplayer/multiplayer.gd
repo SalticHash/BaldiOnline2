@@ -9,8 +9,8 @@ func _ready() -> void:
 
 
 
-@onready var level1 = preload("res://level/classic_map.tscn")
-@onready var level2 = preload("res://school/schoolv2.tscn")
+@onready var level1 = preload("res://level/maps/classic.tscn")
+@onready var level2 = preload("res://level/maps/original.tscn")
 @onready var lobby = preload("res://level/lobby.tscn")
 
 	
@@ -18,7 +18,7 @@ func _ready() -> void:
 #################### HOST ######################
 var playerSpawner: MultiplayerSpawner
 func load_world() -> void:
-	await $World.change_map(level1)
+	await $World.change_map(level2)
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
 
