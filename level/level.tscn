@@ -1,17 +1,10 @@
 [gd_scene format=3 uid="uid://ca7del7ejg1sc"]
 
 [ext_resource type="MeshLibrary" uid="uid://c3i72kjnt0t7w" path="res://school/tiles/libraries/floor_mesh_library.tres" id="1_gylpi"]
+[ext_resource type="MeshLibrary" uid="uid://cr1bamjty2gmh" path="res://school/tiles/libraries/sweep_mesh_library.tres" id="2_ktfr2"]
 [ext_resource type="MeshLibrary" uid="uid://hu8pvsoy0gtv" path="res://school/tiles/libraries/wall_mesh_library.tres" id="2_p0hrr"]
 [ext_resource type="Script" uid="uid://63xi7bgfsquj" path="res://school/grid_map.gd" id="3_5ffqt"]
 [ext_resource type="MeshLibrary" uid="uid://o11ofqkkduu8" path="res://school/tiles/libraries/ceiling_mesh_library.tres" id="16_qp8pk"]
-[ext_resource type="Script" uid="uid://7gqtkpo0c8oc" path="res://school/travel_paths_line.gd" id="28_10dc5"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6ptf"]
-transparency = 3
-alpha_hash_scale = 2.0
-alpha_antialiasing_mode = 0
-shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.25100002)
 
 [node name="School" type="Node3D" unique_id=1693636796]
 
@@ -19,6 +12,15 @@ albedo_color = Color(0, 0, 0, 0.25100002)
 mesh_library = ExtResource("1_gylpi")
 cell_size = Vector3(1, 1, 1)
 metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="FloorNoTP" type="GridMap" parent="." unique_id=2070419164]
+mesh_library = ExtResource("1_gylpi")
+cell_size = Vector3(1, 1, 1)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1225751043]
+mesh_library = ExtResource("2_ktfr2")
+cell_size = Vector3(0.333, 0.333, 0.333)
 
 [node name="Walls" type="GridMap" parent="." unique_id=582951073]
 mesh_library = ExtResource("2_p0hrr")
@@ -32,12 +34,6 @@ cell_size = Vector3(1, 1, 1)
 metadata/_editor_floor_ = Vector3(0, 3, 0)
 
 [node name="Instances" type="Node3D" parent="." unique_id=724953512]
-
-[node name="Travel" type="Node3D" parent="." unique_id=1688019749]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
-visible = false
-script = ExtResource("28_10dc5")
-mat1 = SubResource("StandardMaterial3D_l6ptf")
 
 [node name="MathMachine" type="Node3D" parent="." unique_id=987619738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)

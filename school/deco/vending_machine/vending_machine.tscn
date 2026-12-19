@@ -18,7 +18,7 @@ size = Vector3(0.4, 0.8, 0.20000002)
 collision_layer = 5
 metadata/interact_id = &"vending_machine"
 
-[node name="SodaMachine" parent="." index="0" unique_id=365220835]
+[node name="SodaMachine" parent="." index="0" unique_id=1920993998]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
 surface_material_override/1 = ExtResource("3_k44by")
 

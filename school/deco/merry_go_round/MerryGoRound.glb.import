@@ -48,12 +48,12 @@ _subresources={
 },
 "MerryGoRound_Mat1": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://school/deco/merry_go_round/Yellow.tres",
+"use_external/fallback_path": "res://school/deco/Yellow.tres",
 "use_external/path": "uid://bkbwvg68ncyid"
 },
 "MerryGoRound_Mat2": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://school/deco/merry_go_round/Red.tres",
+"use_external/fallback_path": "res://school/deco/Red.tres",
 "use_external/path": "uid://7gjfqefaiaw4"
 }
 }
