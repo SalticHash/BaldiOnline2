@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gheqg1f4r3wj"
-path.s3tc="res://.godot/imported/JohnnyWall.png-1991a72bf0ae1da028783009e1ca05d2.s3tc.ctex"
-path.etc2="res://.godot/imported/JohnnyWall.png-1991a72bf0ae1da028783009e1ca05d2.etc2.ctex"
+path="res://.godot/imported/JohnnyWall.png-1991a72bf0ae1da028783009e1ca05d2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/tiles/textures/wall/JohnnyWall.png"
-dest_files=["res://.godot/imported/JohnnyWall.png-1991a72bf0ae1da028783009e1ca05d2.s3tc.ctex", "res://.godot/imported/JohnnyWall.png-1991a72bf0ae1da028783009e1ca05d2.etc2.ctex"]
+dest_files=["res://.godot/imported/JohnnyWall.png-1991a72bf0ae1da028783009e1ca05d2.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

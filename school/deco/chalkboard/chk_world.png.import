@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjnw62qquhbop"
-path.s3tc="res://.godot/imported/chk_world.png-efea440f64363dac090b5cb8547ff4cd.s3tc.ctex"
-path.etc2="res://.godot/imported/chk_world.png-efea440f64363dac090b5cb8547ff4cd.etc2.ctex"
+path="res://.godot/imported/chk_world.png-efea440f64363dac090b5cb8547ff4cd.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/chalkboard/chk_world.png"
-dest_files=["res://.godot/imported/chk_world.png-efea440f64363dac090b5cb8547ff4cd.s3tc.ctex", "res://.godot/imported/chk_world.png-efea440f64363dac090b5cb8547ff4cd.etc2.ctex"]
+dest_files=["res://.godot/imported/chk_world.png-efea440f64363dac090b5cb8547ff4cd.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

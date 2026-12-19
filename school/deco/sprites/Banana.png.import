@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2oq48fuxr653"
-path.s3tc="res://.godot/imported/Banana.png-9fa9f93b9f236bc4bfaf3af0583e736d.s3tc.ctex"
-path.etc2="res://.godot/imported/Banana.png-9fa9f93b9f236bc4bfaf3af0583e736d.etc2.ctex"
+path="res://.godot/imported/Banana.png-9fa9f93b9f236bc4bfaf3af0583e736d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/sprites/Banana.png"
-dest_files=["res://.godot/imported/Banana.png-9fa9f93b9f236bc4bfaf3af0583e736d.s3tc.ctex", "res://.godot/imported/Banana.png-9fa9f93b9f236bc4bfaf3af0583e736d.etc2.ctex"]
+dest_files=["res://.godot/imported/Banana.png-9fa9f93b9f236bc4bfaf3af0583e736d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

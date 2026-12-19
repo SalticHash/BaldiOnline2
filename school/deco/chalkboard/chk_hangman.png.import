@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3v6lbr1665jv"
-path.s3tc="res://.godot/imported/chk_hangman.png-b4ac3e97d10628cd1bbd9c62e3225cc4.s3tc.ctex"
-path.etc2="res://.godot/imported/chk_hangman.png-b4ac3e97d10628cd1bbd9c62e3225cc4.etc2.ctex"
+path="res://.godot/imported/chk_hangman.png-b4ac3e97d10628cd1bbd9c62e3225cc4.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/chalkboard/chk_hangman.png"
-dest_files=["res://.godot/imported/chk_hangman.png-b4ac3e97d10628cd1bbd9c62e3225cc4.s3tc.ctex", "res://.godot/imported/chk_hangman.png-b4ac3e97d10628cd1bbd9c62e3225cc4.etc2.ctex"]
+dest_files=["res://.godot/imported/chk_hangman.png-b4ac3e97d10628cd1bbd9c62e3225cc4.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

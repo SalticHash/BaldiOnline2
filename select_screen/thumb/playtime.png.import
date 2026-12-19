@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c15tuvdhnym3n"
-path.s3tc="res://.godot/imported/playtime.png-53dcb68d69409129dad5e3784c2580ce.s3tc.ctex"
-path.etc2="res://.godot/imported/playtime.png-53dcb68d69409129dad5e3784c2580ce.etc2.ctex"
+path="res://.godot/imported/playtime.png-53dcb68d69409129dad5e3784c2580ce.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://select_screen/thumb/playtime.png"
-dest_files=["res://.godot/imported/playtime.png-53dcb68d69409129dad5e3784c2580ce.s3tc.ctex", "res://.godot/imported/playtime.png-53dcb68d69409129dad5e3784c2580ce.etc2.ctex"]
+dest_files=["res://.godot/imported/playtime.png-53dcb68d69409129dad5e3784c2580ce.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

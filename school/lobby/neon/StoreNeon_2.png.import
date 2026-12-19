@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyymbgd1lv7qc"
-path.s3tc="res://.godot/imported/StoreNeon_2.png-1820d5cedcdf72b3d69c50f1fe9766fe.s3tc.ctex"
-path.etc2="res://.godot/imported/StoreNeon_2.png-1820d5cedcdf72b3d69c50f1fe9766fe.etc2.ctex"
+path="res://.godot/imported/StoreNeon_2.png-1820d5cedcdf72b3d69c50f1fe9766fe.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/lobby/neon/StoreNeon_2.png"
-dest_files=["res://.godot/imported/StoreNeon_2.png-1820d5cedcdf72b3d69c50f1fe9766fe.s3tc.ctex", "res://.godot/imported/StoreNeon_2.png-1820d5cedcdf72b3d69c50f1fe9766fe.etc2.ctex"]
+dest_files=["res://.godot/imported/StoreNeon_2.png-1820d5cedcdf72b3d69c50f1fe9766fe.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

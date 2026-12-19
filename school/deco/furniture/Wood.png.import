@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxgtbooasfb6k"
-path.s3tc="res://.godot/imported/Wood.png-46f3a994b86386229cd0826b511e867e.s3tc.ctex"
-path.etc2="res://.godot/imported/Wood.png-46f3a994b86386229cd0826b511e867e.etc2.ctex"
+path="res://.godot/imported/Wood.png-46f3a994b86386229cd0826b511e867e.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/furniture/Wood.png"
-dest_files=["res://.godot/imported/Wood.png-46f3a994b86386229cd0826b511e867e.s3tc.ctex", "res://.godot/imported/Wood.png-46f3a994b86386229cd0826b511e867e.etc2.ctex"]
+dest_files=["res://.godot/imported/Wood.png-46f3a994b86386229cd0826b511e867e.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byao04q7gxumu"
-path.s3tc="res://.godot/imported/MM_Front_Default.png-90a19f246aa786e8894efed3d429a41e.s3tc.ctex"
-path.etc2="res://.godot/imported/MM_Front_Default.png-90a19f246aa786e8894efed3d429a41e.etc2.ctex"
+path="res://.godot/imported/MM_Front_Default.png-90a19f246aa786e8894efed3d429a41e.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/math_machine/MM_Front_Default.png"
-dest_files=["res://.godot/imported/MM_Front_Default.png-90a19f246aa786e8894efed3d429a41e.s3tc.ctex", "res://.godot/imported/MM_Front_Default.png-90a19f246aa786e8894efed3d429a41e.etc2.ctex"]
+dest_files=["res://.godot/imported/MM_Front_Default.png-90a19f246aa786e8894efed3d429a41e.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

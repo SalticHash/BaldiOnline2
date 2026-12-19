@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csi0gt3fcbi0r"
-path.s3tc="res://.godot/imported/belt.png-479c814e4f15d513ce0b00c279168fc2.s3tc.ctex"
-path.etc2="res://.godot/imported/belt.png-479c814e4f15d513ce0b00c279168fc2.etc2.ctex"
+path="res://.godot/imported/belt.png-479c814e4f15d513ce0b00c279168fc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/lockdown_door/belt.png"
-dest_files=["res://.godot/imported/belt.png-479c814e4f15d513ce0b00c279168fc2.s3tc.ctex", "res://.godot/imported/belt.png-479c814e4f15d513ce0b00c279168fc2.etc2.ctex"]
+dest_files=["res://.godot/imported/belt.png-479c814e4f15d513ce0b00c279168fc2.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm4kok25rsyct"
-path.s3tc="res://.godot/imported/pencils.png-81eb2353c494b53477cd28d917a4175b.s3tc.ctex"
-path.etc2="res://.godot/imported/pencils.png-81eb2353c494b53477cd28d917a4175b.etc2.ctex"
+path="res://.godot/imported/pencils.png-81eb2353c494b53477cd28d917a4175b.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/sprites/pencils.png"
-dest_files=["res://.godot/imported/pencils.png-81eb2353c494b53477cd28d917a4175b.s3tc.ctex", "res://.godot/imported/pencils.png-81eb2353c494b53477cd28d917a4175b.etc2.ctex"]
+dest_files=["res://.godot/imported/pencils.png-81eb2353c494b53477cd28d917a4175b.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

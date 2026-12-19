@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chemkw8e26ie5"
-path.s3tc="res://.godot/imported/chk_cheese.png-1140dedb2ccd37fcb0b0ed080a9cbe37.s3tc.ctex"
-path.etc2="res://.godot/imported/chk_cheese.png-1140dedb2ccd37fcb0b0ed080a9cbe37.etc2.ctex"
+path="res://.godot/imported/chk_cheese.png-1140dedb2ccd37fcb0b0ed080a9cbe37.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/chalkboard/chk_cheese.png"
-dest_files=["res://.godot/imported/chk_cheese.png-1140dedb2ccd37fcb0b0ed080a9cbe37.s3tc.ctex", "res://.godot/imported/chk_cheese.png-1140dedb2ccd37fcb0b0ed080a9cbe37.etc2.ctex"]
+dest_files=["res://.godot/imported/chk_cheese.png-1140dedb2ccd37fcb0b0ed080a9cbe37.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

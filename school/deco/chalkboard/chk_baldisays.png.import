@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3p5muwk5am00"
-path.s3tc="res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.s3tc.ctex"
-path.etc2="res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.etc2.ctex"
+path="res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/chalkboard/chk_baldisays.png"
-dest_files=["res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.s3tc.ctex", "res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.etc2.ctex"]
+dest_files=["res://.godot/imported/chk_baldisays.png-28c7d3169c953edee7fa7c9de237882f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

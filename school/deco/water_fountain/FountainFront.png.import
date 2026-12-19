@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://co16jyytdqv14"
-path.s3tc="res://.godot/imported/FountainFront.png-b25ed67dd3496026473d923d35f9a9ad.s3tc.ctex"
-path.etc2="res://.godot/imported/FountainFront.png-b25ed67dd3496026473d923d35f9a9ad.etc2.ctex"
+path="res://.godot/imported/FountainFront.png-b25ed67dd3496026473d923d35f9a9ad.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/deco/water_fountain/FountainFront.png"
-dest_files=["res://.godot/imported/FountainFront.png-b25ed67dd3496026473d923d35f9a9ad.s3tc.ctex", "res://.godot/imported/FountainFront.png-b25ed67dd3496026473d923d35f9a9ad.etc2.ctex"]
+dest_files=["res://.godot/imported/FountainFront.png-b25ed67dd3496026473d923d35f9a9ad.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

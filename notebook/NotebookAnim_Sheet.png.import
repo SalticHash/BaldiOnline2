@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://co0uio4ghvnfh"
-path.s3tc="res://.godot/imported/NotebookAnim_Sheet.png-339d6c69a0c85213d594d97c0f52aa77.s3tc.ctex"
-path.etc2="res://.godot/imported/NotebookAnim_Sheet.png-339d6c69a0c85213d594d97c0f52aa77.etc2.ctex"
+path="res://.godot/imported/NotebookAnim_Sheet.png-339d6c69a0c85213d594d97c0f52aa77.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://notebook/NotebookAnim_Sheet.png"
-dest_files=["res://.godot/imported/NotebookAnim_Sheet.png-339d6c69a0c85213d594d97c0f52aa77.s3tc.ctex", "res://.godot/imported/NotebookAnim_Sheet.png-339d6c69a0c85213d594d97c0f52aa77.etc2.ctex"]
+dest_files=["res://.godot/imported/NotebookAnim_Sheet.png-339d6c69a0c85213d594d97c0f52aa77.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

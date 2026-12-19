@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chc8q5ywer7mn"
-path.s3tc="res://.godot/imported/StallCloseFront.png-c359ea494d5e591e50d18fa3b08c441a.s3tc.ctex"
-path.etc2="res://.godot/imported/StallCloseFront.png-c359ea494d5e591e50d18fa3b08c441a.etc2.ctex"
+path="res://.godot/imported/StallCloseFront.png-c359ea494d5e591e50d18fa3b08c441a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/textures/StallCloseFront.png"
-dest_files=["res://.godot/imported/StallCloseFront.png-c359ea494d5e591e50d18fa3b08c441a.s3tc.ctex", "res://.godot/imported/StallCloseFront.png-c359ea494d5e591e50d18fa3b08c441a.etc2.ctex"]
+dest_files=["res://.godot/imported/StallCloseFront.png-c359ea494d5e591e50d18fa3b08c441a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

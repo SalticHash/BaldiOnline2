@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bojjhyd5baymu"
-path.s3tc="res://.godot/imported/Fence.png-ebd2d19d4905877e5949d5f5270e7855.s3tc.ctex"
-path.etc2="res://.godot/imported/Fence.png-ebd2d19d4905877e5949d5f5270e7855.etc2.ctex"
+path="res://.godot/imported/Fence.png-ebd2d19d4905877e5949d5f5270e7855.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/tiles/textures/wall/Fence.png"
-dest_files=["res://.godot/imported/Fence.png-ebd2d19d4905877e5949d5f5270e7855.s3tc.ctex", "res://.godot/imported/Fence.png-ebd2d19d4905877e5949d5f5270e7855.etc2.ctex"]
+dest_files=["res://.godot/imported/Fence.png-ebd2d19d4905877e5949d5f5270e7855.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

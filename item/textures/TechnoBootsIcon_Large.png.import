@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mgbslv1x3s5a"
-path.s3tc="res://.godot/imported/TechnoBootsIcon_Large.png-2c728d77e0ac9e55386ff5eb14554bae.s3tc.ctex"
-path.etc2="res://.godot/imported/TechnoBootsIcon_Large.png-2c728d77e0ac9e55386ff5eb14554bae.etc2.ctex"
+path="res://.godot/imported/TechnoBootsIcon_Large.png-2c728d77e0ac9e55386ff5eb14554bae.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://item/textures/TechnoBootsIcon_Large.png"
-dest_files=["res://.godot/imported/TechnoBootsIcon_Large.png-2c728d77e0ac9e55386ff5eb14554bae.s3tc.ctex", "res://.godot/imported/TechnoBootsIcon_Large.png-2c728d77e0ac9e55386ff5eb14554bae.etc2.ctex"]
+dest_files=["res://.godot/imported/TechnoBootsIcon_Large.png-2c728d77e0ac9e55386ff5eb14554bae.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdhef3w63h0vb"
-path.s3tc="res://.godot/imported/ElLWall.png-45f684a48523ad2c3ff4353a5969fc5e.s3tc.ctex"
-path.etc2="res://.godot/imported/ElLWall.png-45f684a48523ad2c3ff4353a5969fc5e.etc2.ctex"
+path="res://.godot/imported/ElLWall.png-45f684a48523ad2c3ff4353a5969fc5e.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://school/tiles/textures/wall/ElLWall.png"
-dest_files=["res://.godot/imported/ElLWall.png-45f684a48523ad2c3ff4353a5969fc5e.s3tc.ctex", "res://.godot/imported/ElLWall.png-45f684a48523ad2c3ff4353a5969fc5e.etc2.ctex"]
+dest_files=["res://.godot/imported/ElLWall.png-45f684a48523ad2c3ff4353a5969fc5e.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
