@@ -5,10 +5,10 @@ extends BaseController
 const SPEED_SWEEP: float = 8.35
 const SPEED_WALK: float = 1.67
 @onready var follower: PathFollow3D = $Follower
-@onready var sweep_origin: Path3D = get_node("/root/Game/World/School/Travel/SweepOrigin")
+@onready var sweep_grid: GridMap = get_node("/root/Game/World/Map/School/Sweep")
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
-	follower.reparent(sweep_origin)
+	#follower.reparent(sweep_origin)
 
 var input_dir: Vector2 = Vector2.ZERO
 var path_dir: float = 1.0
@@ -16,6 +16,7 @@ var direction: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var target_sweep_angle: float = 0.0
 var sweeping: bool = false
+var current_cell: Vector3i
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
 	super(delta)
@@ -25,6 +26,8 @@ func _physics_process(delta: float) -> void:
 
 func move():
 	var speed = SPEED_WALK
+
+
 	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	velocity = Vector3(direction.x * speed, velocity.y, direction.z * speed)
 	if jumping_rope:
@@ -36,91 +39,55 @@ func move():
 	global_position.y = max(global_position.y, 0.0)
 
 #region SWEEP
+const OFFSETS: Array[Vector3i] = [
+	Vector3i(0, 0, 1), # Top
+	Vector3i(1, 0, 0), # Right
+	Vector3i(0, 0, -1), # Bottom
+	Vector3i(-1, 0, 0), # left
+]
+
+func get_neighbors(cell: Vector3i, prefer: Vector3i, ignore: Vector3i) -> Array[Vector3i]:
+	var neighbors: Array[Vector3i] = []
+	var ignored: Vector3i = Vector3i.MAX
+	for off in OFFSETS:
+		var pos: Vector3i = cell + off
+		var item = sweep_grid.get_cell_item(pos)
+		if item == GridMap.INVALID_CELL_ITEM: continue
+		if off == prefer:
+			return [pos]
+		if off == ignore:
+			ignored = pos
+			continue
+		neighbors.append(pos)
+	if neighbors.size() == 0: neighbors.append(ignored)
+	return neighbors
+
+func sweep_move(delta: float):
+	var p = sweep_grid.map_to_local(current_cell)
+	p.y = 0.0
+	global_position += global_position.direction_to(p) * delta * SPEED_SWEEP
+	if global_position.distance_squared_to(Vector3(p.x, 0.0, p.z)) < 0.4:
+		var last_cell = current_cell
+		var i = Vector3(input_dir.x, 0, input_dir.y)
+		current_cell = get_neighbors(
+			current_cell,
+			i if i else direction,
+			direction * -1
+		).pick_random()
+		direction = current_cell - last_cell
+		last_direction = direction
+
 func start_sweeping():
-	follower.reparent(sweep_origin)
-	follower.progress_ratio = 0.0
 	sweeping = true
+	current_cell = sweep_grid.get_meta(&"trigger_tile")
+	global_position = sweep_grid.to_global(sweep_grid.map_to_local(current_cell))
 
 func stop_sweeping():
 	sweeping = false
-func sweep_move(delta):
-	follower.progress += delta * SPEED_SWEEP * path_dir
-	if follower.progress_ratio == 0.0 or follower.progress_ratio == 1.0:
-		global_position.x = snapped(global_position.x, 1.0)
-		global_position.z = snapped(global_position.z, 1.0)
-		var p = get_directed_path()
-		if p:
-			var path: Path3D = p[0]
-			var offset: float = p[1]
-			follower.reparent(path)
-			follower.progress_ratio = offset
-			path_dir = -1.0 if offset == 1.0 else 1.0
-	
-	var lpos = global_position
-	global_position = follower.global_position
-	direction = global_position - lpos
-	velocity = direction.normalized() * SPEED_SWEEP
-	if direction:
-		last_direction = direction
 
-func get_nearest_path() -> Array:
-	var pos: Vector3 = global_position
-	var p1: Node3D = get_node("/root/Game/World/School/Travel")
-	var closest: float = INF
-	var nearest: Path3D = null
-	var offset: float = -1.0
-	for travel_path: Path3D in p1.get_children():
-		var c = travel_path.curve
-		var lp = travel_path.to_local(pos)
-		var point = c.get_closest_point(lp)
-		var dist = travel_path.to_global(point).distance_squared_to(pos)
-		if dist < closest:
-			closest = dist
-			nearest = travel_path
-			offset = c.get_closest_offset(lp)
-	return [nearest, offset, closest]
-
-func get_all_connected_paths() -> Array[Array]:
-	var pos: Vector3 = follower.global_position
-	var p1: Node3D = get_node("/root/Game/World/School/Travel")
-	var connected: Array[Array] = []
-	for travel_path: Path3D in p1.get_children():
-		#if travel_path == follower.get_parent(): continue
-		if !travel_path.visible: continue
-		var c = travel_path.curve
-		var start = c.get_point_position(0)
-		var end = c.get_point_position(c.point_count - 1)
-		if start == pos:
-			connected.append([travel_path, 0.0])
-		if end == pos:
-			connected.append([travel_path, 1.0])
-	return connected
-
-## Returns null or [Path3D, float]
-func get_directed_path(ignore_press: bool = false):
-	var pressed_direction: Vector3 = Vector3(input_dir.x, 0, input_dir.y)
-	if last_direction.x and pressed_direction.z: pressed_direction.x = 0.0
-	if last_direction.z and pressed_direction.x: pressed_direction.z = 0.0
-	if !input_dir or ignore_press:
-		pressed_direction = last_direction
-	var pos: Vector3 = follower.global_position + pressed_direction
-	var ps = get_all_connected_paths()
-	if ps.size() == 0: return null
-	if ps.size() == 1: return ps[0]
-	for p in ps:
-		var path: Path3D = p[0]
-		var c = path.curve
-		var l = c.get_baked_length()
-		var close_point = c.sample_baked(l - 1) if p[1] == 1.0 else c.sample_baked(1)
-		var dist = close_point.distance_squared_to(pos)
-		if dist <= 1.0:
-			return p
-	if ignore_press:
-		var current_path = follower.get_parent()
-		if current_path == sweep_origin: return null
-		for p in ps: if p[0] != current_path: return p
-	return get_directed_path(true)
 #endregion
+
+
 
 #var interactions: Array[StringName] = [&"door", &"item"]
 func _process(delta: float) -> void:
@@ -130,6 +97,7 @@ func _process(delta: float) -> void:
 		return
 	
 	if sweeping:
+		sweep_grid.show()
 		$TopCamera.global_position = global_position + Vector3(.0, 4.5, .0)
 		$TopCamera.make_current()
 		$TopCamera/Sprite.show()
@@ -140,6 +108,7 @@ func _process(delta: float) -> void:
 		)
 		$UI/Cursor.hide()
 	else:
+		sweep_grid.hide()
 		$Camera.make_current()
 		$Sprite.show()
 		$TopCamera/Sprite.hide()

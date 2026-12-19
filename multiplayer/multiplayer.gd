@@ -18,7 +18,7 @@ func _ready() -> void:
 #################### HOST ######################
 var playerSpawner: MultiplayerSpawner
 func load_world() -> void:
-	await $World.change_map(level2)
+	await $World.change_map(level1)
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
 
