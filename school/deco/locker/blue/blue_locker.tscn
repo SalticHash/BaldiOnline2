@@ -6,6 +6,13 @@
 [ext_resource type="Material" uid="uid://dvic6t0p028se" path="res://school/deco/locker/blue/LockerBlueSide.tres" id="3_bry45"]
 [ext_resource type="AudioStream" uid="uid://blpj728rp3tv2" path="res://storage_locker/Doors_Locker.wav" id="4_df0dc"]
 
+[sub_resource type="QuadMesh" id="QuadMesh_togml"]
+size = Vector2(0.2, 0.2)
+orientation = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_x0jj7"]
+size = Vector2(0.2, 0.8)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_tq354"]
 size = Vector3(0.2, 0.8, 0.2)
 
@@ -18,16 +25,26 @@ metadata/interact_id = &"blue_locker"
 surface_material_override/0 = ExtResource("2_a23sf")
 surface_material_override/1 = ExtResource("3_bry45")
 
-[node name="Collision" type="CollisionShape3D" parent="." index="1" unique_id=1982925359]
+[node name="Top" type="MeshInstance3D" parent="." index="1" unique_id=433229311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("QuadMesh_togml")
+surface_material_override/0 = ExtResource("3_bry45")
+
+[node name="Back" type="MeshInstance3D" parent="." index="2" unique_id=2072096496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.1)
+mesh = SubResource("QuadMesh_x0jj7")
+surface_material_override/0 = ExtResource("3_bry45")
+
+[node name="Collision" type="CollisionShape3D" parent="." index="3" unique_id=1982925359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("BoxShape3D_tq354")
 
-[node name="Camera" type="Camera3D" parent="." index="2" unique_id=1990971230]
+[node name="Camera" type="Camera3D" parent="." index="4" unique_id=1990971230]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -8.742278e-09, 0.6, 0)
 
-[node name="Sound" type="AudioStreamPlayer3D" parent="." index="3" unique_id=493863481]
+[node name="Sound" type="AudioStreamPlayer3D" parent="." index="5" unique_id=493863481]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.742278e-09, 0, 0)
 stream = ExtResource("4_df0dc")
 
-[node name="SP" type="Marker3D" parent="." index="4" unique_id=366132581]
+[node name="SP" type="Marker3D" parent="." index="6" unique_id=366132581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4969112e-08, 0, -0.25)

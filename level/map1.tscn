@@ -14,7 +14,16 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_agfmf"]
 material = ExtResource("6_iba72")
+flip_faces = true
 size = Vector3(80, 80, 80)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jynfq"]
+flip_faces = true
+size = Vector3(80, 80, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj44c"]
+stencil_mode = 3
+stencil_flags = 2
 
 [node name="World" type="Node3D" unique_id=330580091]
 script = ExtResource("1_8h20c")
@@ -27,6 +36,11 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 top_level = true
 mesh = SubResource("BoxMesh_agfmf")
 script = ExtResource("3_h7bvd")
+
+[node name="Viewbox" type="MeshInstance3D" parent="Skybox" unique_id=1990635380]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_jynfq")
+surface_material_override/0 = SubResource("StandardMaterial3D_mj44c")
 
 [node name="Map" type="Node3D" parent="." unique_id=1500282538]
 
