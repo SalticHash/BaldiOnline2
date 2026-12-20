@@ -13,8 +13,7 @@ const SPEED_WALK: float = 1.6
 const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
-var inventory: Array[int] = [10, 10, 11, 0, 0]
-#var inventory: Array[int] = [14, 16, 17, 18, 19]
+var inventory: Array[int] = [14, 16, 17, 18, 19]
 
 
 var faculty_time: float = 0.0
@@ -99,6 +98,7 @@ func enter_locker(new_locker):
 	if !new_locker: return
 	
 	new_locker.play_sound.rpc()
+	Server.alert_baldi(78, self, new_locker.global_position)
 	locker = new_locker
 	entered_locker.rpc()
 
@@ -111,6 +111,7 @@ func entered_locker():
 func exit_locker():
 	if !is_multiplayer_authority(): return
 	locker.play_sound.rpc()
+	Server.alert_baldi(78, self, locker.get_node("SP").global_position)
 	locker = null
 	exited_locker.rpc()
 
@@ -395,6 +396,7 @@ func _process(delta: float) -> void:
 	$UI/Status.update_gauge("potion", invisibility_potion_time)
 	
 	if in_locker:
+		$UI/Color.color = Color.DIM_GRAY
 		get_node(locker_path).get_node("Camera").make_current()
 		$UI/Hand.hide()
 		$UI/Cursor.hide()

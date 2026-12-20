@@ -651,7 +651,6 @@ max_polyphony = 25
 
 [node name="Timer" type="Timer" parent="EatSound" index="0" unique_id=1674889258]
 wait_time = 0.05
-autostart = true
 
 [node name="ThankAppleSound" type="AudioStreamPlayer3D" parent="." index="7" unique_id=387834567]
 stream = ExtResource("12_smu0b")

@@ -69,6 +69,7 @@ func count_effect(current_count) -> void:
 	if current_count != 0: $Sprite.play(&"count")
 
 func animate():
+	if !finished_countdown: return
 	if praise_time > 0.0:
 		if $Sprite.animation != &"talk": $Sprite.play(&"talk")
 	elif apple > 0.0:
@@ -124,7 +125,7 @@ func server_logic(delta) -> void:
 				count_effect.rpc(count)
 				count -= 1
 		return
-	if !start_countdown: return
+	if !finished_countdown: return
 	
 	if Server.time_out: anger += delta * 0.1 # Each second increases by 0.1
 	
