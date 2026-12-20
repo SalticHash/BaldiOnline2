@@ -1,7 +1,7 @@
 extends BaseController
 
 var slapping: bool = false
-var apple: float = 0.5
+var apple: float = 0.0
 var praise_time: float = 0.0
 
 
@@ -12,12 +12,8 @@ var start_countdown: bool = false
 var finished_countdown: bool = false
 
 func _ready() -> void:
-	finished_countdown = true
-	start_countdown = true
-	Server.countdown_finished = true
 	reset_delay()
 	
-	if true: return
 	$Sprite.play("wave")
 	await get_tree().create_timer(1.0).timeout
 	$"Intro/1".play()
@@ -50,8 +46,9 @@ func check_locker():
 
 @rpc("authority", "call_local", "reliable")
 func slap_effect(reset: bool = false):
-	if reset and !($Sprite.animation == &"slap" or $Sprite.animation == &"ruler"):
-		$Sprite.play(&"ruler")
+	if reset:
+		if $Sprite.animation != &"slap" and $Sprite.animation != &"ruler":
+			$Sprite.play(&"ruler")
 		return
 	$Sprite.play(&"slap")
 	$SlapSound.play()
