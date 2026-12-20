@@ -4714,7 +4714,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0966797, 0.5298189, -13.895
 item_id = 28
 
 [node name="Item21" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="16" unique_id=262683404 instance=ExtResource("19_i055x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.446679, 0.5298189, -7.345798)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.39668, 0.5298189, -6.445798)
 item_id = 32
 
 [node name="Item22" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="17" unique_id=1422960459 instance=ExtResource("19_i055x")]
