@@ -357,7 +357,9 @@ func baldi_heard():
 
 func _process(delta: float) -> void:
 	if multiplayer.get_unique_id() != id: return
-	$UI/Color.color = Color.DIM_GRAY if !visible else Color.WHITE
+	var target_color = 0.41 if !visible else 1.0
+	$UI/Color.color.r = move_toward($UI/Color.color.r, target_color, delta * 2.0)
+	$UI/Color.color = Color($UI/Color.color.r, $UI/Color.color.r, $UI/Color.color.r, 1.0)
 	if selecting:
 		$Touch/VirtualJoystick.hide()
 		$UI.hide()
