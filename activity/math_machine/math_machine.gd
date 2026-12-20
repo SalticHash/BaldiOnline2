@@ -43,6 +43,7 @@ func solve(balloon: Node3D) -> void:
 	if !player: return
 	if balloon.value == result:
 		if player.stamina < 1.0: player.stamina = 1.0
+		player.add_points(25)
 		get_tree().call_group(&"baldi", &"praise", &"math")
 		set_state.rpc(true)
 	else:

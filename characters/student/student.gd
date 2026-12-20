@@ -66,7 +66,12 @@ func _process(delta: float) -> void:
 			interacted.rpc_id(1)
 			match interact_id:
 				&"item":
-					if obj.item_id == item:
+					if obj.ytp:
+						match obj.ytp_value:
+							0: $YTP0.play()
+							1: $YTP0.play()
+							2, 3: $YTP2.play()
+					elif obj.item_id == item:
 						$PickupSound.play()
 					else:
 						$ErrorSound.play()
@@ -80,7 +85,7 @@ func interacted():
 	match interact_id:
 		&"door": obj.open_door(self)
 		&"item":
-			if obj.item_id == item:
+			if obj.item_id == item or obj.ytp:
 				obj.pickup(self)
 
 
@@ -91,7 +96,8 @@ func play_sound(sound):
 		$AnimationPlayer.play("yay")
 	$Sounds.get_node(sound).play()
 
-func got_item():
+func got_item(by_player: bool = false):
 	if !is_multiplayer_authority(): return
 	play_sound.rpc("yay")
+	add_points(10 if by_player else 100)
 	set_item()

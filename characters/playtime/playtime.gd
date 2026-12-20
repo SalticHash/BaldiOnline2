@@ -63,10 +63,12 @@ func finished():
 	victim = null
 	await $"Sounds/5".finished
 	play_sound.rpc("congrats")
+	add_points(100)
 
 func cut_rope():
 	if !is_multiplayer_authority(): return
 	play_cooldown = 15.0
 	play_sound.rpc("sad")
+	add_points(-200)
 	if victim: victim.finish_jumping_rope()
 	victim = null

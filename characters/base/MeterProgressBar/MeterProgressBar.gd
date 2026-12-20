@@ -14,7 +14,10 @@ signal value_changed(value: float)
 ## Range's current value. Changing this property (even via code) will trigger [signal value_changed] signal.
 @export var value: float = 1.0 :
 	set(v):
-		value = clampf(v, min_value, overflow_max)
+		if overflow_max == -1.0:
+			value = clampf(v, min_value, max_value)
+		else:
+			value = clampf(v, min_value, overflow_max)
 		value_changed.emit(value)
 ## Minimum value. Range is clamped if [member value] is less than [member min_value].
 @export var min_value: float = 0.0 :

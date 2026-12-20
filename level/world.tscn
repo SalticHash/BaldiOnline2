@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://efwjm4hfeqf2"]
 
-[ext_resource type="Script" uid="uid://dqcgklta3udcs" path="res://level/world.gd" id="1_8h20c"]
-[ext_resource type="Script" uid="uid://br42skjk86uqx" path="res://level/skybox/skybox.gd" id="3_h7bvd"]
-[ext_resource type="AudioStream" uid="uid://cj55ptvvglqar" path="res://school/Level_1_End.wav" id="5_ap4oy"]
-[ext_resource type="Material" uid="uid://vm5lydct25ju" path="res://level/skybox/skybox.tres" id="6_iba72"]
-[ext_resource type="AudioStream" uid="uid://ueg2fi6vq3d" path="res://school/TimeOut_MMP_Corrected.mp3" id="6_tjhul"]
-[ext_resource type="AudioStream" uid="uid://dfjhmrnhju5yg" path="res://school/Mus_School.wav" id="6_uqr5s"]
-[ext_resource type="AudioStream" uid="uid://be60tjn667u4m" path="res://tape_player/AntiHearing.wav" id="7_tjhul"]
+[ext_resource type="Script" uid="uid://dqcgklta3udcs" path="res://level/world.gd" id="1_riu67"]
+[ext_resource type="Material" uid="uid://vm5lydct25ju" path="res://level/skybox/skybox.tres" id="2_gsqr6"]
+[ext_resource type="Script" uid="uid://br42skjk86uqx" path="res://level/skybox/skybox.gd" id="3_drvcl"]
+[ext_resource type="AudioStream" uid="uid://cj55ptvvglqar" path="res://school/Level_1_End.wav" id="4_xd8br"]
+[ext_resource type="AudioStream" uid="uid://dfjhmrnhju5yg" path="res://school/Mus_School.wav" id="5_njrq0"]
+[ext_resource type="AudioStream" uid="uid://ueg2fi6vq3d" path="res://school/TimeOut_MMP_Corrected.mp3" id="6_1jcqx"]
+[ext_resource type="AudioStream" uid="uid://be60tjn667u4m" path="res://tape_player/AntiHearing.wav" id="7_kbmj6"]
 
 [sub_resource type="Environment" id="Environment_jh3y0"]
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_agfmf"]
-material = ExtResource("6_iba72")
+material = ExtResource("2_gsqr6")
 flip_faces = true
 size = Vector3(80, 80, 80)
 
@@ -26,7 +26,7 @@ stencil_mode = 3
 stencil_flags = 2
 
 [node name="World" type="Node3D" unique_id=330580091]
-script = ExtResource("1_8h20c")
+script = ExtResource("1_riu67")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1567760412]
 environment = SubResource("Environment_jh3y0")
@@ -35,7 +35,7 @@ environment = SubResource("Environment_jh3y0")
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 top_level = true
 mesh = SubResource("BoxMesh_agfmf")
-script = ExtResource("3_h7bvd")
+script = ExtResource("3_drvcl")
 
 [node name="Viewbox" type="MeshInstance3D" parent="Skybox" unique_id=1990635380]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -49,16 +49,16 @@ surface_material_override/0 = SubResource("StandardMaterial3D_mj44c")
 [node name="Instances" type="Node3D" parent="." unique_id=2140097541]
 
 [node name="EscapeMusic" type="AudioStreamPlayer" parent="." unique_id=1414626487]
-stream = ExtResource("5_ap4oy")
+stream = ExtResource("4_xd8br")
 
 [node name="SchoolMusic" type="AudioStreamPlayer" parent="." unique_id=423800529]
-stream = ExtResource("6_uqr5s")
+stream = ExtResource("5_njrq0")
 
 [node name="TimeOut" type="AudioStreamPlayer" parent="." unique_id=1764959605]
-stream = ExtResource("6_tjhul")
+stream = ExtResource("6_1jcqx")
 
 [node name="AntiHearing" type="AudioStreamPlayer" parent="." unique_id=630183235]
-stream = ExtResource("7_tjhul")
+stream = ExtResource("7_kbmj6")
 volume_db = -10.0
 
 [node name="InstanceSpawner" type="MultiplayerSpawner" parent="." unique_id=1915697736]
@@ -69,6 +69,6 @@ spawn_path = NodePath("../Instances")
 spawn_path = NodePath("../Players")
 
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=253930579]
-_spawnable_scenes = PackedStringArray("uid://ccbckxwwbqto2", "uid://bsm4w4hmx1277", "uid://dgd70y75uxy7j")
+_spawnable_scenes = PackedStringArray("uid://ccbckxwwbqto2", "uid://dsbt0iiir6cef", "uid://b0l0mvscmoohj", "uid://db2mcnsplkjmy")
 spawn_path = NodePath("../Map")
 spawn_limit = 1

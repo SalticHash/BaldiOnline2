@@ -35,10 +35,13 @@ func get_time() -> String:
 var round_started: bool = false
 var countdown_finished: bool = false
 func start_round() -> void:
+	$BaldiTV.clear_queue()
 	time_left = 421
 	notebooks = 0
 	exits = 0
 	alert_times = []
+	time_out = false
+	anti_hearing = 0.0
 	if time_left > 60:
 		alert_times.push_back(60)
 	if time_left > 180:
@@ -50,12 +53,16 @@ func start_round() -> void:
 		countdown_finished = true
 
 func end_round() -> void:
+	$BaldiTV.clear_queue()
 	time_left = 0.0
 	notebooks = 0
 	exits = 0
 	alert_times = []
+	level_notebooks = 0
 	round_started = false
 	countdown_finished = false
+	anti_hearing = 0.0
+	time_out = false
 
 
 func _process(delta: float) -> void:
@@ -147,3 +154,6 @@ func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):
 	$BaldiTV.queue_event(type, slug)
 	
+func set_points(id: int, amount: int):
+	players.get(id).set("points", amount)
+	print(players)

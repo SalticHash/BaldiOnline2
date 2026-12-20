@@ -16,6 +16,7 @@ func _ready() -> void:
 
 
 var input_dir: Vector2 = Vector2.ZERO
+var fraction_points = 0.0
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
 	
@@ -36,17 +37,24 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	var dot = -v.normalized().dot(get_wall_normal())
-
-	
 	$Wall/Collision.disabled = speed <= 1.1
+	if speed > 1.1:
+		fraction_points += delta * 10.0 * floorf($HugArea.get_overlapping_bodies().size())
+		if fraction_points > 1.0:
+			add_points(floori(fraction_points))
+			fraction_points -= floorf(fraction_points)
+	else: fraction_points = 0.0
+
+	var dot = -v.normalized().dot(get_wall_normal())
 	if speed > 5.0:
 		var w = $Camera/InteractRay.get_collider()
 		if w and w.is_in_group("window"):
 			w.break_window()
+			add_points(-10)
 		if dot > 0.9:
 			speed = 0
 			play_sound.rpc("bang")
+			add_points(-10)
 	
 	if dot > 0.1:
 		speed = velocity.length()

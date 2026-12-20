@@ -14,7 +14,10 @@
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="11_vfeg6"]
 [ext_resource type="AudioStream" uid="uid://b7w2cdusir1go" path="res://characters/student/Student_Yay.wav" id="12_emmfn"]
 [ext_resource type="AudioStream" uid="uid://dxxg7wx8aghxl" path="res://characters/student/Student_Where.wav" id="14_1g21h"]
+[ext_resource type="AudioStream" uid="uid://dnr1v7wulr3i3" path="res://sounds/YTPPickup_0.wav" id="15_4jdhl"]
+[ext_resource type="AudioStream" uid="uid://62872fmxt5b4" path="res://sounds/YTPPickup_1.wav" id="16_5qoyk"]
 [ext_resource type="SpriteFrames" uid="uid://bw1vctqndifwh" path="res://characters/student/student.tres" id="17_cdqdi"]
+[ext_resource type="AudioStream" uid="uid://cy1q3px277jqn" path="res://sounds/YTPPickup_2.wav" id="17_hp86x"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.10498047
@@ -240,6 +243,18 @@ script = ExtResource("3_cdqdi")
 stream = ExtResource("10_emmfn")
 max_polyphony = 2
 
-[node name="ErrorSound" type="AudioStreamPlayer" parent="." index="16" unique_id=1143442546]
+[node name="YTP0" type="AudioStreamPlayer" parent="." index="16" unique_id=1680286880]
+stream = ExtResource("15_4jdhl")
+max_polyphony = 2
+
+[node name="YTP1" type="AudioStreamPlayer" parent="." index="17" unique_id=1409105496]
+stream = ExtResource("16_5qoyk")
+max_polyphony = 2
+
+[node name="YTP2" type="AudioStreamPlayer" parent="." index="18" unique_id=251717610]
+stream = ExtResource("17_hp86x")
+max_polyphony = 2
+
+[node name="ErrorSound" type="AudioStreamPlayer" parent="." index="19" unique_id=1143442546]
 stream = ExtResource("11_5du2e")
 max_polyphony = 2

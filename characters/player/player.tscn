@@ -49,6 +49,9 @@
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="36_iopkm"]
 [ext_resource type="AudioStream" uid="uid://c8iibfmkxvcg4" path="res://characters/player/kill.wav" id="38_2qgir"]
 [ext_resource type="AudioStream" uid="uid://djj08x8gmrka8" path="res://sounds/WaterSlurp.wav" id="39_5rrwf"]
+[ext_resource type="AudioStream" uid="uid://dnr1v7wulr3i3" path="res://sounds/YTPPickup_0.wav" id="41_6d2wq"]
+[ext_resource type="AudioStream" uid="uid://62872fmxt5b4" path="res://sounds/YTPPickup_1.wav" id="42_kr20l"]
+[ext_resource type="AudioStream" uid="uid://cy1q3px277jqn" path="res://sounds/YTPPickup_2.wav" id="43_bdpt7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.2
@@ -846,26 +849,38 @@ max_polyphony = 2
 stream = ExtResource("14_icpky")
 max_polyphony = 2
 
-[node name="Lose" type="AudioStreamPlayer" parent="." index="14" unique_id=924782494]
+[node name="YTP0" type="AudioStreamPlayer" parent="." index="14" unique_id=943064824]
+stream = ExtResource("41_6d2wq")
+max_polyphony = 2
+
+[node name="YTP1" type="AudioStreamPlayer" parent="." index="15" unique_id=518044802]
+stream = ExtResource("42_kr20l")
+max_polyphony = 2
+
+[node name="YTP2" type="AudioStreamPlayer" parent="." index="16" unique_id=789129176]
+stream = ExtResource("43_bdpt7")
+max_polyphony = 2
+
+[node name="Lose" type="AudioStreamPlayer" parent="." index="17" unique_id=924782494]
 stream = SubResource("AudioStreamRandomizer_jh3y0")
 volume_db = -15.0
 
-[node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="15" unique_id=511372468]
+[node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="18" unique_id=511372468]
 replication_config = SubResource("SceneReplicationConfig_4cx7u")
 
-[node name="OwnerSync" type="MultiplayerSynchronizer" parent="." index="16" unique_id=1385016999]
+[node name="OwnerSync" type="MultiplayerSynchronizer" parent="." index="19" unique_id=1385016999]
 replication_config = SubResource("SceneReplicationConfig_exd8k")
 public_visibility = false
 
-[node name="PeerSync" type="MultiplayerSynchronizer" parent="." index="17" unique_id=951314133]
+[node name="PeerSync" type="MultiplayerSynchronizer" parent="." index="20" unique_id=951314133]
 replication_config = SubResource("SceneReplicationConfig_5dc8e")
 
-[node name="InputSync" type="MultiplayerSynchronizer" parent="." index="18" unique_id=650982977]
+[node name="InputSync" type="MultiplayerSynchronizer" parent="." index="21" unique_id=650982977]
 replication_config = SubResource("SceneReplicationConfig_xxgcw")
 public_visibility = false
 script = ExtResource("3_exd8k")
 
-[node name="ChalkArea" type="Area3D" parent="." index="19" unique_id=67160696]
+[node name="ChalkArea" type="Area3D" parent="." index="22" unique_id=67160696]
 collision_layer = 0
 collision_mask = 64
 

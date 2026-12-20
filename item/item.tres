@@ -34,6 +34,10 @@
 [ext_resource type="Texture2D" uid="uid://ckjae3auryvye" path="res://item/textures/lost/Lost_Puppet_Icon_Large.png" id="17_jwp3f"]
 [ext_resource type="Texture2D" uid="uid://dbl8kwh4u72px" path="res://item/textures/lost/Lost_Tape_Icon_Large.png" id="18_d3q0a"]
 [ext_resource type="Texture2D" uid="uid://cycndgsdjo87k" path="res://item/textures/lost/Lost_Train_Icon_Large.png" id="19_eyxom"]
+[ext_resource type="Texture2D" uid="uid://bug86a0kii2rl" path="res://item/textures/ytp/YTP_Silver.png" id="35_o31bn"]
+[ext_resource type="Texture2D" uid="uid://vceu8npr4he8" path="res://item/textures/ytp/YTP_Green.png" id="35_wvjxq"]
+[ext_resource type="Texture2D" uid="uid://6n6tja047abp" path="res://item/textures/ytp/YTP_Gold.png" id="36_wvjxq"]
+[ext_resource type="Texture2D" uid="uid://o5moqn8wsd4p" path="res://item/textures/ytp/YTP_Diamond.png" id="37_n6ffp"]
 
 [resource]
 animations = [{
@@ -307,5 +311,37 @@ animations = [{
 }],
 "loop": 1,
 "name": &"present",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_wvjxq")
+}],
+"loop": 1,
+"name": &"ytp0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_o31bn")
+}],
+"loop": 1,
+"name": &"ytp1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_wvjxq")
+}],
+"loop": 1,
+"name": &"ytp2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_n6ffp")
+}],
+"loop": 1,
+"name": &"ytp3",
 "speed": 5.0
 }]

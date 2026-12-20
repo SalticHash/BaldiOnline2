@@ -25,21 +25,26 @@ func _enter_tree() -> void:
 	
 	if !is_multiplayer_authority(): return
 	$Jumprope/Rope.frame_changed.connect(count_jump)
+	
+	if !is_owner(): return
+	$Points.show()
+	$Points/Increment/Animation.animation_finished.connect(increment_reached)
 
 func _physics_process(delta: float) -> void:
 	if !is_server(): return
 	jump_physics(delta)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if !is_owner(): return
 	update_rope()
+	update_points(delta)
 
 #region JUMP_LOGIC
 var jumping_rope: bool = false # Synced with owner
 var jump_count = 0 # Synced with owner
 var playtime_inst = null
 var jumping = false
-
+var jump_rope_award: int = 25
 func jump_physics(delta): # Auth
 	if jumping:
 		velocity.y -= 2.0 * delta
@@ -69,6 +74,7 @@ func count_jump(): # Connected to frame_changed in auth
 	else:
 		jump_count = 0
 		playtime_inst.play_sound.rpc("oops")
+		jump_rope_award -= 5
 		if is_in_group(&"player"):
 			Server.alert_baldi(10, self)
 
@@ -82,8 +88,12 @@ func start_jumping_rope(inst): # Called by auth
 	$Jumprope/Rope.play()
 	jump_rope.rpc_id(id)
 	jump_count = 0
+	jump_rope_award = 25
 
 func finish_jumping_rope(): # Called by auth
+	if jump_rope_award > 0:
+		add_points(jump_rope_award)
+		jump_rope_award = 0
 	playtime_inst.finished()
 	jumping_rope = false
 	jump_count = 0
@@ -105,3 +115,52 @@ func prepare_exit_server() -> void:
 func prepare_exit_client() -> void:
 	$InputSync.set_visibility_for(1, false)
 	$PeerSync.public_visibility = false
+
+#region POINTS
+var points: int = 0
+func add_points(amount: int):
+	if !is_multiplayer_authority():
+		push_error("Add points is a server function")
+		return
+	points += amount
+	Server.set_points(id, points)
+	add_points_owner.rpc_id(id, amount)
+
+
+var queued_points: int = 0
+var current_points: float = 0.0
+var target_points: int = 0
+var last_queued_points: int = 0
+@rpc("authority", "call_local", "reliable")
+func add_points_owner(amount: int):
+	queued_points += amount
+	if queued_points >= 0:
+		$Points/Increment.text = "+%d" % queued_points
+		$Points/Increment/Animation.stop()
+		$Points/Increment/Animation.advance(0.0)
+		$Points/Increment/Animation.play("apply_positive")
+	else:
+		$Points/Bell.play()
+		$Points/Increment.text = "-%d" % abs(queued_points)
+		$Points/Increment/Animation.stop()
+		$Points/Increment/Animation.advance(0.0)
+		$Points/Increment/Animation.play("apply_negative")
+
+func increment_reached(_anim_name: StringName) -> void:
+	if queued_points > 0: $Points/Bell.play()
+	target_points += queued_points
+	last_queued_points = queued_points
+	queued_points = 0
+
+var screen_delay: float = 0.0
+func update_points(delta) -> void:
+	$Points.scale = Settings.gui_scale * Vector2.ONE
+	current_points = move_toward(current_points, target_points, abs(last_queued_points) * delta * 10.0)
+	$Points/Screen/Points.text = str(floori(current_points))
+	if int(current_points) != target_points: screen_delay = 0.5
+	else: screen_delay -= delta
+	if $Points/Increment/Animation.is_playing() or screen_delay > 0.0:
+		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 0.0, delta * 256.0 )
+	else:
+		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 128.0, delta * 256.0 )
+#endregion

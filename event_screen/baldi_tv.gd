@@ -10,6 +10,9 @@ enum AnnouncementType {
 var playing_announcement: bool = false
 var events: Array = []
 
+func clear_queue():
+	events.clear()
+
 func _ready() -> void:
 	$TV/Sprite.play(&"empty")
 

@@ -180,6 +180,7 @@ func drink_water():
 @onready var spray_cloud = preload("res://spray_cloud/spray_cloud.tscn")
 @onready var chalk_cloud = preload("res://chalk_cloud/chalk_cloud.tscn")
 
+var student_award: int = 100
 var teleporting: bool = false
 @rpc("any_peer", "call_local", "reliable")
 func use_item(cursor):
@@ -314,7 +315,9 @@ func use_item(cursor):
 			if item <= ITEM.MAX: return
 			if interact_id == &"student" and c.item == item:
 				play_sound.rpc("quarter")
-				c.got_item()
+				add_points(student_award)
+				if student_award < 200: student_award += 25
+				c.got_item(true)
 				inventory[cursor] = ITEM.Type.NONE
 			elif interact_id == &"tape_player" and c.open and item == ITEM.Type.LOST_TAPE:
 				c.funtime()
@@ -453,7 +456,14 @@ func interact() -> void:
 	match interact_id:
 		&"item":
 			var empty = obj.item_id == 0 and inventory[cursor_pos] == 0
-			if !obj.storage_slot or !empty: $PickupSound.play()
+			if !obj.storage_slot or !empty:
+				if obj.ytp:
+					match obj.ytp_value:
+						0: $YTP0.play()
+						1: $YTP0.play()
+						2, 3: $YTP2.play()
+				else:
+					$PickupSound.play()
 		&"notebook":
 			$NotebookPickupSound.play()
 			$UI/Notebooks/Notebook.stop()

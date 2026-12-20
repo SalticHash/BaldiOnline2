@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="4_0u810"]
 [ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="5_rw2oe"]
 [ext_resource type="PackedScene" uid="uid://cukouf10ripje" path="res://select_screen/select_screen.tscn" id="6_rw2oe"]
-[ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/map1.tscn" id="7_pg840"]
+[ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/world.tscn" id="7_pg840"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uwdxy"]
 atlas = ExtResource("2_nhdnw")

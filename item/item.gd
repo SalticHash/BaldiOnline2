@@ -45,20 +45,35 @@ enum Type {
 
 @export var present: bool = false
 @export var storage_slot: bool = false
-@export var item_id: int = 1 :
+@export var item_id: Type = Type.QUARTER :
 	set(value):
 		item_id = value
+		updated()
+
+@export_group("YTP")
+@export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var ytp: bool = false :
+	set(value):
+		ytp = value
+		updated()
+@export_range(0, 3) var ytp_value: int = 0 :
+	set(value):
+		ytp_value = value
+		updated()
+
+const YTP_VALUES: Array[int] = [25, 50, 100, 250]
+func updated():
+	if ytp:
+		$Sprite.animation = "ytp%d" % ytp_value
+	else:
 		var lost_i = item_id > MAX
 		var rid = item_id - (MAX + 1) if lost_i else item_id
 		$Sprite.animation = ("l" if lost_i else "") + str(rid)
-		type = Type.keys()[item_id]
-## Read-only for dev purposes
-@export var type: String
+
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	if storage_slot: return
 	if present:
-		item_id = randi_range(1, MAX)
+		item_id = randi_range(1, MAX) as Type
 		$Sprite.animation = "present"
 		
 
@@ -73,6 +88,11 @@ func _process(delta: float) -> void:
 func pickup(character: BaseController) -> void:
 	if !visible: return
 	if !is_multiplayer_authority(): return
+	
+	if ytp:
+		character.add_points(YTP_VALUES[ytp_value])
+		hide()
+		return
 	
 	if character.type == Server.TYPE.STUDENT:
 		if item_id == character.item: character.got_item()

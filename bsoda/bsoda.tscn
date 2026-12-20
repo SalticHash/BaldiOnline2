@@ -25,7 +25,7 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="BSodaSpray" type="StaticBody3D" unique_id=1295825491]
+[node name="BSodaSpray" type="AnimatableBody3D" unique_id=1469244171]
 collision_layer = 8
 collision_mask = 0
 collision_priority = 0.5

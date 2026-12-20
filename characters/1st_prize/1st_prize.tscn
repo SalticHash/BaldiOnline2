@@ -55,8 +55,11 @@ properties/1/path = NodePath(".:accelerating")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_vvex1"]
 size = Vector3(0.8, 1, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(0.8, 1, 0.1)
 
 [node name="1stPrize" unique_id=991214998 groups=["1st_prize", "interact"] instance=ExtResource("1_n2dte")]
 collision_layer = 16640
@@ -235,12 +238,22 @@ replication_config = SubResource("SceneReplicationConfig_xxgcw")
 public_visibility = false
 script = ExtResource("13_krpk4")
 
-[node name="Wall" type="StaticBody3D" parent="." index="15" unique_id=690401032]
+[node name="Wall" type="AnimatableBody3D" parent="." index="15" unique_id=454694226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 collision_layer = 128
 collision_mask = 0
 collision_priority = 0.5
 
 [node name="Collision" type="CollisionShape3D" parent="Wall" index="0" unique_id=253984235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_vvex1")
+
+[node name="HugArea" type="Area3D" parent="." index="16" unique_id=652552156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+collision_layer = 0
+collision_mask = 256
+collision_priority = 0.5
+
+[node name="Collision" type="CollisionShape3D" parent="HugArea" index="0" unique_id=1579011274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_jh3y0")

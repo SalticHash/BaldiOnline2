@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://jrluwwa4866s" path="res://characters/base/voice_chat.gd" id="2_uatdk"]
 [ext_resource type="Texture2D" uid="uid://cpof5qthv3j8q" path="res://characters/base/Stick.png" id="3_2fb1k"]
 [ext_resource type="Texture2D" uid="uid://ef5ybmhyi5t5" path="res://characters/playtime/textures/JumpropeSheet.png" id="3_px8ho"]
+[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="5_lu5uo"]
+[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="6_vgied"]
+[ext_resource type="AudioStream" uid="uid://bnwshx0pc5gs" path="res://sounds/CashBell.wav" id="6_w4cxq"]
+[ext_resource type="Texture2D" uid="uid://byxrekhcftpxo" path="res://characters/base/PointsDisplay_Sprite.png" id="7_w4cxq"]
+[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="8_54y2e"]
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_jh3y0"]
 
@@ -192,6 +197,11 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_q5ix5"]
+font = ExtResource("5_lu5uo")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_px8ho"]
 properties/0/path = NodePath(".:jump_count")
 properties/0/spawn = true
@@ -199,6 +209,141 @@ properties/0/replication_mode = 2
 properties/1/path = NodePath(".:jumping_rope")
 properties/1/spawn = true
 properties/1/replication_mode = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_8bnkh"]
+font = ExtResource("6_vgied")
+font_size = 64
+font_color = Color(0, 1, 0, 1)
+
+[sub_resource type="Animation" id="Animation_54y2e"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Increment:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-111, -272)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Increment:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Increment:label_settings:font_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 1, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8bnkh"]
+resource_name = "apply_negative"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Increment:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-111, -272), Vector2(-111, -272), Vector2(-111, -128)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Increment:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Increment:label_settings:font_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tw0pb"]
+resource_name = "apply_positive"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Increment:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-111, -272), Vector2(-111, -272), Vector2(-111, -128)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Increment:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Increment:label_settings:font_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 1, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pmdg0"]
+_data = {
+&"RESET": SubResource("Animation_54y2e"),
+&"apply_negative": SubResource("Animation_8bnkh"),
+&"apply_positive": SubResource("Animation_tw0pb")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_jh3y0"]
+font = ExtResource("8_54y2e")
+font_size = 18
+font_color = Color(1, 0, 0, 1)
 
 [node name="Base" type="CharacterBody3D" unique_id=991214998]
 collision_layer = 256
@@ -359,13 +504,70 @@ offset_right = 41.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 64
 text = "Jumps: 0/5"
+label_settings = SubResource("LabelSettings_q5ix5")
 
 [node name="RopeSync" type="MultiplayerSynchronizer" parent="Jumprope" unique_id=1131652111]
 root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_px8ho")
 public_visibility = false
+
+[node name="Points" type="Control" parent="." unique_id=1227084149]
+visible = false
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Bell" type="AudioStreamPlayer" parent="Points" unique_id=821474547]
+stream = ExtResource("6_w4cxq")
+max_polyphony = 4
+
+[node name="Increment" type="Label" parent="Points" unique_id=509041811]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -111.0
+offset_top = -272.0
+offset_right = 111.0
+offset_bottom = -183.11111
+grow_horizontal = 2
+grow_vertical = 0
+text = "+100"
+label_settings = SubResource("LabelSettings_8bnkh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Animation" type="AnimationPlayer" parent="Points/Increment" unique_id=1700255192]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_pmdg0")
+
+[node name="Screen" type="Sprite2D" parent="Points" unique_id=810074066]
+position = Vector2(0, 128)
+scale = Vector2(2, 2)
+texture = ExtResource("7_w4cxq")
+offset = Vector2(0, -32)
+
+[node name="Points" type="Label" parent="Points/Screen" unique_id=1733882979]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -113.5
+offset_top = -118.0
+offset_right = -18.5
+offset_bottom = -93.0
+text = "0"
+label_settings = SubResource("LabelSettings_jh3y0")
+horizontal_alignment = 2
 
 [connection signal="timeout" from="VoiceChat/SendRecordingTimer" to="VoiceChat" method="_on_send_recording_timer_timeout"]
