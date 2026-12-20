@@ -40,7 +40,7 @@ func player_list_changed(up_players: Dictionary):
 		if id == 1: text += " (HOST)"
 		var icon: Texture2D = null
 		if character == 2:
-			icon = load("res://select_screen/thumb/students/%d.png" % skin)
+			icon = load("res://select_screen/thumb/students/%d.png" % (skin if skin != -1 else 0))
 		else:
 			icon = load(icons[character])
 		var c = Server.get_id_instance(id)

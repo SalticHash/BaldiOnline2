@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 	var effective_angle = -global_rotation.y + current_cam_angle
 	var angle: int = wrapi(snappedi(rad_to_deg(effective_angle), 30), 0, 360)
 	
-	var target_anim = "%d_%d" % [skin, angle]
+	var target_anim = "%d_%d" % [skin if skin != -1 else 0, angle]
 	
 	if walking:
 		if animation != target_anim or !is_playing():

@@ -149,7 +149,7 @@ properties/0/replication_mode = 1
 
 [node name="Playtime" unique_id=991214998 groups=["interact", "playtime"] instance=ExtResource("1_we0at")]
 collision_layer = 4352
-collision_mask = 139
+collision_mask = 137
 script = ExtResource("2_o1gp0")
 skin = 0
 type = 5
