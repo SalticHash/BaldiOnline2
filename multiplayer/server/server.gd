@@ -35,6 +35,8 @@ func get_time() -> String:
 var round_started: bool = false
 var countdown_finished: bool = false
 func start_round() -> void:
+	for id in players.keys():
+		players.get(id).set("points", 0)
 	$BaldiTV.clear_queue()
 	time_left = 421
 	notebooks = 0
@@ -57,12 +59,14 @@ func end_round() -> void:
 	time_left = 0.0
 	notebooks = 0
 	exits = 0
+	level_exits = 0
 	alert_times = []
 	level_notebooks = 0
 	round_started = false
 	countdown_finished = false
 	anti_hearing = 0.0
 	time_out = false
+
 
 
 func _process(delta: float) -> void:
@@ -156,4 +160,3 @@ func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):
 	
 func set_points(id: int, amount: int):
 	players.get(id).set("points", amount)
-	print(players)

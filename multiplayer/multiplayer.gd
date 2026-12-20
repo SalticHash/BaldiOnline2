@@ -60,17 +60,7 @@ func show_select_screen():
 	Server.get_id_instance(multiplayer.get_unique_id()).selecting = true
 
 func player_exited():
-	await load_lobby()
-	Server.countdown_finished = false
-	Server.anti_hearing = 0.0
-	Server.alert_times = []
-	Server.time_left = 1.0
-	Server.time_out = false
-	Server.notebooks = 0
-	Server.level_notebooks = 0
-	Server.round_started = false
-	Server.exits = 0
-	Server.level_exits = 0
+	load_lobby()
 
 
 #################### CLIENT ######################

@@ -30,14 +30,17 @@ func player_list_changed(up_players: Dictionary):
 	if Server.round_started: return
 	lastp = up_players
 	%PlayerList.clear()
+	up_players.values().sort_custom(func(a, b): return a.get("points") > b.get("points"))
 	for player in up_players.values():
 		var id = player.get("id")
 
 		var username = player.get("username")
 		var character = player.get("type")
 		var skin = player.get("skin")
+		var points = player.get("points")
 		var text = "%s (%s)" % [username, characters[character]]
 		if id == 1: text += " (HOST)"
+		text += " - %d Points" % points
 		var icon: Texture2D = null
 		if character == 2:
 			icon = load("res://select_screen/thumb/students/%d.png" % (skin if skin != -1 else 0))
