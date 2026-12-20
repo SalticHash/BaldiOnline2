@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ca7del7ejg1sc"]
 
 [ext_resource type="MeshLibrary" uid="uid://c3i72kjnt0t7w" path="res://school/tiles/libraries/floor_mesh_library.tres" id="1_gylpi"]
+[ext_resource type="Script" uid="uid://doij3dmpi27nc" path="res://level/level.gd" id="1_ivpvi"]
 [ext_resource type="MeshLibrary" uid="uid://cr1bamjty2gmh" path="res://school/tiles/libraries/sweep_mesh_library.tres" id="2_ktfr2"]
 [ext_resource type="MeshLibrary" uid="uid://hu8pvsoy0gtv" path="res://school/tiles/libraries/wall_mesh_library.tres" id="2_p0hrr"]
 [ext_resource type="Script" uid="uid://63xi7bgfsquj" path="res://school/grid_map.gd" id="3_5ffqt"]
@@ -8,6 +9,7 @@
 [ext_resource type="MeshLibrary" uid="uid://o11ofqkkduu8" path="res://school/tiles/libraries/ceiling_mesh_library.tres" id="16_qp8pk"]
 
 [node name="School" type="Node3D" unique_id=1693636796]
+script = ExtResource("1_ivpvi")
 
 [node name="Floor" type="GridMap" parent="." unique_id=1643034627]
 mesh_library = ExtResource("1_gylpi")
@@ -49,3 +51,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 [node name="StudentItemSpawn" type="Node3D" parent="." unique_id=1584873530]
 
 [node name="SpawnPos" type="Marker3D" parent="." unique_id=1698494324]
+
+[node name="DetentionPos" type="Marker3D" parent="." unique_id=1099889759]
