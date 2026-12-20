@@ -4,6 +4,9 @@ extends BaseController
 var knock_time: float = 0.0
 const SPEED_WALK: float = 2.6
 
+func _ready() -> void:
+	if !is_multiplayer_authority(): return
+	$Area.body_entered.connect(send_to_detention)
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
@@ -70,6 +73,38 @@ func open_door(door) -> void:
 		door.open_door(self)
 		
 
+@onready var detention_doors: Array[NodePath] = get_node("/root/Game/World/Map").get_child(0).dentention_doors
 @rpc("authority", "call_local", "reliable")
-func play_sound(sound):
+func play_sound(sound: String, slug: String = ""):
+	if sound == "detention_time":
+		var player: AudioStreamPlayer3D = $Sounds/detention_time
+		var preloader: ResourcePreloader = $Sounds/detention_time/ResourcePreloader
+		var stream = preloader.get_resource("PRI_" + slug)
+		player.stream = stream
+		player.play()
+		return
 	$Sounds.get_node(sound).play()
+
+var detention: bool = false
+func send_to_detention(character: BaseController) -> void:
+	if character == self: return
+	if detention: return
+	detention = true
+	character.go_to_detention()
+	play_sound.rpc("detention_time", str(character.detention_duration))
+	global_position = principal_detention_pos
+	sent_to_detention.rpc_id(id)
+	for n: NodePath in detention_doors:
+		var door: Node3D = get_node("/root/Game/World/Map").get_child(0).get_node(n)
+		door.lock(character.detention_duration)
+	await get_tree().create_timer(2.0).timeout
+	play_sound.rpc("detention")
+	await get_tree().create_timer(1.86).timeout
+	play_sound.rpc("scold" + str(randi_range(1, 4)))
+	detention = false
+
+@rpc("authority", "call_local", "reliable")
+func sent_to_detention():
+	look_at_from_position(principal_detention_pos, detention_pos)
+	rotation.z = 0.0
+	rotation.x = 0.0

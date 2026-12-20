@@ -31,9 +31,10 @@ func _process(delta: float) -> void:
 			delta * 320 * Settings.gui_scale
 		)
 
-func update_gauge(gauge: String, value: float) -> void:
+func update_gauge(gauge: String, value: float, max_value: float = NAN) -> void:
 	var g: Control = $Gauges.get_node(gauge)
 	var gg = g.get_child(0)
+	if !is_nan(max_value): gg.max_value = max_value
 		
 	var last_value = g.global_position.x + 80 * gg.global_scale.x
 	gg.value = value

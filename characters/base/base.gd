@@ -33,11 +33,13 @@ func _enter_tree() -> void:
 func _physics_process(delta: float) -> void:
 	if !is_server(): return
 	jump_physics(delta)
+	if detention_time > 0.0: detention_time -= delta * 1.25
 
 func _process(delta: float) -> void:
 	if !is_owner(): return
 	update_rope()
 	update_points(delta)
+	update_detention()
 
 #region JUMP_LOGIC
 var jumping_rope: bool = false # Synced with owner
@@ -163,4 +165,26 @@ func update_points(delta) -> void:
 		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 0.0, delta * 256.0 )
 	else:
 		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 128.0, delta * 256.0 )
+#endregion
+
+#region DETENTION
+@onready var principal_detention_pos: Vector3 = get_node("/root/Game/World/Map").get_child(0).get_node("PrincipalDetentionPos").global_position
+@onready var detention_pos: Vector3 = get_node("/root/Game/World/Map").get_child(0).get_node("DetentionPos").global_position
+var detention_time: float = 0.0
+var detention_duration: int = 10
+func go_to_detention() -> void:
+	global_position = detention_pos
+	got_detention.rpc_id(id)
+	if detention_duration < 60: detention_duration += 5
+	else: detention_duration = 99
+	detention_time = float(detention_duration)
+
+@rpc("authority", "call_local", "reliable")
+func got_detention():
+	look_at_from_position(detention_pos, principal_detention_pos)
+	rotation.z = 0.0
+	rotation.x = 0.0
+
+func update_detention():
+	$Status.update_gauge("time", detention_time, detention_duration)
 #endregion

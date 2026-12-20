@@ -89,12 +89,11 @@ func open_door(character: BaseController):
 	$Timer.start()
 
 func lock(time: float):
-	if locked: return
 	$Collisions/Solid.set_collision_layer_value(1, true)
 	locked = true
 	change_state.rpc(false, false)
 	lock_sound.rpc()
-	$UnlockTimer.time_left = time
+	$UnlockTimer.wait_time = time
 	$UnlockTimer.start()
 
 func unlock():

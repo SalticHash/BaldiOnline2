@@ -171,6 +171,7 @@ size = Vector3(4, 1, 5)
 size = Vector3(3, 1, 5)
 
 [node name="School" unique_id=1693636796 instance=ExtResource("1_kly5t")]
+dentention_doors = Array[NodePath]([NodePath("Walls/Door3")])
 
 [node name="Floor" parent="." index="0" unique_id=1643034627]
 data = {
@@ -6092,6 +6093,12 @@ transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, -0.5, 
 
 [node name="SpawnPos" parent="." index="12" unique_id=1698494324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 12.5)
+
+[node name="PrincipalDetentionPos" parent="." index="13" unique_id=1099889759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, 4.5)
+
+[node name="DetentionPos" parent="." index="14" unique_id=1181620735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 4.5)
 
 [editable path="MathMachine/MathActivity1"]
 [editable path="MathMachine/MathActivity2"]

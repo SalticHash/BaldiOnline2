@@ -1741,102 +1741,82 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Item" parent="Instances/Items" unique_id=1310239658 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -2.6000001)
-type = "QUARTER"
 
 [node name="Item2" parent="Instances/Items" unique_id=1164605548 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -2.9)
 item_id = 2
-type = "BSODA"
 
 [node name="Item3" parent="Instances/Items" unique_id=1302044349 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -3.2)
 item_id = 3
-type = "DIET"
 
 [node name="Item4" parent="Instances/Items" unique_id=1060765733 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -3.5)
 item_id = 4
-type = "ZESTY"
 
 [node name="Item5" parent="Instances/Items" unique_id=1837178382 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -3.8)
 item_id = 5
-type = "LOCK"
 
 [node name="Item6" parent="Instances/Items" unique_id=1274304068 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -4.1)
 item_id = 6
-type = "GLOVE"
 
 [node name="Item7" parent="Instances/Items" unique_id=1061326026 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -4.4)
 item_id = 7
-type = "ANTI_HEARING_TAPE"
 
 [node name="Item8" parent="Instances/Items" unique_id=2132105428 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -4.7000003)
 item_id = 8
-type = "APPLE"
 
 [node name="Item9" parent="Instances/Items" unique_id=2061860736 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -5.0000005)
 item_id = 9
-type = "ALARM_CLOCK"
 
 [node name="Item10" parent="Instances/Items" unique_id=1158721321 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -5.3000007)
 item_id = 10
-type = "SCISSORS"
 
 [node name="Item11" parent="Instances/Items" unique_id=1076059784 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -2.6400006)
 item_id = 11
-type = "LOST_BOOK"
 
 [node name="Item12" parent="Instances/Items" unique_id=1402470179 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -2.9400005)
 item_id = 12
-type = "LOST_CARDS"
 
 [node name="Item13" parent="Instances/Items" unique_id=931399305 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -3.2400005)
 item_id = 13
-type = "LOST_CONTROLLER"
 
 [node name="Item14" parent="Instances/Items" unique_id=269266138 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -3.5400007)
 item_id = 14
-type = "LOST_FIGURE"
 
 [node name="Item15" parent="Instances/Items" unique_id=1121571464 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -3.8400006)
 item_id = 15
-type = "LOST_FLOPPY"
 
 [node name="Item16" parent="Instances/Items" unique_id=1677521186 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -4.140001)
 item_id = 16
-type = "LOST_MARKER"
 
 [node name="Item17" parent="Instances/Items" unique_id=984892918 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -4.440001)
 item_id = 17
-type = "LOST_PLUSH"
 
 [node name="Item18" parent="Instances/Items" unique_id=33668451 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -4.740001)
 item_id = 18
-type = "LOST_PUPPET"
 
 [node name="Item19" parent="Instances/Items" unique_id=120349484 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -5.0400014)
 item_id = 19
-type = "LOST_TAPE"
 
 [node name="Item20" parent="Instances/Items" unique_id=1971908216 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -5.3400016)
 item_id = 20
-type = "LOST_TRAIN"
 
 [node name="Storage Locker" parent="Instances" unique_id=231120480 instance=ExtResource("25_3ip83")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6, 0, 4.5)
@@ -2028,7 +2008,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 3.5)
 [node name="Item" parent="Instances/RoundTable" unique_id=620931111 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 item_id = 11
-type = "PORTAL_POSTER"
 
 [node name="Bookshelf" parent="Instances" unique_id=460810684 instance=ExtResource("28_t03n5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 0.1)
@@ -2270,3 +2249,9 @@ texture_filter = 0
 text = "Character
 Select"
 font = ExtResource("26_sa33f")
+
+[node name="PrincipalDetentionPos" type="Marker3D" parent="." unique_id=228627357]
+
+[node name="DetentionPos" type="Marker3D" parent="." unique_id=155821947]
+
+[node name="StudentItemSpawn" type="Node3D" parent="." unique_id=224438520]

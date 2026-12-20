@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://bnwshx0pc5gs" path="res://sounds/CashBell.wav" id="6_w4cxq"]
 [ext_resource type="Texture2D" uid="uid://byxrekhcftpxo" path="res://characters/base/PointsDisplay_Sprite.png" id="7_w4cxq"]
 [ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="8_54y2e"]
+[ext_resource type="PackedScene" uid="uid://ptv8gcr4h5fy" path="res://characters/base/StatusGauge/status.tscn" id="10_w4cxq"]
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_jh3y0"]
 
@@ -345,6 +346,14 @@ font = ExtResource("8_54y2e")
 font_size = 18
 font_color = Color(1, 0, 0, 1)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_54y2e"]
+properties/0/path = NodePath(".:detention_time")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:detention_duration")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
 [node name="Base" type="CharacterBody3D" unique_id=991214998]
 collision_layer = 256
 script = ExtResource("1_o12hc")
@@ -569,5 +578,11 @@ offset_bottom = -93.0
 text = "0"
 label_settings = SubResource("LabelSettings_jh3y0")
 horizontal_alignment = 2
+
+[node name="Status" parent="." unique_id=1758046243 instance=ExtResource("10_w4cxq")]
+
+[node name="DetentionSync" type="MultiplayerSynchronizer" parent="Status" unique_id=1383259666]
+root_path = NodePath("../..")
+replication_config = SubResource("SceneReplicationConfig_54y2e")
 
 [connection signal="timeout" from="VoiceChat/SendRecordingTimer" to="VoiceChat" method="_on_send_recording_timer_timeout"]

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cu6ngen5xuar4"
-path="res://.godot/imported/Doors_Knock_Delay.wav-b827126bf57d98f3a868e8afb1ad4c90.sample"
+path="res://.godot/imported/Doors_Knock_Delay.wav-13f2ceb1d6594fbc6b8172ca65aab9fc.sample"
 
 [deps]
 
-source_file="res://characters/principal/Doors_Knock_Delay.wav"
-dest_files=["res://.godot/imported/Doors_Knock_Delay.wav-b827126bf57d98f3a868e8afb1ad4c90.sample"]
+source_file="res://characters/principal/sounds/Doors_Knock_Delay.wav"
+dest_files=["res://.godot/imported/Doors_Knock_Delay.wav-13f2ceb1d6594fbc6b8172ca65aab9fc.sample"]
 
 [params]
 
