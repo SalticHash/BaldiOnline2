@@ -4,7 +4,11 @@ func _ready() -> void:
 	$PlayerSpawner.spawn_function = _spawn_player
 
 func _process(_delta: float) -> void:
-	if !Server.round_started: return
+	if !Server.round_started:
+		$AntiHearing.stop()
+		$SchoolMusic.stop()
+		$TimeOut.stop()
+		return
 	#if Server.exits > 0:
 		#var r = 1.0 - remap(Server.exits, 1, 3, 0.5, 1.0)
 		#$EscapeMusic.pitch_scale = remap(Server.exits, 1, 3, 0.75, 0.25)
@@ -15,11 +19,9 @@ func _process(_delta: float) -> void:
 	
 	if Server.time_out:
 		if !$TimeOut.playing: $TimeOut.play()
-		if $EscapeMusic.playing: $EscapeMusic.stop()
-	elif Server.notebooks >= Server.level_notebooks:
-		if !$EscapeMusic.playing: $EscapeMusic.play()
-	elif $EscapeMusic.playing: $EscapeMusic.stop()
-	
+	else:
+		$TimeOut.stop()
+
 	if !Server.countdown_finished:
 		if !$SchoolMusic.playing: $SchoolMusic.play()
 	else: $SchoolMusic.stop()

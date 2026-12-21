@@ -9,6 +9,7 @@ func size_changed() -> void:
 		var gg: Node2D = g.get_node("Gauge")
 		var offset = (160 * Settings.gui_scale) if gg.value <= 0.0 else 0.0
 		gg.global_position = g.global_position + Vector2(offset, 0.0)
+	scale = Settings.gui_scale * Vector2.ONE
 
 func _ready() -> void:
 	Settings.gui_scale_changed.connect(size_changed)

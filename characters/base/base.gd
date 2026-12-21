@@ -181,6 +181,8 @@ func go_to_detention() -> void:
 	else: detention_duration = 99
 	real_detention_duration = float(detention_duration) / 1.25
 	detention_time = real_detention_duration
+	if type == Server.TYPE.PLAYER:
+		Server.alert_baldi(95, self, detention_pos)
 
 @rpc("authority", "call_local", "reliable")
 func got_detention():

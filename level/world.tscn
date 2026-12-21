@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dqcgklta3udcs" path="res://level/world.gd" id="1_riu67"]
 [ext_resource type="Material" uid="uid://vm5lydct25ju" path="res://level/skybox/skybox.tres" id="2_gsqr6"]
 [ext_resource type="Script" uid="uid://br42skjk86uqx" path="res://level/skybox/skybox.gd" id="3_drvcl"]
-[ext_resource type="AudioStream" uid="uid://cj55ptvvglqar" path="res://school/Level_1_End.wav" id="4_xd8br"]
 [ext_resource type="AudioStream" uid="uid://dfjhmrnhju5yg" path="res://school/Mus_School.wav" id="5_njrq0"]
 [ext_resource type="AudioStream" uid="uid://ueg2fi6vq3d" path="res://school/TimeOut_MMP_Corrected.mp3" id="6_1jcqx"]
 [ext_resource type="AudioStream" uid="uid://be60tjn667u4m" path="res://tape_player/AntiHearing.wav" id="7_kbmj6"]
@@ -47,9 +46,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_mj44c")
 [node name="Players" type="Node3D" parent="." unique_id=1679894982]
 
 [node name="Instances" type="Node3D" parent="." unique_id=2140097541]
-
-[node name="EscapeMusic" type="AudioStreamPlayer" parent="." unique_id=1414626487]
-stream = ExtResource("4_xd8br")
 
 [node name="SchoolMusic" type="AudioStreamPlayer" parent="." unique_id=423800529]
 stream = ExtResource("5_njrq0")

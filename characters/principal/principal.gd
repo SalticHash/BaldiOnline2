@@ -111,3 +111,7 @@ func sent_to_detention():
 	look_at_from_position(principal_detention_pos, detention_pos)
 	rotation.z = 0.0
 	rotation.x = 0.0
+
+func call_whistle(_pos: Vector3):
+	play_sound.rpc("coming")
+	pass

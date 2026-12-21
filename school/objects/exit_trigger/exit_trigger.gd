@@ -7,7 +7,7 @@ func _ready() -> void:
 	body_entered.connect(func(body):
 		if !body.is_in_group("player"): return
 		if pulled_down: return
-		pulldown()
+		pulldown(body)
 	)
 	$ExitButton.pressed.connect(func(_body):
 		if Server.exits < (Server.level_exits - 1): return
@@ -15,9 +15,10 @@ func _ready() -> void:
 	)
 		
 
-func pulldown():
+func pulldown(body):
 	if pulled_down or Server.notebooks < Server.level_notebooks: return
 	if Server.exits == (Server.level_exits - 1): return
+	Server.alert_baldi(31, body)
 	effect.rpc()
 
 @rpc("authority", "call_local", "reliable")

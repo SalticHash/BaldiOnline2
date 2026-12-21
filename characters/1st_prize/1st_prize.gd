@@ -15,6 +15,11 @@ func _ready() -> void:
 	if !is_multiplayer_authority(): return
 
 
+func get_hugged_player() -> BaseController:
+	for b: BaseController in $HugArea.get_overlapping_bodies():
+		if b.type == Server.TYPE.PLAYER: return b
+	return null
+
 var input_dir: Vector2 = Vector2.ZERO
 var fraction_points = 0.0
 func _physics_process(delta: float) -> void:
@@ -51,10 +56,12 @@ func _physics_process(delta: float) -> void:
 		if w and w.is_in_group("window"):
 			w.break_window()
 			add_points(-10)
+			Server.alert_baldi(120, get_hugged_player())
 		if dot > 0.9:
 			speed = 0
 			play_sound.rpc("bang")
 			add_points(-10)
+			Server.alert_baldi(64, get_hugged_player())
 	
 	if dot > 0.1:
 		speed = velocity.length()

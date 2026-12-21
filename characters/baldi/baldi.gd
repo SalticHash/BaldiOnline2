@@ -271,14 +271,17 @@ func baldicator() -> void:
 		if anim.current_animation == "left" or anim.current_animation == "right" or anim.current_animation == "forward":
 			anim.play("down")
 		return
-
-	var target_angle = Vector2(global_position.x, global_position.z)\
-		.angle_to(Vector2(lastest_loudest_higlight.global_position.x, lastest_loudest_higlight.global_position.z))
-	var dist = rotation.y - target_angle
+	
+	var baldi_pos = Vector2(global_position.x, global_position.z)
+	var sound_pos = Vector2(lastest_loudest_higlight.position.x, lastest_loudest_higlight.position.z)
+	var direction = Vector2(cos(rotation.y), sin(rotation.x))
+	var angle = baldi_pos.angle_to_point(sound_pos)
+	var sound_direction = Vector2(cos(angle), sin(angle))
+	var diff = direction.angle_to(sound_direction)
 	if anim.current_animation != "shake":
-		if abs(dist) < 0.39269908169872414: #22.5
+		if abs(diff) < 0.39269908169872414: #22.5
 			anim.play("forward")
-		elif dist < 0.0:
+		elif diff < 0.0:
 			anim.play("left")
 		else:
 			anim.play("right")

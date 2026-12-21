@@ -13,7 +13,7 @@ const SPEED_WALK: float = 1.6
 const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
-var inventory: Array[int] = [14, 16, 17, 18, 19]
+var inventory: Array[int] = [2, 16, 17, 18, 19]
 
 
 var faculty_time: float = 0.0
@@ -195,8 +195,9 @@ func use_item(cursor):
 		ITEM.Type.BSODA, ITEM.Type.DIET:
 			var b = (bsoda if item == ITEM.Type.BSODA else diet).instantiate()
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
-			b.position = global_position
 			b.rotation = $Camera.global_rotation
+			var off = Vector3(sin(b.rotation.y), 0.0, cos(b.rotation.y)) * 0.2
+			b.position = global_position - off
 			play_sound.rpc("bsoda")
 			inventory[cursor] = ITEM.Type.NONE
 			return
@@ -356,11 +357,20 @@ func baldi_heard():
 	$UI/Baldicator/AnimationPlayer.stop()
 	$UI/Baldicator/AnimationPlayer.play(&"popup")
 
+func color_hud(modulate: Color) -> void:
+	for slot in $UI/Inventory.get_children():
+		slot.self_modulate = modulate
+	for gauge in $Status/Gauges.get_children():
+		gauge.get_node("Gauge/StatusGaugeBase").self_modulate = modulate
+		gauge.get_node("Gauge/Needle").self_modulate = modulate
+	$UI/Stamina/Bar/FG.self_modulate = modulate
+
+var current_hud_color: float = 1.0
 func _process(delta: float) -> void:
 	if multiplayer.get_unique_id() != id: return
-	var target_color = 0.41 if !visible else 1.0
-	$UI/Color.color.r = move_toward($UI/Color.color.r, target_color, delta * 2.0)
-	$UI/Color.color = Color($UI/Color.color.r, $UI/Color.color.r, $UI/Color.color.r, 1.0)
+	var target_color = Color.DIM_GRAY.r if !visible else Color.WHITE.r
+	current_hud_color = move_toward(current_hud_color, target_color, delta * 2.0)
+	color_hud(Color(current_hud_color, current_hud_color, current_hud_color, 1.0))
 	if selecting:
 		$Touch/VirtualJoystick.hide()
 		$UI.hide()
@@ -396,7 +406,7 @@ func _process(delta: float) -> void:
 	$Status.update_gauge("potion", invisibility_potion_time)
 	
 	if in_locker:
-		$UI/Color.color = Color.DIM_GRAY
+		current_hud_color = Color.DIM_GRAY.r
 		get_node(locker_path).get_node("Camera").make_current()
 		$UI/Hand.hide()
 		$UI/Cursor.hide()

@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://cu6ngen5xuar4" path="res://characters/principal/sounds/Doors_Knock_Delay.wav" id="5_lv3sf"]
 [ext_resource type="AudioStream" uid="uid://bqiq1oduxi4wf" path="res://characters/principal/sounds/count/PRI_15.wav" id="6_0ujdl"]
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="6_1d4o4"]
+[ext_resource type="AudioStream" uid="uid://cgvu4y5ob8hqs" path="res://characters/principal/sounds/PRI_Coming.wav" id="6_5rr0j"]
 [ext_resource type="AudioStream" uid="uid://bvxdq77uftp1l" path="res://characters/principal/sounds/PRI_Detention.wav" id="6_cn4ll"]
 [ext_resource type="AudioStream" uid="uid://ubk8fk0q1c04" path="res://characters/principal/sounds/scold/PRI_Scold1.wav" id="7_5rr0j"]
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="7_cpt41"]
@@ -102,22 +103,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7688177, 0)
 [node name="knock" type="AudioStreamPlayer3D" parent="Sounds" index="0" unique_id=1456863394]
 stream = ExtResource("5_lv3sf")
 
-[node name="detention" type="AudioStreamPlayer3D" parent="Sounds" index="1" unique_id=1793869308]
+[node name="coming" type="AudioStreamPlayer3D" parent="Sounds" index="1" unique_id=815801651]
+stream = ExtResource("6_5rr0j")
+
+[node name="detention" type="AudioStreamPlayer3D" parent="Sounds" index="2" unique_id=1793869308]
 stream = ExtResource("6_cn4ll")
 
-[node name="scold1" type="AudioStreamPlayer3D" parent="Sounds" index="2" unique_id=1893115448]
+[node name="scold1" type="AudioStreamPlayer3D" parent="Sounds" index="3" unique_id=1893115448]
 stream = ExtResource("7_5rr0j")
 
-[node name="scold2" type="AudioStreamPlayer3D" parent="Sounds" index="3" unique_id=251883251]
+[node name="scold2" type="AudioStreamPlayer3D" parent="Sounds" index="4" unique_id=251883251]
 stream = ExtResource("8_4u53s")
 
-[node name="scold3" type="AudioStreamPlayer3D" parent="Sounds" index="4" unique_id=1714798416]
+[node name="scold3" type="AudioStreamPlayer3D" parent="Sounds" index="5" unique_id=1714798416]
 stream = ExtResource("9_q05db")
 
-[node name="scold4" type="AudioStreamPlayer3D" parent="Sounds" index="5" unique_id=119455430]
+[node name="scold4" type="AudioStreamPlayer3D" parent="Sounds" index="6" unique_id=119455430]
 stream = ExtResource("10_g1dcf")
 
-[node name="detention_time" type="AudioStreamPlayer3D" parent="Sounds" index="6" unique_id=1161787562]
+[node name="detention_time" type="AudioStreamPlayer3D" parent="Sounds" index="7" unique_id=1161787562]
 
 [node name="ResourcePreloader" type="ResourcePreloader" parent="Sounds/detention_time" index="0" unique_id=1107943488]
 resources = [PackedStringArray("PRI_15", "PRI_20", "PRI_25", "PRI_30", "PRI_35", "PRI_40", "PRI_45", "PRI_50", "PRI_55", "PRI_60", "PRI_99"), [ExtResource("6_0ujdl"), ExtResource("7_i0fwx"), ExtResource("8_enn3h"), ExtResource("9_sm6nd"), ExtResource("10_t5c8w"), ExtResource("11_cn4ll"), ExtResource("12_5rr0j"), ExtResource("13_4u53s"), ExtResource("14_q05db"), ExtResource("15_g1dcf"), ExtResource("16_ufdj5")]]
