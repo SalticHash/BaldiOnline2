@@ -43,7 +43,6 @@
 [ext_resource type="Texture2D" uid="uid://cge4oppnem641" path="res://characters/player/textures/UI/item_non.png" id="23_bakn2"]
 [ext_resource type="Texture2D" uid="uid://dedgkd561iqel" path="res://characters/player/textures/UI/item_press.png" id="24_2xk8k"]
 [ext_resource type="AudioStream" uid="uid://2tc4wc4ey0iu" path="res://characters/player/sounds/lose/Lose_What.wav" id="24_3a7m8"]
-[ext_resource type="PackedScene" uid="uid://ptv8gcr4h5fy" path="res://characters/base/StatusGauge/status.tscn" id="26_bakn2"]
 [ext_resource type="AudioStream" uid="uid://cbgxmp8flr2ua" path="res://characters/player/GloveSnapOn.wav" id="28_e0pgg"]
 [ext_resource type="AudioStream" uid="uid://drfqkwm1fr1n4" path="res://item/Scissors.wav" id="35_jepfe"]
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="36_iopkm"]
@@ -822,10 +821,7 @@ shape_visible = false
 action = "use"
 visibility_mode = 1
 
-[node name="Status" parent="UI" index="10" unique_id=1758046243 instance=ExtResource("26_bakn2")]
-layout_mode = 1
-
-[node name="Darkness" type="ColorRect" parent="UI" index="11" unique_id=1840972214]
+[node name="Darkness" type="ColorRect" parent="UI" index="10" unique_id=1840972214]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -835,7 +831,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Color" type="CanvasModulate" parent="UI" index="12" unique_id=968577940]
+[node name="Color" type="CanvasModulate" parent="UI" index="11" unique_id=968577940]
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." index="11" unique_id=49951168]
 stream = ExtResource("9_rpf03")

@@ -390,10 +390,10 @@ func _process(delta: float) -> void:
 	
 	$UI/Stamina/Bar.value = stamina
 	
-	$UI/Status.update_gauge("glove", glove_time)
-	$UI/Status.update_gauge("faculty", faculty_time)
-	$UI/Status.update_gauge("boots", boot_time)
-	$UI/Status.update_gauge("potion", invisibility_potion_time)
+	$Status.update_gauge("glove", glove_time)
+	$Status.update_gauge("faculty", faculty_time)
+	$Status.update_gauge("boots", boot_time)
+	$Status.update_gauge("potion", invisibility_potion_time)
 	
 	if in_locker:
 		$UI/Color.color = Color.DIM_GRAY

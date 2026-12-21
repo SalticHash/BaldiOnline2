@@ -39,6 +39,7 @@ func load_lobby() -> void:
 	$World/Map/Lobby/SelectButton.pressed.connect(func(id):
 		show_select_screen.rpc_id(id)
 	)
+	$SelectScreen.player_list_changed(Server.players)
 
 func _on_host_pressed() -> void:
 	
@@ -95,7 +96,7 @@ func connected():
 	var player = {
 		"id": sender_id,
 		"username": "Player #" + str(sender_id),
-		"type": 0 if sender_id != 1 else 7,#7, #TODO return
+		"type": 0 if sender_id != 1 else 1,#7, #TODO return
 		"skin": -1,
 		"points": 0
 	}

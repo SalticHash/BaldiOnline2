@@ -7,7 +7,7 @@ var praise_time: float = 0.0
 
 
 var countdown: float = 0.0
-var count: int = 10
+var count: int = 0
 var start_countdown: bool = false
 var finished_countdown: bool = false
 
@@ -150,11 +150,13 @@ func catch_player():
 		if player.lost: continue
 		var apple_slot = player.has_item(ITEM.Type.APPLE)
 		if apple_slot == -1:
+			add_points(5000)
 			player.lose(self)
 			continue
 		player.set_item(apple_slot, ITEM.Type.NONE)
 		apple = 15.0
 		get_apple.rpc()
+		add_points(2500)
 		break
 
 func stun():
@@ -245,9 +247,11 @@ func owner_logic():
 	else:
 		$UI/Dark.show()
 	$UI/Stamina/Bar.value = bar_value
-	$UI/Status.update_gauge("apple", apple)
-	$UI/Status.update_gauge("praise", praise_time)
-
+	$Status.update_gauge("apple", apple)
+	$Status.update_gauge("praise", praise_time)
+	
+	baldicator()
+	
 	if Server.time_out:
 		$UI/Stamina/Anger.text = ("%d" % roundi(anger))
 	else:
@@ -261,12 +265,32 @@ func owner_logic():
 			interacted.rpc_id(1)
 	else: $UI/Hand.hide()
 
+func baldicator() -> void:
+	var anim = $UI/Baldicator/AnimationPlayer
+	if !lastest_loudest_higlight:
+		if anim.current_animation == "left" or anim.current_animation == "right" or anim.current_animation == "forward":
+			anim.play("down")
+		return
 
+	var target_angle = Vector2(global_position.x, global_position.z)\
+		.angle_to(Vector2(lastest_loudest_higlight.global_position.x, lastest_loudest_higlight.global_position.z))
+	var dist = rotation.y - target_angle
+	if anim.current_animation != "shake":
+		if abs(dist) < 0.39269908169872414: #22.5
+			anim.play("forward")
+		elif dist < 0.0:
+			anim.play("left")
+		else:
+			anim.play("right")
+
+	
+var lastest_loudest_higlight: Node3D
 @onready var player_hightlight = preload("res://characters/baldi/player_highlight.tscn")
 @rpc("authority", "call_local", "reliable")
 func spawn_highlight(player_position: Vector3, loudness: float):
 	# Is not baldi owner
 	if Server.anti_hearing_active: return
+	$UI/Baldicator/AnimationPlayer.play("shake")
 	if multiplayer.get_unique_id() != id:
 		push_error("Spawn highlight invoked for non baldi owner")
 		return
@@ -274,8 +298,22 @@ func spawn_highlight(player_position: Vector3, loudness: float):
 	
 	var inst = player_hightlight.instantiate()
 	inst.loudness = loudness
+	inst.position = player_position
 	$Highlights.add_child(inst)
-	inst.global_position = player_position
+	if !lastest_loudest_higlight or loudness >= lastest_loudest_higlight.loudness:
+		lastest_loudest_higlight = inst
 
+func got_highlight(pos: Vector3) -> void:
+	$UI/Baldicator/AnimationPlayer.play(&"got")
+	lastest_loudest_higlight = null
+	get_highlight.rpc_id(1, pos)
 
+@rpc("any_peer", "call_local", "reliable")
+func get_highlight(pos: Vector3):
+	var loudness = Server.baldi_highlights.get(pos, null)
+	if !loudness: return
+	Server.baldi_highlights.erase(pos)
+	if global_position.distance_squared_to(pos) < 1.0:
+		add_points(10)
+		
 #endregion

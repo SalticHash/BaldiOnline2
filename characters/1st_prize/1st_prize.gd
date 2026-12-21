@@ -91,7 +91,7 @@ func _process(delta: float) -> void:
 	super(delta)
 	$UI.show()
 	$UI/Stamina/Bar.value = abs(speed)
-	$UI/Status.update_gauge("scissor", cut_time)
+	$Status.update_gauge("scissor", cut_time)
 	var obj = $Camera/InteractRay.get_collider()
 	if obj and obj.is_in_group("interact"):
 		var interact_id = obj.get_meta(&"interact_id")

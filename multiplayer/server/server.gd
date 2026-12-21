@@ -53,6 +53,7 @@ func get_time() -> String:
 var round_started: bool = false
 var countdown_finished: bool = false
 func start_round() -> void:
+	round_started = true
 	for id in players.keys():
 		players.get(id).set("points", 0)
 	$BaldiTV.clear_queue()
@@ -68,11 +69,11 @@ func start_round() -> void:
 		alert_times.push_back(180)
 	if time_left > 300:
 		alert_times.push_back(300)
-	round_started = true
 	if get_tree().get_node_count_in_group(&"baldi") == 0:
 		countdown_finished = true
 
 func end_round() -> void:
+	round_started = false
 	$BaldiTV.clear_queue()
 	time_left = 0.0
 	notebooks = 0
@@ -80,7 +81,6 @@ func end_round() -> void:
 	level_exits = 0
 	alert_times = []
 	level_notebooks = 0
-	round_started = false
 	countdown_finished = false
 	anti_hearing = 0.0
 	time_out = false
@@ -147,12 +147,18 @@ func get_player_reach() -> float:
 	return longest
 
 
+var baldi_highlights: Dictionary[Vector3, float] = {}
 func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 	if !countdown_finished: return
 	if get_tree().get_node_count_in_group(&"baldi") == 0: return
 	if position == Vector3.INF: position = player.global_position
 	for spray in get_tree().get_nodes_in_group(&"spray_cloud"):
 		if spray.inside_cloud(position): return
+	
+	# Add highlight for points
+	baldi_highlights.set(position,
+		max(baldi_highlights.get(position, 0.0), noise)
+	)
 	rpc_type(Server.TYPE.BALDI, "spawn_highlight", position, noise)
 	if player:
 		player.rpc_id(player.id, "baldi_heard")

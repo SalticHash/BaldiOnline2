@@ -12,10 +12,10 @@ func _process(_delta: float) -> void:
 		for c: Sprite3D in $Display.get_children():
 			c.modulate = Color.GREEN if t <= 0.0 else Color.RED
 	else:
-		visible = Server.countdown_finished
+		$Display.visible = Server.countdown_finished
 		t = Server.time_left
 	
-	t = max(t + 1.0, 0.0)
+	t = max(t, 0.0)
 	var seconds = floori(t)%60
 	var minutes = floori(t/60)%60
 	%M1.frame = floori(minutes / 10.0)

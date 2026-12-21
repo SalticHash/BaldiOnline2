@@ -95,7 +95,6 @@
 [ext_resource type="Texture2D" uid="uid://corsbhcervcs5" path="res://characters/player/textures/BaldicatorSheet.png" id="89_b70en"]
 [ext_resource type="Texture2D" uid="uid://pcjvaoye7ckt" path="res://characters/baldi/sprites/UI/fg.png" id="90_6vv2e"]
 [ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="93_wmbhr"]
-[ext_resource type="PackedScene" uid="uid://ptv8gcr4h5fy" path="res://characters/base/StatusGauge/status.tscn" id="95_d8b2c"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.2
@@ -414,6 +413,63 @@ tracks/1/keys = {
 "values": [4]
 }
 
+[sub_resource type="Animation" id="Animation_y0yce"]
+resource_name = "forward"
+length = 0.1
+step = 0.0563
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-111, -107)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_6mkoj"]
+resource_name = "got"
+step = 0.0563
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.75, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-111, -107), Vector2(-111, 101)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
 [sub_resource type="Animation" id="Animation_b70en"]
 resource_name = "left"
 length = 0.1
@@ -443,9 +499,8 @@ tracks/1/keys = {
 "values": [2]
 }
 
-[sub_resource type="Animation" id="Animation_y0yce"]
-resource_name = "normal"
-length = 0.1
+[sub_resource type="Animation" id="Animation_wmbhr"]
+resource_name = "lost"
 step = 0.0563
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -454,10 +509,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.75, 1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-111, -107)]
+"values": [Vector2(-111, -107), Vector2(-111, 101)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -469,7 +524,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [12]
 }
 
 [sub_resource type="Animation" id="Animation_4hjhg"]
@@ -530,10 +585,11 @@ tracks/1/keys = {
 "values": [3]
 }
 
-[sub_resource type="Animation" id="Animation_6vv2e"]
+[sub_resource type="Animation" id="Animation_d8b2c"]
 resource_name = "shake"
-length = 0.4
+length = 0.5
 step = 0.0563
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -541,9 +597,9 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.25),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 2,
 "values": [Vector2(-111, -107)]
 }
 tracks/1/type = "value"
@@ -553,7 +609,7 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.055555556, 0.11111111, 0.16666667, 0.22222222, 0.2777778, 0.33333334, 0.3889),
+"times": PackedFloat32Array(0, 0.055555556, 0.11111111, 0.16666667, 0.22222222, 0.2777778, 0.33333334, 0.3888889),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [4, 5, 6, 7, 8, 9, 10, 11]
@@ -562,11 +618,13 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_y0yce"]
 _data = {
 &"RESET": SubResource("Animation_i1mdy"),
+&"forward": SubResource("Animation_y0yce"),
+&"got": SubResource("Animation_6mkoj"),
 &"left": SubResource("Animation_b70en"),
-&"normal": SubResource("Animation_y0yce"),
+&"lost": SubResource("Animation_wmbhr"),
 &"popup": SubResource("Animation_4hjhg"),
 &"right": SubResource("Animation_vnm4d"),
-&"shake": SubResource("Animation_6vv2e")
+&"shake": SubResource("Animation_d8b2c")
 }
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mgn76"]
@@ -717,6 +775,7 @@ stream = ExtResource("19_1ov7a")
 bus = &"TalkLoudness"
 
 [node name="Highlights" type="Node3D" parent="." index="11" unique_id=1429456648]
+top_level = true
 
 [node name="Intro" type="Node3D" parent="." index="12" unique_id=107612690]
 
@@ -738,7 +797,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="UI" type="Control" parent="." index="14" unique_id=1409917834]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -832,9 +890,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-
-[node name="Status" parent="UI" index="5" unique_id=1758046243 instance=ExtResource("95_d8b2c")]
-layout_mode = 1
 
 [node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="15" unique_id=374456494]
 replication_config = SubResource("SceneReplicationConfig_mgn76")

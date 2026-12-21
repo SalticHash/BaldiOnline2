@@ -29,6 +29,7 @@ func change_map(map: PackedScene) -> void:
 	$Skybox.show()
 
 	for player in $Players.get_children():
+		if !multiplayer.get_peers().has(int(player.name)): continue
 		player.prepare_exit_client.rpc_id(int(player.name))
 		player.prepare_exit_server()
 	
