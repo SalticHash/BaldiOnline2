@@ -98,7 +98,7 @@ func lock(time: float):
 	$Timer.stop()
 	$Collisions/Solid.set_collision_layer_value(1, true)
 	locked = true
-	$Timer.wait_time = 0.1
+	$Timer.wait_time = 0.3
 	change_state.rpc(false, false)
 	lock_sound.rpc()
 	$UnlockTimer.wait_time = max(time, $UnlockTimer.time_left)
