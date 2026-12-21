@@ -1,6 +1,19 @@
 extends MultiplayerSynchronizer
-var players: Dictionary = {}
 
+var players: Dictionary = {}
+const GROUPS: Array[StringName] = [&"", &"spectator", &"player", &"baldi", &"student", &"playtime", &"sweep", &"1st_prize", &"arts_and_crafters", &"principal"]
+enum TYPE {
+	NONE,
+	SPECTATOR,
+	PLAYER,
+	BALDI,
+	STUDENT,
+	PLAYTIME,
+	SWEEP,
+	FIRST_PRIZE,
+	ARTS_AND_CRAFTERS,
+	PRINCIPAL
+}
 
 @warning_ignore("unused_signal")
 signal player_exited
@@ -25,6 +38,11 @@ var anti_hearing: float = 0.0 :
 
 var anti_hearing_active: bool = false
 
+var level_notebooks: int = 0
+var exits: int = 0
+var level_exits: int = 0
+
+
 func get_time() -> String:
 	var t = max(time_left, 0.0)
 	var seconds = floori(t)%60
@@ -38,7 +56,7 @@ func start_round() -> void:
 	for id in players.keys():
 		players.get(id).set("points", 0)
 	$BaldiTV.clear_queue()
-	time_left = 421
+	time_left = 420
 	notebooks = 0
 	exits = 0
 	alert_times = []
@@ -80,28 +98,14 @@ var notebooks: int = 0 :
 	set(v):
 		notebooks = v
 		if !is_multiplayer_authority(): return
+		if !round_started: return
 		if notebooks == level_notebooks:
 			var slug = "All"
 			if notebooks == 4 or notebooks == 7 or notebooks == 9:
 				slug = str(notebooks)
 			queue_event.rpc(BaldiTV.AnnouncementType.NOTEBOOK, slug)
 
-var level_notebooks: int = 0
-var exits: int = 0
-var level_exits: int = 0
-const GROUPS: Array[StringName] = [&"", &"spectator", &"player", &"baldi", &"student", &"playtime", &"sweep", &"1st_prize", &"arts_and_crafters", &"principal"]
-enum TYPE {
-	NONE,
-	SPECTATOR,
-	PLAYER,
-	BALDI,
-	STUDENT,
-	PLAYTIME,
-	SWEEP,
-	FIRST_PRIZE,
-	ARTS_AND_CRAFTERS,
-	PRINCIPAL
-}
+
 func get_type_id(type: int) -> int:
 	for player_id in players.keys():
 		var player = players.get(player_id)
@@ -120,7 +124,7 @@ func get_id_instance(id: int) -> Node3D:
 	if id == -1:
 		push_warning("Invalid ID for get_id_instance")
 		return null
-	return get_node("/root/Game/World/Players").get_node(str(id))
+	return get_node_or_null("/root/Game/World/Players/%d" % id)
 
 func rpc_type(type: TYPE, method: StringName, ...args: Array) -> void:
 	for g in get_tree().get_nodes_in_group(GROUPS[type]):
@@ -156,6 +160,7 @@ func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 
 @rpc("authority", "call_local", "reliable")
 func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):
+	print(type, slug)
 	$BaldiTV.queue_event(type, slug)
 	
 func set_points(id: int, amount: int):

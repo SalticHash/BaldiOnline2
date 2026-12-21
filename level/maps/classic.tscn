@@ -71,6 +71,7 @@ size = Vector3(4, 1, 5)
 size = Vector3(5, 1, 5)
 
 [node name="School" unique_id=1693636796 instance=ExtResource("1_wlmdy")]
+dentention_doors = Array[NodePath]([NodePath("Walls/Door7")])
 
 [node name="Floor" parent="." index="0" unique_id=1643034627]
 data = {
@@ -5463,75 +5464,60 @@ data = {
 [node name="Item" parent="Instances/Items" index="0" unique_id=1310239658 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0.5, -12.5)
 item_id = 2
-type = "BSODA"
 
 [node name="Item2" parent="Instances/Items" index="1" unique_id=90998538 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.934, 0.5, -8.6)
 item_id = 4
-type = "ZESTY"
 
 [node name="Item3" parent="Instances/Items" index="2" unique_id=1505506571 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.5, -6.9)
 item_id = 18
-type = "KEYS"
 
 [node name="Item4" parent="Instances/Items" index="3" unique_id=77547980 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.5, -6)
 item_id = 12
-type = "WD40"
 
 [node name="Item5" parent="Instances/Items" index="4" unique_id=135306225 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.5, -0.8)
 item_id = 10
-type = "SCISSORS"
 
 [node name="Item6" parent="Instances/Items" index="5" unique_id=218984050 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.5, 7.5)
 item_id = 5
-type = "LOCK"
 
 [node name="Item7" parent="Instances/Items" index="6" unique_id=929939782 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.5, 13.5)
 item_id = 12
-type = "WD40"
 
 [node name="Item8" parent="Instances/Items" index="7" unique_id=760235580 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, 15.5)
-type = "QUARTER"
 
 [node name="Item9" parent="Instances/Items" index="8" unique_id=2129616264 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.5, 7.033)
 item_id = 10
-type = "SCISSORS"
 
 [node name="Item10" parent="Instances/Items" index="9" unique_id=271088763 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 8)
 item_id = 7
-type = "ANTI_HEARING_TAPE"
 
 [node name="Item11" parent="Instances/Items" index="10" unique_id=286469377 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, 12.5)
 item_id = 4
-type = "ZESTY"
 
 [node name="Item12" parent="Instances/Items" index="11" unique_id=1623355559 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.5, -0.5)
 item_id = 9
-type = "ALARM_CLOCK"
 
 [node name="Item13" parent="Instances/Items" index="12" unique_id=429913939 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, 1.95)
-type = "QUARTER"
 
 [node name="Item14" parent="Instances/Items" index="13" unique_id=2004629194 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3999999, 0.5, -4.1699996)
 item_id = 10
-type = "SCISSORS"
 
 [node name="Item15" parent="Instances/Items" index="14" unique_id=1901509719 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.660001, 0.5, -9.420001)
 item_id = 17
-type = "TECHNO_BOOTS"
 
 [node name="Payphone" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="1" unique_id=200992389 instance=ExtResource("11_r8ovx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -18.5)
@@ -7369,6 +7355,15 @@ transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -12.
 
 [node name="SpawnPos" parent="." index="9" unique_id=1698494324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 15.5)
+
+[node name="PrincipalDetentionPos" parent="." index="10" unique_id=1099889759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+
+[node name="DetentionPos" parent="." index="11" unique_id=1181620735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="PrincipalDoorClock" parent="." index="13" unique_id=385524242]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 0, 0.5)
 
 [editable path="MathMachine/MathActivity"]
 [editable path="MathMachine/MathActivity2"]

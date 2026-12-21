@@ -87,16 +87,19 @@ func play_sound(sound: String, slug: String = ""):
 
 var detention: bool = false
 func send_to_detention(character: BaseController) -> void:
-	if character == self: return
-	if detention: return
+	if character == self or character.type == Server.TYPE.PRINCIPAL or detention: return
 	detention = true
+	
 	character.go_to_detention()
-	play_sound.rpc("detention_time", str(character.detention_duration))
-	global_position = principal_detention_pos
-	sent_to_detention.rpc_id(id)
+	real_detention_duration = max(detention_time, character.real_detention_duration)
+	detention_time = real_detention_duration
 	for n: NodePath in detention_doors:
 		var door: Node3D = get_node("/root/Game/World/Map").get_child(0).get_node(n)
-		door.lock(character.detention_duration)
+		door.lock(real_detention_duration)
+	
+	global_position = principal_detention_pos
+	sent_to_detention.rpc_id(id)
+	play_sound.rpc("detention_time", str(character.detention_duration))
 	await get_tree().create_timer(2.0).timeout
 	play_sound.rpc("detention")
 	await get_tree().create_timer(1.86).timeout

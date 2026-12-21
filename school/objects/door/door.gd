@@ -79,7 +79,13 @@ func open_door(character: BaseController):
 	if !is_multiplayer_authority():
 		push_error("OPEN DOOR REQUEST should be to AUTHORITY ONLY")
 		return
-	if locked:
+	
+	var ignore_locked = \
+		door_front == "principal" and \
+		(character.type == Server.TYPE.PRINCIPAL or \
+		(character.detention_time <= 0.0 and character.rotation.dot(rotation) < 0.0))
+	
+	if locked and !ignore_locked:
 		rattle.rpc()
 		return
 	var is_player = character.type == Server.TYPE.PLAYER
@@ -89,17 +95,20 @@ func open_door(character: BaseController):
 	$Timer.start()
 
 func lock(time: float):
+	$Timer.stop()
 	$Collisions/Solid.set_collision_layer_value(1, true)
 	locked = true
+	$Timer.wait_time = 0.1
 	change_state.rpc(false, false)
 	lock_sound.rpc()
-	$UnlockTimer.wait_time = time
+	$UnlockTimer.wait_time = max(time, $UnlockTimer.time_left)
 	$UnlockTimer.start()
 
 func unlock():
 	if !locked: return
 	locked = false
 	unlock_sound.rpc()
+	$Timer.wait_time = 3.0
 	$Collisions/Solid.set_collision_layer_value(1, false)
 	$UnlockTimer.stop()
 # Called when door timer closes (ON SERVER)
