@@ -56,11 +56,15 @@ func _physics_process(delta: float) -> void:
 		if w and w.is_in_group("window"):
 			w.break_window()
 			add_points(-10)
+			guilt_time = 1.0
+			guilt_reason = GUILT_REASON.WALLS
 			Server.alert_baldi(120, get_hugged_player())
 		if dot > 0.9:
 			speed = 0
 			play_sound.rpc("bang")
 			add_points(-10)
+			guilt_time = 1.0
+			guilt_reason = GUILT_REASON.WALLS
 			Server.alert_baldi(64, get_hugged_player())
 	
 	if dot > 0.1:

@@ -47,11 +47,12 @@ func player_list_changed(up_players: Dictionary):
 		else:
 			icon = load(icons[character])
 		var c = Server.get_id_instance(id)
-		c.get_node("NameLabel").text = username
-		c.get_node("NameLabel").show()
-		c.get_node("NameLabel/Character").texture = icon
-		c.get_node("UI/SelectedCharacter").texture = icon
-		c.get_node("UI/SelectedCharacter").show()
+		if c.type == Server.TYPE.PLAYER:
+			c.get_node("NameLabel").text = username
+			c.get_node("NameLabel").show()
+			c.get_node("NameLabel/Character").texture = icon
+			c.get_node("UI/SelectedCharacter").texture = icon
+			c.get_node("UI/SelectedCharacter").show()
 		%PlayerList.add_item(text, icon, false)
 
 

@@ -12,6 +12,9 @@ func _ready() -> void:
 	if OS.has_feature("mobile"):
 		%Touch.show()
 		%TouchArea.gui_input.connect(_touch_input)
+	
+	%Points.show()
+	%Points/Increment/Animation.animation_finished.connect(player.increment_reached)
 
 const SENS_MULTIPLIER = 0.00115191730375644
 func _input(event: InputEvent) -> void:

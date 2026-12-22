@@ -353,6 +353,9 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath(".:real_detention_duration")
 properties/1/spawn = true
 properties/1/replication_mode = 2
+properties/2/path = NodePath(".:sentenced")
+properties/2/spawn = true
+properties/2/replication_mode = 2
 
 [node name="Base" type="CharacterBody3D" unique_id=991214998]
 collision_layer = 256
@@ -522,6 +525,7 @@ replication_config = SubResource("SceneReplicationConfig_px8ho")
 public_visibility = false
 
 [node name="Points" type="Control" parent="." unique_id=1227084149]
+unique_name_in_owner = true
 visible = false
 layout_mode = 3
 anchors_preset = 7

@@ -25,15 +25,11 @@ func _enter_tree() -> void:
 	
 	if !is_multiplayer_authority(): return
 	$Jumprope/Rope.frame_changed.connect(count_jump)
-	
-	if !is_owner(): return
-	$Points.show()
-	$Points/Increment/Animation.animation_finished.connect(increment_reached)
 
 func _physics_process(delta: float) -> void:
 	if !is_server(): return
 	jump_physics(delta)
-	if detention_time > 0.0: detention_time -= delta
+	update_detention_state(delta)
 
 func _process(delta: float) -> void:
 	if !is_owner(): return
@@ -160,7 +156,7 @@ func update_points(delta) -> void:
 	current_points = move_toward(current_points, target_points, abs(last_queued_points) * delta * 10.0)
 	$Points/Screen/Points.text = str(floori(current_points))
 	if int(current_points) != target_points: screen_delay = 0.5
-	else: screen_delay -= delta
+	elif screen_delay > 0.0: screen_delay -= delta
 	if $Points/Increment/Animation.is_playing() or screen_delay > 0.0:
 		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 0.0, delta * 256.0 )
 	else:
@@ -168,14 +164,31 @@ func update_points(delta) -> void:
 #endregion
 
 #region DETENTION
+enum GUILT_REASON {
+	NONE,
+	TIME_OUT,
+	ESCAPE,
+	FACULTY,
+	RUN,
+	LOCKERS,
+	DRINK,
+	BULLY,
+	WALLS,
+}
+
 @onready var principal_detention_pos: Vector3 = get_node("/root/Game/World/Map").get_child(0).get_node("PrincipalDetentionPos").global_position
 @onready var detention_pos: Vector3 = get_node("/root/Game/World/Map").get_child(0).get_node("DetentionPos").global_position
+var in_principal_office: bool = false
 var detention_time: float = 0.0
 var detention_duration: int = 10
 var real_detention_duration: float = 0.0
-
+var sentenced: bool = false
+var guilt_time: float = 0.0
+var guilt_reason: GUILT_REASON = GUILT_REASON.NONE
 func go_to_detention() -> void:
+	sentenced = false
 	global_position = detention_pos
+	in_principal_office = true
 	got_detention.rpc_id(id)
 	if detention_duration < 60: detention_duration += 5
 	else: detention_duration = 99
@@ -192,4 +205,18 @@ func got_detention():
 
 func update_detention():
 	$Status.update_gauge("time", detention_time, real_detention_duration)
+
+func update_detention_state(delta: float) -> void:
+	if in_principal_office:
+		guilt_time = 0.0
+		guilt_reason = GUILT_REASON.NONE
+	if detention_time > 0.0:
+		detention_time -= delta
+		if !in_principal_office:
+			guilt_time = 1.0
+			guilt_reason = GUILT_REASON.ESCAPE
+	if Server.time_out:
+		guilt_time = 1.0
+		guilt_reason = GUILT_REASON.TIME_OUT
+	if guilt_time > 0.0: guilt_time -= delta
 #endregion

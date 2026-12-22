@@ -13,20 +13,29 @@
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="7_cpt41"]
 [ext_resource type="AudioStream" uid="uid://dbierspmow2dw" path="res://characters/principal/sounds/count/PRI_20.wav" id="7_i0fwx"]
 [ext_resource type="AudioStream" uid="uid://dfqxvmrorodxb" path="res://characters/principal/sounds/scold/PRI_Scold2.wav" id="8_4u53s"]
+[ext_resource type="AudioStream" uid="uid://c3a4h2mr72enm" path="res://characters/principal/sounds/sentences/PRI_NoAfterHours.wav" id="8_e8mih"]
 [ext_resource type="AudioStream" uid="uid://d1ko6144wjioe" path="res://characters/principal/sounds/count/PRI_25.wav" id="8_enn3h"]
 [ext_resource type="Script" uid="uid://cu2mt8klutb65" path="res://characters/principal/input_sync.gd" id="8_f2g1a"]
+[ext_resource type="AudioStream" uid="uid://ym0xqyo3gxd7" path="res://characters/principal/sounds/sentences/PRI_NoWalls.wav" id="9_7m81y"]
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="9_bb6h4"]
 [ext_resource type="AudioStream" uid="uid://deiyd2oo0mh88" path="res://characters/principal/sounds/scold/PRI_Scold3.wav" id="9_q05db"]
 [ext_resource type="AudioStream" uid="uid://36jje05k0e3h" path="res://characters/principal/sounds/count/PRI_30.wav" id="9_sm6nd"]
+[ext_resource type="AudioStream" uid="uid://lrkvk5a2r6ik" path="res://characters/principal/sounds/sentences/PRI_NoBullying.wav" id="9_weu36"]
+[ext_resource type="AudioStream" uid="uid://drnmnnpcsmjdn" path="res://characters/principal/sounds/sentences/PRI_NoDrinking.wav" id="10_7m81y"]
 [ext_resource type="AudioStream" uid="uid://c3qghw76fgven" path="res://characters/principal/sounds/scold/PRI_Scold4.wav" id="10_g1dcf"]
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="10_p4kvr"]
 [ext_resource type="AudioStream" uid="uid://daqar4b1nqm13" path="res://characters/principal/sounds/count/PRI_35.wav" id="10_t5c8w"]
+[ext_resource type="AudioStream" uid="uid://bqup4s7ak5hyh" path="res://characters/principal/sounds/sentences/PRI_NoEscaping.wav" id="11_50ydj"]
 [ext_resource type="AudioStream" uid="uid://cur3g13tppp6f" path="res://characters/principal/sounds/count/PRI_40.wav" id="11_cn4ll"]
 [ext_resource type="AudioStream" uid="uid://dk8tmtpj0rtse" path="res://characters/principal/sounds/count/PRI_45.wav" id="12_5rr0j"]
+[ext_resource type="AudioStream" uid="uid://c6pjswyhu4ny" path="res://characters/principal/sounds/sentences/PRI_NoFaculty.wav" id="12_pbqv1"]
+[ext_resource type="AudioStream" uid="uid://4w0p3tto04bm" path="res://characters/principal/sounds/sentences/PRI_NoLockers.wav" id="13_0tlqg"]
 [ext_resource type="AudioStream" uid="uid://blrb4bvo3v82v" path="res://characters/principal/sounds/count/PRI_50.wav" id="13_4u53s"]
+[ext_resource type="AudioStream" uid="uid://bscuyv6ig5ldi" path="res://characters/principal/sounds/sentences/PRI_NoRunning.wav" id="14_8xlfa"]
 [ext_resource type="AudioStream" uid="uid://da6rywl36nsms" path="res://characters/principal/sounds/count/PRI_55.wav" id="14_q05db"]
 [ext_resource type="AudioStream" uid="uid://d3hdo7svjfeep" path="res://characters/principal/sounds/count/PRI_60.wav" id="15_g1dcf"]
 [ext_resource type="AudioStream" uid="uid://dcywe6vupiu3r" path="res://characters/principal/sounds/count/PRI_99.wav" id="16_ufdj5"]
+[ext_resource type="AudioStream" uid="uid://b4koa14dq4oql" path="res://sounds/Boink.wav" id="35_weu36"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.2
@@ -75,6 +84,7 @@ properties/0/replication_mode = 1
 collision_layer = 65792
 collision_mask = 139
 script = ExtResource("2_4bddw")
+guilt_ray_mask = 259
 type = 9
 
 [node name="Collision" type="CollisionShape3D" parent="." index="0" unique_id=1306059409]
@@ -109,19 +119,43 @@ stream = ExtResource("6_5rr0j")
 [node name="detention" type="AudioStreamPlayer3D" parent="Sounds" index="2" unique_id=1793869308]
 stream = ExtResource("6_cn4ll")
 
-[node name="scold1" type="AudioStreamPlayer3D" parent="Sounds" index="3" unique_id=1893115448]
+[node name="after_hours" type="AudioStreamPlayer3D" parent="Sounds" index="3" unique_id=889692423]
+stream = ExtResource("8_e8mih")
+
+[node name="walls" type="AudioStreamPlayer3D" parent="Sounds" index="4" unique_id=541393077]
+stream = ExtResource("9_7m81y")
+
+[node name="bully" type="AudioStreamPlayer3D" parent="Sounds" index="5" unique_id=1585603446]
+stream = ExtResource("9_weu36")
+
+[node name="drink" type="AudioStreamPlayer3D" parent="Sounds" index="6" unique_id=1631141851]
+stream = ExtResource("10_7m81y")
+
+[node name="escape" type="AudioStreamPlayer3D" parent="Sounds" index="7" unique_id=1759843671]
+stream = ExtResource("11_50ydj")
+
+[node name="faculty" type="AudioStreamPlayer3D" parent="Sounds" index="8" unique_id=1337724356]
+stream = ExtResource("12_pbqv1")
+
+[node name="lockers" type="AudioStreamPlayer3D" parent="Sounds" index="9" unique_id=732150129]
+stream = ExtResource("13_0tlqg")
+
+[node name="run" type="AudioStreamPlayer3D" parent="Sounds" index="10" unique_id=1483162509]
+stream = ExtResource("14_8xlfa")
+
+[node name="scold1" type="AudioStreamPlayer3D" parent="Sounds" index="11" unique_id=1893115448]
 stream = ExtResource("7_5rr0j")
 
-[node name="scold2" type="AudioStreamPlayer3D" parent="Sounds" index="4" unique_id=251883251]
+[node name="scold2" type="AudioStreamPlayer3D" parent="Sounds" index="12" unique_id=251883251]
 stream = ExtResource("8_4u53s")
 
-[node name="scold3" type="AudioStreamPlayer3D" parent="Sounds" index="5" unique_id=1714798416]
+[node name="scold3" type="AudioStreamPlayer3D" parent="Sounds" index="13" unique_id=1714798416]
 stream = ExtResource("9_q05db")
 
-[node name="scold4" type="AudioStreamPlayer3D" parent="Sounds" index="6" unique_id=119455430]
+[node name="scold4" type="AudioStreamPlayer3D" parent="Sounds" index="14" unique_id=119455430]
 stream = ExtResource("10_g1dcf")
 
-[node name="detention_time" type="AudioStreamPlayer3D" parent="Sounds" index="7" unique_id=1161787562]
+[node name="detention_time" type="AudioStreamPlayer3D" parent="Sounds" index="15" unique_id=1161787562]
 
 [node name="ResourcePreloader" type="ResourcePreloader" parent="Sounds/detention_time" index="0" unique_id=1107943488]
 resources = [PackedStringArray("PRI_15", "PRI_20", "PRI_25", "PRI_30", "PRI_35", "PRI_40", "PRI_45", "PRI_50", "PRI_55", "PRI_60", "PRI_99"), [ExtResource("6_0ujdl"), ExtResource("7_i0fwx"), ExtResource("8_enn3h"), ExtResource("9_sm6nd"), ExtResource("10_t5c8w"), ExtResource("11_cn4ll"), ExtResource("12_5rr0j"), ExtResource("13_4u53s"), ExtResource("14_q05db"), ExtResource("15_g1dcf"), ExtResource("16_ufdj5")]]
@@ -193,8 +227,11 @@ max_polyphony = 2
 
 [node name="Area" type="Area3D" parent="." index="18" unique_id=1539298183]
 collision_layer = 0
-collision_mask = 256
+collision_mask = 55808
 
 [node name="Collision" type="CollisionShape3D" parent="Area" index="0" unique_id=509102108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33589804, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
+
+[node name="Boink" type="AudioStreamPlayer" parent="." index="19" unique_id=1967264281]
+stream = ExtResource("35_weu36")

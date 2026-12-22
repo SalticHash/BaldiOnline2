@@ -63,6 +63,9 @@ func _physics_process(delta: float) -> void:
 		stamina += delta * STAM_GAIN_SPEED
 	elif running and input_dir:
 		stamina -= delta * STAM_LOSS_SPEED
+		if guilt_time <= 0.0:
+			guilt_time = 1.0
+			guilt_reason = GUILT_REASON.RUN
 	visibility()
 	
 	if locker or (jumping_rope and !jumping): return
@@ -111,6 +114,8 @@ func entered_locker():
 func exit_locker():
 	if !is_multiplayer_authority(): return
 	locker.play_sound.rpc()
+	guilt_time = 1.0
+	guilt_reason = GUILT_REASON.LOCKERS
 	Server.alert_baldi(78, self, locker.get_node("SP").global_position)
 	locker = null
 	exited_locker.rpc()
@@ -200,6 +205,8 @@ func use_item(cursor):
 			b.position = global_position - off
 			play_sound.rpc("bsoda")
 			inventory[cursor] = ITEM.Type.NONE
+			guilt_time = 1.0
+			guilt_reason = GUILT_REASON.DRINK
 			return
 		ITEM.Type.ALARM_CLOCK:
 			var cl = alarm_clock.instantiate()
@@ -426,7 +433,7 @@ func _process(delta: float) -> void:
 	# Update inventory
 	update_inventory()
 	
-	if !selecting: selecting_cooldown -= delta
+	if !selecting and selecting_cooldown > 0.0: selecting_cooldown -= delta
 	
 	interact()
 	

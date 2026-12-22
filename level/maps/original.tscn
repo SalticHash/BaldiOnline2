@@ -14,22 +14,14 @@
 [ext_resource type="Texture2D" uid="uid://bojjhyd5baymu" path="res://school/tiles/textures/wall/Fence.png" id="12_dyeg5"]
 [ext_resource type="Texture2D" uid="uid://cq7v7tbsv3meo" path="res://school/textures/fence.png" id="13_p850l"]
 [ext_resource type="Texture2D" uid="uid://ic5wy6u278wg" path="res://school/tiles/textures/wall/Woodfence.png" id="14_xaobb"]
-[ext_resource type="Script" uid="uid://ymdhcdqiquhr" path="res://school/tiles/wall/wall.gd" id="15_igqat"]
 [ext_resource type="PackedScene" uid="uid://p77ymadapskh" path="res://tape_player/tape_player.tscn" id="15_tswn4"]
 [ext_resource type="PackedScene" uid="uid://0vkgrdapg1hc" path="res://school/deco/locker/cluster/blue_cluster2.tscn" id="16_dnxtr"]
 [ext_resource type="PackedScene" uid="uid://da0cvp0bsci3h" path="res://school/deco/vending_machine/vending_machine.tscn" id="17_3d6um"]
-[ext_resource type="Script" uid="uid://doj5pwum3froy" path="res://window/window.gd" id="17_t6f03"]
 [ext_resource type="PackedScene" uid="uid://211rcoo2ehg7" path="res://tape_player/payphone.tscn" id="18_8istv"]
-[ext_resource type="Texture2D" uid="uid://btpsskit8qhcb" path="res://window/WoodWindow_Mask.png" id="18_y46xo"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="19_i055x"]
-[ext_resource type="Texture2D" uid="uid://pahmgwgjtc26" path="res://window/GreenWindow_Mask.png" id="19_mvis5"]
-[ext_resource type="Texture2D" uid="uid://cgwo4mhxq56lp" path="res://window/WoodWindow_Overlay.png" id="20_0oa2r"]
 [ext_resource type="PackedScene" uid="uid://bjbyy1bqe8lmu" path="res://storage_locker/storage_locker.tscn" id="20_02ocw"]
-[ext_resource type="Texture2D" uid="uid://cu2olwov2c35r" path="res://window/GreenWindow_Overlay.png" id="21_axkdk"]
 [ext_resource type="PackedScene" uid="uid://bwy1yawwgjecy" path="res://school/deco/water_fountain/water_fountain.tscn" id="21_fieot"]
-[ext_resource type="Texture2D" uid="uid://dmq1vregqk1g0" path="res://window/WoodWindow_Overlay_Broken.png" id="22_0y2uo"]
 [ext_resource type="Material" uid="uid://c2sf2xml0na2x" path="res://school/materials/Electric Box.tres" id="22_a73rt"]
-[ext_resource type="Texture2D" uid="uid://b3ef7bnk1pqmj" path="res://window/GreenWindow_Overlay_Broken.png" id="23_4hovw"]
 [ext_resource type="PackedScene" uid="uid://cwyb64r7bm2k" path="res://school/bathroom/toilet/toilet.tscn" id="23_k3bke"]
 [ext_resource type="PackedScene" uid="uid://ci2q6l3uljvrk" path="res://school/bathroom/sink/sink.tscn" id="24_sn4tx"]
 [ext_resource type="PackedScene" uid="uid://burny52o71r5k" path="res://school/bathroom/urinal/urinal.tscn" id="25_uf2w5"]
@@ -179,6 +171,21 @@ size = Vector3(4, 1, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kdto2"]
 size = Vector3(3, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(6, 1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a73rt"]
+size = Vector3(1, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k3bke"]
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sn4tx"]
+size = Vector3(4, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0v1st"]
+size = Vector3(5, 1, 5)
 
 [node name="School" unique_id=1693636796 instance=ExtResource("1_kly5t")]
 dentention_doors = Array[NodePath]([NodePath("Walls/Door3")])
@@ -4648,53 +4655,30 @@ back_texture = ExtResource("13_p850l")
 poster_able = true
 crash_game = false
 
-[node name="Window7" type="StaticBody3D" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="648" unique_id=256111903 groups=["window"] instance=ExtResource("7_pqhd4")]
+[node name="Window7" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="648" unique_id=256111903 instance=ExtResource("7_pqhd4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.5, 0, -3.5)
-collision_layer = 5
-script = ExtResource("17_t6f03")
 front_texture = ExtResource("4_nyq8w")
 back_texture = ExtResource("4_nyq8w")
-wood_mask = ExtResource("18_y46xo")
-green_mask = ExtResource("19_mvis5")
-wood = ExtResource("20_0oa2r")
-green = ExtResource("21_axkdk")
-wood_broken = ExtResource("22_0y2uo")
-green_broken = ExtResource("23_4hovw")
-metadata/cell_type = &"Window"
 
-[node name="Wall76" type="StaticBody3D" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="649" unique_id=2074363115 groups=["interact"] instance=ExtResource("2_npfia")]
+[node name="Wall76" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="649" unique_id=2074363115 instance=ExtResource("2_npfia")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.5, 0, -4.5)
-collision_layer = 5
-script = ExtResource("15_igqat")
 front_texture = ExtResource("4_nyq8w")
 back_texture = ExtResource("4_nyq8w")
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+poster_able = true
+crash_game = false
 
-[node name="Window8" type="StaticBody3D" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="650" unique_id=1096186976 groups=["window"] instance=ExtResource("7_pqhd4")]
+[node name="Window8" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="650" unique_id=1096186976 instance=ExtResource("7_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 7.5)
-collision_layer = 5
-script = ExtResource("17_t6f03")
 type = "wood"
 front_texture = ExtResource("4_nyq8w")
 back_texture = ExtResource("3_ypa78")
-wood_mask = ExtResource("18_y46xo")
-green_mask = ExtResource("19_mvis5")
-wood = ExtResource("20_0oa2r")
-green = ExtResource("21_axkdk")
-wood_broken = ExtResource("22_0y2uo")
-green_broken = ExtResource("23_4hovw")
-metadata/cell_type = &"Window"
 
-[node name="Wall301" type="StaticBody3D" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="651" unique_id=606733258 groups=["interact"] instance=ExtResource("2_npfia")]
+[node name="Wall301" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="651" unique_id=606733258 instance=ExtResource("2_npfia")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 7.5)
-collision_layer = 5
-script = ExtResource("15_igqat")
 front_texture = ExtResource("4_nyq8w")
 back_texture = ExtResource("3_ypa78")
 poster_able = false
-metadata/interact_id = &"tile"
-metadata/cell_type = &"Wall"
+crash_game = false
 
 [node name="Ceiling" parent="." index="5" unique_id=1429734711]
 data = {
@@ -6133,6 +6117,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 4.5)
 
 [node name="PrincipalDoorClock" parent="." index="16" unique_id=385524242]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 0, 4.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FactultyRooms" parent_id_path=PackedInt32Array(1307446678) index="0" unique_id=490551094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -1)
+shape = SubResource("BoxShape3D_jh3y0")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="FactultyRooms" parent_id_path=PackedInt32Array(1307446678) index="1" unique_id=697635118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -2)
+shape = SubResource("BoxShape3D_a73rt")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="FactultyRooms" parent_id_path=PackedInt32Array(1307446678) index="2" unique_id=451361309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -6)
+shape = SubResource("BoxShape3D_k3bke")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="FactultyRooms" parent_id_path=PackedInt32Array(1307446678) index="3" unique_id=307344637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 4.5)
+shape = SubResource("BoxShape3D_sn4tx")
+
+[node name="Collision" parent="PrincipalOffice" parent_id_path=PackedInt32Array(929886334) index="0" unique_id=1955823484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 4.5)
+shape = SubResource("BoxShape3D_0v1st")
 
 [editable path="MathMachine/MathActivity1"]
 [editable path="MathMachine/MathActivity2"]

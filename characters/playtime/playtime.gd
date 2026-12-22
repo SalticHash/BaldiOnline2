@@ -65,10 +65,14 @@ func finished():
 	play_sound.rpc("congrats")
 	add_points(100)
 
-func cut_rope():
+func cut_rope(deduce_points: bool = true):
 	if !is_multiplayer_authority(): return
 	play_cooldown = 15.0
 	play_sound.rpc("sad")
-	add_points(-100)
+	if deduce_points: add_points(-100)
 	if victim: victim.finish_jumping_rope()
 	victim = null
+
+func go_to_detention() -> void:
+	super()
+	cut_rope(false)

@@ -13,6 +13,9 @@ func _process(_delta: float) -> void:
 	if closest[1] > Server.get_player_reach():
 		Server.alert_baldi(78, closest[0], $SP.global_position)
 		change_state.rpc(false)
+	else:
+		closest[0].guilt_time = 1.0
+		closest[0].guilt_reason = BaseController.GUILT_REASON.LOCKERS
 
 # Client requests the current state.
 @rpc("any_peer", "call_local", "reliable")
