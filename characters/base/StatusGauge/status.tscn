@@ -90,3 +90,11 @@ layout_mode = 2
 top_level = true
 max_value = 28.8
 icon = &"scissor"
+
+[node name="gum" type="Control" parent="Gauges" unique_id=1299237234]
+layout_mode = 2
+
+[node name="Gauge" parent="Gauges/gum" unique_id=352802502 instance=ExtResource("1_7taqn")]
+top_level = true
+max_value = 10.0
+icon = &"gum"

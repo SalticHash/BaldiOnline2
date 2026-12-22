@@ -9,7 +9,8 @@ const characters: Dictionary[int, String] = {
 	4: "Gotta Sweep",
 	5: "1st Prize",
 	6: "Arts & Crafters",
-	7: "Principal of the Thing"
+	7: "Principal of the Thing",
+	8: "Beans"
 }
 
 const icons = {
@@ -20,7 +21,8 @@ const icons = {
 	4: "res://select_screen/thumb/sweep.png",
 	5: "res://select_screen/thumb/1st_prize.png",
 	6: "res://select_screen/thumb/arts_and_crafters.png",
-	7: "res://select_screen/thumb/principal.png"
+	7: "res://select_screen/thumb/principal.png",
+	8: "res://select_screen/thumb/beans.png"
 }
 
 

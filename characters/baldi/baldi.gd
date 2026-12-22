@@ -25,14 +25,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	animate()
+	super(delta)
 	if multiplayer.get_unique_id() != id: return
 	owner_logic()
-	super(delta)
 
 
 func _physics_process(delta: float) -> void:
-	if !is_multiplayer_authority(): return
 	super(delta)
+	if !is_multiplayer_authority(): return
 	server_logic(delta)
 
 func _on_eat_sound_timeout() -> void:
@@ -142,6 +142,7 @@ func server_logic(delta) -> void:
 	
 	if override_velocity:
 		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
+	elif gum_time > 0.0: velocity *= 0.25
 	move_and_slide()
 	global_position.y = max(global_position.y, 0.0)
 

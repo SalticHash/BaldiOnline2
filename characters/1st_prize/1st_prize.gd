@@ -23,9 +23,9 @@ func get_hugged_player() -> BaseController:
 var input_dir: Vector2 = Vector2.ZERO
 var fraction_points = 0.0
 func _physics_process(delta: float) -> void:
+	super(delta)
 	if !is_multiplayer_authority(): return
 	
-	super(delta)
 	
 	if cut_time > 0.0: cut_time -= delta
 	else: controls(delta)
@@ -38,6 +38,7 @@ func _physics_process(delta: float) -> void:
 
 	if override_velocity:
 		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
+	elif gum_time > 0.0: velocity *= 0.25
 	var v = velocity
 	
 	move_and_slide()
@@ -91,6 +92,7 @@ func cut():
 
 var interactions: Array[StringName] = []
 func _process(delta: float) -> void:
+	super(delta)
 	$Sprite.cut = cut_time > 0.0
 	if speed < 0.0:
 		if !$Reverse.playing: $Reverse.play()
@@ -99,7 +101,6 @@ func _process(delta: float) -> void:
 		$Motor.pitch_scale = 1.0 + speed / 5.0
 	
 	if multiplayer.get_unique_id() != id: return
-	super(delta)
 	$UI.show()
 	$UI/Stamina/Bar.value = abs(speed)
 	$Status.update_gauge("scissor", cut_time)

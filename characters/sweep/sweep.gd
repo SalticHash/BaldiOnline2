@@ -31,8 +31,8 @@ var current_cell: Vector3i :
 
 var point_loss_fraction: float = 0.0
 func _physics_process(delta: float) -> void:
-	if !is_multiplayer_authority(): return
 	super(delta)
+	if !is_multiplayer_authority(): return
 	$PushArea.monitoring = sweeping
 	if sweeping:
 		if sweep_time > 0.0:
@@ -59,6 +59,7 @@ func move():
 		velocity.z = 0
 	if override_velocity:
 		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
+	elif gum_time > 0.0: velocity *= 0.25
 	move_and_slide()
 	global_position.y = max(global_position.y, 0.0)
 
@@ -106,7 +107,7 @@ func sweep_move(delta: float):
 		)
 		if a.size() > 0: current_cell = a.pick_random()
 		direction = current_cell - last_cell
-		last_direction = direction
+		if direction: last_direction = direction
 		
 
 func start_sweeping():
@@ -125,11 +126,11 @@ func stop_sweeping():
 
 #var interactions: Array[StringName] = [&"door", &"item"]
 func _process(delta: float) -> void:
+	super(delta)
 	if multiplayer.get_unique_id() != id:
 		$Sprite.visible = !sweeping
 		$Riding.visible = sweeping
 		return
-	super(delta)
 	
 	if sweeping:
 		$UI/Stamina/Bar.value = sweep_time

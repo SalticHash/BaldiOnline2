@@ -49,11 +49,11 @@ func can_interact() -> bool:
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
+	super(delta)
 	if is_multiplayer_authority() or multiplayer.get_unique_id() == id:
 		$Camera/InteractRay.target_position.z = -100.0 if glove_time > 0.0 else -1.0
 	
 	if !is_multiplayer_authority(): return
-	super(delta)
 	if lost: return
 	if glove_time > 0.0: glove_time -= delta
 	if faculty_time > 0.0: faculty_time -= delta
@@ -83,6 +83,7 @@ func _physics_process(delta: float) -> void:
 			if overrided_vel.length_squared() > velocity.length_squared() and \
 				velocity.normalized().dot(overrided_vel.normalized()) > 0.5:
 					velocity = direction * overrided_vel.length()
+	elif gum_time > 0.0 and boot_time <= 0.0: velocity *= 0.25
 	move_and_slide()
 	global_position.y = max(global_position.y, 0.0)
 
@@ -374,6 +375,7 @@ func color_hud(modulate: Color) -> void:
 
 var current_hud_color: float = 1.0
 func _process(delta: float) -> void:
+	super(delta)
 	if multiplayer.get_unique_id() != id: return
 	var target_color = Color.DIM_GRAY.r if !visible else Color.WHITE.r
 	current_hud_color = move_toward(current_hud_color, target_color, delta * 2.0)
@@ -385,7 +387,6 @@ func _process(delta: float) -> void:
 	else:
 		$Touch/VirtualJoystick.show()
 		$UI.show()
-	super(delta)
 	if lost:
 		get_node("/root/Game/World/Skybox").hide()
 		var s = $Camera/Darkness.mesh.size.x

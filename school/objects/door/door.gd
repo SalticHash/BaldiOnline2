@@ -1,7 +1,7 @@
 @tool
 extends Area3D
 
-var locked: bool = false
+@export var locked: bool = false
 var open: bool = false
 @export_enum("normal", "faculty", "suplies", "wooden", "men", "women", "principal", "mystery", "office", "lab", "safe", "doctor", "stall") var door_front: String = "normal" :
 	set(v):

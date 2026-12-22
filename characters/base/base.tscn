@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://byxrekhcftpxo" path="res://characters/base/PointsDisplay_Sprite.png" id="7_w4cxq"]
 [ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="8_54y2e"]
 [ext_resource type="PackedScene" uid="uid://ptv8gcr4h5fy" path="res://characters/base/StatusGauge/status.tscn" id="10_w4cxq"]
+[ext_resource type="Texture2D" uid="uid://cqe83iwuvslyr" path="res://characters/beans/beans_overlay.png" id="11_54y2e"]
+[ext_resource type="Texture2D" uid="uid://bdya4duc1eooe" path="res://characters/beans/beans_enemywad.png" id="12_8bnkh"]
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_jh3y0"]
 
@@ -357,7 +359,12 @@ properties/2/path = NodePath(".:sentenced")
 properties/2/spawn = true
 properties/2/replication_mode = 2
 
-[node name="Base" type="CharacterBody3D" unique_id=991214998]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_8bnkh"]
+properties/0/path = NodePath(".:gum_time")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Base" type="CharacterBody3D" unique_id=991214998 groups=["character"]]
 collision_layer = 256
 script = ExtResource("1_o12hc")
 
@@ -588,5 +595,38 @@ horizontal_alignment = 2
 [node name="DetentionSync" type="MultiplayerSynchronizer" parent="Status" unique_id=1383259666]
 root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_54y2e")
+
+[node name="Gum" type="Control" parent="." unique_id=1940459318]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="TextureRect" parent="Gum" unique_id=491066170]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_54y2e")
+expand_mode = 1
+
+[node name="GumSync" type="MultiplayerSynchronizer" parent="Gum" unique_id=987889712]
+root_path = NodePath("../..")
+replication_config = SubResource("SceneReplicationConfig_8bnkh")
+
+[node name="GumWad" type="Sprite3D" parent="." unique_id=1610034410]
+visible = false
+offset = Vector2(0, 32)
+pixel_size = 0.005
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_8bnkh")
 
 [connection signal="timeout" from="VoiceChat/SendRecordingTimer" to="VoiceChat" method="_on_send_recording_timer_timeout"]

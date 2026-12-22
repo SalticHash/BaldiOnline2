@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cn0pr8dixu5p4" path="res://item/textures/thumb/StretchyGloveIcon_Small.png" id="6_o46su"]
 [ext_resource type="Texture2D" uid="uid://bm137lol01bd3" path="res://item/textures/thumb/NametagIcon_Small.png" id="6_rjscf"]
 [ext_resource type="Texture2D" uid="uid://b4ngvv3cebndk" path="res://characters/base/StatusGauge/Praise_GaugeIcon.png" id="7_o46su"]
+[ext_resource type="Texture2D" uid="uid://cra8kco108hw5" path="res://characters/beans/gum/beans_gum_icon.png" id="9_66kfb"]
 [ext_resource type="Texture2D" uid="uid://dttymd6c4ffvw" path="res://item/textures/thumb/InvisibilityElixirIcon_Small.png" id="9_itvsw"]
 [ext_resource type="Texture2D" uid="uid://bb2emutkai1f1" path="res://item/textures/thumb/SafetyScissorsIcon_Small.png" id="11_itvsw"]
 
@@ -49,6 +50,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"glove",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_66kfb")
+}],
+"loop": 1,
+"name": &"gum",
 "speed": 5.0
 }, {
 "frames": [{

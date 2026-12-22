@@ -52,6 +52,7 @@ folder_colors={
 [global_group]
 
 interact=""
+character=""
 
 [input]
 
@@ -180,6 +181,7 @@ open_settings={
 3d_physics/layer_15="1st Prize"
 3d_physics/layer_16="Arts & Crafters"
 3d_physics/layer_17="Principal"
+3d_physics/layer_18="Beans"
 
 [rendering]
 

@@ -72,7 +72,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33589804, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="Camera" parent="." index="1" unique_id=1168804949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51873744, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="InteractRay" parent="Camera" index="0" unique_id=395788229]
 target_position = Vector3(0, 0, -0.5)
@@ -82,7 +82,7 @@ collide_with_bodies = true
 [node name="Sprite" type="Sprite3D" parent="." index="2" unique_id=2062004087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36422092, 0)
 pixel_size = 0.0038462
-billboard = 2
+billboard = 1
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("3_a2yqn")

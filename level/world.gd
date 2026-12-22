@@ -67,6 +67,7 @@ const entities = [
 	preload("res://characters/1st_prize/1st_prize.tscn"),
 	preload("res://characters/arts_and_crafters/arts_and_crafters.tscn"),
 	preload("res://characters/principal/principal.tscn"),
+	preload("res://characters/beans/beans.tscn"),
 ]
 
 func _spawn_player(data) -> Node:

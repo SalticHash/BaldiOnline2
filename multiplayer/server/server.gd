@@ -1,7 +1,7 @@
 extends MultiplayerSynchronizer
 
 var players: Dictionary = {}
-const GROUPS: Array[StringName] = [&"", &"spectator", &"player", &"baldi", &"student", &"playtime", &"sweep", &"1st_prize", &"arts_and_crafters", &"principal"]
+const GROUPS: Array[StringName] = [&"", &"spectator", &"player", &"baldi", &"student", &"playtime", &"sweep", &"1st_prize", &"arts_and_crafters", &"principal", &"beans"]
 enum TYPE {
 	NONE,
 	SPECTATOR,
@@ -12,7 +12,8 @@ enum TYPE {
 	SWEEP,
 	FIRST_PRIZE,
 	ARTS_AND_CRAFTERS,
-	PRINCIPAL
+	PRINCIPAL,
+	BEANS
 }
 
 @warning_ignore("unused_signal")
@@ -166,7 +167,6 @@ func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 
 @rpc("authority", "call_local", "reliable")
 func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):
-	print(type, slug)
 	$BaldiTV.queue_event(type, slug)
 	
 func set_points(id: int, amount: int):
