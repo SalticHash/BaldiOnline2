@@ -10,9 +10,9 @@ func _ready() -> void:
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
+	super(delta)
 	if !is_multiplayer_authority(): return
 	
-	super(delta)
 	
 	if knock_time > 0.0:
 		knock_time -= delta
@@ -27,6 +27,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0
 	if override_velocity:
 		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
+	elif gum_time > 0.0: velocity *= 0.25
 	move_and_slide()
 	global_position.y = max(global_position.y, 0.0)
 
@@ -59,6 +60,7 @@ var character_mask: Dictionary[Server.TYPE, int] = {
 	Server.TYPE.PLAYTIME: 3 + int(pow(2, 12)),
 	Server.TYPE.FIRST_PRIZE: 3 + int(pow(2, 14)),
 	Server.TYPE.ARTS_AND_CRAFTERS: 3 + int(pow(2, 15)),
+	Server.TYPE.BEANS: 3 + int(pow(2, 17)),
 } 
 @export_flags_3d_physics var guilt_ray_mask: int = 0
 func scan_visible_characters() -> Array[BaseController]:
@@ -85,12 +87,12 @@ func scan_visible_characters() -> Array[BaseController]:
 
 var interactions: Array[StringName] = [&"door"]
 func _process(delta: float) -> void:
+	super(delta)
 	if multiplayer.get_unique_id() != id:
 		var inst = Server.get_id_instance(multiplayer.get_unique_id())
 		if !inst: return
 		$Sprite.play("arm_up" if inst.sentenced else "arm_down")
 		return
-	super(delta)
 	$UI.show()
 	
 	if knock_time > 0.0:
@@ -143,6 +145,7 @@ func say_sentence(g: GUILT_REASON):
 		GUILT_REASON.DRINK: play_sound.rpc("drink")
 		GUILT_REASON.FACULTY: play_sound.rpc("faculty")
 		GUILT_REASON.ESCAPE: play_sound.rpc("escape")
+		GUILT_REASON.EAT: play_sound.rpc("eat")
 @onready var detention_doors: Array[NodePath] = get_node("/root/Game/World/Map").get_child(0).dentention_doors
 @rpc("authority", "call_local", "reliable")
 func play_sound(sound: String, slug: String = ""):

@@ -23,6 +23,7 @@ func set_item() -> void:
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
+	super(delta)
 	if !is_multiplayer_authority(): return
 	var d2 = Server.get_closest(Server.TYPE.PLAYER, global_position)[1]
 	if d2 < 1.0 and !$Sounds/yay.playing:
@@ -31,7 +32,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		$Cloud.hide()
 	
-	super(delta)
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	velocity = Vector3(direction.x * SPEED_WALK, velocity.y, direction.z * SPEED_WALK)
 	if jumping_rope:
@@ -40,19 +40,20 @@ func _physics_process(delta: float) -> void:
 	walking = direction != Vector3.ZERO
 	if override_velocity:
 		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
+	elif gum_time > 0.0: velocity *= 0.25
 	move_and_slide()
 	global_position.y = max(global_position.y, 0.0)
 
 
 var interactions: Array[StringName] = [&"door", &"item"]
 func _process(delta: float) -> void:
+	super(delta)
 	$Sprite.yay = $Sounds/yay.playing
 	if !$Sounds/yay.playing: $AnimationPlayer.play("RESET")
 	$Sprite.walking = walking
 	var anim = "l" + str(item - (ITEM.MAX + 1))
 	$Cloud/Item.animation = anim
 	if multiplayer.get_unique_id() != id: return
-	super(delta)
 	$UI.show()
 	$UI/Slot/Item.animation = anim
 	

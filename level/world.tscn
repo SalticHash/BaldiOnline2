@@ -58,7 +58,7 @@ stream = ExtResource("7_kbmj6")
 volume_db = -10.0
 
 [node name="InstanceSpawner" type="MultiplayerSpawner" parent="." unique_id=1915697736]
-_spawnable_scenes = PackedStringArray("uid://bud1fd2ay8cfy", "uid://jmcjsp4pabrg", "uid://dusmjkacaja8w", "uid://v81stkclkwdf")
+_spawnable_scenes = PackedStringArray("uid://bud1fd2ay8cfy", "uid://jmcjsp4pabrg", "uid://dusmjkacaja8w", "uid://v81stkclkwdf", "uid://dtkcwywtanykj", "uid://cb1iy80etl2pk")
 spawn_path = NodePath("../Instances")
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=218090769]

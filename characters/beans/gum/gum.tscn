@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dtkcwywtanykj"]
+
+[ext_resource type="Script" uid="uid://m0ljo7x144qw" path="res://characters/beans/gum/gum.gd" id="1_tm22h"]
+[ext_resource type="Texture2D" uid="uid://olmxudrltyrd" path="res://characters/beans/gum/beans_gumwad.png" id="3_5rqpp"]
+[ext_resource type="AudioStream" uid="uid://c7hc21d726lmy" path="res://characters/beans/gum/Ben_Gum_Whoosh.wav" id="3_soi8v"]
+[ext_resource type="AudioStream" uid="uid://c4055kemi0ll2" path="res://characters/beans/gum/Ben_Splat.wav" id="4_p7nvr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_soi8v"]
+radius = 0.1
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_j5soy"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Gum" type="Area3D" unique_id=2101503364]
+collision_layer = 2147483648
+collision_mask = 2147483907
+collision_priority = 0.5
+script = ExtResource("1_tm22h")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1057119175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+sorting_offset = 2.192
+pixel_size = 0.005
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_5rqpp")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1480650358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_soi8v")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=702085106]
+replication_config = SubResource("SceneReplicationConfig_j5soy")
+
+[node name="Whosh" type="AudioStreamPlayer3D" parent="." unique_id=165822660]
+stream = ExtResource("3_soi8v")
+autoplay = true
+max_distance = 3.0
+
+[node name="Splat" type="AudioStreamPlayer3D" parent="." unique_id=271355576]
+stream = ExtResource("4_p7nvr")
+max_distance = 5.0
+
+[node name="Disappear" type="Timer" parent="." unique_id=1154606023]
+wait_time = 10.0

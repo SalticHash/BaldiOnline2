@@ -30,12 +30,16 @@ func _physics_process(delta: float) -> void:
 	if !is_server(): return
 	jump_physics(delta)
 	update_detention_state(delta)
+	if gum_time > 0.0: gum_time -= delta
+	velocity *= 0.25
 
 func _process(delta: float) -> void:
+	$GumWad.visible = gum_time > 0.0
 	if !is_owner(): return
 	update_rope()
 	update_points(delta)
 	update_detention()
+	update_gum()
 
 #region JUMP_LOGIC
 var jumping_rope: bool = false # Synced with owner
@@ -174,6 +178,7 @@ enum GUILT_REASON {
 	DRINK,
 	BULLY,
 	WALLS,
+	EAT
 }
 
 @onready var principal_detention_pos: Vector3 = get_node("/root/Game/World/Map").get_child(0).get_node("PrincipalDetentionPos").global_position
@@ -219,4 +224,14 @@ func update_detention_state(delta: float) -> void:
 		guilt_time = 1.0
 		guilt_reason = GUILT_REASON.TIME_OUT
 	if guilt_time > 0.0: guilt_time -= delta
+#endregion
+
+#region GUM
+var gum_time = 0.0
+func gum_up():
+	gum_time = 10.0
+
+func update_gum():
+	$Gum.visible = gum_time > 0.0
+	$Status.update_gauge("gum", gum_time)
 #endregion

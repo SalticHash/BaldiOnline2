@@ -97,7 +97,7 @@ func connected():
 	var player = {
 		"id": sender_id,
 		"username": "Player #" + str(sender_id),
-		"type": 0 if sender_id != 1 else 7,
+		"type": 7 if sender_id != 1 else 8,
 		"skin": -1,
 		"points": 0
 	}

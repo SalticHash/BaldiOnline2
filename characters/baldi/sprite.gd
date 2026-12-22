@@ -15,7 +15,6 @@ func _process(delta: float) -> void:
 	#mi = min(mi, value)
 	#ma = max(ma, value)
 	vv = lerp(vv, value, delta * 40.0)
-	#print(ma)
 	var value_min: float = 0.0
 	var value_max: float = 0.1
 

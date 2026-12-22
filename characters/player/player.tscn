@@ -348,7 +348,7 @@ shape = SubResource("CapsuleShape3D_jh3y0")
 
 [node name="Sprite" type="Sprite3D" parent="." index="1" unique_id=279103075]
 transform = Transform3D(0.366, 0, 0, 0, 0.389, 0, 0, 0, 0.366, 0, 0.373, 0)
-billboard = 2
+billboard = 1
 shaded = true
 alpha_cut = 1
 texture_filter = 0
