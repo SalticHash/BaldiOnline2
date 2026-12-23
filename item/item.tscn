@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ne5372in4hs" path="res://item/item.gd" id="1_0yflk"]
 [ext_resource type="SpriteFrames" uid="uid://bdgqjvn5tfq3o" path="res://item/item.tres" id="2_6t40p"]
+[ext_resource type="AudioStream" uid="uid://j6j32f8t7xuo" path="res://sounds/NoteRespawn.wav" id="3_0yflk"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tjhul"]
 radius = 0.2
@@ -12,7 +13,7 @@ properties/0/spawn = true
 properties/0/replication_mode = 2
 properties/1/path = NodePath(".:item_id")
 properties/1/spawn = true
-properties/1/replication_mode = 0
+properties/1/replication_mode = 2
 
 [node name="Item" type="Area3D" unique_id=1310239658 groups=["interact"]]
 collision_layer = 4
@@ -35,3 +36,7 @@ animation = &"1"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1050767804]
 replication_config = SubResource("SceneReplicationConfig_0yflk")
+
+[node name="RespawnSound" type="AudioStreamPlayer3D" parent="." unique_id=322576116]
+stream = ExtResource("3_0yflk")
+max_distance = 8.0

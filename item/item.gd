@@ -73,10 +73,21 @@ func updated():
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	if storage_slot: return
+	if lost_spawner:
+		item_id = Type.NONE
+		add_to_group(&"lost_item_spawner")
 	if present:
 		item_id = randi_range(1, MAX) as Type
 		$Sprite.animation = "present"
-		
+
+func spawn_lost_item(t: Type) -> void:
+	print(name)
+	item_id = t
+	respawn_effect()
+
+@rpc("authority", "call_local", "reliable")
+func respawn_effect() -> void:
+	$RespawnSound.play()
 
 var time: float = 0.0
 func _process(delta: float) -> void:
@@ -96,8 +107,8 @@ func pickup(character: BaseController) -> void:
 		return
 	
 	if character.type == Server.TYPE.STUDENT:
-		if item_id == character.item: character.got_item()
-		hide()
+		if item_id == character.item: character.got_item(self)
+		item_id = Type.NONE
 		return
 	if character.type != Server.TYPE.PLAYER: return
 
@@ -112,7 +123,8 @@ func pickup(character: BaseController) -> void:
 			break
 	
 	var held_item = inv[cursor_pos]
+	if lost_spawner and held_item != 0: return
 	inv[cursor_pos] = item_id
 	item_id = held_item
-	if !storage_slot and item_id == 0: hide()
+	if !storage_slot and !lost_spawner and item_id == 0: hide()
 		

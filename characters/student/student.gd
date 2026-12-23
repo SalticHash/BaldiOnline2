@@ -14,12 +14,23 @@ func _ready() -> void:
 	if !is_multiplayer_authority(): return
 	set_item()
 
-func set_item() -> void:
+func set_item(source: Node = null) -> void:
 	var last_item = item
 	var lost = randi_range(1, 10)
 	item = ITEM.MAX + lost
 	if item == last_item:
 		item = wrapi(item - lost, 0, 9) + ITEM.MAX + 1
+	var spawners = get_tree().get_nodes_in_group(&"lost_item_spawner")
+	spawners.shuffle()
+	var winner = null
+	for spawner in spawners:
+		if spawner.item_id != ITEM.Type.NONE: continue
+		if spawner == source: continue
+		winner = spawner
+		break
+	if source and source.is_in_group(&"lost_item_spawner"): spawners.erase(source)
+	if winner: winner.spawn_lost_item(item)
+	else: push_warning("No nodes available for spawning")
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
@@ -64,7 +75,6 @@ func _process(delta: float) -> void:
 		else: $UI/Hand.hide()
 
 		if Input.is_action_just_pressed("click"):
-			interacted.rpc_id(1)
 			match interact_id:
 				&"item":
 					if obj.ytp:
@@ -76,6 +86,7 @@ func _process(delta: float) -> void:
 						$PickupSound.play()
 					else:
 						$ErrorSound.play()
+			interacted.rpc_id(1)
 	else: $UI/Hand.hide()
 
 @rpc("any_peer", "call_local", "reliable")
@@ -97,8 +108,8 @@ func play_sound(sound):
 		$AnimationPlayer.play("yay")
 	$Sounds.get_node(sound).play()
 
-func got_item(by_player: bool = false):
+func got_item(source: Node):
 	if !is_multiplayer_authority(): return
 	play_sound.rpc("yay")
-	add_points(10 if by_player else 100)
-	set_item()
+	add_points(10 if source.is_in_group(&"player") else 100)
+	set_item(source)

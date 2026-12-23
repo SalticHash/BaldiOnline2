@@ -327,7 +327,7 @@ func use_item(cursor):
 				play_sound.rpc("quarter")
 				add_points(student_award)
 				if student_award < 200: student_award += 25
-				c.got_item(true)
+				c.got_item(self)
 				inventory[cursor] = ITEM.Type.NONE
 			elif interact_id == &"tape_player" and c.open and item == ITEM.Type.LOST_TAPE:
 				c.funtime()
@@ -478,14 +478,13 @@ func interact() -> void:
 	match interact_id:
 		&"item":
 			var empty = obj.item_id == 0 and inventory[cursor_pos] == 0
-			if !obj.storage_slot or !empty:
-				if obj.ytp:
-					match obj.ytp_value:
-						0: $YTP0.play()
-						1: $YTP0.play()
-						2, 3: $YTP2.play()
-				else:
-					$PickupSound.play()
+			if obj.ytp:
+				match obj.ytp_value:
+					0: $YTP0.play()
+					1: $YTP0.play()
+					2, 3: $YTP2.play()
+			elif !empty:
+				$PickupSound.play()
 		&"notebook":
 			$NotebookPickupSound.play()
 			$UI/Notebooks/Notebook.stop()

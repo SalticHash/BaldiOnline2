@@ -286,7 +286,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p6cch")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"1",
 "speed": 20.0
 }, {
@@ -315,7 +315,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hyej2")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"2",
 "speed": 20.0
 }, {
@@ -344,7 +344,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nqkw0")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"3",
 "speed": 20.0
 }, {
@@ -373,7 +373,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_trgty")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"4",
 "speed": 20.0
 }, {
@@ -402,7 +402,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f2yks")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"5",
 "speed": 20.0
 }, {
@@ -431,7 +431,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jpbdx")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"6",
 "speed": 20.0
 }]
@@ -440,6 +440,9 @@ animations = [{
 properties/0/path = NodePath(".:visible")
 properties/0/spawn = true
 properties/0/replication_mode = 2
+properties/1/path = NodePath(".:color")
+properties/1/spawn = true
+properties/1/replication_mode = 0
 
 [node name="Notebook" type="Area3D" unique_id=1310239658 groups=["interact"]]
 collision_layer = 4
@@ -458,6 +461,7 @@ alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_1d8oa")
 animation = &"0"
+frame_progress = 0.9716086
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1050767804]
 replication_config = SubResource("SceneReplicationConfig_0yflk")
