@@ -43,6 +43,7 @@ enum Type {
 	LOST_TRAIN,
 }
 
+@export var lost_spawner: bool = false
 @export var present: bool = false
 @export var storage_slot: bool = false
 @export var item_id: Type = Type.QUARTER :

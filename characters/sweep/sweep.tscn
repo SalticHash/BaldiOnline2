@@ -5,14 +5,21 @@
 [ext_resource type="Texture2D" uid="uid://coiaab54ti03q" path="res://characters/sweep/broom_filled.png" id="3_mn2od"]
 [ext_resource type="Texture2D" uid="uid://d1dche16ewejm" path="res://characters/sweep/riding_filled.png" id="4_erimn"]
 [ext_resource type="Script" uid="uid://cx7aapysxox6r" path="res://characters/sweep/input_sync.gd" id="5_d6syc"]
+[ext_resource type="Texture2D" uid="uid://duppnnp506yw6" path="res://characters/sweep/no_broom_filled.png" id="5_xkydp"]
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="6_a43dg"]
+[ext_resource type="Texture2D" uid="uid://cw5ofnci4s1xa" path="res://characters/sweep/just_broom.png" id="6_lhss5"]
 [ext_resource type="Texture2D" uid="uid://bbhtst4a7tat0" path="res://characters/sweep/textures/ui/fg.png" id="8_q5ix5"]
+[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="9_lhss5"]
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="10_578nf"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="10_erimn"]
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="11_ob37t"]
 [ext_resource type="AudioStream" uid="uid://h71ooppyxiyg" path="res://characters/playtime/sounds/PT_Sad.wav" id="13_cuy42"]
+[ext_resource type="AudioStream" uid="uid://jun1p62svy35" path="res://characters/sweep/sounds/Brushing_generic1.mp3" id="13_jtahp"]
+[ext_resource type="AudioStream" uid="uid://bw7h0y1c0vrnw" path="res://characters/sweep/sounds/Brushing_generic2.mp3" id="14_463ic"]
 [ext_resource type="AudioStream" uid="uid://d3agotdltfuxd" path="res://characters/playtime/sounds/PT_Oops.wav" id="14_eryyl"]
 [ext_resource type="AudioStream" uid="uid://bhs32prbks5x7" path="res://characters/playtime/sounds/PT_Laugh.wav" id="15_anqqp"]
+[ext_resource type="AudioStream" uid="uid://dpeq60fx4jvdt" path="res://characters/sweep/sounds/Brushing_generic3.mp3" id="15_lek3s"]
+[ext_resource type="AudioStream" uid="uid://bu4jk6bqat2vl" path="res://characters/sweep/sounds/Brushing_generic4.mp3" id="16_6hhhf"]
 [ext_resource type="AudioStream" uid="uid://dgw5wdh43c0yu" path="res://characters/playtime/sounds/PT_ReadyGo.wav" id="16_ckunm"]
 [ext_resource type="AudioStream" uid="uid://mruanunptabh" path="res://characters/playtime/sounds/PT_Congrats.wav" id="17_p0eyy"]
 [ext_resource type="AudioStream" uid="uid://dou3ea52gyrxm" path="res://characters/playtime/sounds/PT_LetsPlay.wav" id="18_ptidq"]
@@ -37,6 +44,175 @@
 radius = 0.10498047
 height = 0.53125
 
+[sub_resource type="Animation" id="Animation_thb47"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_mn2od")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Broom:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Broom:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.88313663, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Camera:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mdcmj"]
+resource_name = "idle"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_mn2od")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Broom:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Camera:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lkhc3"]
+resource_name = "sweep"
+length = 2.0
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_xkydp")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Broom:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Broom:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(0.88313663, -0.567232, 0), Vector3(0.88313663, 0, 0), Vector3(0.88313663, 0.567232, 0), Vector3(0.88313663, 0, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../BrushSound")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.95),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Camera:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.61086524, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ib0ag"]
+_data = {
+&"RESET": SubResource("Animation_thb47"),
+&"idle": SubResource("Animation_mdcmj"),
+&"sweep": SubResource("Animation_lkhc3")
+}
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_yr61q"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
@@ -46,25 +222,41 @@ properties/1/spawn = true
 properties/1/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_exd8k"]
-properties/0/path = NodePath(".:last_direction")
+properties/0/path = NodePath(".:sweep_time")
 properties/0/spawn = true
-properties/0/replication_mode = 2
-properties/1/path = NodePath(".:sweep_time")
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:sweep_delay")
 properties/1/spawn = true
 properties/1/replication_mode = 1
-properties/2/path = NodePath(".:sweep_delay")
+properties/2/path = NodePath(".:direction")
 properties/2/spawn = true
-properties/2/replication_mode = 1
+properties/2/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5dc8e"]
 properties/0/path = NodePath(".:rotation")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+properties/1/path = NodePath(".:brushing")
+properties/1/spawn = true
+properties/1/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_xxgcw"]
 properties/0/path = NodePath(".:input_dir")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_jh3y0"]
+font = ExtResource("9_lhss5")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jh3y0"]
+random_pitch = 1.0594631
+streams_count = 4
+stream_0/stream = ExtResource("13_jtahp")
+stream_1/stream = ExtResource("14_463ic")
+stream_2/stream = ExtResource("15_lek3s")
+stream_3/stream = ExtResource("16_6hhhf")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5b2xb"]
 radius = 75.0
@@ -74,7 +266,7 @@ size = Vector3(0.9, 1, 0.9)
 
 [node name="Sweep" unique_id=991214998 groups=["sweep"] instance=ExtResource("1_03p66")]
 collision_layer = 8448
-collision_mask = 137
+collision_mask = 139
 script = ExtResource("2_eh4ew")
 skin = 0
 type = 6
@@ -91,8 +283,9 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4
 top_level = true
 
 [node name="Sprite" type="Sprite3D" parent="TopCamera" index="0" unique_id=669911584]
-transform = Transform3D(0.38, 0, 0, 0, 0.225, 0, 0, 0, 0.38, 0, 1.7484555e-07, -4)
+transform = Transform3D(1, 0, 0, 0, 0.615, 0, 0, 0, 1, 0, 1.7484555e-07, -4)
 visible = false
+pixel_size = 0.0038462
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -101,11 +294,25 @@ texture = ExtResource("4_erimn")
 [node name="Sprite" type="Sprite3D" parent="." index="3" unique_id=1696744588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35436994, 0)
 pixel_size = 0.00275
-billboard = 1
+billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("3_mn2od")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" index="0" unique_id=1777830759]
+libraries/ = SubResource("AnimationLibrary_ib0ag")
+speed_scale = 5.0
+
+[node name="Broom" type="Sprite3D" parent="Sprite" index="1" unique_id=1971963007]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.63473046, -0.77273357, 0, 0.77273345, 0.6347305, 0, -0.06324524, -0.048552155)
+visible = false
+offset = Vector2(-1.588, -81.428)
+pixel_size = 0.00275
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_lhss5")
 
 [node name="Riding" type="Sprite3D" parent="." index="4" unique_id=1385538683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.492, 0)
@@ -136,7 +343,6 @@ public_visibility = false
 script = ExtResource("5_d6syc")
 
 [node name="UI" type="Control" parent="." index="11" unique_id=1681700583]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -174,7 +380,37 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_a43dg")
 
-[node name="Stamina" type="Control" parent="UI" index="2" unique_id=833292055]
+[node name="Time" type="Label" parent="UI" index="2" unique_id=289655561]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -69.0
+offset_right = 69.0
+offset_bottom = 49.0
+grow_horizontal = 2
+text = "It's Sweepin' Time!
+Head to the suplies closet to start sweeping"
+label_settings = SubResource("LabelSettings_jh3y0")
+horizontal_alignment = 1
+
+[node name="Over" type="Label" parent="UI" index="3" unique_id=1512766577]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -69.0
+offset_right = 69.0
+offset_bottom = 49.0
+grow_horizontal = 2
+text = "Sweepin' Time is over
+Head back to the suplies closet ASAP"
+label_settings = SubResource("LabelSettings_jh3y0")
+horizontal_alignment = 1
+
+[node name="Stamina" type="Control" parent="UI" index="4" unique_id=833292055]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -195,7 +431,11 @@ max_polyphony = 2
 stream = ExtResource("11_ob37t")
 max_polyphony = 2
 
-[node name="Sounds" type="Node3D" parent="." index="14" unique_id=1235062783]
+[node name="BrushSound" type="AudioStreamPlayer3D" parent="." index="14" unique_id=1942430387]
+stream = SubResource("AudioStreamRandomizer_jh3y0")
+max_polyphony = 8
+
+[node name="Sounds" type="Node3D" parent="." index="15" unique_id=1235062783]
 
 [node name="sad" type="AudioStreamPlayer3D" parent="Sounds" index="0" unique_id=1456863394]
 stream = ExtResource("13_cuy42")
@@ -281,9 +521,6 @@ shape_visible = false
 passby_press = true
 action = "right"
 visibility_mode = 1
-
-[node name="Follower" type="PathFollow3D" parent="." index="17" unique_id=627356126]
-loop = false
 
 [node name="PushArea" type="Area3D" parent="." index="18" unique_id=2075094682]
 collision_layer = 0

@@ -15,11 +15,11 @@ func _ready() -> void:
 	reset_delay()
 	
 	$Sprite.play("wave")
-	await get_tree().create_timer(1.0).timeout
+	#await get_tree().create_timer(1.0).timeout
 	$"Intro/1".play()
 	if !is_multiplayer_authority(): return
 
-	await $"Intro/1".finished
+	#await $"Intro/1".finished
 	await get_tree().create_timer(1.0).timeout
 	start_countdown = true
 
@@ -100,6 +100,7 @@ func get_delay():
 	return slap_curve.sample(anger)
 func reset_delay() -> void:
 	var v = get_delay()
+	next_slap_distance = 0.0
 	delay_timer = v
 	last_delay = v
 
@@ -270,7 +271,7 @@ func baldicator() -> void:
 	var anim = $UI/Baldicator/AnimationPlayer
 	if !lastest_loudest_higlight:
 		if anim.current_animation == "left" or anim.current_animation == "right" or anim.current_animation == "forward":
-			anim.play("down")
+			anim.play("lost")
 		return
 	
 	var baldi_pos = Vector2(global_position.x, global_position.z)

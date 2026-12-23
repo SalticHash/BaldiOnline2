@@ -4,21 +4,19 @@ extends BaseController
 
 const SPEED_SWEEP: float = 8.35
 const SPEED_WALK: float = 1.67
-#@onready var follower: PathFollow3D = $Follower
 var sweep_time: float = 0.0
-var sweep_delay: float = SWEEP_DELAY
+var sweep_delay: float = 0.0
 const SWEEP_DELAY: float = 120.0
-const SWEEP_TIME: float = 10.0
+const SWEEP_TIME: float = 60.0
 @onready var sweep_grid: GridMap = get_node("/root/Game/World/Map/School/Sweep")
 @onready var sweep_trigger: Area3D = get_node("/root/Game/World/Map/School/SweepTrigger")
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
-	#follower.reparent(sweep_origin)
-	global_position = sweep_trigger.global_position
+	#global_position = sweep_trigger.global_position
 
 var input_dir: Vector2 = Vector2.ZERO
 var path_dir: float = 1.0
-var direction: Vector3 = Vector3.ZERO
+var direction: Vector3 = Vector3.LEFT
 var last_direction: Vector3 = Vector3.ZERO
 var target_sweep_angle: float = 0.0
 var sweeping: bool = false
@@ -71,49 +69,49 @@ const OFFSETS: Array[Vector3i] = [
 	Vector3i(-1, 0, 0), # left
 ]
 
-func get_neighbors(cell: Vector3i, prefer: Vector3i, ignore: Vector3i) -> Array[Vector3i]:
-	var neighbors: Array[Vector3i] = []
-	var ignored: Vector3i = Vector3i.MAX
-	for off in OFFSETS:
+func get_neighbors(cell: Vector3i, test_offsets: Array[Vector3i]) -> Vector3i:
+	for off: Vector3i in test_offsets:
+		if absi(off.x) + absi(off.z) == 2:
+			continue
 		var pos: Vector3i = cell + off
 		var item = sweep_grid.get_cell_item(pos)
 		if item == GridMap.INVALID_CELL_ITEM: continue
-		if off == Vector3i(prefer.x, 0, 0) or off == Vector3i(0, 0, prefer.z):
-			return [pos]
-		if off == ignore:
-			ignored = pos
-			continue
-		neighbors.append(pos)
-	if neighbors.size() == 0: neighbors.append(ignored)
-	return []
+		return pos
+
+	return Vector3i.MAX
 
 var progress: float = 0.0
 const THIRD: float = (1.0/3.0)
+var last_cell: Vector3i
 func sweep_move(delta: float):
-	var p = sweep_grid.map_to_local(current_cell)
-	p.y = 0.0
-	#global_position += global_position.direction_to(p) * delta * SPEED_SWEEP
-	#var rp = clampf(remap(progress, 0.0, 0.33333333, 0.0, 1.0), -1.0, 2.0)
-	progress += delta * SPEED_SWEEP
-	global_position = global_position.lerp(p, progress)
+	var i = Vector3(sign(input_dir.x), 0, sign(input_dir.y))
+
 	if progress >= THIRD:
 		progress = max(progress - THIRD, 0.0)
-		var last_cell = current_cell
-		var i = Vector3(sign(input_dir.x), 0, sign(input_dir.y))
 		var a = get_neighbors(
 			current_cell,
-			i if i else Vector3.ZERO,
-			direction * -1
+			[
+				i,
+				Vector3i(i.x, 0, 0) if absf(direction.z) == 1 else Vector3i(0, 0, i.z),
+				Vector3i(0, 0, i.z) if absf(direction.z) != 0 else Vector3i(i.x, 0, 0)
+			]
 		)
-		if a.size() > 0: current_cell = a.pick_random()
-		direction = current_cell - last_cell
-		if direction: last_direction = direction
-		
+		if a != Vector3i.MAX and a != current_cell:
+			last_cell = current_cell
+			current_cell = a
+			direction = current_cell - last_cell
+	
+	progress += delta * SPEED_SWEEP
+	var tp = sweep_grid.map_to_local(current_cell)
+	global_position = global_position.lerp(tp, progress)
+	global_position.y = 0.0
+
 
 func start_sweeping():
 	sweeping = true
 	sweep_time = SWEEP_TIME
 	current_cell = sweep_grid.get_meta(&"trigger_tile")
+	last_cell = current_cell
 	global_position = sweep_grid.to_global(sweep_grid.map_to_local(current_cell))
 
 func stop_sweeping():
@@ -123,9 +121,14 @@ func stop_sweeping():
 #endregion
 
 
-
+var brushing: bool = false
 #var interactions: Array[StringName] = [&"door", &"item"]
 func _process(delta: float) -> void:
+	var anim = $Sprite/AnimationPlayer
+	if brushing and !sweeping:
+		if anim.current_animation != "sweep": anim.play("sweep")
+	else: anim.play("idle")
+	
 	super(delta)
 	if multiplayer.get_unique_id() != id:
 		$Sprite.visible = !sweeping
@@ -140,12 +143,18 @@ func _process(delta: float) -> void:
 		$TopCamera.make_current()
 		$TopCamera/Sprite.show()
 		$Sprite.hide()
-		target_sweep_angle = atan2(last_direction.x, last_direction.z)
+		target_sweep_angle = atan2(direction.x, direction.z)
 		$TopCamera/Sprite.rotation.z = lerp_angle(
 			$TopCamera/Sprite.rotation.z, target_sweep_angle, delta * 20.0
 		)
 		$UI/Cursor.hide()
+		$UI/Time.hide()
+		if sweep_time <= 0.0: $UI/Over.show()
+		else: $UI/Over.hide()
 	else:
+		$UI/Over.hide()
+		if sweep_delay >= SWEEP_DELAY: $UI/Time.show()
+		else: $UI/Time.hide()
 		$UI/Stamina/Bar.value = sweep_delay
 		$UI/Stamina/Bar.max_value = SWEEP_DELAY
 		sweep_grid.hide()
@@ -159,6 +168,35 @@ func _process(delta: float) -> void:
 		%Arrows.visible = sweeping
 
 	$UI.show()
+
+
+var interactions = [&"door", &"gum"]
+func interact() -> void:
+	var obj: Node3D = $Camera/InteractRay.get_collider()
+	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
+	if !interact_id \
+		or interact_id not in interactions:
+		$UI/Hand.hide()
+
+		return
+	$UI/Hand.show()
+	
+	if !Input.is_action_just_pressed("click"): return
+	interacted.rpc_id(1)
+	match interact_id:
+		_: pass
+
+
+
+@rpc("any_peer", "call_local", "reliable")
+func interacted():
+	if !is_multiplayer_authority(): return
+	var obj: Node3D = $Camera/InteractRay.get_collider()
+	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
+	match interact_id:
+		&"gum": obj.disappear()
+		&"door": obj.open_door(self)
+		
 
 @rpc("authority", "call_local", "reliable")
 func play_sound(sound):
