@@ -21,7 +21,7 @@ collision_layer = 5
 script = ExtResource("2_x0jj7")
 metadata/interact_id = &"blue_locker"
 
-[node name="DetailedLocker" parent="." index="0" unique_id=431259223]
+[node name="DetailedLocker" parent="." index="0" unique_id=1098750483]
 surface_material_override/0 = ExtResource("2_a23sf")
 surface_material_override/1 = ExtResource("3_bry45")
 

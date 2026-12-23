@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bwy1yawwgjecy" path="res://school/deco/water_fountain/water_fountain.tscn" id="21_fieot"]
 [ext_resource type="Material" uid="uid://c2sf2xml0na2x" path="res://school/materials/Electric Box.tres" id="22_a73rt"]
 [ext_resource type="PackedScene" uid="uid://cwyb64r7bm2k" path="res://school/bathroom/toilet/toilet.tscn" id="23_k3bke"]
+[ext_resource type="PackedScene" uid="uid://dhn5471pj2pxj" path="res://school/deco/locker/cluster/red_cluster.tscn" id="23_sn4tx"]
 [ext_resource type="PackedScene" uid="uid://ci2q6l3uljvrk" path="res://school/bathroom/sink/sink.tscn" id="24_sn4tx"]
 [ext_resource type="PackedScene" uid="uid://burny52o71r5k" path="res://school/bathroom/urinal/urinal.tscn" id="25_uf2w5"]
 [ext_resource type="PackedScene" uid="uid://dmpe7fed8f0hq" path="res://school/deco/furniture/scenes/big_desk.tscn" id="26_poeui"]
@@ -2029,14 +2030,14 @@ crash_game = false
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -8.5)
 front_texture = ExtResource("3_ypa78")
 back_texture = ExtResource("4_nyq8w")
-poster_able = true
+poster_able = false
 crash_game = false
 
 [node name="Wall258" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="266" unique_id=1433211218 instance=ExtResource("2_npfia")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -7.5)
 front_texture = ExtResource("3_ypa78")
 back_texture = ExtResource("4_nyq8w")
-poster_able = true
+poster_able = false
 crash_game = false
 
 [node name="Wall259" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="267" unique_id=1141508316 instance=ExtResource("2_npfia")]
@@ -3465,7 +3466,7 @@ crash_game = false
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 12.5)
 front_texture = ExtResource("4_nyq8w")
 back_texture = ExtResource("4_nyq8w")
-poster_able = true
+poster_able = false
 crash_game = false
 
 [node name="Wall393" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="472" unique_id=2080206376 instance=ExtResource("2_npfia")]
@@ -4692,151 +4693,429 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 0.52, 4.5)
 [node name="BlueLocker" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="1" unique_id=1668095034 instance=ExtResource("16_dnxtr")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5, 0, 2.75)
 
-[node name="BlueLocker3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="2" unique_id=182125188 instance=ExtResource("16_dnxtr")]
+[node name="BlueLocker2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="2" unique_id=1965666769 instance=ExtResource("16_dnxtr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5000005, 0, 12.45)
+
+[node name="BlueLocker3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="3" unique_id=182125188 instance=ExtResource("16_dnxtr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, -7.5)
 
-[node name="BlueLocker4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="3" unique_id=401990438 instance=ExtResource("16_dnxtr")]
+[node name="BlueLocker4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="4" unique_id=401990438 instance=ExtResource("16_dnxtr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.5, 0, -10.2)
 
-[node name="BlueLocker5" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="4" unique_id=881452739 instance=ExtResource("16_dnxtr")]
+[node name="BlueLocker5" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="5" unique_id=881452739 instance=ExtResource("16_dnxtr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.5, 0, -1.85)
 
-[node name="BlueLocker6" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="5" unique_id=1444006807 instance=ExtResource("16_dnxtr")]
+[node name="BlueLocker6" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="6" unique_id=1444006807 instance=ExtResource("16_dnxtr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.5, 0, -0.85)
 
-[node name="BlueLocker7" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="6" unique_id=814389009 instance=ExtResource("16_dnxtr")]
+[node name="BlueLocker7" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="7" unique_id=814389009 instance=ExtResource("16_dnxtr")]
 transform = Transform3D(-1, 0, 2.6226832e-07, 0, 1, 0, -2.6226832e-07, 0, -1, -7.5, 0, 5.5)
 
-[node name="BlueLocker8" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="7" unique_id=2050075163 instance=ExtResource("16_dnxtr")]
+[node name="BlueLocker8" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="8" unique_id=2050075163 instance=ExtResource("16_dnxtr")]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 11.75, 0, 1.5)
 
-[node name="Payphone" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="8" unique_id=1710353354 instance=ExtResource("18_8istv")]
+[node name="Payphone" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="9" unique_id=1710353354 instance=ExtResource("18_8istv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.692677, 0.0046477616, -2.6976318)
 
-[node name="Item" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="9" unique_id=1310239658 instance=ExtResource("19_i055x")]
+[node name="Item" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="10" unique_id=1310239658 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.996679, 0.5298189, -4.2657976)
 item_id = 5
 
-[node name="Item15" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="10" unique_id=1546647657 instance=ExtResource("19_i055x")]
+[node name="Item15" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="11" unique_id=1546647657 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2466791, 0.5298189, 6.7342024)
 item_id = 18
 
-[node name="Item16" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="11" unique_id=292486601 instance=ExtResource("19_i055x")]
+[node name="Item16" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="12" unique_id=292486601 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1466792, 0.5298189, 3.1542022)
 item_id = 7
 
-[node name="Item17" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="12" unique_id=1881948355 instance=ExtResource("19_i055x")]
+[node name="Item17" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="13" unique_id=1881948355 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4466791, 0.5298189, -0.99579775)
+lost_spawner = true
 item_id = 23
 
-[node name="Item18" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="13" unique_id=544958726 instance=ExtResource("19_i055x")]
+[node name="Item40" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="14" unique_id=483639797 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2966791, 0.5298189, -2.8957977)
+lost_spawner = true
+item_id = 23
+
+[node name="Item41" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="15" unique_id=599895381 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3966792, 0.5298189, 3.0042026)
+lost_spawner = true
+item_id = 23
+
+[node name="Item42" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="16" unique_id=471100485 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3533208, 0.5298189, 2.2042027)
+lost_spawner = true
+item_id = 23
+
+[node name="Item43" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="17" unique_id=869691355 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5033208, 0.5298189, 6.8042026)
+lost_spawner = true
+item_id = 23
+
+[node name="Item44" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="18" unique_id=1507785688 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0033207, 0.5298189, 9.104202)
+lost_spawner = true
+item_id = 23
+
+[node name="Item45" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="19" unique_id=838422695 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.403321, 0.5298189, 10.254202)
+lost_spawner = true
+item_id = 23
+
+[node name="Item46" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="20" unique_id=1155136502 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1033206, 0.5298189, 11.9042015)
+lost_spawner = true
+item_id = 23
+
+[node name="Item47" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="21" unique_id=1043314870 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3966794, 0.5298189, 10.504202)
+lost_spawner = true
+item_id = 23
+
+[node name="Item48" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="22" unique_id=40993071 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8466797, 0.5298189, 11.1542015)
+lost_spawner = true
+item_id = 23
+
+[node name="Item49" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="23" unique_id=1809219370 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.396681, 0.5298189, -0.5457983)
+lost_spawner = true
+item_id = 23
+
+[node name="Item50" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="24" unique_id=1283159904 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.146681, 0.5298189, -0.8457983)
+lost_spawner = true
+item_id = 23
+
+[node name="Item51" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="25" unique_id=999422195 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.246681, 0.5298189, -7.2457986)
+lost_spawner = true
+item_id = 23
+
+[node name="Item52" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="26" unique_id=437591035 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7966814, 0.5298189, -5.9957986)
+lost_spawner = true
+item_id = 23
+
+[node name="Item53" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="27" unique_id=427939892 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1966815, 0.5298189, -6.0957985)
+lost_spawner = true
+item_id = 23
+
+[node name="Item54" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="28" unique_id=631963322 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5966816, 0.5298189, -4.5457983)
+lost_spawner = true
+item_id = 23
+
+[node name="Item55" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="29" unique_id=803007952 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0966816, 0.5298189, -9.095798)
+lost_spawner = true
+item_id = 23
+
+[node name="Item56" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="30" unique_id=820635222 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.896682, 0.5298189, -13.895798)
+lost_spawner = true
+item_id = 23
+
+[node name="Item57" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="31" unique_id=897423465 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.896682, 0.5298189, -9.095798)
+lost_spawner = true
+item_id = 23
+
+[node name="Item58" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="32" unique_id=1462139170 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.896682, 0.5298189, -11.5957985)
+lost_spawner = true
+item_id = 23
+
+[node name="Item59" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="33" unique_id=1805391218 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.096682, 0.5298189, -10.495798)
+lost_spawner = true
+item_id = 23
+
+[node name="Item60" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="34" unique_id=1217791223 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.846682, 0.5298189, -11.145798)
+lost_spawner = true
+item_id = 23
+
+[node name="Item61" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="35" unique_id=307621049 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.103319, 0.5298189, -7.1957974)
+lost_spawner = true
+item_id = 23
+
+[node name="Item62" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="36" unique_id=1588036925 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8033195, 0.5298189, -3.8957975)
+lost_spawner = true
+item_id = 23
+
+[node name="Item63" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="37" unique_id=1533222692 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1033192, 0.5298189, -3.8957975)
+lost_spawner = true
+item_id = 23
+
+[node name="Item64" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="38" unique_id=881832857 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.503319, 0.5298189, -14.595797)
+lost_spawner = true
+item_id = 23
+
+[node name="Item65" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="39" unique_id=483582661 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.503319, 0.5298189, -14.595797)
+lost_spawner = true
+item_id = 23
+
+[node name="Item66" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="40" unique_id=1216714836 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8533187, 0.5298189, -14.845797)
+lost_spawner = true
+item_id = 23
+
+[node name="Item67" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="41" unique_id=685521058 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1033185, 0.5298189, -7.8957963)
+lost_spawner = true
+item_id = 23
+
+[node name="Item24" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="42" unique_id=358173496 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3466797, 0.5298189, -2.1457977)
+ytp = true
+ytp_value = 1
+
+[node name="Item25" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="43" unique_id=1668691579 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.99668, 0.5298189, -6.745798)
+ytp = true
+ytp_value = 2
+
+[node name="Item26" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="44" unique_id=721542139 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7966795, 0.5298189, -6.745798)
+ytp = true
+
+[node name="Item27" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="45" unique_id=723977702 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.096679, 0.5298189, -13.895799)
+ytp = true
+ytp_value = 1
+
+[node name="Item28" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="46" unique_id=262248466 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.996679, 0.5298189, -11.045798)
+ytp = true
+
+[node name="Item29" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="47" unique_id=911330003 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.096679, 0.5298189, -2.7957978)
+ytp = true
+ytp_value = 2
+
+[node name="Item30" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="48" unique_id=688936110 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.546679, 0.5298189, 6.9042025)
+ytp = true
+ytp_value = 2
+
+[node name="Item31" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="49" unique_id=736856580 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3966789, 0.5298189, 12.504203)
+ytp = true
+
+[node name="Item32" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="50" unique_id=970612491 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.503322, 0.5298189, -14.5957985)
+ytp = true
+ytp_value = 2
+
+[node name="Item33" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="51" unique_id=1938976347 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.403321, 0.5298189, -5.245798)
+ytp = true
+ytp_value = 1
+
+[node name="Item34" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="52" unique_id=1355316785 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.753322, 0.5298189, -2.595798)
+ytp = true
+ytp_value = 1
+
+[node name="Item35" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="53" unique_id=2134901646 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5033216, 0.5298189, -3.295798)
+ytp = true
+
+[node name="Item36" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="54" unique_id=32418378 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0033216, 0.5298189, 0.45420188)
+ytp = true
+
+[node name="Item37" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="55" unique_id=817685292 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5033216, 0.5298189, 5.4542017)
+ytp = true
+ytp_value = 1
+
+[node name="Item38" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="56" unique_id=80951377 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39667842, 0.5298189, 9.454202)
+ytp = true
+
+[node name="Item39" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="57" unique_id=213843367 instance=ExtResource("19_i055x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0033216, 0.5298189, 9.104201)
+ytp = true
+
+[node name="Item18" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="58" unique_id=544958726 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5533214, 0.5298189, -7.995798)
-item_id = 26
+lost_spawner = true
+item_id = 23
 
-[node name="Item19" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="14" unique_id=1516386829 instance=ExtResource("19_i055x")]
+[node name="Item19" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="59" unique_id=1516386829 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5033207, 0.5298189, -11.195799)
-item_id = 24
+lost_spawner = true
+item_id = 23
 
-[node name="Item20" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="15" unique_id=1001442661 instance=ExtResource("19_i055x")]
+[node name="Item20" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="60" unique_id=1001442661 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0966797, 0.5298189, -13.895799)
 item_id = 28
 
-[node name="Item21" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="16" unique_id=262683404 instance=ExtResource("19_i055x")]
+[node name="Item21" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="61" unique_id=262683404 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.39668, 0.5298189, -6.445798)
-item_id = 32
+lost_spawner = true
+item_id = 23
 
-[node name="Item22" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="17" unique_id=1422960459 instance=ExtResource("19_i055x")]
+[node name="Item22" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="62" unique_id=1422960459 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.746678, 0.5298189, -0.1957978)
-item_id = 27
+lost_spawner = true
+item_id = 23
 
-[node name="Item23" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="18" unique_id=709330934 instance=ExtResource("19_i055x")]
+[node name="Item23" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="63" unique_id=709330934 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5966783, 0.5298189, 2.304202)
-item_id = 31
+lost_spawner = true
+item_id = 23
 
-[node name="Item2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="19" unique_id=1438166688 instance=ExtResource("19_i055x")]
+[node name="Item2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="64" unique_id=1438166688 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2633214, 0.5298189, -6.0260363)
 item_id = 9
 
-[node name="Item3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="20" unique_id=1473300173 instance=ExtResource("19_i055x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1285834, 0.5298189, -2.8088098)
-item_id = 3
-
-[node name="Item4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="21" unique_id=1098652696 instance=ExtResource("19_i055x")]
+[node name="Item4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="65" unique_id=1098652696 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.985504, 0.5298189, 0.75882745)
 item_id = 15
 
-[node name="Item5" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="22" unique_id=1548689244 instance=ExtResource("19_i055x")]
+[node name="Item5" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="66" unique_id=1548689244 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.240545, 0.5298189, -0.7295977)
 item_id = 5
 
-[node name="Item6" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="23" unique_id=341199235 instance=ExtResource("19_i055x")]
+[node name="Item6" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="67" unique_id=341199235 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.101382, 0.52981985, -12.154607)
 
-[node name="Item7" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="24" unique_id=674411247 instance=ExtResource("19_i055x")]
+[node name="Item7" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="68" unique_id=674411247 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.018803, 0.52981794, -11.46183)
 
-[node name="Item8" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="25" unique_id=1220725267 instance=ExtResource("19_i055x")]
+[node name="Item8" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="69" unique_id=1220725267 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.48929, 0.52981794, -0.58363676)
 item_id = 2
 
-[node name="Item9" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="26" unique_id=1792891051 instance=ExtResource("19_i055x")]
+[node name="Item9" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="70" unique_id=1792891051 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3424825, 0.52981794, 0.4434592)
 
-[node name="Item10" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="27" unique_id=149663686 instance=ExtResource("19_i055x")]
+[node name="Item10" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="71" unique_id=149663686 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4996862, 0.5298189, -2.3262835)
 item_id = 4
 
-[node name="Item11" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="28" unique_id=975544776 instance=ExtResource("19_i055x")]
+[node name="Item11" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="72" unique_id=975544776 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5318747, 0.52981985, -6.5162506)
 item_id = 10
 
-[node name="Item12" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="29" unique_id=1197194068 instance=ExtResource("19_i055x")]
+[node name="Item12" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="73" unique_id=1197194068 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3504734, 0.52981985, -13.508025)
 present = true
 
-[node name="Item13" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="30" unique_id=1447012911 instance=ExtResource("19_i055x")]
+[node name="Item13" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="74" unique_id=1447012911 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4680433, 0.52981985, 11.54587)
 present = true
 
-[node name="Item14" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="31" unique_id=1243844244 instance=ExtResource("19_i055x")]
+[node name="Item14" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="75" unique_id=1243844244 instance=ExtResource("19_i055x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.53, -0.50399995)
 item_id = 12
 
-[node name="Storage Locker" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="32" unique_id=231120480 instance=ExtResource("20_02ocw")]
+[node name="Storage Locker" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="76" unique_id=231120480 instance=ExtResource("20_02ocw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11, 0, 13.4)
 
-[node name="BlueLocker9" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="33" unique_id=783997002 instance=ExtResource("16_dnxtr")]
+[node name="BlueLocker9" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="77" unique_id=783997002 instance=ExtResource("16_dnxtr")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.4, 0, -10.5)
 
-[node name="VendingMachine" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="34" unique_id=1884521986 instance=ExtResource("17_3d6um")]
+[node name="VendingMachine" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="78" unique_id=1884521986 instance=ExtResource("17_3d6um")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 0, -3.5)
 
-[node name="VendingMachine2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="35" unique_id=1017540082 instance=ExtResource("17_3d6um")]
+[node name="VendingMachine2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="79" unique_id=1017540082 instance=ExtResource("17_3d6um")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5, 0, -3.5)
 type = "zesty"
 
-[node name="VendingMachine4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="36" unique_id=1001376569 instance=ExtResource("17_3d6um")]
+[node name="VendingMachine4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="80" unique_id=1001376569 instance=ExtResource("17_3d6um")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.65000004, 0, -7.5000005)
 type = "zesty"
 crazy = true
 
-[node name="WaterFountain" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="37" unique_id=1336239719 instance=ExtResource("21_fieot")]
+[node name="WaterFountain" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="81" unique_id=1336239719 instance=ExtResource("21_fieot")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.495615, 0, -1.9881458)
 
-[node name="WaterFountain2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="38" unique_id=1941896220 instance=ExtResource("21_fieot")]
+[node name="WaterFountain2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="82" unique_id=1941896220 instance=ExtResource("21_fieot")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 0, 0.5)
 
-[node name="WaterFountain3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="39" unique_id=2130364543 instance=ExtResource("21_fieot")]
+[node name="WaterFountain3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="83" unique_id=2130364543 instance=ExtResource("21_fieot")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 0, -3.5)
 
-[node name="Sprite3D" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="40" unique_id=1889733005 instance=ExtResource("38_levai")]
+[node name="Sprite3D" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="84" unique_id=1889733005 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 0, 3.5)
 
-[node name="Sprite3D2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="41" unique_id=1058704763 instance=ExtResource("38_levai")]
+[node name="Sprite3D2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="85" unique_id=1058704763 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 7.85)
 
-[node name="Sprite3D3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="42" unique_id=983656352 instance=ExtResource("38_levai")]
+[node name="Sprite3D4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="86" unique_id=990017649 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7999997, 0, 5.6)
+
+[node name="Sprite3D5" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="87" unique_id=844233272 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8000007, 0, 5.6)
+
+[node name="Sprite3D3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="88" unique_id=983656352 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9500003, 0, 1.85)
+
+[node name="RedCluster" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="89" unique_id=45059708 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5, 0, 3.75)
+
+[node name="RedCluster2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="90" unique_id=2015891749 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -10.5, 0, 0.14999962)
+
+[node name="RedCluster3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="91" unique_id=23317787 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -10.5, 0, 1.1499996)
+
+[node name="RedCluster14" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="92" unique_id=61754896 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -7.5, 0, 7.4999995)
+
+[node name="RedCluster15" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="93" unique_id=877833703 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -6.5, 0, 7.4999995)
+
+[node name="RedCluster16" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="94" unique_id=1119464980 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, -10.500001, 0, 9.5)
+
+[node name="RedCluster17" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="95" unique_id=1592969996 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, -10.500001, 0, 10.5)
+
+[node name="RedCluster18" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="96" unique_id=1645824671 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, -10.500001, 0, 11.5)
+
+[node name="RedCluster4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="97" unique_id=508740991 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -7.5, 0, -4.5000005)
+
+[node name="RedCluster5" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="98" unique_id=1074762152 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -4.5, 0, -8.5)
+
+[node name="RedCluster11" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="99" unique_id=907629158 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 1.4000003, 0, -10.5)
+
+[node name="RedCluster12" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="100" unique_id=1099969011 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0.50000024, 0, -3.4999998)
+
+[node name="RedCluster13" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="101" unique_id=424124702 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 1.5000002, 0, -3.4999998)
+
+[node name="RedCluster6" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="102" unique_id=588490024 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -4.5, 0, -7.5)
+
+[node name="RedCluster7" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="103" unique_id=849189495 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -4.5, 0, -6.5)
+
+[node name="RedCluster8" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="104" unique_id=2036143550 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, -4.5, 0, -6.5)
+
+[node name="RedCluster9" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="105" unique_id=1994003012 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, -4.5, 0, -7.5)
+
+[node name="RedCluster10" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="106" unique_id=1818246701 instance=ExtResource("23_sn4tx")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, -4.5, 0, -8.5)
 
 [node name="Electric Boxes" type="Node3D" parent="." index="7" unique_id=2104994584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014, 0.354, -0.587)
@@ -5627,421 +5906,463 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.65, 0.5, 10.3)
 [node name="Sprite3D2" parent="Instanteces_Deco" index="213" unique_id=1813031375 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -7.7500005)
 
-[node name="Sprite3D3" parent="Instanteces_Deco" index="214" unique_id=2001037835 instance=ExtResource("38_levai")]
+[node name="Sprite3D79" parent="Instanteces_Deco" index="214" unique_id=1321803885 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, -10.8)
+
+[node name="Sprite3D80" parent="Instanteces_Deco" index="215" unique_id=1570928717 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000002, 0, -11.8)
+
+[node name="Sprite3D81" parent="Instanteces_Deco" index="216" unique_id=100895590 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79999995, 0, -11.8)
+
+[node name="Sprite3D82" parent="Instanteces_Deco" index="217" unique_id=1081364856 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, 2.7999997)
+
+[node name="Sprite3D83" parent="Instanteces_Deco" index="218" unique_id=830158733 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 2.7999997)
+
+[node name="Sprite3D84" parent="Instanteces_Deco" index="219" unique_id=707773358 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8000004, 0, 14.799999)
+
+[node name="Sprite3D85" parent="Instanteces_Deco" index="220" unique_id=1401857430 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2000003, 0, 14.799999)
+
+[node name="Sprite3D86" parent="Instanteces_Deco" index="221" unique_id=1632779925 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.800001, 0, -6.200001)
+
+[node name="Sprite3D87" parent="Instanteces_Deco" index="222" unique_id=1475017475 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.800001, 0, -8.800001)
+
+[node name="Sprite3D3" parent="Instanteces_Deco" index="223" unique_id=2001037835 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.75)
 
-[node name="Sprite3D4" parent="Instanteces_Deco" index="215" unique_id=535433641 instance=ExtResource("38_levai")]
+[node name="Sprite3D4" parent="Instanteces_Deco" index="224" unique_id=535433641 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -6.2000003)
 
-[node name="Deco25" parent="Instanteces_Deco" index="216" unique_id=1734347710 instance=ExtResource("35_pqhd4")]
+[node name="Deco25" parent="Instanteces_Deco" index="225" unique_id=1734347710 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.4, -7.525)
 
-[node name="Deco26" parent="Instanteces_Deco" index="217" unique_id=24574940 instance=ExtResource("37_0penf")]
+[node name="Deco26" parent="Instanteces_Deco" index="226" unique_id=24574940 instance=ExtResource("37_0penf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0.45000002, -5.25)
 
-[node name="Deco27" parent="Instanteces_Deco" index="218" unique_id=1283785433 instance=ExtResource("36_8f88b")]
+[node name="Deco27" parent="Instanteces_Deco" index="227" unique_id=1283785433 instance=ExtResource("36_8f88b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.150001, 0.45000002, -5.2500005)
 
-[node name="Sprite3D5" parent="Instanteces_Deco" index="219" unique_id=1141401225 instance=ExtResource("38_levai")]
+[node name="Sprite3D5" parent="Instanteces_Deco" index="228" unique_id=1141401225 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2999997, 0, -7.3)
 
-[node name="Deco28" parent="Instanteces_Deco" index="220" unique_id=1621795064 instance=ExtResource("42_levai")]
+[node name="Deco28" parent="Instanteces_Deco" index="229" unique_id=1621795064 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.650001, 0.45000002, -0.90000004)
 
-[node name="Deco61" parent="Instanteces_Deco" index="221" unique_id=897671702 instance=ExtResource("42_levai")]
+[node name="Deco61" parent="Instanteces_Deco" index="230" unique_id=897671702 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.400001, 0.45000002, -2.6000001)
 
-[node name="Deco62" parent="Instanteces_Deco" index="222" unique_id=1979295164 instance=ExtResource("42_levai")]
+[node name="Deco62" parent="Instanteces_Deco" index="231" unique_id=1979295164 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.599999, 0.45000002, -1.8000001)
 
-[node name="Deco63" parent="Instanteces_Deco" index="223" unique_id=1026449141 instance=ExtResource("42_levai")]
+[node name="Deco63" parent="Instanteces_Deco" index="232" unique_id=1026449141 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5499998, 0.45000002, -2.65)
 
-[node name="Deco64" parent="Instanteces_Deco" index="224" unique_id=499304740 instance=ExtResource("42_levai")]
+[node name="Deco64" parent="Instanteces_Deco" index="233" unique_id=499304740 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3999996, 0.45000002, -3.65)
 
-[node name="Deco65" parent="Instanteces_Deco" index="225" unique_id=1300334365 instance=ExtResource("42_levai")]
+[node name="Deco65" parent="Instanteces_Deco" index="234" unique_id=1300334365 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4499993, 0.45000002, -1.4)
 
-[node name="Deco67" parent="Instanteces_Deco" index="226" unique_id=2109341508 instance=ExtResource("42_levai")]
+[node name="Deco67" parent="Instanteces_Deco" index="235" unique_id=2109341508 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5999994, 0.45000002, 0.40000007)
 
-[node name="Deco68" parent="Instanteces_Deco" index="227" unique_id=1648416112 instance=ExtResource("42_levai")]
+[node name="Deco68" parent="Instanteces_Deco" index="236" unique_id=1648416112 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1999993, 0.45000002, 0.40000007)
 
-[node name="Deco69" parent="Instanteces_Deco" index="228" unique_id=503098829 instance=ExtResource("42_levai")]
+[node name="Deco69" parent="Instanteces_Deco" index="237" unique_id=503098829 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54999936, 0.45000002, -2.65)
 
-[node name="Deco29" parent="Instanteces_Deco" index="229" unique_id=2051660024 instance=ExtResource("37_pqhd4")]
+[node name="Deco29" parent="Instanteces_Deco" index="238" unique_id=2051660024 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.4, 6.75)
 
-[node name="Deco30" parent="Instanteces_Deco" index="230" unique_id=1250048177 instance=ExtResource("37_0penf")]
+[node name="Deco30" parent="Instanteces_Deco" index="239" unique_id=1250048177 instance=ExtResource("37_0penf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5681808, 0.35, 5.035797)
 
-[node name="Sprite3D6" parent="Instanteces_Deco" index="231" unique_id=1801219464 instance=ExtResource("38_levai")]
+[node name="Sprite3D6" parent="Instanteces_Deco" index="240" unique_id=1801219464 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, 5.25)
 
-[node name="Deco31" parent="Instanteces_Deco" index="232" unique_id=1236594884 instance=ExtResource("35_pqhd4")]
+[node name="Deco31" parent="Instanteces_Deco" index="241" unique_id=1236594884 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.450001, 0.11000001, -5)
 
-[node name="Deco32" parent="Instanteces_Deco" index="233" unique_id=107180960 instance=ExtResource("37_0penf")]
+[node name="Deco32" parent="Instanteces_Deco" index="242" unique_id=107180960 instance=ExtResource("37_0penf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.065, -6.7000003)
 
-[node name="Deco33" parent="Instanteces_Deco" index="234" unique_id=1119986338 instance=ExtResource("35_pqhd4")]
+[node name="Deco33" parent="Instanteces_Deco" index="243" unique_id=1119986338 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4500003, 0.11000001, -6.05)
 
-[node name="Deco34" parent="Instanteces_Deco" index="235" unique_id=1077838862 instance=ExtResource("35_pqhd4")]
+[node name="Deco34" parent="Instanteces_Deco" index="244" unique_id=1077838862 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0.11000001, -6.65)
 
-[node name="Deco35" parent="Instanteces_Deco" index="236" unique_id=23130673 instance=ExtResource("36_8f88b")]
+[node name="Deco35" parent="Instanteces_Deco" index="245" unique_id=23130673 instance=ExtResource("36_8f88b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1, 0.08, -4.3)
 
-[node name="Deco36" parent="Instanteces_Deco" index="237" unique_id=228038241 instance=ExtResource("37_pqhd4")]
+[node name="Deco36" parent="Instanteces_Deco" index="246" unique_id=228038241 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.900001, 0.02, -7.55)
 
-[node name="Deco37" parent="Instanteces_Deco" index="238" unique_id=1329746451 instance=ExtResource("36_8f88b")]
+[node name="Deco37" parent="Instanteces_Deco" index="247" unique_id=1329746451 instance=ExtResource("36_8f88b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.5, -5.55)
 
-[node name="Deco38" parent="Instanteces_Deco" index="239" unique_id=1599681995 instance=ExtResource("35_pqhd4")]
+[node name="Deco38" parent="Instanteces_Deco" index="248" unique_id=1599681995 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4500003, 0.5, -6.55)
 
-[node name="Deco39" parent="Instanteces_Deco" index="240" unique_id=1398540270 instance=ExtResource("37_0penf")]
+[node name="Deco39" parent="Instanteces_Deco" index="249" unique_id=1398540270 instance=ExtResource("37_0penf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 0.45000002, -6.35)
 
-[node name="Deco40" parent="Instanteces_Deco" index="241" unique_id=736106111 instance=ExtResource("37_pqhd4")]
+[node name="Deco40" parent="Instanteces_Deco" index="250" unique_id=736106111 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.4, -5.6)
 
-[node name="Deco41" parent="Instanteces_Deco" index="242" unique_id=1437962715 instance=ExtResource("35_pqhd4")]
+[node name="Deco41" parent="Instanteces_Deco" index="251" unique_id=1437962715 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.5, -4.25)
 
-[node name="Sprite3D7" parent="Instanteces_Deco" index="243" unique_id=1868280276 instance=ExtResource("38_levai")]
+[node name="Sprite3D7" parent="Instanteces_Deco" index="252" unique_id=1868280276 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, -8.25)
 
-[node name="Deco42" parent="Instanteces_Deco" index="244" unique_id=533982610 instance=ExtResource("37_pqhd4")]
+[node name="Sprite3D91" parent="Instanteces_Deco" index="253" unique_id=1164521780 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -8.25)
+
+[node name="Sprite3D92" parent="Instanteces_Deco" index="254" unique_id=1946584476 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.750001, 0, -4.2)
+
+[node name="Deco42" parent="Instanteces_Deco" index="255" unique_id=533982610 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.700001, 0.4, -12.35)
 
-[node name="Deco43" parent="Instanteces_Deco" index="245" unique_id=382820097 instance=ExtResource("37_pqhd4")]
+[node name="Deco43" parent="Instanteces_Deco" index="256" unique_id=382820097 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.700001, 0.4, -12)
 
-[node name="Deco44" parent="Instanteces_Deco" index="246" unique_id=765569412 instance=ExtResource("37_pqhd4")]
+[node name="Deco44" parent="Instanteces_Deco" index="257" unique_id=765569412 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.700001, 0.4, -11.650001)
 
-[node name="ComputerOff" parent="Instanteces_Deco" index="247" unique_id=1611134789 instance=ExtResource("36_eefp1")]
+[node name="ComputerOff" parent="Instanteces_Deco" index="258" unique_id=1611134789 instance=ExtResource("36_eefp1")]
 transform = Transform3D(-0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, -0.7071067, -3.7, 0.37719038, 4.9)
 
-[node name="Deco45" parent="Instanteces_Deco" index="248" unique_id=1816022050 instance=ExtResource("37_pqhd4")]
+[node name="Deco45" parent="Instanteces_Deco" index="259" unique_id=1816022050 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0.4, 4.1)
 
-[node name="Deco46" parent="Instanteces_Deco" index="249" unique_id=1969941044 instance=ExtResource("37_pqhd4")]
+[node name="Deco46" parent="Instanteces_Deco" index="260" unique_id=1969941044 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.4, -0.95)
 
-[node name="Deco47" parent="Instanteces_Deco" index="250" unique_id=449928954 instance=ExtResource("36_8f88b")]
+[node name="Deco47" parent="Instanteces_Deco" index="261" unique_id=449928954 instance=ExtResource("36_8f88b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.45000002, -0.95)
 
-[node name="Deco48" parent="Instanteces_Deco" index="251" unique_id=1729907405 instance=ExtResource("36_8f88b")]
+[node name="Deco48" parent="Instanteces_Deco" index="262" unique_id=1729907405 instance=ExtResource("36_8f88b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.45000002, -1)
 
-[node name="Deco49" parent="Instanteces_Deco" index="252" unique_id=748905942 instance=ExtResource("35_pqhd4")]
+[node name="Deco49" parent="Instanteces_Deco" index="263" unique_id=748905942 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9500003, 0.5, -2.15)
 
-[node name="Deco50" parent="Instanteces_Deco" index="253" unique_id=291551788 instance=ExtResource("36_8f88b")]
+[node name="Deco50" parent="Instanteces_Deco" index="264" unique_id=291551788 instance=ExtResource("36_8f88b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 0.45000002, -2.15)
 
-[node name="Sprite3D8" parent="Instanteces_Deco" index="254" unique_id=2130564381 instance=ExtResource("38_levai")]
+[node name="Sprite3D8" parent="Instanteces_Deco" index="265" unique_id=2130564381 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0, -2.5500002)
 
-[node name="Sprite3D9" parent="Instanteces_Deco" index="255" unique_id=1112543884 instance=ExtResource("38_levai")]
+[node name="Sprite3D9" parent="Instanteces_Deco" index="266" unique_id=1112543884 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, -2.7)
 
-[node name="Deco51" parent="Instanteces_Deco" index="256" unique_id=2067415499 instance=ExtResource("37_pqhd4")]
+[node name="Deco51" parent="Instanteces_Deco" index="267" unique_id=2067415499 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.400001, 0.4, 0.75)
 
-[node name="Deco52" parent="Instanteces_Deco" index="257" unique_id=1877157827 instance=ExtResource("37_0penf")]
+[node name="Deco52" parent="Instanteces_Deco" index="268" unique_id=1877157827 instance=ExtResource("37_0penf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.55, 0.45000002, 0.8)
 
-[node name="Sprite3D10" parent="Instanteces_Deco" index="258" unique_id=230753447 instance=ExtResource("38_levai")]
+[node name="Sprite3D10" parent="Instanteces_Deco" index="269" unique_id=230753447 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -0.35)
 
-[node name="Deco53" parent="Instanteces_Deco" index="259" unique_id=1768860492 instance=ExtResource("37_pqhd4")]
+[node name="Deco53" parent="Instanteces_Deco" index="270" unique_id=1768860492 instance=ExtResource("37_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.55, -6)
 
-[node name="Deco54" parent="Instanteces_Deco" index="260" unique_id=681978133 instance=ExtResource("37_0penf")]
+[node name="Deco54" parent="Instanteces_Deco" index="271" unique_id=681978133 instance=ExtResource("37_0penf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0.35, -11.05)
 
-[node name="Deco55" parent="Instanteces_Deco" index="261" unique_id=91166106 instance=ExtResource("42_levai")]
+[node name="Deco55" parent="Instanteces_Deco" index="272" unique_id=91166106 instance=ExtResource("42_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.4, -10.5)
 
-[node name="Deco56" parent="Instanteces_Deco" index="262" unique_id=13607856 instance=ExtResource("35_pqhd4")]
+[node name="Deco56" parent="Instanteces_Deco" index="273" unique_id=13607856 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.900001, 0.4, -12.15)
 
-[node name="Deco57" parent="Instanteces_Deco" index="263" unique_id=1974176878 instance=ExtResource("36_8f88b")]
+[node name="Deco57" parent="Instanteces_Deco" index="274" unique_id=1974176878 instance=ExtResource("36_8f88b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.35, -12.150001)
 
-[node name="Deco58" parent="Instanteces_Deco" index="264" unique_id=896917948 instance=ExtResource("35_pqhd4")]
+[node name="Deco58" parent="Instanteces_Deco" index="275" unique_id=896917948 instance=ExtResource("35_pqhd4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0.4, -9.95)
 
-[node name="Deco59" parent="Instanteces_Deco" index="265" unique_id=1741996976 instance=ExtResource("36_8f88b")]
+[node name="Deco59" parent="Instanteces_Deco" index="276" unique_id=1741996976 instance=ExtResource("36_8f88b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0.35, -10.5)
 
-[node name="Deco60" parent="Instanteces_Deco" index="266" unique_id=822139990 instance=ExtResource("37_0penf")]
+[node name="Deco60" parent="Instanteces_Deco" index="277" unique_id=822139990 instance=ExtResource("37_0penf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.35, -11.6)
 
-[node name="Deco66" parent="Instanteces_Deco" index="267" unique_id=2037909568 instance=ExtResource("41_4lsdf")]
+[node name="Deco66" parent="Instanteces_Deco" index="278" unique_id=2037909568 instance=ExtResource("41_4lsdf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5500002, 0.32000002, -2.55)
 
-[node name="Sprite3D11" parent="Instanteces_Deco" index="268" unique_id=1197916304 instance=ExtResource("38_levai")]
+[node name="Sprite3D11" parent="Instanteces_Deco" index="279" unique_id=1197916304 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0, 0.7)
 
-[node name="Sprite3D12" parent="Instanteces_Deco" index="269" unique_id=297339962 instance=ExtResource("38_levai")]
+[node name="Sprite3D12" parent="Instanteces_Deco" index="280" unique_id=297339962 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1500001, 0, -3.7)
 
-[node name="Sprite3D13" parent="Instanteces_Deco" index="270" unique_id=990017649 instance=ExtResource("38_levai")]
+[node name="Sprite3D13" parent="Instanteces_Deco" index="281" unique_id=936246235 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, -0.84999996)
 
-[node name="Sprite3D14" parent="Instanteces_Deco" index="271" unique_id=1185686316 instance=ExtResource("38_levai")]
+[node name="Sprite3D14" parent="Instanteces_Deco" index="282" unique_id=1185686316 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8500004, 0, 0.75)
 
-[node name="Sprite3D15" parent="Instanteces_Deco" index="272" unique_id=849867264 instance=ExtResource("38_levai")]
+[node name="Sprite3D15" parent="Instanteces_Deco" index="283" unique_id=849867264 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 0, 0.75)
 
-[node name="Sprite3D16" parent="Instanteces_Deco" index="273" unique_id=586230126 instance=ExtResource("38_levai")]
+[node name="Sprite3D16" parent="Instanteces_Deco" index="284" unique_id=586230126 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8500004, 0, 4.85)
 
-[node name="Sprite3D17" parent="Instanteces_Deco" index="274" unique_id=702960203 instance=ExtResource("38_levai")]
+[node name="Sprite3D88" parent="Instanteces_Deco" index="285" unique_id=1969187179 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8500001, 0, 9.650001)
+
+[node name="Sprite3D89" parent="Instanteces_Deco" index="286" unique_id=759389534 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 0, 13.150001)
+
+[node name="Sprite3D90" parent="Instanteces_Deco" index="287" unique_id=1147908949 instance=ExtResource("38_levai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 0, 13.85)
+
+[node name="Sprite3D17" parent="Instanteces_Deco" index="288" unique_id=702960203 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0, 2.3)
 
-[node name="Sprite3D18" parent="Instanteces_Deco" index="275" unique_id=1019943920 instance=ExtResource("38_levai")]
+[node name="Sprite3D18" parent="Instanteces_Deco" index="289" unique_id=1019943920 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.7, 0, 4.5)
 
-[node name="Sprite3D19" parent="Instanteces_Deco" index="276" unique_id=1890272135 instance=ExtResource("38_levai")]
+[node name="Sprite3D19" parent="Instanteces_Deco" index="290" unique_id=1890272135 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.7, 0, 3.1000001)
 
-[node name="Sprite3D20" parent="Instanteces_Deco" index="277" unique_id=941792525 instance=ExtResource("38_levai")]
+[node name="Sprite3D20" parent="Instanteces_Deco" index="291" unique_id=941792525 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.150001, 0, 6.55)
 
-[node name="Sprite3D21" parent="Instanteces_Deco" index="278" unique_id=2122533303 instance=ExtResource("38_levai")]
+[node name="Sprite3D21" parent="Instanteces_Deco" index="292" unique_id=2122533303 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.3, 0, 3.4)
 
-[node name="Sprite3D22" parent="Instanteces_Deco" index="279" unique_id=1342526817 instance=ExtResource("38_levai")]
+[node name="Sprite3D22" parent="Instanteces_Deco" index="293" unique_id=1342526817 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, -15.450001)
 
-[node name="Sprite3D23" parent="Instanteces_Deco" index="280" unique_id=868412031 instance=ExtResource("38_levai")]
+[node name="Sprite3D23" parent="Instanteces_Deco" index="294" unique_id=868412031 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8500004, 0, -15.3)
 
-[node name="Sprite3D24" parent="Instanteces_Deco" index="281" unique_id=1222027362 instance=ExtResource("38_levai")]
+[node name="Sprite3D24" parent="Instanteces_Deco" index="295" unique_id=1222027362 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6500006, 0, -15.45)
 
-[node name="Sprite3D25" parent="Instanteces_Deco" index="282" unique_id=455853082 instance=ExtResource("38_levai")]
+[node name="Sprite3D25" parent="Instanteces_Deco" index="296" unique_id=455853082 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1000004, 0, -15.650001)
 
-[node name="Sprite3D26" parent="Instanteces_Deco" index="283" unique_id=2147343010 instance=ExtResource("38_levai")]
+[node name="Sprite3D26" parent="Instanteces_Deco" index="297" unique_id=2147343010 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6000004, 0, -15.900001)
 
-[node name="Sprite3D27" parent="Instanteces_Deco" index="284" unique_id=992294090 instance=ExtResource("38_levai")]
+[node name="Sprite3D27" parent="Instanteces_Deco" index="298" unique_id=992294090 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -15.85)
 
-[node name="Sprite3D28" parent="Instanteces_Deco" index="285" unique_id=725752612 instance=ExtResource("38_levai")]
+[node name="Sprite3D28" parent="Instanteces_Deco" index="299" unique_id=725752612 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -17.35)
 
-[node name="Sprite3D29" parent="Instanteces_Deco" index="286" unique_id=974115690 instance=ExtResource("38_levai")]
+[node name="Sprite3D29" parent="Instanteces_Deco" index="300" unique_id=974115690 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3499994, 0, -16.75)
 
-[node name="Sprite3D30" parent="Instanteces_Deco" index="287" unique_id=2030866440 instance=ExtResource("38_levai")]
+[node name="Sprite3D30" parent="Instanteces_Deco" index="301" unique_id=2030866440 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 0, -17.550001)
 
-[node name="Sprite3D31" parent="Instanteces_Deco" index="288" unique_id=1928221533 instance=ExtResource("38_levai")]
+[node name="Sprite3D31" parent="Instanteces_Deco" index="302" unique_id=1928221533 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, -16.6)
 
-[node name="Sprite3D32" parent="Instanteces_Deco" index="289" unique_id=1979526989 instance=ExtResource("38_levai")]
+[node name="Sprite3D32" parent="Instanteces_Deco" index="303" unique_id=1979526989 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -13.650001)
 
-[node name="Sprite3D33" parent="Instanteces_Deco" index="290" unique_id=434450160 instance=ExtResource("38_levai")]
+[node name="Sprite3D33" parent="Instanteces_Deco" index="304" unique_id=434450160 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.450001, 0, -14.75)
 
-[node name="Sprite3D34" parent="Instanteces_Deco" index="291" unique_id=484777818 instance=ExtResource("38_levai")]
+[node name="Sprite3D34" parent="Instanteces_Deco" index="305" unique_id=484777818 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.400001, 0, -13.900001)
 
-[node name="Sprite3D35" parent="Instanteces_Deco" index="292" unique_id=622022982 instance=ExtResource("38_levai")]
+[node name="Sprite3D35" parent="Instanteces_Deco" index="306" unique_id=622022982 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.35, 0, -15.3)
 
-[node name="Sprite3D36" parent="Instanteces_Deco" index="293" unique_id=2026020450 instance=ExtResource("38_levai")]
+[node name="Sprite3D36" parent="Instanteces_Deco" index="307" unique_id=2026020450 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0, -14.5)
 
-[node name="Sprite3D37" parent="Instanteces_Deco" index="294" unique_id=1324419741 instance=ExtResource("38_levai")]
+[node name="Sprite3D37" parent="Instanteces_Deco" index="308" unique_id=1324419741 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -15.5)
 
-[node name="Sprite3D38" parent="Instanteces_Deco" index="295" unique_id=1206993411 instance=ExtResource("38_levai")]
+[node name="Sprite3D38" parent="Instanteces_Deco" index="309" unique_id=1206993411 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.55, 0, -17.5)
 
-[node name="Sprite3D39" parent="Instanteces_Deco" index="296" unique_id=1900964107 instance=ExtResource("38_levai")]
+[node name="Sprite3D39" parent="Instanteces_Deco" index="310" unique_id=1900964107 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, -17.050001)
 
-[node name="Sprite3D40" parent="Instanteces_Deco" index="297" unique_id=15390657 instance=ExtResource("38_levai")]
+[node name="Sprite3D40" parent="Instanteces_Deco" index="311" unique_id=15390657 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -14.75)
 
-[node name="Sprite3D41" parent="Instanteces_Deco" index="298" unique_id=986321551 instance=ExtResource("38_levai")]
+[node name="Sprite3D41" parent="Instanteces_Deco" index="312" unique_id=986321551 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, 0, -7.3)
 
-[node name="Sprite3D42" parent="Instanteces_Deco" index="299" unique_id=959524849 instance=ExtResource("38_levai")]
+[node name="Sprite3D42" parent="Instanteces_Deco" index="313" unique_id=959524849 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, -5.9500003)
 
-[node name="Sprite3D43" parent="Instanteces_Deco" index="300" unique_id=213594204 instance=ExtResource("38_levai")]
+[node name="Sprite3D43" parent="Instanteces_Deco" index="314" unique_id=213594204 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.55, 0, -4.15)
 
-[node name="Sprite3D44" parent="Instanteces_Deco" index="301" unique_id=790499054 instance=ExtResource("38_levai")]
+[node name="Sprite3D44" parent="Instanteces_Deco" index="315" unique_id=790499054 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.35, 0, -3.45)
 
-[node name="Sprite3D45" parent="Instanteces_Deco" index="302" unique_id=845681769 instance=ExtResource("38_levai")]
+[node name="Sprite3D45" parent="Instanteces_Deco" index="316" unique_id=845681769 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.400001, 0, -1.95)
 
-[node name="Sprite3D46" parent="Instanteces_Deco" index="303" unique_id=321538669 instance=ExtResource("38_levai")]
+[node name="Sprite3D46" parent="Instanteces_Deco" index="317" unique_id=321538669 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.35, 0, -1.4)
 
-[node name="Sprite3D47" parent="Instanteces_Deco" index="304" unique_id=721902114 instance=ExtResource("38_levai")]
+[node name="Sprite3D47" parent="Instanteces_Deco" index="318" unique_id=721902114 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.400001, 0, 1.15)
 
-[node name="Sprite3D48" parent="Instanteces_Deco" index="305" unique_id=2126847222 instance=ExtResource("38_levai")]
+[node name="Sprite3D48" parent="Instanteces_Deco" index="319" unique_id=2126847222 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.150001, 0, 2.15)
 
-[node name="Sprite3D49" parent="Instanteces_Deco" index="306" unique_id=378839167 instance=ExtResource("38_levai")]
+[node name="Sprite3D49" parent="Instanteces_Deco" index="320" unique_id=378839167 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 2.5)
 
-[node name="Sprite3D50" parent="Instanteces_Deco" index="307" unique_id=879116790 instance=ExtResource("38_levai")]
+[node name="Sprite3D50" parent="Instanteces_Deco" index="321" unique_id=879116790 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.25, 0, 2.75)
 
-[node name="Sprite3D51" parent="Instanteces_Deco" index="308" unique_id=649320623 instance=ExtResource("38_levai")]
+[node name="Sprite3D51" parent="Instanteces_Deco" index="322" unique_id=649320623 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, 0, 2.3500001)
 
-[node name="Sprite3D52" parent="Instanteces_Deco" index="309" unique_id=1978796412 instance=ExtResource("38_levai")]
+[node name="Sprite3D52" parent="Instanteces_Deco" index="323" unique_id=1978796412 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1, 0, 1.9)
 
-[node name="Sprite3D53" parent="Instanteces_Deco" index="310" unique_id=896906224 instance=ExtResource("38_levai")]
+[node name="Sprite3D53" parent="Instanteces_Deco" index="324" unique_id=896906224 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7000003, 0, 14.25)
 
-[node name="Sprite3D54" parent="Instanteces_Deco" index="311" unique_id=1043290950 instance=ExtResource("38_levai")]
+[node name="Sprite3D54" parent="Instanteces_Deco" index="325" unique_id=1043290950 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7000003, 0, 14.8)
 
-[node name="Sprite3D55" parent="Instanteces_Deco" index="312" unique_id=1495728500 instance=ExtResource("38_levai")]
+[node name="Sprite3D55" parent="Instanteces_Deco" index="326" unique_id=1495728500 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7000003, 0, 15.6)
 
-[node name="Sprite3D56" parent="Instanteces_Deco" index="313" unique_id=1358245105 instance=ExtResource("38_levai")]
+[node name="Sprite3D56" parent="Instanteces_Deco" index="327" unique_id=1358245105 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 0, 15.2)
 
-[node name="Sprite3D57" parent="Instanteces_Deco" index="314" unique_id=619842379 instance=ExtResource("38_levai")]
+[node name="Sprite3D57" parent="Instanteces_Deco" index="328" unique_id=619842379 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 0, 14.55)
 
-[node name="Sprite3D58" parent="Instanteces_Deco" index="315" unique_id=1089941121 instance=ExtResource("38_levai")]
+[node name="Sprite3D58" parent="Instanteces_Deco" index="329" unique_id=1089941121 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 0, 15.6)
 
-[node name="Sprite3D59" parent="Instanteces_Deco" index="316" unique_id=872228360 instance=ExtResource("38_levai")]
+[node name="Sprite3D59" parent="Instanteces_Deco" index="330" unique_id=872228360 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, 14.35)
 
-[node name="Sprite3D60" parent="Instanteces_Deco" index="317" unique_id=1767085968 instance=ExtResource("38_levai")]
+[node name="Sprite3D60" parent="Instanteces_Deco" index="331" unique_id=1767085968 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 0, 15.400001)
 
-[node name="Sprite3D61" parent="Instanteces_Deco" index="318" unique_id=281198842 instance=ExtResource("38_levai")]
+[node name="Sprite3D61" parent="Instanteces_Deco" index="332" unique_id=281198842 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 13.900001)
 
-[node name="Sprite3D62" parent="Instanteces_Deco" index="319" unique_id=1372085968 instance=ExtResource("38_levai")]
+[node name="Sprite3D62" parent="Instanteces_Deco" index="333" unique_id=1372085968 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 10.45)
 
-[node name="Sprite3D63" parent="Instanteces_Deco" index="320" unique_id=903288447 instance=ExtResource("38_levai")]
+[node name="Sprite3D63" parent="Instanteces_Deco" index="334" unique_id=903288447 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 0, 11.3)
 
-[node name="Sprite3D64" parent="Instanteces_Deco" index="321" unique_id=616727463 instance=ExtResource("38_levai")]
+[node name="Sprite3D64" parent="Instanteces_Deco" index="335" unique_id=616727463 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4500003, 0, 9.25)
 
-[node name="Sprite3D65" parent="Instanteces_Deco" index="322" unique_id=1984932027 instance=ExtResource("38_levai")]
+[node name="Sprite3D65" parent="Instanteces_Deco" index="336" unique_id=1984932027 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2000003, 0, 1.25)
 
-[node name="Sprite3D66" parent="Instanteces_Deco" index="323" unique_id=1362385006 instance=ExtResource("38_levai")]
+[node name="Sprite3D66" parent="Instanteces_Deco" index="337" unique_id=1362385006 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0.85)
 
-[node name="Sprite3D67" parent="Instanteces_Deco" index="324" unique_id=594148438 instance=ExtResource("38_levai")]
+[node name="Sprite3D67" parent="Instanteces_Deco" index="338" unique_id=594148438 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 0, 12.2)
 
-[node name="Sprite3D68" parent="Instanteces_Deco" index="325" unique_id=316646879 instance=ExtResource("38_levai")]
+[node name="Sprite3D68" parent="Instanteces_Deco" index="339" unique_id=316646879 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2000003, 0, 12.85)
 
-[node name="Sprite3D69" parent="Instanteces_Deco" index="326" unique_id=322704357 instance=ExtResource("38_levai")]
+[node name="Sprite3D69" parent="Instanteces_Deco" index="340" unique_id=322704357 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2000003, 0, 12.55)
 
-[node name="Sprite3D70" parent="Instanteces_Deco" index="327" unique_id=1071099526 instance=ExtResource("38_levai")]
+[node name="Sprite3D70" parent="Instanteces_Deco" index="341" unique_id=1071099526 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 0, 12.25)
 
-[node name="Sprite3D71" parent="Instanteces_Deco" index="328" unique_id=1095826961 instance=ExtResource("38_levai")]
+[node name="Sprite3D71" parent="Instanteces_Deco" index="342" unique_id=1095826961 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.85, 0, 12.3)
 
-[node name="Sprite3D72" parent="Instanteces_Deco" index="329" unique_id=1343149127 instance=ExtResource("38_levai")]
+[node name="Sprite3D72" parent="Instanteces_Deco" index="343" unique_id=1343149127 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4500003, 0, 12.5)
 
-[node name="Sprite3D73" parent="Instanteces_Deco" index="330" unique_id=9548593 instance=ExtResource("38_levai")]
+[node name="Sprite3D73" parent="Instanteces_Deco" index="344" unique_id=9548593 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, 12.85)
 
-[node name="Sprite3D74" parent="Instanteces_Deco" index="331" unique_id=490531852 instance=ExtResource("38_levai")]
+[node name="Sprite3D74" parent="Instanteces_Deco" index="345" unique_id=490531852 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0, 12.8)
 
-[node name="Sprite3D75" parent="Instanteces_Deco" index="332" unique_id=1015662343 instance=ExtResource("38_levai")]
+[node name="Sprite3D75" parent="Instanteces_Deco" index="346" unique_id=1015662343 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0, 12.45)
 
-[node name="Sprite3D76" parent="Instanteces_Deco" index="333" unique_id=1129641248 instance=ExtResource("38_levai")]
+[node name="Sprite3D76" parent="Instanteces_Deco" index="347" unique_id=1129641248 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, 12.1)
 
-[node name="Sprite3D77" parent="Instanteces_Deco" index="334" unique_id=2040555292 instance=ExtResource("38_levai")]
+[node name="Sprite3D77" parent="Instanteces_Deco" index="348" unique_id=2040555292 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7000003, 0, 12.1)
 
-[node name="Sprite3D78" parent="Instanteces_Deco" index="335" unique_id=1303976468 instance=ExtResource("38_levai")]
+[node name="Sprite3D78" parent="Instanteces_Deco" index="349" unique_id=1303976468 instance=ExtResource("38_levai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, 12.75)
 
-[node name="Chalkboard" parent="Instanteces_Deco" index="336" unique_id=1818549185 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard" parent="Instanteces_Deco" index="350" unique_id=1818549185 instance=ExtResource("27_xaobb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 3.55)
 sprite = ExtResource("28_tswn4")
 
-[node name="Chalkboard3" parent="Instanteces_Deco" index="337" unique_id=1982917380 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard3" parent="Instanteces_Deco" index="351" unique_id=1982917380 instance=ExtResource("27_xaobb")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.49999982, 0, -6)
 sprite = ExtResource("29_tswn4")
 
-[node name="Chalkboard2" parent="Instanteces_Deco" index="338" unique_id=1517298959 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard2" parent="Instanteces_Deco" index="352" unique_id=1517298959 instance=ExtResource("27_xaobb")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.7, 0, 5.9799995)
 sprite = ExtResource("29_dnxtr")
 
-[node name="Chalkboard4" parent="Instanteces_Deco" index="339" unique_id=262081305 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard4" parent="Instanteces_Deco" index="353" unique_id=262081305 instance=ExtResource("27_xaobb")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.5, 0, 13.000001)
 sprite = ExtResource("46_fieot")
 
-[node name="Chalkboard5" parent="Instanteces_Deco" index="340" unique_id=1191264902 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard5" parent="Instanteces_Deco" index="354" unique_id=1191264902 instance=ExtResource("27_xaobb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49999997, 0, 8)
 sprite = ExtResource("47_a73rt")
 
-[node name="Chalkboard6" parent="Instanteces_Deco" index="341" unique_id=180450603 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard6" parent="Instanteces_Deco" index="355" unique_id=180450603 instance=ExtResource("27_xaobb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -3)
 sprite = ExtResource("48_k3bke")
 
-[node name="Chalkboard7" parent="Instanteces_Deco" index="342" unique_id=1490975894 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard7" parent="Instanteces_Deco" index="356" unique_id=1490975894 instance=ExtResource("27_xaobb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -3)
 sprite = ExtResource("49_sn4tx")
 
-[node name="Chalkboard8" parent="Instanteces_Deco" index="343" unique_id=848211103 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard8" parent="Instanteces_Deco" index="357" unique_id=848211103 instance=ExtResource("27_xaobb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 0, -7.0000005)
 sprite = ExtResource("50_uf2w5")
 
-[node name="Chalkboard11" parent="Instanteces_Deco" index="344" unique_id=1843204382 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard11" parent="Instanteces_Deco" index="358" unique_id=1843204382 instance=ExtResource("27_xaobb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.0000005, 0, -11.5)
 sprite = ExtResource("47_a73rt")
 
-[node name="Chalkboard13" parent="Instanteces_Deco" index="345" unique_id=753663663 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard13" parent="Instanteces_Deco" index="359" unique_id=753663663 instance=ExtResource("27_xaobb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 0, -11.5)
 sprite = ExtResource("51_a73rt")
 
-[node name="Chalkboard12" parent="Instanteces_Deco" index="346" unique_id=1363971948 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard12" parent="Instanteces_Deco" index="360" unique_id=1363971948 instance=ExtResource("27_xaobb")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -11.5)
 sprite = ExtResource("47_a73rt")
 
-[node name="Chalkboard9" parent="Instanteces_Deco" index="347" unique_id=1520584716 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard9" parent="Instanteces_Deco" index="361" unique_id=1520584716 instance=ExtResource("27_xaobb")]
 transform = Transform3D(0.86602545, -0.50000006, 0, 0.50000006, 0.86602545, 0, 0, 0, 1, 9.5, -0.05, -8.000001)
 sprite = ExtResource("51_poeui")
 
-[node name="Chalkboard10" parent="Instanteces_Deco" index="348" unique_id=2077823185 instance=ExtResource("27_xaobb")]
+[node name="Chalkboard10" parent="Instanteces_Deco" index="362" unique_id=2077823185 instance=ExtResource("27_xaobb")]
 transform = Transform3D(0.70710677, 0.7071068, 3.090862e-08, 0, -4.371139e-08, 1, 0.7071068, -0.70710677, -3.0908616e-08, 9.05, 0, -4.200001)
 sprite = ExtResource("47_a73rt")
 
