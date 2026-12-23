@@ -13,7 +13,7 @@ const SPEED_WALK: float = 1.6
 const STAM_LOSS_SPEED: float = 0.1
 const STAM_GAIN_SPEED: float = 0.2
 var running: bool = false
-var inventory: Array[int] = [2, 16, 17, 18, 19]
+var inventory: Array[int] = [0, 0, 0, 0, 0]
 
 
 var faculty_time: float = 0.0
