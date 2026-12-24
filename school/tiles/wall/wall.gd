@@ -19,9 +19,12 @@ var can_poster: bool = false
 func updated():
 	if !is_node_ready(): return
 	
+	if !Engine.is_editor_hint():
+		if front_texture is PlaceholderTexture2D: front_texture = null
+		if back_texture is PlaceholderTexture2D: back_texture = null
 	MeshHelper.set_face_albedo($Mesh, front_texture, back_texture)
 	
-	can_poster = (front_texture is not PlaceholderTexture2D and back_texture is not PlaceholderTexture2D) and !portal_open and poster_able
+	can_poster = (front_texture != null and back_texture != null) and !portal_open and poster_able
 
 var portal_open: bool = false
 func open_portal():

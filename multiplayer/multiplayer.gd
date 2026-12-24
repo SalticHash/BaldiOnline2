@@ -19,7 +19,7 @@ func _ready() -> void:
 #################### HOST ######################
 var playerSpawner: MultiplayerSpawner
 func load_world() -> void:
-	await $World.change_map(level2)
+	await $World.change_map(level3)
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
 
@@ -97,7 +97,7 @@ func connected():
 	var player = {
 		"id": sender_id,
 		"username": "Player #" + str(sender_id),
-		"type": 0 if sender_id != 1 else  0,
+		"type": 1 if sender_id != 1 else  0,
 		"skin": -1,
 		"points": 0
 	}

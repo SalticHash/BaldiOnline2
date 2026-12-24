@@ -206,9 +206,7 @@ func go_to_detention() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func got_detention():
-	look_at_from_position(detention_pos, principal_detention_pos)
-	rotation.z = 0.0
-	rotation.x = 0.0
+	rotation = detention_node.rotation
 
 func update_detention():
 	$Status.update_gauge("time", detention_time, real_detention_duration)

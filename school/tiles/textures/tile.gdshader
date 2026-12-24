@@ -1,7 +1,7 @@
 shader_type spatial;
 
 uniform bool billboard = false;
-uniform sampler2D albedo : source_color, filter_nearest;
+uniform sampler2D albedo : source_color, filter_nearest, hint_default_transparent;
 uniform bool use_mask = false;
 uniform sampler2D mask : source_color, filter_nearest;
 uniform bool use_overlay = false;

@@ -189,9 +189,7 @@ func sent_to_detention(c: NodePath):
 	var node_c = get_node(c)
 	node_c.get_node("Sprite").modulate = Color.WHITE
 	node_c.get_node("NameLabel").hide()
-	look_at_from_position(principal_detention_pos, detention_pos)
-	rotation.z = 0.0
-	rotation.x = 0.0
+	rotation = principal_detention_node.rotation
 
 func call_whistle(_pos: Vector3):
 	play_sound.rpc("coming")
