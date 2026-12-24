@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ptv8gcr4h5fy" path="res://characters/base/StatusGauge/status.tscn" id="10_w4cxq"]
 [ext_resource type="Texture2D" uid="uid://cqe83iwuvslyr" path="res://characters/beans/beans_overlay.png" id="11_54y2e"]
 [ext_resource type="Texture2D" uid="uid://bdya4duc1eooe" path="res://characters/beans/beans_enemywad.png" id="12_8bnkh"]
+[ext_resource type="Script" uid="uid://cnu8kdy23f1gd" path="res://helper_scripts/billboard.gd" id="12_qgcpb"]
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_jh3y0"]
 
@@ -620,11 +621,24 @@ expand_mode = 1
 root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_8bnkh")
 
-[node name="GumWad" type="Sprite3D" parent="." unique_id=1610034410]
+[node name="GumWad" type="Node3D" parent="." unique_id=1101393882]
 visible = false
+script = ExtResource("12_qgcpb")
+
+[node name="Front" type="Sprite3D" parent="GumWad" unique_id=1083719017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 offset = Vector2(0, 32)
 pixel_size = 0.005
-billboard = 2
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_8bnkh")
+
+[node name="Back" type="Sprite3D" parent="GumWad" unique_id=21843473]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.01)
+offset = Vector2(0, 32)
+pixel_size = 0.005
+double_sided = false
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("12_8bnkh")

@@ -78,6 +78,9 @@ func scan_visible_characters() -> Array[BaseController]:
 		if c == self or !character_mask.has(c.type): continue
 		if !c.visible: continue
 		if targets.has(c): continue
+		if Server.fog:
+			var d2 = c.global_position.distance_squared_to(global_position)
+			if d2 > Server.FOG_RANGE: continue
 		params.collision_mask = character_mask[c.type]
 		params.to = c.global_position + Vector3(0, 0.5, 0)
 		var dict: Dictionary = space_state.intersect_ray(params)

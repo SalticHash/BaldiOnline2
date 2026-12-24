@@ -12,7 +12,185 @@
 [ext_resource type="Script" uid="uid://csvvgeedngr0g" path="res://school/principal_balloon.gd" id="10_rhqlf"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="11_l5lfc"]
 [ext_resource type="AudioStream" uid="uid://detfjniwidx01" path="res://school/mus_party.wav" id="11_xii2b"]
+[ext_resource type="AudioStream" uid="uid://qgsqbwlxfmn7" path="res://school/Creepy Old Computer.wav" id="14_m3nah"]
 [ext_resource type="MeshLibrary" uid="uid://o11ofqkkduu8" path="res://school/tiles/libraries/ceiling_mesh_library.tres" id="16_qp8pk"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_m3nah"]
+properties/0/path = NodePath(".:last_position")
+properties/0/spawn = false
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:target_position")
+properties/1/spawn = false
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:dist")
+properties/2/spawn = false
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:progress")
+properties/3/spawn = false
+properties/3/replication_mode = 2
+
+[sub_resource type="Environment" id="Environment_l5lfc"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+fog_mode = 1
+fog_light_color = Color(0.84244686, 0.8424469, 0.84244686, 1)
+fog_density = 0.0
+fog_depth_begin = 0.5
+fog_depth_end = 4.0
+
+[sub_resource type="Animation" id="Animation_l5lfc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:fog_enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:fog_density")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FogMusic:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_m3nah"]
+resource_name = "off"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:fog_enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:fog_density")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 2),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FogMusic")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FogMusic:volume_db")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 2),
+"update": 0,
+"values": [0.0, -30.0]
+}
+
+[sub_resource type="Animation" id="Animation_fm1jd"]
+resource_name = "on"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:fog_enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:fog_density")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FogMusic")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FogMusic:volume_db")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7jqyl"]
+_data = {
+&"RESET": SubResource("Animation_l5lfc"),
+&"off": SubResource("Animation_m3nah"),
+&"on": SubResource("Animation_fm1jd")
+}
 
 [node name="School" type="Node3D" unique_id=1693636796]
 script = ExtResource("1_ivpvi")
@@ -93,6 +271,9 @@ hframes = 4
 vframes = 2
 script = ExtResource("10_rhqlf")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="PrincipalOffice/Balloons/Balloon1" unique_id=1343860234]
+replication_config = SubResource("SceneReplicationConfig_m3nah")
+
 [node name="Balloon2" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=828859514]
 offset = Vector2(0, 150)
 pixel_size = 0.0033333
@@ -106,6 +287,9 @@ hframes = 4
 vframes = 2
 frame = 1
 script = ExtResource("10_rhqlf")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="PrincipalOffice/Balloons/Balloon2" unique_id=597428479]
+replication_config = SubResource("SceneReplicationConfig_m3nah")
 
 [node name="Balloon3" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=1742397594]
 offset = Vector2(0, 150)
@@ -121,6 +305,9 @@ vframes = 2
 frame = 2
 script = ExtResource("10_rhqlf")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="PrincipalOffice/Balloons/Balloon3" unique_id=850827420]
+replication_config = SubResource("SceneReplicationConfig_m3nah")
+
 [node name="Balloon4" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=2018990703]
 offset = Vector2(0, 150)
 pixel_size = 0.0033333
@@ -134,6 +321,9 @@ hframes = 4
 vframes = 2
 frame = 3
 script = ExtResource("10_rhqlf")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="PrincipalOffice/Balloons/Balloon4" unique_id=1662480206]
+replication_config = SubResource("SceneReplicationConfig_m3nah")
 
 [node name="Balloon5" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=1027562832]
 offset = Vector2(0, 150)
@@ -149,6 +339,9 @@ vframes = 2
 frame = 4
 script = ExtResource("10_rhqlf")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="PrincipalOffice/Balloons/Balloon5" unique_id=1629120512]
+replication_config = SubResource("SceneReplicationConfig_m3nah")
+
 [node name="Balloon6" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=892737781]
 offset = Vector2(0, 150)
 pixel_size = 0.0033333
@@ -162,6 +355,9 @@ hframes = 4
 vframes = 2
 frame = 5
 script = ExtResource("10_rhqlf")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="PrincipalOffice/Balloons/Balloon6" unique_id=235530770]
+replication_config = SubResource("SceneReplicationConfig_m3nah")
 
 [node name="Balloon7" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=833973674]
 offset = Vector2(0, 150)
@@ -177,6 +373,9 @@ vframes = 2
 frame = 6
 script = ExtResource("10_rhqlf")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="PrincipalOffice/Balloons/Balloon7" unique_id=1458606332]
+replication_config = SubResource("SceneReplicationConfig_m3nah")
+
 [node name="Balloon8" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=393503252]
 offset = Vector2(0, 150)
 pixel_size = 0.0033333
@@ -190,6 +389,9 @@ hframes = 4
 vframes = 2
 frame = 7
 script = ExtResource("10_rhqlf")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="PrincipalOffice/Balloons/Balloon8" unique_id=12813624]
+replication_config = SubResource("SceneReplicationConfig_m3nah")
 
 [node name="EndParty" type="Timer" parent="PrincipalOffice" unique_id=1736433425]
 one_shot = true
@@ -207,3 +409,15 @@ detention = true
 [node name="DetentionPos" type="Marker3D" parent="PrincipalOffice" unique_id=1181620735]
 
 [node name="MysteryRoom" parent="." unique_id=1040359269 instance=ExtResource("9_6gtgk")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2099773726]
+environment = SubResource("Environment_l5lfc")
+
+[node name="EndFog" type="Timer" parent="WorldEnvironment" unique_id=1852242796]
+one_shot = true
+
+[node name="FogMusic" type="AudioStreamPlayer" parent="WorldEnvironment" unique_id=2045802667]
+stream = ExtResource("14_m3nah")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=387007171]
+libraries/ = SubResource("AnimationLibrary_7jqyl")

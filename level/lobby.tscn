@@ -67,6 +67,12 @@ alpha_antialiasing_mode = 0
 shading_mode = 0
 albedo_color = Color(0, 0, 0, 0.25100002)
 
+[sub_resource type="Environment" id="Environment_jkwt3"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+fog_depth_begin = 0.5
+fog_depth_end = 4.0
+
 [node name="Lobby" type="Node3D" unique_id=1693636796]
 
 [node name="Floor" type="GridMap" parent="." unique_id=1643034627]
@@ -2255,3 +2261,6 @@ font = ExtResource("26_sa33f")
 [node name="DetentionPos" type="Marker3D" parent="." unique_id=155821947]
 
 [node name="StudentItemSpawn" type="Node3D" parent="." unique_id=224438520]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1665927089]
+environment = SubResource("Environment_jkwt3")

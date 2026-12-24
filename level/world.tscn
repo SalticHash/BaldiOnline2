@@ -7,10 +7,6 @@
 [ext_resource type="AudioStream" uid="uid://ueg2fi6vq3d" path="res://school/TimeOut_MMP_Corrected.mp3" id="6_1jcqx"]
 [ext_resource type="AudioStream" uid="uid://be60tjn667u4m" path="res://tape_player/AntiHearing.wav" id="7_kbmj6"]
 
-[sub_resource type="Environment" id="Environment_jh3y0"]
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_agfmf"]
 material = ExtResource("2_gsqr6")
 flip_faces = true
@@ -26,9 +22,6 @@ stencil_flags = 2
 
 [node name="World" type="Node3D" unique_id=330580091]
 script = ExtResource("1_riu67")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1567760412]
-environment = SubResource("Environment_jh3y0")
 
 [node name="Skybox" type="MeshInstance3D" parent="." unique_id=1865663170]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

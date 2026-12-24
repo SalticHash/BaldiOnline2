@@ -1,7 +1,8 @@
-extends Sprite3D
+extends Node3D
 
 
 func _process(_delta: float) -> void:
+	if !visible: return
 	var camera = get_viewport().get_camera_3d()
 	if !camera: return
 	

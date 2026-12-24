@@ -1,0 +1,392 @@
+[gd_scene format=3 uid="uid://d10g522cmmyit"]
+
+[ext_resource type="Texture2D" uid="uid://c7jfb0aaxl46v" path="res://select_screen/textures/You Shall Select Pad (Empty).png" id="1_d55iw"]
+[ext_resource type="Texture2D" uid="uid://dai7nneb0gtbu" path="res://select_screen/textures/GO! Button (Normal).png" id="2_optt5"]
+[ext_resource type="Texture2D" uid="uid://dumsya0erj35l" path="res://select_screen/textures/Blue Button (Normal).png" id="3_4sonp"]
+[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="3_6s58l"]
+[ext_resource type="Texture2D" uid="uid://o0xjpk6beonr" path="res://select_screen/textures/GO! Button (Pressed).png" id="3_7ys3v"]
+[ext_resource type="Texture2D" uid="uid://dmk048ku6ms58" path="res://select_screen/textures/Blue Button (Pressed).png" id="4_7ys3v"]
+[ext_resource type="Texture2D" uid="uid://bbg8lv8dlq0ix" path="res://select_screen/thumb/player.png" id="6_hwwd2"]
+[ext_resource type="Texture2D" uid="uid://dlbb8x088qjsd" path="res://select_screen/thumb/baldi.png" id="7_wdxtg"]
+[ext_resource type="Texture2D" uid="uid://btirfh7bdma2s" path="res://select_screen/thumb/students/0.png" id="8_jght1"]
+[ext_resource type="Texture2D" uid="uid://c15tuvdhnym3n" path="res://select_screen/thumb/playtime.png" id="9_s6q4b"]
+[ext_resource type="Texture2D" uid="uid://duk5nvdjaupne" path="res://select_screen/thumb/1st_prize.png" id="10_7v0s8"]
+[ext_resource type="Texture2D" uid="uid://bcss5l772rrfk" path="res://select_screen/thumb/arts_and_crafters.png" id="11_0o84p"]
+[ext_resource type="Texture2D" uid="uid://dkd1qtva0qky1" path="res://select_screen/thumb/principal.png" id="12_j3dne"]
+[ext_resource type="Texture2D" uid="uid://b8cw2v3kj7w77" path="res://select_screen/thumb/beans.png" id="13_6s58l"]
+[ext_resource type="Texture2D" uid="uid://d3nybfu7h7vk6" path="res://select_screen/textures/Paper.png" id="14_0o84p"]
+[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="15_j3dne"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1d8oa"]
+texture = ExtResource("14_0o84p")
+texture_margin_left = 16.0
+texture_margin_top = 24.0
+texture_margin_right = 16.0
+axis_stretch_horizontal = 1
+
+[sub_resource type="Theme" id="Theme_jh3y0"]
+default_font = ExtResource("3_6s58l")
+default_font_size = 32
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("15_j3dne")
+LineEdit/colors/caret_color = Color(0, 0, 0, 1)
+LineEdit/colors/font_color = Color(0, 0, 0, 1)
+LineEdit/colors/font_placeholder_color = Color(0, 0, 0, 0.363)
+LineEdit/colors/font_selected_color = Color(1, 1, 1, 1)
+LineEdit/colors/selection_color = Color(0, 0.7432059, 1, 1)
+LineEdit/constants/caret_width = 3
+LineEdit/styles/focus = SubResource("StyleBoxTexture_1d8oa")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_1d8oa")
+
+[node name="SelectPad" type="Control" unique_id=1189564848]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_jh3y0")
+
+[node name="Pad" type="TextureRect" parent="." unique_id=162654507]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_d55iw")
+
+[node name="Background" type="Control" parent="Pad" unique_id=404500314]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="0" type="ColorRect" parent="Pad/Background" unique_id=1607459946]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 183.0
+offset_top = 103.0
+offset_right = 287.0
+offset_bottom = 192.0
+
+[node name="1" type="ColorRect" parent="Pad/Background" unique_id=1863621127]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 308.0
+offset_top = 110.0
+offset_right = 394.0
+offset_bottom = 199.0
+
+[node name="2" type="ColorRect" parent="Pad/Background" unique_id=816601789]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 400.0
+offset_top = 109.0
+offset_right = 493.0
+offset_bottom = 198.0
+
+[node name="3" type="ColorRect" parent="Pad/Background" unique_id=1762207492]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 497.0
+offset_top = 110.0
+offset_right = 593.0
+offset_bottom = 199.0
+
+[node name="4" type="ColorRect" parent="Pad/Background" unique_id=1247990500]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 600.0
+offset_top = 112.0
+offset_right = 696.0
+offset_bottom = 201.0
+
+[node name="5" type="ColorRect" parent="Pad/Background" unique_id=1446017694]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 200.0
+offset_top = 256.0
+offset_right = 296.0
+offset_bottom = 345.0
+
+[node name="6" type="ColorRect" parent="Pad/Background" unique_id=1098673213]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 302.0
+offset_top = 258.0
+offset_right = 398.0
+offset_bottom = 347.0
+
+[node name="7" type="ColorRect" parent="Pad/Background" unique_id=47446372]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 403.0
+offset_top = 267.0
+offset_right = 488.0
+offset_bottom = 356.0
+
+[node name="8" type="ColorRect" parent="Pad/Background" unique_id=1385182057]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 503.0
+offset_top = 264.0
+offset_right = 601.0
+offset_bottom = 353.0
+color = Color(0.50840276, 0.50840276, 0.5084027, 1)
+
+[node name="9" type="ColorRect" parent="Pad/Background" unique_id=45715875]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 606.0
+offset_top = 269.0
+offset_right = 688.0
+offset_bottom = 358.0
+color = Color(0.50840276, 0.50840276, 0.5084027, 1)
+
+[node name="Icons" type="Control" parent="Pad" unique_id=1702574107]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Player" type="TextureRect" parent="Pad/Icons" unique_id=599822961]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 117.0
+offset_right = 276.0
+offset_bottom = 211.0
+texture = ExtResource("6_hwwd2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Baldi" type="TextureRect" parent="Pad/Icons" unique_id=913346439]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 123.0
+offset_right = 381.0
+offset_bottom = 195.0
+texture = ExtResource("7_wdxtg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Student" type="TextureRect" parent="Pad/Icons" unique_id=1501236049]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 131.0
+offset_right = 525.0
+offset_bottom = 251.0
+texture = ExtResource("8_jght1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Playtime" type="TextureRect" parent="Pad/Icons" unique_id=1820306207]
+layout_mode = 0
+offset_left = 511.0
+offset_top = 126.0
+offset_right = 581.0
+offset_bottom = 191.0
+texture = ExtResource("9_s6q4b")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FirstPrize" type="TextureRect" parent="Pad/Icons" unique_id=1491733278]
+layout_mode = 0
+offset_left = 578.0
+offset_top = 130.0
+offset_right = 701.0
+offset_bottom = 213.0
+texture = ExtResource("10_7v0s8")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArtsAndCrafters" type="TextureRect" parent="Pad/Icons" unique_id=494764430]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 274.0
+offset_right = 280.0
+offset_bottom = 357.0
+texture = ExtResource("11_0o84p")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Principal" type="TextureRect" parent="Pad/Icons" unique_id=944004327]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 278.0
+offset_right = 387.0
+offset_bottom = 385.0
+texture = ExtResource("12_j3dne")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Principal2" type="TextureRect" parent="Pad/Icons" unique_id=1522436596]
+layout_mode = 0
+offset_left = 398.0
+offset_top = 282.0
+offset_right = 490.0
+offset_bottom = 382.0
+texture = ExtResource("13_6s58l")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Buttons" type="Control" parent="Pad" unique_id=1945527852]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="0" type="TextureButton" parent="Pad/Buttons" unique_id=634469445]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 183.0
+offset_right = 282.0
+offset_bottom = 236.0
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="1" type="TextureButton" parent="Pad/Buttons" unique_id=755466632]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 181.0
+offset_right = 404.0
+offset_bottom = 238.0
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="2" type="TextureButton" parent="Pad/Buttons" unique_id=1070268798]
+layout_mode = 0
+offset_left = 398.0
+offset_top = 176.0
+offset_right = 494.0
+offset_bottom = 241.0
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="3" type="TextureButton" parent="Pad/Buttons" unique_id=1007663598]
+layout_mode = 0
+offset_left = 494.0
+offset_top = 181.0
+offset_right = 594.0
+offset_bottom = 234.0
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="4" type="TextureButton" parent="Pad/Buttons" unique_id=1022033208]
+layout_mode = 0
+offset_left = 593.0
+offset_top = 188.0
+offset_right = 695.0
+offset_bottom = 231.0
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="5" type="TextureButton" parent="Pad/Buttons" unique_id=72096889]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 337.0
+offset_right = 289.0
+offset_bottom = 380.0
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="6" type="TextureButton" parent="Pad/Buttons" unique_id=124919058]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 343.0
+offset_right = 394.0
+offset_bottom = 382.0
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="7" type="TextureButton" parent="Pad/Buttons" unique_id=761529501]
+layout_mode = 0
+offset_left = 402.0
+offset_top = 352.0
+offset_right = 490.0
+offset_bottom = 399.0
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="8" type="TextureButton" parent="Pad/Buttons" unique_id=1667367235]
+modulate = Color(0.50840276, 0.50840276, 0.5084027, 1)
+layout_mode = 0
+offset_left = 504.0
+offset_top = 343.0
+offset_right = 592.0
+offset_bottom = 392.0
+disabled = true
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="9" type="TextureButton" parent="Pad/Buttons" unique_id=580220097]
+modulate = Color(0.50840276, 0.50840276, 0.5084027, 1)
+layout_mode = 0
+offset_left = 607.0
+offset_top = 347.0
+offset_right = 691.0
+offset_bottom = 398.0
+disabled = true
+texture_normal = ExtResource("3_4sonp")
+texture_pressed = ExtResource("4_7ys3v")
+texture_disabled = ExtResource("4_7ys3v")
+stretch_mode = 3
+
+[node name="Go" type="TextureButton" parent="Pad" unique_id=211887358]
+layout_mode = 0
+offset_left = 697.0
+offset_top = 233.0
+offset_right = 784.0
+offset_bottom = 320.0
+texture_normal = ExtResource("2_optt5")
+texture_pressed = ExtResource("3_7ys3v")
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1535445996]
+layout_mode = 0
+offset_right = 270.0
+offset_bottom = 116.0
+placeholder_text = "Username"
+max_length = 30
+expand_to_text_length = true
+
+[node name="Label" type="Label" parent="LineEdit" unique_id=135957578]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.777779
+grow_horizontal = 2
+text = "Hello! My name is..."
+horizontal_alignment = 1

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ckwr6odsqh1q5"]
+
+[ext_resource type="Texture2D" uid="uid://y6cmufrf4umy" path="res://school/deco/sprites/Tree_Sunset.png" id="1_yisco"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jh3y0"]
+radius = 0.24
+
+[node name="PineTree" type="StaticBody3D" unique_id=113289147]
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=990017649]
+offset = Vector2(0, 63)
+pixel_size = 0.02
+billboard = 2
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_yisco")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=33241074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_jh3y0")

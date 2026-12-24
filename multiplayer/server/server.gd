@@ -93,16 +93,17 @@ func end_round() -> void:
 	time_out = false
 
 
-
+var fog: float = 0.0
+const FOG_RANGE: float = 16.0 #4m range
 var event = false
 func _process(delta: float) -> void:
 	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE * 1.5
-	if !multiplayer.has_multiplayer_peer() and !is_multiplayer_authority(): return
+	if !multiplayer.has_multiplayer_peer() or !is_multiplayer_authority(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
 	if time_left < 415 and !event:
 		event = true
-		queue_event.rpc(BaldiTV.AnnouncementType.EVENT, "Party")
+		queue_event.rpc(BaldiTV.AnnouncementType.EVENT, "Fog")
 	if anti_hearing > 0.0: anti_hearing -= delta
 
 var notebooks: int = 0 :
