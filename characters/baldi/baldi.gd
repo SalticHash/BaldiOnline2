@@ -7,7 +7,7 @@ var praise_time: float = 0.0
 
 
 var countdown: float = 0.0
-var count: int = 0
+var count: int = 10
 var start_countdown: bool = false
 var finished_countdown: bool = false
 
@@ -15,11 +15,12 @@ func _ready() -> void:
 	reset_delay()
 	
 	$Sprite.play("wave")
-	#await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0).timeout
 	$"Intro/1".play()
 	if !is_multiplayer_authority(): return
 
-	#await $"Intro/1".finished
+	Server.break_ruler.connect(break_ruler)
+	await $"Intro/1".finished
 	await get_tree().create_timer(1.0).timeout
 	start_countdown = true
 
@@ -45,13 +46,21 @@ func check_locker():
 	$Sprite.play("talk")
 
 @rpc("authority", "call_local", "reliable")
-func slap_effect(reset: bool = false):
-	if reset:
-		if $Sprite.animation != &"slap" and $Sprite.animation != &"ruler":
-			$Sprite.play(&"ruler")
-		return
-	$Sprite.play(&"slap")
-	$SlapSound.play()
+func slap_effect(reset: bool = false, break_sound: bool = false):
+	if broken_ruler_time > 0.0 or break_sound:
+		if reset:
+			if $Sprite.animation != &"slap_broken" and $Sprite.animation != &"ruler_broken":
+				$Sprite.play(&"ruler_broken")
+			return
+		$Sprite.play(&"slap_broken")
+		if break_sound: $BreakSound.play()
+	else:
+		if reset:
+			if $Sprite.animation != &"slap" and $Sprite.animation != &"ruler":
+				$Sprite.play(&"ruler")
+			return
+		$Sprite.play(&"slap")
+		$SlapSound.play()
 
 @rpc("authority", "call_local", "reliable")
 func get_apple():
@@ -78,10 +87,14 @@ func animate():
 			if $Sprite.animation != &"apple": $Sprite.play(&"apple")
 		else: $Sprite.animation = &"apple"
 	else:
-		if $Sprite.animation != &"ruler" and $Sprite.animation != &"slap":
-			$Sprite.play(&"ruler")
+		if broken_ruler_time > 0.0:
+			if $Sprite.animation != &"ruler_broken" and $Sprite.animation != &"slap_broken":
+				$Sprite.animation = &"ruler_broken"
+		else:
+			if $Sprite.animation != &"ruler" and $Sprite.animation != &"slap":
+				$Sprite.animation = &"ruler"
 		$EatSound/Timer.stop()
-
+	
 #endregion
 
 #region SERVER
@@ -92,7 +105,8 @@ func animate():
 var anger: float = 0.0 :
 	set(v): anger = clampf(v, 0.0, 50.0)
 
-
+var broken_ruler_time: float = 0.0
+var broken_ruler_duration: float = 0.0
 var bar_value: float = 0.0
 var last_delay: float = 0.0
 var delay_timer: float = 0.0
@@ -128,6 +142,7 @@ func server_logic(delta) -> void:
 		return
 	if !finished_countdown: return
 	
+	if broken_ruler_time > 0.0: broken_ruler_time -= delta
 	if Server.time_out: anger += delta * 0.1 # Each second increases by 0.1
 	
 	if apple > 0.0: apple -= delta
@@ -136,7 +151,7 @@ func server_logic(delta) -> void:
 		stun()
 		return
 	
-	catch_player()
+	if broken_ruler_time <= 0.0: catch_player()
 	
 	if !jumping_rope: move(delta)
 	else: velocity = Vector3(0, velocity.y, 0)
@@ -155,6 +170,7 @@ func catch_player():
 			add_points(5000)
 			player.lose(self)
 			continue
+		Server.add_trash(global_position, &"apple")
 		player.set_item(apple_slot, ITEM.Type.NONE)
 		apple = 15.0
 		get_apple.rpc()
@@ -238,6 +254,10 @@ func interacted():
 	if !obj or !obj.is_in_group("interact") or obj.get_meta(&"interact_id") != &"blue_locker": return
 	inspect_locker(obj)
 
+func break_ruler(time: float):
+	broken_ruler_time = time
+	broken_ruler_duration = time
+	slap_effect.rpc(false, true)
 #endregion
 
 #region OWNER
@@ -250,6 +270,7 @@ func owner_logic():
 		$UI/Dark.show()
 	$UI/Stamina/Bar.value = bar_value
 	$Status.update_gauge("apple", apple)
+	$Status.update_gauge("ruler", broken_ruler_time, broken_ruler_duration)
 	$Status.update_gauge("praise", praise_time)
 	
 	baldicator()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://diji7xksu00gl"
-path="res://.godot/imported/baldiSlap0.png-c98ab449acb8884d1e2eab94ec666e56.ctex"
+uid="uid://dlosaky6yhm60"
+path="res://.godot/imported/Ruler_GaugeIcon.png-b9e34ecb680b73b9ae6885367696093d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://characters/baldi/sprites/baldiSlap0.png"
-dest_files=["res://.godot/imported/baldiSlap0.png-c98ab449acb8884d1e2eab94ec666e56.ctex"]
+source_file="res://characters/base/StatusGauge/Ruler_GaugeIcon.png"
+dest_files=["res://.godot/imported/Ruler_GaugeIcon.png-b9e34ecb680b73b9ae6885367696093d.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

@@ -1,5 +1,16 @@
 extends Control
 
+
+func size_changed() -> void:
+	var window_size = get_window().size
+	anchor_bottom = 0.0
+	anchor_left = 0.0
+	anchor_right = 0.0
+	anchor_top = 0.0
+	size = window_size / Settings.gui_scale
+	scale = Settings.gui_scale * Vector2.ONE
+
+
 var selected_idx: int = 0
 var skin = 0 :
 	set(value):
@@ -7,6 +18,10 @@ var skin = 0 :
 		$Pad/Icons/Student.texture = load("select_screen/thumb/students/%d.png" % skin)
 
 func _ready() -> void:
+	Settings.gui_scale_changed.connect(size_changed)
+	get_window().size_changed.connect(size_changed)
+	size_changed()
+	
 	$Username.text_changed.connect(_on_username_text_submitted)
 	$Pad/Go.pressed.connect(close)
 	for button: TextureButton in $Pad/Buttons.get_children():
@@ -18,7 +33,7 @@ func _ready() -> void:
 func _on_character_item_selected(index: int) -> void:
 	if index == selected_idx:
 		if index == 2: skin += 1
-		return
+		else: return
 	$Pad/Background.get_child(selected_idx).color = Color.WHITE
 	selected_idx = index
 	$Pad/Background.get_child(index).color = Color.RED

@@ -64,7 +64,11 @@ func start_round() -> void:
 	for id in players.keys():
 		players.get(id).set("points", 0)
 	$BaldiTV.clear_queue()
-	time_left = 420
+	EVENTS = ["MysteryRoom", "Fog", "Ruler", "Party"]
+	EVENTS.shuffle()
+	event_time = 0.0
+	event_delay = initial_event_delay
+	time_left = 540
 	notebooks = 0
 	exits = 0
 	alert_times = []
@@ -95,7 +99,15 @@ func end_round() -> void:
 
 var fog: float = 0.0
 const FOG_RANGE: float = 16.0 #4m range
-var event = false
+var event_time: float = 0.0
+var event_delay: float = initial_event_delay
+var initial_event_delay: float = 60.0 #Starting event time
+
+#var minEvents: int = 3
+#var maxEvents: int = 3
+var minEventGap: float = 30
+var maxEventGap: float = 120
+var EVENTS = ["MysteryRoom", "Fog", "Ruler", "Party"]
 func _process(delta: float) -> void:
 	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE * 1.5
 	if !multiplayer.has_multiplayer_peer(): return
@@ -103,10 +115,13 @@ func _process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
-	if time_left < 415 and !event:
-		event = true
-		queue_event.rpc(BaldiTV.AnnouncementType.EVENT, "Fog")
 	if anti_hearing > 0.0: anti_hearing -= delta
+	
+	if event_time > 0.0: event_time -= delta
+	elif event_delay > 0.0: event_delay -= delta
+	elif EVENTS.size() > 0 and !time_out:
+		event_delay = randf_range(minEventGap, maxEventGap)
+		queue_event.rpc(BaldiTV.AnnouncementType.EVENT, EVENTS.pop_back())
 
 var notebooks: int = 0 :
 	set(v):
@@ -184,3 +199,11 @@ func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):
 	
 func set_points(id: int, amount: int):
 	players.get(id).set("points", amount)
+
+@onready var trash = preload("res://characters/sweep/trash/trash.tscn")
+func add_trash(position: Vector3, sprite: StringName) -> void:
+	if get_tree().get_node_count_in_group(&"sweep") == 0: return
+	var inst = trash.instantiate()
+	inst.position = position
+	inst.sprite = sprite
+	get_node("/root/Game/World/Instances").add_child(inst, true)

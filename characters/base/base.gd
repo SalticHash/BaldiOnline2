@@ -28,6 +28,8 @@ func _enter_tree() -> void:
 
 func _physics_process(delta: float) -> void:
 	if !is_server(): return
+	if Input.is_action_just_pressed("activate_surprise_event"):
+		Server.queue_event.rpc(BaldiTV.AnnouncementType.EVENT, "Mariah")
 	jump_physics(delta)
 	update_detention_state(delta)
 	if gum_time > 0.0: gum_time -= delta

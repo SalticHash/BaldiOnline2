@@ -3,7 +3,6 @@ extends Node
 var peer = OfflineMultiplayerPeer.new()
 
 func _ready() -> void:
-	print(IP.get_local_addresses())
 	if OS.get_name() == "Android":
 		OS.request_permissions()
 
@@ -22,12 +21,13 @@ var lobby = "res://level/lobby.tscn"
 var playerSpawner: MultiplayerSpawner
 func load_world() -> void:
 	var map = load(maps[next_map_idx])
-	print("Loading world")
 	await $World.change_map(map)
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
 
 func load_lobby() -> void:
+	reset_light.rpc()
+	
 	Server.end_round()
 	var map = load(lobby)
 	await $World.change_map(map)
@@ -49,8 +49,8 @@ func load_lobby() -> void:
 
 func start_game_button(id: int) -> void:
 	if Server.round_started: return
-	$World/Map/Lobby/StartButton.pressed.disconnect(start_game_button)
 	if id == 1:
+		$World/Map/Lobby/StartButton.pressed.disconnect(start_game_button)
 		await load_world()
 		Server.start_round()
 
@@ -111,7 +111,7 @@ func connected():
 	var player = {
 		"id": sender_id,
 		"username": "Player #" + str(sender_id),
-		"type": 1 if sender_id != 1 else  0,
+		"type": 0,#1 if sender_id != 1 else 0,
 		"skin": -1,
 		"points": 0
 	}
@@ -138,3 +138,16 @@ func selected_character(type: int, skin: int = -1):
 	Server.players[sender_id]["type"] = type
 	Server.players[sender_id]["skin"] = skin
 	$SelectScreen.player_list_changed.rpc(Server.players)
+
+@rpc("authority", "call_local", "reliable")
+func reset_light():
+	var light_img = Image.create_empty(1, 1, false, Image.FORMAT_L8)
+	light_img.fill(Color.WHITE)
+
+	var light_tex = ImageTexture.create_from_image(light_img)
+
+	var origin = Vector2(0, 0)
+	var size = Vector2(1, 1)
+	RenderingServer.global_shader_parameter_set("light_map", light_tex)
+	RenderingServer.global_shader_parameter_set("map_origin", origin)
+	RenderingServer.global_shader_parameter_set("map_size", size)

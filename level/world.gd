@@ -89,7 +89,7 @@ func _spawn_player(data) -> Node:
 		var floor_cells: Array[Vector3i] = g.get_used_cells().filter(func(v): return v.y == 0)
 		var cell: Vector3i = floor_cells.pick_random()
 		var p: Vector3 = Vector3(cell) + Vector3(0.5, 0.0, 0.5)
-		global_position = p
+		player.position = p
 	
 	if type == 2: player.skin = data.get("skin")
 	return player

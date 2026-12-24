@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dcvd5i1s2d521"]
+
+[node name="TileLight" type="Node3D" unique_id=1191972840]
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=1548928356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+blend_distance = 0.0
+size = Vector3(1.001, 1.001, 1.001)
+cull_mask = 0
+reflection_mask = 1
+ambient_mode = 2
+ambient_color = Color(1, 1, 1, 1)

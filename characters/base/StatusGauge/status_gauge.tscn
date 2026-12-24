@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cra8kco108hw5" path="res://characters/beans/gum/beans_gum_icon.png" id="9_66kfb"]
 [ext_resource type="Texture2D" uid="uid://dttymd6c4ffvw" path="res://item/textures/thumb/InvisibilityElixirIcon_Small.png" id="9_itvsw"]
 [ext_resource type="Texture2D" uid="uid://bb2emutkai1f1" path="res://item/textures/thumb/SafetyScissorsIcon_Small.png" id="11_itvsw"]
+[ext_resource type="Texture2D" uid="uid://dlosaky6yhm60" path="res://characters/base/StatusGauge/Ruler_GaugeIcon.png" id="12_m3plk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jh3y0"]
 atlas = ExtResource("4_o46su")
@@ -74,6 +75,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"praise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_m3plk")
+}],
+"loop": 1,
+"name": &"ruler",
 "speed": 5.0
 }, {
 "frames": [{

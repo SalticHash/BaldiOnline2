@@ -13,10 +13,13 @@
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="10_578nf"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="10_erimn"]
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="11_ob37t"]
+[ext_resource type="AudioStream" uid="uid://dnr1v7wulr3i3" path="res://sounds/YTPPickup_0.wav" id="13_463ic"]
 [ext_resource type="AudioStream" uid="uid://h71ooppyxiyg" path="res://characters/playtime/sounds/PT_Sad.wav" id="13_cuy42"]
 [ext_resource type="AudioStream" uid="uid://jun1p62svy35" path="res://characters/sweep/sounds/Brushing_generic1.mp3" id="13_jtahp"]
 [ext_resource type="AudioStream" uid="uid://bw7h0y1c0vrnw" path="res://characters/sweep/sounds/Brushing_generic2.mp3" id="14_463ic"]
 [ext_resource type="AudioStream" uid="uid://d3agotdltfuxd" path="res://characters/playtime/sounds/PT_Oops.wav" id="14_eryyl"]
+[ext_resource type="AudioStream" uid="uid://62872fmxt5b4" path="res://sounds/YTPPickup_1.wav" id="14_lek3s"]
+[ext_resource type="AudioStream" uid="uid://cy1q3px277jqn" path="res://sounds/YTPPickup_2.wav" id="15_6hhhf"]
 [ext_resource type="AudioStream" uid="uid://bhs32prbks5x7" path="res://characters/playtime/sounds/PT_Laugh.wav" id="15_anqqp"]
 [ext_resource type="AudioStream" uid="uid://dpeq60fx4jvdt" path="res://characters/sweep/sounds/Brushing_generic3.mp3" id="15_lek3s"]
 [ext_resource type="AudioStream" uid="uid://bu4jk6bqat2vl" path="res://characters/sweep/sounds/Brushing_generic4.mp3" id="16_6hhhf"]
@@ -43,6 +46,10 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.10498047
 height = 0.53125
+
+[sub_resource type="Environment" id="Environment_lek3s"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_thb47"]
 length = 0.001
@@ -250,6 +257,14 @@ font = ExtResource("9_lhss5")
 font_size = 32
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3l585"]
+streams_count = 3
+stream_0/stream = ExtResource("13_463ic")
+stream_0/weight = 3.0
+stream_1/stream = ExtResource("14_lek3s")
+stream_1/weight = 2.0
+stream_2/stream = ExtResource("15_6hhhf")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jh3y0"]
 random_pitch = 1.0594631
 streams_count = 4
@@ -263,6 +278,9 @@ radius = 75.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
 size = Vector3(0.9, 1, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1d8oa"]
+size = Vector3(0.5576172, 0.1, 0.46)
 
 [node name="Sweep" unique_id=991214998 groups=["sweep"] instance=ExtResource("1_03p66")]
 collision_layer = 8448
@@ -281,6 +299,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="TopCamera" type="Camera3D" parent="." index="2" unique_id=1948724165]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.5, 0)
 top_level = true
+environment = SubResource("Environment_lek3s")
 
 [node name="Sprite" type="Sprite3D" parent="TopCamera" index="0" unique_id=669911584]
 transform = Transform3D(1, 0, 0, 0, 0.615, 0, 0, 0, 1, 0, 1.7484555e-07, -4)
@@ -343,6 +362,7 @@ public_visibility = false
 script = ExtResource("5_d6syc")
 
 [node name="UI" type="Control" parent="." index="11" unique_id=1681700583]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -427,15 +447,19 @@ fg_texture = ExtResource("8_q5ix5")
 stream = ExtResource("10_578nf")
 max_polyphony = 2
 
-[node name="ErrorSound" type="AudioStreamPlayer" parent="." index="13" unique_id=1143442546]
+[node name="Cleaned" type="AudioStreamPlayer" parent="." index="13" unique_id=623453001]
+stream = SubResource("AudioStreamRandomizer_3l585")
+max_polyphony = 2
+
+[node name="ErrorSound" type="AudioStreamPlayer" parent="." index="14" unique_id=1143442546]
 stream = ExtResource("11_ob37t")
 max_polyphony = 2
 
-[node name="BrushSound" type="AudioStreamPlayer3D" parent="." index="14" unique_id=1942430387]
+[node name="BrushSound" type="AudioStreamPlayer3D" parent="." index="15" unique_id=1942430387]
 stream = SubResource("AudioStreamRandomizer_jh3y0")
 max_polyphony = 8
 
-[node name="Sounds" type="Node3D" parent="." index="15" unique_id=1235062783]
+[node name="Sounds" type="Node3D" parent="." index="16" unique_id=1235062783]
 
 [node name="sad" type="AudioStreamPlayer3D" parent="Sounds" index="0" unique_id=1456863394]
 stream = ExtResource("13_cuy42")
@@ -522,8 +546,8 @@ passby_press = true
 action = "right"
 visibility_mode = 1
 
-[node name="PushArea" type="Area3D" parent="." index="18" unique_id=2075094682]
-collision_layer = 0
+[node name="PushArea" type="Area3D" parent="." index="19" unique_id=2075094682 groups=["sweep_area"]]
+collision_layer = 536870912
 collision_mask = 272
 gravity_point_center = Vector3(1000, 0, 0)
 gravity_direction = Vector3(1000, 0, 0)
@@ -536,3 +560,11 @@ shape = SubResource("BoxShape3D_jh3y0")
 
 [node name="gotta_sweep" type="AudioStreamPlayer3D" parent="PushArea" index="1" unique_id=1775522418]
 stream = ExtResource("31_wi7a8")
+
+[node name="BroomArea" type="Area3D" parent="." index="24" unique_id=244152004 groups=["broom_area"]]
+collision_layer = 536870912
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="BroomArea" index="0" unique_id=401940871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.187)
+shape = SubResource("BoxShape3D_1d8oa")

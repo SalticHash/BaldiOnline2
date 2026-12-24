@@ -69,7 +69,7 @@ Button/styles/normal = SubResource("StyleBoxFlat_mn6w0")
 Button/styles/pressed = SubResource("StyleBoxFlat_mn6w0")
 
 [node name="SettingsMenu" type="Control" unique_id=1639388330]
-z_index = 1
+z_index = 10
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,41 +86,55 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="UI" type="VBoxContainer" parent="." unique_id=2072288126]
+[node name="Settings" type="HBoxContainer" parent="." unique_id=202313245]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.22100002
-anchor_top = 0.34300002
-anchor_right = 0.77900004
-anchor_bottom = 0.657
-offset_left = 0.4079895
-offset_top = -0.26402283
-offset_right = -0.40808105
-offset_bottom = 0.26400757
+anchor_left = 0.038000003
+anchor_top = 0.074
+anchor_right = 0.9620001
+anchor_bottom = 0.92600006
+offset_left = 0.22399902
+offset_top = 0.048000336
+offset_right = -0.2241211
+offset_bottom = -0.048034668
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="IPList" type="ItemList" parent="Settings" unique_id=465945328]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_bh3j5")
+theme_override_font_sizes/font_size = 24
+allow_reselect = true
+
+[node name="UI" type="VBoxContainer" parent="Settings" unique_id=2072288126]
+layout_mode = 2
+size_flags_horizontal = 3
 alignment = 1
 
-[node name="Label" type="Label" parent="UI" unique_id=1022681576]
+[node name="Label" type="Label" parent="Settings/UI" unique_id=1022681576]
 layout_mode = 2
 text = "Settings"
 label_settings = SubResource("LabelSettings_8ngv6")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SensitivityLabel" type="Label" parent="UI" unique_id=1105067375]
+[node name="SensitivityLabel" type="Label" parent="Settings/UI" unique_id=1105067375]
 layout_mode = 2
 text = "Camera Sensitivity: "
 label_settings = SubResource("LabelSettings_jh3y0")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Slider1" type="HBoxContainer" parent="UI" unique_id=1139597981]
+[node name="Slider1" type="HBoxContainer" parent="Settings/UI" unique_id=1139597981]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 alignment = 1
 
-[node name="Sensitivity" type="HSlider" parent="UI/Slider1" unique_id=749985781]
+[node name="Sensitivity" type="HSlider" parent="Settings/UI/Slider1" unique_id=749985781]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -136,7 +150,7 @@ step = 0.05
 value = 1.0
 exp_edit = true
 
-[node name="SensitivityValue" type="Label" parent="UI/Slider1" unique_id=1529445507]
+[node name="SensitivityValue" type="Label" parent="Settings/UI/Slider1" unique_id=1529445507]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
@@ -145,19 +159,19 @@ label_settings = SubResource("LabelSettings_exjv2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="GUIScaleLabel" type="Label" parent="UI" unique_id=218293359]
+[node name="GUIScaleLabel" type="Label" parent="Settings/UI" unique_id=218293359]
 layout_mode = 2
 text = "GUI Scale: "
 label_settings = SubResource("LabelSettings_jh3y0")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Slider2" type="VBoxContainer" parent="UI" unique_id=1847828506]
+[node name="Slider2" type="VBoxContainer" parent="Settings/UI" unique_id=1847828506]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 alignment = 1
 
-[node name="GUIScale" type="HSlider" parent="UI/Slider2" unique_id=293218139]
+[node name="GUIScale" type="HSlider" parent="Settings/UI/Slider2" unique_id=293218139]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -173,14 +187,15 @@ value = 3.0
 tick_count = 7
 ticks_on_borders = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Slider2" unique_id=714731476]
+[node name="HBoxContainer" type="HBoxContainer" parent="Settings/UI/Slider2" unique_id=714731476]
+visible = false
 custom_minimum_size = Vector2(608.622, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 64
 alignment = 1
 
-[node name="Hint1" type="Label" parent="UI/Slider2/HBoxContainer" unique_id=1409063829]
+[node name="Hint1" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=1409063829]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1/4"
@@ -188,7 +203,7 @@ label_settings = SubResource("LabelSettings_exjv2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hint4" type="Label" parent="UI/Slider2/HBoxContainer" unique_id=56646054]
+[node name="Hint4" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=56646054]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1/3"
@@ -196,7 +211,7 @@ label_settings = SubResource("LabelSettings_exjv2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hint7" type="Label" parent="UI/Slider2/HBoxContainer" unique_id=1061989211]
+[node name="Hint7" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=1061989211]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1/2"
@@ -204,7 +219,7 @@ label_settings = SubResource("LabelSettings_exjv2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hint9" type="Label" parent="UI/Slider2/HBoxContainer" unique_id=3499922]
+[node name="Hint9" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=3499922]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1"
@@ -212,7 +227,7 @@ label_settings = SubResource("LabelSettings_exjv2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hint10" type="Label" parent="UI/Slider2/HBoxContainer" unique_id=2116245100]
+[node name="Hint10" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=2116245100]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "2"
@@ -220,7 +235,7 @@ label_settings = SubResource("LabelSettings_exjv2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hint13" type="Label" parent="UI/Slider2/HBoxContainer" unique_id=1271706133]
+[node name="Hint13" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=1271706133]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "3"
@@ -228,7 +243,7 @@ label_settings = SubResource("LabelSettings_exjv2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hint15" type="Label" parent="UI/Slider2/HBoxContainer" unique_id=426084096]
+[node name="Hint15" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=426084096]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "4"
@@ -236,28 +251,30 @@ label_settings = SubResource("LabelSettings_exjv2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Separator" type="HSeparator" parent="UI" unique_id=1925819303]
+[node name="Separator" type="HSeparator" parent="Settings/UI" unique_id=1925819303]
 layout_mode = 2
 theme_override_constants/separation = 26
 theme_override_styles/separator = SubResource("StyleBoxEmpty_jh3y0")
 
-[node name="Close" type="Button" parent="UI" unique_id=1791650977]
+[node name="Close" type="Button" parent="Settings/UI" unique_id=1791650977]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_jqcb0")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 32
 text = "Exit settings"
 
-[node name="Separator2" type="HSeparator" parent="UI" unique_id=1884155010]
+[node name="Separator2" type="HSeparator" parent="Settings/UI" unique_id=1884155010]
 layout_mode = 2
 theme_override_constants/separation = 6
 theme_override_styles/separator = SubResource("StyleBoxEmpty_jh3y0")
 
-[node name="Exit" type="Button" parent="UI" unique_id=1547440331]
+[node name="Exit" type="Button" parent="Settings/UI" unique_id=1547440331]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_jqcb0")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 32
 text = "Exit"
 
 [node name="GUIScaleWarning" type="Panel" parent="." unique_id=1027432644]

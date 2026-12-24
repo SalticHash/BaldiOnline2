@@ -10,6 +10,8 @@ func _ready() -> void:
 	%Sensitivity.value_changed.connect(sensitivity_value_changed)
 	%Close.pressed.connect(close)
 	%Exit.pressed.connect(exit)
+	%IPList.item_selected.connect(func(index):
+		DisplayServer.clipboard_set(%IPList.get_item_text(index)))
 	gui_scale_signals()
 	size_changed()
 
@@ -21,11 +23,19 @@ func exit() -> void:
 	Server.end_round()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hide()
+	
 	get_node("/root/Game").server_disconnect()
 	get_tree().change_scene_to_file("res://multiplayer/multiplayer.tscn")
 
 func open() -> void:
 	show()
+	if is_multiplayer_authority():
+		%IPList.show()
+		%IPList.clear()
+		for ip in IP.get_local_addresses():
+			%IPList.add_item(ip)
+	else:
+		%IPList.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func close() -> void:
@@ -81,14 +91,14 @@ func drag_gui_scale(value_changed: bool) -> void:
 	%GUIScaleText.text = "Set to: %.2fx" % rv
 	$GUIScaleWarning.show()
 	warning = true
-	$UI.hide()
+	$Settings.hide()
 	%GUITimer.start()
 
 func apply_gui_scale() -> void:
 	warning = false
 	%GUIScaleWarning.hide()
 	%GUITimer.stop()
-	$UI.show()
+	$Settings.show()
 
 func revert_gui_scale() -> void:
 	warning = false
@@ -97,7 +107,7 @@ func revert_gui_scale() -> void:
 	%GUIScale.value = (lv + 2) if lv >= 1.0 else (2.0 - (1.0 / (lv))) + 2
 	%GUIScaleWarning.hide()
 	%GUITimer.stop()
-	$UI.show()
+	$Settings.show()
 	
 
 func update_timer_text() -> void:

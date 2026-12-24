@@ -47,7 +47,7 @@ func update_state(broken_state: bool, lower: bool = false):
 	updated()
 	$Collision.set_deferred(&"disabled", broken)
 	if broken == true:
-		if lower: $GlassBreak.volume_db = -20
+		if lower: $GlassBreak.volume_db = -5
 		$GlassBreak.play()
 
 func break_window(lower: bool = false):

@@ -16,7 +16,7 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Gum" type="Area3D" unique_id=2101503364 groups=["gum"]]
+[node name="Gum" type="Area3D" unique_id=2101503364 groups=["gum", "interact"]]
 collision_layer = 2147483652
 collision_mask = 2147483907
 collision_priority = 0.5

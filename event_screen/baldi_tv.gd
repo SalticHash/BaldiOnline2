@@ -110,14 +110,21 @@ func activate_event(slug: String) -> void:
 		"Mariah":
 			await get_tree().create_timer(3.0).timeout
 			get_tree().call_group("window", "break_window", true)
+			for b in get_tree().get_nodes_in_group("number_balloon"):
+				b.pop(b.global_position)
 		"MysteryRoom":
-			Server.open_mystery_room.emit(randf_range(90.0, 120.0))
+			Server.event_time = randf_range(90.0, 120.0)
+			Server.open_mystery_room.emit(Server.event_time)
 		"Fog":
-			Server.start_fog.emit(randf_range(30.0, 60.0))
+			Server.event_time = randf_range(30.0, 60.0)
+			Server.start_fog.emit(Server.event_time)
 		"Ruler":
-			Server.break_ruler.emit(randf_range(30.0, 60.0))
+			await get_tree().create_timer(1.0).timeout
+			Server.event_time = randf_range(30.0, 60.0)
+			Server.break_ruler.emit(Server.event_time)
 		"Party":
-			Server.start_party.emit(randf_range(50.0, 80.0))
+			Server.event_time = randf_range(50.0, 80.0)
+			Server.start_party.emit(Server.event_time)
 		
 
 func play_static(time: float = 0.25) -> void:

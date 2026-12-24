@@ -3,14 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://civ8vhnxcx713" path="res://characters/base/base.tscn" id="1_pfkde"]
 [ext_resource type="Script" uid="uid://s5vog24nowk5" path="res://characters/baldi/baldi.gd" id="2_1rn1s"]
 [ext_resource type="Texture2D" uid="uid://cq7u53elsjm46" path="res://characters/baldi/sprites/Baldi_Apple_Sheet.png" id="3_6e1cf"]
-[ext_resource type="Texture2D" uid="uid://diji7xksu00gl" path="res://characters/baldi/sprites/baldiSlap0.png" id="3_ae1l2"]
 [ext_resource type="Curve" uid="uid://bv745sci531w" path="res://characters/baldi/slap_curve.tres" id="3_ns5x3"]
 [ext_resource type="Texture2D" uid="uid://16g88f0qbflr" path="res://characters/baldi/sprites/BAL_Countdown_Sheet.png" id="4_3y322"]
-[ext_resource type="Texture2D" uid="uid://da2xwlvjny2ci" path="res://characters/baldi/sprites/baldiSlap1.png" id="4_8fcnu"]
 [ext_resource type="Curve" uid="uid://gjxrktn0tpfb" path="res://characters/baldi/speed_curve.tres" id="4_wmbhr"]
-[ext_resource type="Texture2D" uid="uid://cfvqtcx5wqit0" path="res://characters/baldi/sprites/baldiSlap2.png" id="5_suoda"]
-[ext_resource type="Texture2D" uid="uid://o5dps7tdynpm" path="res://characters/baldi/sprites/baldiSlap3.png" id="6_7uaf5"]
-[ext_resource type="Texture2D" uid="uid://dfpm731ou8wm8" path="res://characters/baldi/sprites/baldiSlap4.png" id="7_mgn76"]
+[ext_resource type="Texture2D" uid="uid://b3mkaoliyyvuw" path="res://characters/baldi/sprites/Slap_Sheet.png" id="7_vnm4d"]
 [ext_resource type="Texture2D" uid="uid://dn4htwh73rbwi" path="res://characters/baldi/sprites/Baldi_Talk_Standing_Sheet.png" id="8_7kqed"]
 [ext_resource type="AudioStream" uid="uid://ctanpaq6wh7n6" path="res://characters/baldi/slap.wav" id="8_8irye"]
 [ext_resource type="Script" uid="uid://dc4r27qbo58jf" path="res://characters/baldi/input_sync.gd" id="9_8fcnu"]
@@ -18,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://xol8t6rqlmfe" path="res://characters/baldi/sprites/wave/Baldi_Wave0000.png" id="10_sukda"]
 [ext_resource type="Script" uid="uid://ctw3ei2xauc6i" path="res://characters/baldi/sprite.gd" id="10_xfiyg"]
 [ext_resource type="Texture2D" uid="uid://cd4p3m0s3agn4" path="res://characters/baldi/sprites/wave/Baldi_Wave0001.png" id="11_3y322"]
+[ext_resource type="Texture2D" uid="uid://cr6c8u2epc10d" path="res://characters/baldi/sprites/Slap_Sheet_Broken.png" id="12_6mkoj"]
 [ext_resource type="Texture2D" uid="uid://crbo0v6j26xyk" path="res://characters/baldi/sprites/wave/Baldi_Wave0003.png" id="12_b70en"]
 [ext_resource type="AudioStream" uid="uid://cac1t3hv8fxkh" path="res://characters/baldi/sounds/apple/BAL_Apple.wav" id="12_smu0b"]
 [ext_resource type="Texture2D" uid="uid://d4c2eqw01h24n" path="res://characters/baldi/sprites/wave/Baldi_Wave0005.png" id="13_6vv2e"]
@@ -88,6 +85,7 @@
 [ext_resource type="Texture2D" uid="uid://dxcyricel6lcy" path="res://characters/baldi/sprites/wave/Baldi_Wave0095.png" id="58_hguv3"]
 [ext_resource type="Texture2D" uid="uid://b6q38g7ir52af" path="res://characters/baldi/sprites/wave/Baldi_Wave0097.png" id="59_p5amy"]
 [ext_resource type="Texture2D" uid="uid://ecjg5xu3juyg" path="res://characters/baldi/sprites/wave/Baldi_Wave0099.png" id="60_hutet"]
+[ext_resource type="AudioStream" uid="uid://dbo84g1ka6dor" path="res://characters/baldi/sounds/BAL_Break.wav" id="67_7da52"]
 [ext_resource type="AudioStream" uid="uid://canqktk8vd08s" path="res://characters/baldi/sounds/intro/BAL_HideSeek.wav" id="83_vfhus"]
 [ext_resource type="AudioStream" uid="uid://blhqfihtbk6wt" path="res://characters/baldi/sounds/intro/BAL_IntroKL2.wav" id="84_he2ao"]
 [ext_resource type="AudioStream" uid="uid://c3oxaurrfgfvp" path="res://characters/baldi/sounds/intro/BAL_IntroKL3.wav" id="85_3coe5"]
@@ -115,6 +113,46 @@ region = Rect2(106, 0, 106, 256)
 [sub_resource type="AtlasTexture" id="AtlasTexture_6vv2e"]
 atlas = ExtResource("4_3y322")
 region = Rect2(0, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ns5x3"]
+atlas = ExtResource("7_vnm4d")
+region = Rect2(0, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mkoj"]
+atlas = ExtResource("12_6mkoj")
+region = Rect2(0, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmbhr"]
+atlas = ExtResource("7_vnm4d")
+region = Rect2(0, 256, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8b2c"]
+atlas = ExtResource("7_vnm4d")
+region = Rect2(318, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_st53n"]
+atlas = ExtResource("7_vnm4d")
+region = Rect2(212, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbu1c"]
+atlas = ExtResource("7_vnm4d")
+region = Rect2(106, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7da52"]
+atlas = ExtResource("12_6mkoj")
+region = Rect2(0, 256, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3qq4"]
+atlas = ExtResource("12_6mkoj")
+region = Rect2(318, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tgpx"]
+atlas = ExtResource("12_6mkoj")
+region = Rect2(212, 0, 106, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn1nw"]
+atlas = ExtResource("12_6mkoj")
+region = Rect2(106, 0, 106, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hgsi0"]
 atlas = ExtResource("8_7kqed")
@@ -170,7 +208,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_mgn76")
+"texture": SubResource("AtlasTexture_ns5x3")
 }],
 "loop": 0,
 "name": &"ruler",
@@ -178,22 +216,50 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_ae1l2")
+"texture": SubResource("AtlasTexture_6mkoj")
+}],
+"loop": 0,
+"name": &"ruler_broken",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmbhr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_8fcnu")
+"texture": SubResource("AtlasTexture_d8b2c")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_suoda")
+"texture": SubResource("AtlasTexture_st53n")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_7uaf5")
+"texture": SubResource("AtlasTexture_cbu1c")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_mgn76")
+"texture": SubResource("AtlasTexture_ns5x3")
 }],
 "loop": 0,
 "name": &"slap",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7da52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3qq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tgpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wn1nw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mkoj")
+}],
+"loop": 0,
+"name": &"slap_broken",
 "speed": 12.0
 }, {
 "frames": [{
@@ -637,6 +703,9 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath(".:praise_time")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath(".:broken_ruler_time")
+properties/3/spawn = true
+properties/3/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ae1l2"]
 properties/0/path = NodePath(".:slapping")
@@ -661,6 +730,9 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:anger")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath(".:broken_ruler_duration")
+properties/4/spawn = true
+properties/4/replication_mode = 2
 
 [node name="Baldi" unique_id=991214998 groups=["baldi"] instance=ExtResource("1_pfkde")]
 collision_layer = 1280
@@ -699,21 +771,25 @@ script = ExtResource("10_xfiyg")
 stream = ExtResource("8_8irye")
 max_polyphony = 4
 
-[node name="InspectLockerSound" type="AudioStreamPlayer3D" parent="." index="5" unique_id=1357447691]
+[node name="BreakSound" type="AudioStreamPlayer3D" parent="." index="5" unique_id=1879897933]
+stream = ExtResource("67_7da52")
+max_polyphony = 4
+
+[node name="InspectLockerSound" type="AudioStreamPlayer3D" parent="." index="6" unique_id=1357447691]
 stream = ExtResource("10_7kqed")
 bus = &"TalkLoudness"
 
-[node name="EatSound" type="AudioStreamPlayer3D" parent="." index="6" unique_id=1597790600]
+[node name="EatSound" type="AudioStreamPlayer3D" parent="." index="7" unique_id=1597790600]
 stream = ExtResource("16_vfqcy")
 max_polyphony = 25
 
 [node name="Timer" type="Timer" parent="EatSound" index="0" unique_id=1674889258]
 wait_time = 0.05
 
-[node name="ThankAppleSound" type="AudioStreamPlayer3D" parent="." index="7" unique_id=387834567]
+[node name="ThankAppleSound" type="AudioStreamPlayer3D" parent="." index="8" unique_id=387834567]
 stream = ExtResource("12_smu0b")
 
-[node name="Countdown" type="Node3D" parent="." index="8" unique_id=2129647711]
+[node name="Countdown" type="Node3D" parent="." index="9" unique_id=2129647711]
 
 [node name="0" type="AudioStreamPlayer3D" parent="Countdown" index="0" unique_id=207620767]
 stream = ExtResource("14_sugs6")
@@ -748,7 +824,7 @@ stream = ExtResource("23_82w2v")
 [node name="10" type="AudioStreamPlayer3D" parent="Countdown" index="10" unique_id=1300757915]
 stream = ExtResource("24_lwvgx")
 
-[node name="PraiseSounds" type="Node3D" parent="." index="9" unique_id=633468661]
+[node name="PraiseSounds" type="Node3D" parent="." index="10" unique_id=633468661]
 
 [node name="0" type="AudioStreamPlayer3D" parent="PraiseSounds" index="0" unique_id=485886148]
 stream = ExtResource("14_ksrfo")
@@ -774,10 +850,10 @@ bus = &"TalkLoudness"
 stream = ExtResource("19_1ov7a")
 bus = &"TalkLoudness"
 
-[node name="Highlights" type="Node3D" parent="." index="11" unique_id=1429456648]
+[node name="Highlights" type="Node3D" parent="." index="12" unique_id=1429456648]
 top_level = true
 
-[node name="Intro" type="Node3D" parent="." index="12" unique_id=107612690]
+[node name="Intro" type="Node3D" parent="." index="13" unique_id=107612690]
 
 [node name="1" type="AudioStreamPlayer3D" parent="Intro" index="0" unique_id=1169748262]
 stream = ExtResource("83_vfhus")
@@ -788,7 +864,7 @@ stream = ExtResource("84_he2ao")
 [node name="3" type="AudioStreamPlayer3D" parent="Intro" index="2" unique_id=1255411801]
 stream = ExtResource("85_3coe5")
 
-[node name="Area" type="Area3D" parent="." index="13" unique_id=840447406]
+[node name="Area" type="Area3D" parent="." index="14" unique_id=840447406]
 collision_layer = 0
 collision_mask = 512
 
@@ -796,7 +872,7 @@ collision_mask = 512
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_jh3y0")
 
-[node name="UI" type="Control" parent="." index="14" unique_id=1409917834]
+[node name="UI" type="Control" parent="." index="15" unique_id=1409917834]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -892,22 +968,22 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="15" unique_id=374456494]
+[node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="16" unique_id=374456494]
 replication_config = SubResource("SceneReplicationConfig_mgn76")
 
-[node name="InputSync" type="MultiplayerSynchronizer" parent="." index="16" unique_id=880549000]
+[node name="InputSync" type="MultiplayerSynchronizer" parent="." index="17" unique_id=880549000]
 replication_config = SubResource("SceneReplicationConfig_ae1l2")
 public_visibility = false
 script = ExtResource("9_8fcnu")
 
-[node name="PeerSync" type="MultiplayerSynchronizer" parent="." index="17" unique_id=52560936]
+[node name="PeerSync" type="MultiplayerSynchronizer" parent="." index="18" unique_id=52560936]
 replication_config = SubResource("SceneReplicationConfig_8fcnu")
 
-[node name="OwnerSync" type="MultiplayerSynchronizer" parent="." index="18" unique_id=540204516]
+[node name="OwnerSync" type="MultiplayerSynchronizer" parent="." index="19" unique_id=540204516]
 replication_config = SubResource("SceneReplicationConfig_suoda")
 public_visibility = false
 
-[node name="InspectLockerTimer" type="Timer" parent="." index="19" unique_id=1763981538]
+[node name="InspectLockerTimer" type="Timer" parent="." index="20" unique_id=1763981538]
 wait_time = 3.5
 one_shot = true
 

@@ -40,9 +40,21 @@ var stamina: float = 1.0 :
 var boot_time: float = 0.0
 var invisibility_potion_time: float = 0.0
 var in_chalk: bool = false
-func visibility():
+
+var can_be_seen = true
+func visibility() -> void:
 	in_chalk = $ChalkArea.get_overlapping_areas().size() > 0
-	visible = !(in_locker or in_chalk or invisibility_potion_time > 0.0)
+	#region Shadow
+	var in_shadow: bool = false
+	var level = get_node_or_null("/root/Game/World/Map/School")
+	var map: GridMap = get_node_or_null("/root/Game/World/Map/School/Floor")
+	if !level: in_shadow = false
+	else:
+		var strength = level.cell_strength.get(map.local_to_map(global_position), 1.0)
+		in_shadow = strength <= 0.2
+	#endregion
+	can_be_seen = !(in_locker or in_chalk or invisibility_potion_time > 0.0 or in_shadow)
+	$Sprite.visible = can_be_seen
 
 func can_interact() -> bool:
 	return !lost and !locker
@@ -213,14 +225,15 @@ func use_item(cursor):
 		ITEM.Type.NONE: return
 		ITEM.Type.BSODA, ITEM.Type.DIET:
 			var b = (bsoda if item == ITEM.Type.BSODA else diet).instantiate()
-			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			b.rotation = $Camera.global_rotation
 			var off = Vector3(sin(b.rotation.y), 0.0, cos(b.rotation.y)) * 0.2
 			b.position = global_position - off
+			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			play_sound.rpc("bsoda")
 			inventory[cursor] = ITEM.Type.NONE
 			guilt_time = 1.0
 			guilt_reason = GUILT_REASON.DRINK
+			Server.add_trash(global_position, &"bsoda" if item == ITEM.Type.BSODA else &"diet")
 			return
 		ITEM.Type.ALARM_CLOCK:
 			var cl = alarm_clock.instantiate()
@@ -236,6 +249,7 @@ func use_item(cursor):
 				.call_deferred("add_child", wd, true)
 			inventory[cursor] = ITEM.Type.NONE
 			play_sound.rpc("spray")
+			Server.add_trash(global_position, &"wd40")
 			return
 		ITEM.Type.CHALK_ERASER:
 			var chalk = chalk_cloud.instantiate()
@@ -244,11 +258,13 @@ func use_item(cursor):
 				.call_deferred("add_child", chalk, true)
 			inventory[cursor] = ITEM.Type.NONE
 			play_sound.rpc("chalk")
+			Server.add_trash(global_position, &"eraser")
 			return
 		ITEM.Type.ZESTY:
 			play_sound.rpc("zesty")
 			stamina = 2.0
 			inventory[cursor] = ITEM.Type.NONE
+			Server.add_trash(global_position, &"zesty")
 			return
 		ITEM.Type.LOCK:
 			if interact_id != &"swingdoor" or c.locked:
@@ -289,6 +305,7 @@ func use_item(cursor):
 			inventory[cursor] = ITEM.Type.NONE
 			play_sound.rpc("drink_elixir")
 			invisibility_potion_time = 30.0
+			Server.add_trash(global_position, &"potion")
 		ITEM.Type.TECHNO_BOOTS:
 			inventory[cursor] = ITEM.Type.NONE
 			boot_time = 60.0
@@ -325,10 +342,12 @@ func use_item(cursor):
 		ITEM.Type.SCISSORS:
 			if interact_id == &"1st_prize" and c.cut_time <= 0.0:
 				c.cut()
+				Server.add_trash(global_position, &"cables")
 				inventory[cursor] = ITEM.Type.NONE
 				play_sound.rpc("scissors")
 			elif interact_id == &"playtime" and (c.play_cooldown >= 0.0 or c.playing):
 				play_sound.rpc("scissors")
+				Server.add_trash(global_position, &"rope")
 				c.cut_rope()
 				inventory[cursor] = ITEM.Type.NONE
 			else:
@@ -390,7 +409,7 @@ var current_hud_color: float = 1.0
 func _process(delta: float) -> void:
 	super(delta)
 	if multiplayer.get_unique_id() != id: return
-	var target_color = Color.DIM_GRAY.r if !visible else Color.WHITE.r
+	var target_color = Color.DIM_GRAY.r if !can_be_seen else Color.WHITE.r
 	current_hud_color = move_toward(current_hud_color, target_color, delta * 2.0)
 	color_hud(Color(current_hud_color, current_hud_color, current_hud_color, 1.0))
 	if !Server.round_started:
@@ -456,7 +475,6 @@ func _process(delta: float) -> void:
 	if !selecting and selecting_cooldown > 0.0: selecting_cooldown -= delta
 	
 	interact()
-	
 	if Input.is_action_just_pressed("use"):
 		use_item.rpc_id(1, cursor_pos)
 

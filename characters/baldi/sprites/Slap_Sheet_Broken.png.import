@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfvqtcx5wqit0"
-path="res://.godot/imported/baldiSlap2.png-2bf338f032d65edda8538f3e94ff0f59.ctex"
+uid="uid://cr6c8u2epc10d"
+path="res://.godot/imported/Slap_Sheet_Broken.png-766d4fa9a34e94df39079d3a96234c24.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://characters/baldi/sprites/baldiSlap2.png"
-dest_files=["res://.godot/imported/baldiSlap2.png-2bf338f032d65edda8538f3e94ff0f59.ctex"]
+source_file="res://characters/baldi/sprites/Slap_Sheet_Broken.png"
+dest_files=["res://.godot/imported/Slap_Sheet_Broken.png-766d4fa9a34e94df39079d3a96234c24.ctex"]
 
 [params]
 

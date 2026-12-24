@@ -284,9 +284,9 @@ stream_7/weight = 200.0
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
-properties/1/path = NodePath(".:visible")
+properties/1/path = NodePath(".:can_be_seen")
 properties/1/spawn = true
-properties/1/replication_mode = 1
+properties/1/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_exd8k"]
 properties/0/path = NodePath(".:stamina")
@@ -380,6 +380,9 @@ texture = ExtResource("4_5dc8e")
 collision_mask = 22532
 hit_from_inside = true
 collide_with_bodies = true
+
+[node name="DarkShader" parent="Camera" index="3" unique_id=1802815922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="NameLabel" parent="." index="3" unique_id=1285109512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84381783, 0)

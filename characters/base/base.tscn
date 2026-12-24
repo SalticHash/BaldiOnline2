@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://civ8vhnxcx713"]
 
 [ext_resource type="Script" uid="uid://rytsvsfsc6a6" path="res://characters/base/base.gd" id="1_o12hc"]
+[ext_resource type="Shader" uid="uid://dktb2eb6qiru" path="res://characters/base/camera.gdshader" id="2_pmdg0"]
 [ext_resource type="Script" uid="uid://jrluwwa4866s" path="res://characters/base/voice_chat.gd" id="2_uatdk"]
 [ext_resource type="Texture2D" uid="uid://cpof5qthv3j8q" path="res://characters/base/Stick.png" id="3_2fb1k"]
 [ext_resource type="Texture2D" uid="uid://ef5ybmhyi5t5" path="res://characters/playtime/textures/JumpropeSheet.png" id="3_px8ho"]
@@ -16,6 +17,15 @@
 [ext_resource type="Texture2D" uid="uid://cqe83iwuvslyr" path="res://characters/beans/beans_overlay.png" id="11_54y2e"]
 [ext_resource type="Texture2D" uid="uid://bdya4duc1eooe" path="res://characters/beans/beans_enemywad.png" id="12_8bnkh"]
 [ext_resource type="Script" uid="uid://cnu8kdy23f1gd" path="res://helper_scripts/billboard.gd" id="12_qgcpb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1d8oa"]
+render_priority = 0
+shader = ExtResource("2_pmdg0")
+
+[sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
+material = SubResource("ShaderMaterial_1d8oa")
+flip_faces = true
+size = Vector2(2, 2)
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_jh3y0"]
 
@@ -383,6 +393,16 @@ target_position = Vector3(0, 0, -1)
 collision_mask = 4
 collide_with_areas = true
 collide_with_bodies = false
+
+[node name="DarkShader" type="MeshInstance3D" parent="Camera" unique_id=1802815922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1828394, 0)
+top_level = true
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_jh3y0")
+
+[node name="ShaderTransform" type="RemoteTransform3D" parent="Camera" unique_id=842883173]
+remote_path = NodePath("../DarkShader")
 
 [node name="NameLabel" type="Label3D" parent="." unique_id=1285109512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43291968, 0)

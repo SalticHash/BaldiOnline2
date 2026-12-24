@@ -23,8 +23,10 @@ var sweeping: bool = false
 var current_cell: Vector3i :
 	set(v):
 		current_cell = v
-		if sweep_grid.get_cell_item(v) == 0:
+		var item = sweep_grid.get_cell_item(v)
+		if item == 0:
 			sweep_grid.set_cell_item(v, 1)
+			painted_tile.rpc_id(id, v)
 			add_points(1)
 
 var point_loss_fraction: float = 0.0
@@ -32,6 +34,8 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	if !is_multiplayer_authority(): return
 	$PushArea.monitoring = sweeping
+	$PushArea.monitorable = sweeping
+	$BroomArea.monitorable = brushing
 	if sweeping:
 		if sweep_time > 0.0:
 			sweep_time -= delta
@@ -101,7 +105,7 @@ func sweep_move(delta: float):
 			current_cell = a
 			direction = current_cell - last_cell
 	
-	progress += delta * SPEED_SWEEP
+	progress += delta * SPEED_SWEEP * (1.0 if gum_time <= 0.0 else 0.25)
 	var tp = sweep_grid.map_to_local(current_cell)
 	global_position = global_position.lerp(tp, progress)
 	global_position.y = 0.0
@@ -110,6 +114,9 @@ func sweep_move(delta: float):
 func start_sweeping():
 	sweeping = true
 	sweep_time = SWEEP_TIME
+	for cell in sweep_grid.get_used_cells_by_item(1):
+		sweep_grid.set_cell_item(cell, 0)
+	clear_map.rpc_id(id)
 	current_cell = sweep_grid.get_meta(&"trigger_tile")
 	last_cell = current_cell
 	global_position = sweep_grid.to_global(sweep_grid.map_to_local(current_cell))
@@ -135,6 +142,7 @@ func _process(delta: float) -> void:
 		$Riding.visible = sweeping
 		return
 	
+	interact()
 	if sweeping:
 		$UI/Stamina/Bar.value = sweep_time
 		$UI/Stamina/Bar.max_value = SWEEP_TIME
@@ -182,9 +190,9 @@ func interact() -> void:
 	$UI/Hand.show()
 	
 	if !Input.is_action_just_pressed("click"): return
-	interacted.rpc_id(1)
 	match interact_id:
-		_: pass
+		&"gum": cleaned()
+	interacted.rpc_id(1)
 
 
 
@@ -194,10 +202,23 @@ func interacted():
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	match interact_id:
-		&"gum": obj.disappear()
+		&"gum":
+			obj.disappear()
+			add_points(25)
 		&"door": obj.open_door(self)
 		
+@rpc("authority", "call_local", "reliable")
+func cleaned():
+	$Cleaned.play()
 
+@rpc("authority", "call_local", "reliable")
+func painted_tile(v: Vector3):
+	sweep_grid.set_cell_item(v, 1)
+
+@rpc("authority", "call_local", "reliable")
+func clear_map():
+	for cell in sweep_grid.get_used_cells_by_item(1):
+		sweep_grid.set_cell_item(cell, 0)
 @rpc("authority", "call_local", "reliable")
 func play_sound(sound):
 	$Sounds.get_node(sound).play()

@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://uf2sjwetw3bq"]
+
+[ext_resource type="Script" uid="uid://7f5yd0vm7nuc" path="res://characters/sweep/trash/trash.gd" id="1_lfska"]
+[ext_resource type="Texture2D" uid="uid://biyjnubnsenn5" path="res://item/textures/AppleIcon_Large.png" id="2_vh5ck"]
+[ext_resource type="Texture2D" uid="uid://3qhgwaf4glt0" path="res://item/textures/BsodaIcon_Large.png" id="3_r58ck"]
+[ext_resource type="Texture2D" uid="uid://b2ulscfq8umul" path="res://item/textures/SafetyScissorsIcon_Large.png" id="4_t816g"]
+[ext_resource type="Texture2D" uid="uid://fuddlqjodv50" path="res://bsoda/BsodaSpray_Sprite_Transparent.png" id="5_aq0gt"]
+[ext_resource type="Texture2D" uid="uid://sp1myqq5gwy" path="res://item/textures/DietBsodaIcon_Large.png" id="5_nvuk4"]
+[ext_resource type="Texture2D" uid="uid://ck20c2jlksqn6" path="res://item/textures/ZestyBarIcon_Large.png" id="6_nvuk4"]
+[ext_resource type="Texture2D" uid="uid://dwevm2bfgmnv3" path="res://item/textures/ChalkEraserIcon_Large.png" id="6_yl8px"]
+[ext_resource type="Texture2D" uid="uid://cejw4oqfjsu0j" path="res://item/textures/InvisibilityElixirIcon_Large_Transparent.png" id="7_3d8w1"]
+[ext_resource type="Texture2D" uid="uid://cihkpe5ldwka5" path="res://item/textures/NoSqueeIcon_Large.png" id="9_ay8f1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jh3y0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vh5ck")
+}],
+"loop": 1,
+"name": &"apple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_r58ck")
+}],
+"loop": 1,
+"name": &"bsoda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_t816g")
+}],
+"loop": 1,
+"name": &"cables",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_nvuk4")
+}],
+"loop": 1,
+"name": &"diet",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yl8px")
+}],
+"loop": 1,
+"name": &"eraser",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_3d8w1")
+}],
+"loop": 1,
+"name": &"potion",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_t816g")
+}],
+"loop": 1,
+"name": &"rope",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_aq0gt")
+}],
+"loop": 1,
+"name": &"soda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ay8f1")
+}],
+"loop": 1,
+"name": &"wd40",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_nvuk4")
+}],
+"loop": 1,
+"name": &"zesty",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(0.6, 0.1, 0.6)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lfska"]
+properties/0/path = NodePath(".:health")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 0
+properties/2/path = NodePath("Sprite:animation")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="Trash" type="Area3D" unique_id=984631825]
+collision_layer = 268435456
+collision_mask = 536870912
+script = ExtResource("1_lfska")
+
+[node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=532124902]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.01, 0)
+shaded = true
+double_sided = false
+alpha_cut = 3
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_jh3y0")
+animation = &"wd40"
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=464351266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_jh3y0")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1349106977]
+replication_config = SubResource("SceneReplicationConfig_lfska")
