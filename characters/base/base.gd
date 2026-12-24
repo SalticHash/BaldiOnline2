@@ -181,8 +181,10 @@ enum GUILT_REASON {
 	EAT
 }
 
-@onready var principal_detention_pos: Vector3 = get_node("/root/Game/World/Map").get_child(0).get_node("PrincipalDetentionPos").global_position
-@onready var detention_pos: Vector3 = get_node("/root/Game/World/Map").get_child(0).get_node("DetentionPos").global_position
+@onready var principal_detention_node: Node3D = get_node_or_null("/root/Game/World/Map/School/PrincipalOffice/PrincipalDetentionPos")
+@onready var principal_detention_pos: Vector3 = principal_detention_node.global_position if principal_detention_node else Vector3.ZERO
+@onready var detention_node: Node3D = get_node_or_null("/root/Game/World/Map/School/PrincipalOffice/DetentionPos")
+@onready var detention_pos: Vector3 = detention_node.global_position if detention_node else Vector3.ZERO 
 var in_principal_office: bool = false
 var detention_time: float = 0.0
 var detention_duration: int = 10

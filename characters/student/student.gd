@@ -84,7 +84,7 @@ func _process(delta: float) -> void:
 							2, 3: $YTP2.play()
 					elif obj.item_id == item:
 						$PickupSound.play()
-					else:
+					elif !obj.lost_spawner:
 						$ErrorSound.play()
 			interacted.rpc_id(1)
 	else: $UI/Hand.hide()

@@ -51,7 +51,7 @@ func event(type: AnnouncementType, slug: String = "") -> void:
 	match type:
 		AnnouncementType.EVENT:
 			sound = $VoiceLines/Events.get_node(slug)
-			activate_event(slug)
+			if is_multiplayer_authority(): activate_event(slug)
 		AnnouncementType.NOTEBOOK: sound = $VoiceLines/Notebook.get_node(slug)
 		AnnouncementType.TIME_OUT: sound = $VoiceLines/TimeOut
 		AnnouncementType.TIME:
@@ -70,9 +70,20 @@ func event(type: AnnouncementType, slug: String = "") -> void:
 	playing_announcement = false
 
 func activate_event(slug: String) -> void:
-	if slug == "Mariah":
-		await get_tree().create_timer(3.0).timeout
-		get_tree().call_group("window", "break_window", true)
+	if !is_multiplayer_authority(): return
+	match slug:
+		"Mariah":
+			await get_tree().create_timer(3.0).timeout
+			get_tree().call_group("window", "break_window", true)
+		"MysteryRoom":
+			Server.open_mystery_room.emit(randf_range(90.0, 120.0))
+		"Fog":
+			Server.start_fog.emit(randf_range(30.0, 60.0))
+		"Ruler":
+			Server.break_ruler.emit(randf_range(30.0, 60.0))
+		"Party":
+			Server.start_party.emit(randf_range(50.0, 80.0))
+		
 
 func play_static(time: float = 0.25) -> void:
 	$Static.play()

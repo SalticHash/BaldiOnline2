@@ -137,6 +137,21 @@ func interacted():
 	if !is_multiplayer_authority(): return
 	if teleporting: return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
+	if obj.is_in_group("number_balloon"):
+		var dir2balloon = global_position.direction_to(obj.global_position)
+		var dist2 = global_position.distance_squared_to(obj.global_position)
+		var dir = Vector3(sin(rotation.y), 0.0, cos(rotation.y))
+		if dir.dot(dir2balloon) > 0.0 or dist2 < 0.0025:
+			print("agarrando globo")
+			
+			var ignored_balloon = obj
+			$Camera/InteractRay.add_exception(ignored_balloon)
+			$Camera/InteractRay.force_raycast_update()
+			obj = $Camera/InteractRay.get_collider()
+			$Camera/InteractRay.remove_exception(ignored_balloon)
+			print("Ignorado temporalmente")
+		
+		
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	match interact_id:
 		&"door": obj.open_door(self)
@@ -483,7 +498,7 @@ func interact() -> void:
 					0: $YTP0.play()
 					1: $YTP0.play()
 					2, 3: $YTP2.play()
-			elif !empty:
+			elif !((obj.lost_spawner and obj.item_id == 0) or (obj.storage_slot and empty)):
 				$PickupSound.play()
 		&"notebook":
 			$NotebookPickupSound.play()

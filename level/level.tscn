@@ -7,6 +7,11 @@
 [ext_resource type="Script" uid="uid://63xi7bgfsquj" path="res://school/grid_map.gd" id="3_5ffqt"]
 [ext_resource type="PackedScene" uid="uid://0tt12vdek8u2" path="res://school/objects/sweep_trigger/sweep_trigger.tscn" id="3_44x8d"]
 [ext_resource type="PackedScene" uid="uid://coqorr4xu1vw3" path="res://school/deco/door_clock/door_clock.tscn" id="8_0v1st"]
+[ext_resource type="PackedScene" uid="uid://cvdlb3srf2040" path="res://school/mystery_room/mystery_room.tscn" id="9_6gtgk"]
+[ext_resource type="Texture2D" uid="uid://onhgt5ee35bn" path="res://activity/balloon_buster/BalloonBuster_Balloons_Sheet.png" id="10_cw150"]
+[ext_resource type="Script" uid="uid://csvvgeedngr0g" path="res://school/principal_balloon.gd" id="10_rhqlf"]
+[ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="11_l5lfc"]
+[ext_resource type="AudioStream" uid="uid://detfjniwidx01" path="res://school/mus_party.wav" id="11_xii2b"]
 [ext_resource type="MeshLibrary" uid="uid://o11ofqkkduu8" path="res://school/tiles/libraries/ceiling_mesh_library.tres" id="16_qp8pk"]
 
 [node name="School" type="Node3D" unique_id=1693636796]
@@ -51,14 +56,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 
 [node name="SpawnPos" type="Marker3D" parent="." unique_id=1698494324]
 
-[node name="PrincipalDetentionPos" type="Marker3D" parent="." unique_id=1099889759]
-
-[node name="DetentionPos" type="Marker3D" parent="." unique_id=1181620735]
-
 [node name="StudentItemSpawn" type="Node3D" parent="." unique_id=1584873530]
-
-[node name="PrincipalDoorClock" parent="." unique_id=385524242 instance=ExtResource("8_0v1st")]
-detention = true
 
 [node name="FactultyRooms" type="Area3D" parent="." unique_id=1307446678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -67,9 +65,145 @@ collision_mask = 55808
 monitorable = false
 
 [node name="PrincipalOffice" type="Area3D" parent="." unique_id=929886334]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collision_layer = 0
 collision_mask = 256
 monitorable = false
 
 [node name="Collision" type="CollisionShape3D" parent="PrincipalOffice" unique_id=1955823484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="PartyMusic" type="AudioStreamPlayer3D" parent="PrincipalOffice" unique_id=1537866479]
+stream = ExtResource("11_xii2b")
+max_distance = 20.0
+area_mask = 32
+
+[node name="Balloons" type="Node3D" parent="PrincipalOffice" unique_id=1616906475]
+visible = false
+
+[node name="Balloon1" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=990017649]
+offset = Vector2(0, 150)
+pixel_size = 0.0033333
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_cw150")
+hframes = 4
+vframes = 2
+script = ExtResource("10_rhqlf")
+
+[node name="Balloon2" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=828859514]
+offset = Vector2(0, 150)
+pixel_size = 0.0033333
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_cw150")
+hframes = 4
+vframes = 2
+frame = 1
+script = ExtResource("10_rhqlf")
+
+[node name="Balloon3" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=1742397594]
+offset = Vector2(0, 150)
+pixel_size = 0.0033333
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_cw150")
+hframes = 4
+vframes = 2
+frame = 2
+script = ExtResource("10_rhqlf")
+
+[node name="Balloon4" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=2018990703]
+offset = Vector2(0, 150)
+pixel_size = 0.0033333
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_cw150")
+hframes = 4
+vframes = 2
+frame = 3
+script = ExtResource("10_rhqlf")
+
+[node name="Balloon5" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=1027562832]
+offset = Vector2(0, 150)
+pixel_size = 0.0033333
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_cw150")
+hframes = 4
+vframes = 2
+frame = 4
+script = ExtResource("10_rhqlf")
+
+[node name="Balloon6" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=892737781]
+offset = Vector2(0, 150)
+pixel_size = 0.0033333
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_cw150")
+hframes = 4
+vframes = 2
+frame = 5
+script = ExtResource("10_rhqlf")
+
+[node name="Balloon7" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=833973674]
+offset = Vector2(0, 150)
+pixel_size = 0.0033333
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_cw150")
+hframes = 4
+vframes = 2
+frame = 6
+script = ExtResource("10_rhqlf")
+
+[node name="Balloon8" type="Sprite3D" parent="PrincipalOffice/Balloons" unique_id=393503252]
+offset = Vector2(0, 150)
+pixel_size = 0.0033333
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_cw150")
+hframes = 4
+vframes = 2
+frame = 7
+script = ExtResource("10_rhqlf")
+
+[node name="EndParty" type="Timer" parent="PrincipalOffice" unique_id=1736433425]
+one_shot = true
+
+[node name="PrizeItem" parent="PrincipalOffice" unique_id=1310239658 instance=ExtResource("11_l5lfc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+item_id = 0
+
+[node name="PrincipalDoorClock" parent="PrincipalOffice" unique_id=385524242 instance=ExtResource("8_0v1st")]
+detention = true
+
+[node name="PrincipalDetentionPos" type="Marker3D" parent="PrincipalOffice" unique_id=1099889759]
+
+[node name="DetentionPos" type="Marker3D" parent="PrincipalOffice" unique_id=1181620735]
+
+[node name="MysteryRoom" parent="." unique_id=1040359269 instance=ExtResource("9_6gtgk")]

@@ -16,8 +16,14 @@ enum TYPE {
 	BEANS
 }
 
-@warning_ignore("unused_signal")
+@warning_ignore_start("unused_signal")
 signal player_exited
+signal open_mystery_room(time: float)
+signal break_ruler(time: float)
+signal start_party(time: float)
+signal start_fog(time: float)
+@warning_ignore_restore("unused_signal")
+
 var alert_times = []
 var time_out: bool = false
 var time_left: float = 0.0 :
@@ -88,11 +94,15 @@ func end_round() -> void:
 
 
 
+var event = false
 func _process(delta: float) -> void:
 	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE * 1.5
 	if !multiplayer.has_multiplayer_peer() and !is_multiplayer_authority(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
+	if time_left < 415 and !event:
+		event = true
+		queue_event.rpc(BaldiTV.AnnouncementType.EVENT, "Party")
 	if anti_hearing > 0.0: anti_hearing -= delta
 
 var notebooks: int = 0 :

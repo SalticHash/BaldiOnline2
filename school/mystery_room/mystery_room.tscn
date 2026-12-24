@@ -1,0 +1,376 @@
+[gd_scene format=3 uid="uid://cvdlb3srf2040"]
+
+[ext_resource type="Script" uid="uid://kfvbqhot0gdt" path="res://school/mystery_room/mystery_room.gd" id="1_7ao0n"]
+[ext_resource type="Material" uid="uid://coqwpxks5prlj" path="res://school/deco/Black.tres" id="2_xbryf"]
+[ext_resource type="Texture2D" uid="uid://775csum81ocb" path="res://school/mystery_room/QMarkSheet.png" id="3_bdmju"]
+[ext_resource type="PackedScene" uid="uid://byvqnas55ur6w" path="res://school/objects/door/door.tscn" id="4_6d5be"]
+[ext_resource type="Texture2D" uid="uid://cbpic2731tnnt" path="res://school/tiles/textures/wall/Wall.png" id="5_6kiv0"]
+[ext_resource type="Texture2D" uid="uid://cmaol3jygg6js" path="res://school/mystery_room/BlackTexture.png" id="6_ux3po"]
+[ext_resource type="PackedScene" uid="uid://bd63agffff2fs" path="res://school/tiles/wall/wall.tscn" id="7_dqny6"]
+[ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="8_og2x3"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
+material = ExtResource("2_xbryf")
+size = Vector2(3, 3)
+orientation = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_gwxtr"]
+material = ExtResource("2_xbryf")
+flip_faces = true
+size = Vector2(3, 3)
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ao0n"]
+shading_mode = 2
+albedo_texture = ExtResource("5_6kiv0")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_1d8oa"]
+material = SubResource("StandardMaterial3D_7ao0n")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7ao0n"]
+data = PackedVector3Array(0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(1, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1d8oa"]
+
+[node name="MysteryRoom" type="Node3D" unique_id=1040359269]
+script = ExtResource("1_7ao0n")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2041484101]
+mesh = SubResource("QuadMesh_jh3y0")
+
+[node name="Ceiling" type="MeshInstance3D" parent="." unique_id=377757868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("QuadMesh_gwxtr")
+
+[node name="QMarkParticles" type="Node3D" parent="." unique_id=1267397854]
+
+[node name="QMark1" type="Sprite3D" parent="QMarkParticles" unique_id=1669533296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.6473067, -1.2)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+
+[node name="QMark2" type="Sprite3D" parent="QMarkParticles" unique_id=1634667172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4806, 0.31721044, -1.0218077)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 1
+
+[node name="QMark3" type="Sprite3D" parent="QMarkParticles" unique_id=309942555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1389941, 0.46451712, -1.2633258)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 2
+
+[node name="QMark4" type="Sprite3D" parent="QMarkParticles" unique_id=107792828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.641261, 0.61039925, -0.94384855)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 3
+
+[node name="QMark5" type="Sprite3D" parent="QMarkParticles" unique_id=543283070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2356671, 0.61039925, -1.151308)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 4
+
+[node name="QMark6" type="Sprite3D" parent="QMarkParticles" unique_id=467258836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0515667, 0.25589204, -0.5516569)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 5
+
+[node name="QMark7" type="Sprite3D" parent="QMarkParticles" unique_id=235958436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5910636, 0.7086251, 0.080563724)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 6
+
+[node name="QMark8" type="Sprite3D" parent="QMarkParticles" unique_id=2014282460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0859491, 0.5, 0.35555768)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 7
+
+[node name="QMark9" type="Sprite3D" parent="QMarkParticles" unique_id=1303116777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7247726, 0.67171764, 0.77947706)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+
+[node name="QMark10" type="Sprite3D" parent="QMarkParticles" unique_id=1752845747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0419189, 0.40319872, 1.2627075)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 1
+
+[node name="QMark11" type="Sprite3D" parent="QMarkParticles" unique_id=1801088558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5052048, 0.5, 1.1651936)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 2
+
+[node name="QMark12" type="Sprite3D" parent="QMarkParticles" unique_id=827832495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52950275, 0.7086251, 1.1886978)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 3
+
+[node name="QMark13" type="Sprite3D" parent="QMarkParticles" unique_id=1835156629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7800211, 0.5613184, 0.77112377)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 4
+
+[node name="QMark14" type="Sprite3D" parent="QMarkParticles" unique_id=494140770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1292189, 0.61039925, 1.1903812)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 5
+
+[node name="QMark15" type="Sprite3D" parent="QMarkParticles" unique_id=674581877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1718892, 0.25589204, 0.49839622)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 6
+
+[node name="QMark16" type="Sprite3D" parent="QMarkParticles" unique_id=1655881019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.83667743, 0.5613184, 0.13242844)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 7
+
+[node name="QMark17" type="Sprite3D" parent="QMarkParticles" unique_id=80518572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1954578, 0.40319872, -0.43899158)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+
+[node name="QMark18" type="Sprite3D" parent="QMarkParticles" unique_id=1780909069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7986039, 0.5, -0.63369536)
+pixel_size = 0.0033333
+billboard = 1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_bdmju")
+hframes = 4
+vframes = 2
+frame = 1
+
+[node name="Door" parent="." unique_id=1711912784 instance=ExtResource("4_6d5be")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+door_front = "mystery"
+door_back = "mystery"
+front_texture = ExtResource("5_6kiv0")
+back_texture = ExtResource("6_ux3po")
+
+[node name="WallMesh" type="MeshInstance3D" parent="." unique_id=417742762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.501)
+mesh = SubResource("QuadMesh_1d8oa")
+
+[node name="Wall" type="Node3D" parent="." unique_id=1330823399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+
+[node name="Oneway" type="StaticBody3D" parent="Wall" unique_id=1939184342]
+
+[node name="Collision" type="CollisionShape3D" parent="Wall/Oneway" unique_id=1010277661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.0010000467)
+shape = SubResource("ConcavePolygonShape3D_7ao0n")
+
+[node name="BlockArea" type="Area3D" parent="Wall" unique_id=631589164]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Collision" type="CollisionShape3D" parent="Wall/BlockArea" unique_id=565690468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.05)
+shape = SubResource("BoxShape3D_jh3y0")
+
+[node name="Item" parent="." unique_id=1310239658 instance=ExtResource("8_og2x3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+item_id = 0
+
+[node name="BlockEntrance" type="StaticBody3D" parent="." unique_id=1388708398]
+
+[node name="Collision" type="CollisionShape3D" parent="BlockEntrance" unique_id=2063167252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1)
+shape = SubResource("BoxShape3D_1d8oa")
+
+[node name="Walls" type="Node3D" parent="." unique_id=1892769843]
+
+[node name="Wall2" parent="Walls" unique_id=46404641 instance=ExtResource("7_dqny6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2)
+front_texture = ExtResource("5_6kiv0")
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall3" parent="Walls" unique_id=1988097423 instance=ExtResource("7_dqny6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
+front_texture = ExtResource("5_6kiv0")
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall4" parent="Walls" unique_id=1727039281 instance=ExtResource("7_dqny6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 1)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall5" parent="Walls" unique_id=2032657550 instance=ExtResource("7_dqny6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 0)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall6" parent="Walls" unique_id=701111688 instance=ExtResource("7_dqny6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -1)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall7" parent="Walls" unique_id=435065099 instance=ExtResource("7_dqny6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, -2)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall8" parent="Walls" unique_id=8837809 instance=ExtResource("7_dqny6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -2)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall9" parent="Walls" unique_id=1191908980 instance=ExtResource("7_dqny6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0, -2)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall10" parent="Walls" unique_id=97280014 instance=ExtResource("7_dqny6")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -2, 0, -1)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall11" parent="Walls" unique_id=739693753 instance=ExtResource("7_dqny6")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -2, 0, 0)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Wall12" parent="Walls" unique_id=450125555 instance=ExtResource("7_dqny6")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -2, 0, 1)
+back_texture = ExtResource("6_ux3po")
+poster_able = false
+crash_game = false
+
+[node name="Disappear" type="Timer" parent="." unique_id=2089946697]
+wait_time = 90.0
+one_shot = true

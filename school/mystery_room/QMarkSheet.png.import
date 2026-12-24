@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvohbfy1fbdhg"
-path="res://.godot/imported/BalloonBuster_Balloons_Sheet_4.png-97948d633b6d29355060517dfa832537.ctex"
+uid="uid://775csum81ocb"
+path.s3tc="res://.godot/imported/QMarkSheet.png-4b79a6d06126f8fcc52147d09f29ace0.s3tc.ctex"
+path.etc2="res://.godot/imported/QMarkSheet.png-4b79a6d06126f8fcc52147d09f29ace0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://activity/balloon_buster/balloons/BalloonBuster_Balloons_Sheet_4.png"
-dest_files=["res://.godot/imported/BalloonBuster_Balloons_Sheet_4.png-97948d633b6d29355060517dfa832537.ctex"]
+source_file="res://school/mystery_room/QMarkSheet.png"
+dest_files=["res://.godot/imported/QMarkSheet.png-4b79a6d06126f8fcc52147d09f29ace0.s3tc.ctex", "res://.godot/imported/QMarkSheet.png-4b79a6d06126f8fcc52147d09f29ace0.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +39,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
