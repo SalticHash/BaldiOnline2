@@ -8,9 +8,8 @@ func _ready() -> void:
 	if !is_multiplayer_authority(): return
 	body_entered.connect(on_hit)
 	area_entered.connect(on_hit)
-	if get_tree().get_node_count_in_group("sweep") == 0:
-		$Disappear.start()
-		$Disappear.connect("timeout", disappear)
+	$Disappear.connect("timeout", disappear)
+
 
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
@@ -29,6 +28,8 @@ func on_hit(body: Node3D) -> void:
 		await $Splat.finished
 		queue_free()
 	elif !hit_wall:
+		if get_tree().get_node_count_in_group("sweep") == 0:
+			$Disappear.start()
 		hit_wall = true
 		splat.rpc()
 
