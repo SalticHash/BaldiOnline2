@@ -9,9 +9,20 @@ enum AnnouncementType {
 }
 var playing_announcement: bool = false
 var events: Array = []
-
+var cancel_event: bool = false
 func clear_queue():
 	events.clear()
+	if playing_announcement:
+		cancel_event = true
+		playing_announcement = false
+	for node in get_children():
+		if node is AudioStreamPlayer: node.stop()
+	for node in $VoiceLines/Events.get_children():
+		if node is AudioStreamPlayer: node.stop()
+	for node in $VoiceLines/Notebook.get_children():
+		if node is AudioStreamPlayer: node.stop()
+	$VoiceLines/TimeOut.stop()
+	$AnimationPlayer.play("RESET")
 
 func _ready() -> void:
 	$TV/Sprite.play(&"empty")
@@ -28,6 +39,10 @@ func queue_event(type: AnnouncementType, slug: String) -> void:
 	events.push_back([type, slug])
 
 func event(type: AnnouncementType, slug: String = "") -> void:
+	if cancel_event:
+		cancel_event = false
+		return
+	
 	playing_announcement = true
 	$AnimationPlayer.play(&"down")
 	var time = 2.5
@@ -43,7 +58,13 @@ func event(type: AnnouncementType, slug: String = "") -> void:
 			
 	
 	await get_tree().create_timer(time).timeout
+	if cancel_event:
+		cancel_event = false
+		return
 	await play_static()
+	if cancel_event:
+		cancel_event = false
+		return
 	
 	if slug == "Mariah": $TV/Hair.show()
 	$TV/Sprite.animation = &"baldi"
@@ -59,14 +80,28 @@ func event(type: AnnouncementType, slug: String = "") -> void:
 			$TV/Time.show()
 			$TV/Sprite.hide()
 	sound.play()
+	
 	await sound.finished
+	if cancel_event:
+		cancel_event = false
+		return
+	
 	$TV/Time.hide()
 	$TV/Sprite.show()
 	if slug == "Mariah": $TV/Hair.hide()
+	
 	await play_static()
+	if cancel_event:
+		cancel_event = false
+		return
+	
 	$TV/Sprite.play(&"empty")
 	$AnimationPlayer.play(&"up")
+	
 	await $AnimationPlayer.animation_finished
+	if cancel_event:
+		cancel_event = false
+		return
 	playing_announcement = false
 
 func activate_event(slug: String) -> void:

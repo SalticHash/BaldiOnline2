@@ -47,6 +47,7 @@ func _input(event: InputEvent) -> void:
 var last_touch_idx: int = -1
 var last_touch_epoch: int = 0 
 func _touch_input(event: InputEvent) -> void:
+	if player.selecting: return
 	if event is InputEventScreenTouch:
 		if event.is_pressed():
 			last_touch_idx = event.index

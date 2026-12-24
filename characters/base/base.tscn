@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://jrluwwa4866s" path="res://characters/base/voice_chat.gd" id="2_uatdk"]
 [ext_resource type="Texture2D" uid="uid://cpof5qthv3j8q" path="res://characters/base/Stick.png" id="3_2fb1k"]
 [ext_resource type="Texture2D" uid="uid://ef5ybmhyi5t5" path="res://characters/playtime/textures/JumpropeSheet.png" id="3_px8ho"]
+[ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="3_tw0pb"]
+[ext_resource type="Texture2D" uid="uid://dgftj0xpsykbf" path="res://characters/player/textures/UI/mirror_non.png" id="4_873h8"]
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="5_lu5uo"]
+[ext_resource type="Texture2D" uid="uid://buhggptwbnodg" path="res://characters/player/textures/UI/mirror_press.png" id="5_tw0pb"]
 [ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="6_vgied"]
 [ext_resource type="AudioStream" uid="uid://bnwshx0pc5gs" path="res://sounds/CashBell.wav" id="6_w4cxq"]
 [ext_resource type="Texture2D" uid="uid://byxrekhcftpxo" path="res://characters/base/PointsDisplay_Sprite.png" id="7_w4cxq"]
@@ -84,6 +87,9 @@ _data = {
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qaw7a"]
 texture = ExtResource("3_2fb1k")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmdg0"]
+radius = 71.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iiah6"]
 atlas = ExtResource("3_px8ho")
@@ -460,6 +466,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("3_tw0pb")
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="Touch" unique_id=1014430495]
 unique_name_in_owner = true
@@ -494,6 +501,24 @@ offset_bottom = -154.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_behavior_recursive = 2
+
+[node name="Settings" type="Control" parent="Touch" unique_id=2005835195]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+size_flags_vertical = 0
+
+[node name="SettingsButton" type="TouchScreenButton" parent="Touch/Settings" unique_id=1477816211]
+position = Vector2(-53.7, 0)
+scale = Vector2(0.716, 0.716)
+texture_normal = ExtResource("4_873h8")
+texture_pressed = ExtResource("5_tw0pb")
+shape = SubResource("CircleShape2D_pmdg0")
+shape_visible = false
+action = "open_settings"
+visibility_mode = 1
 
 [node name="Jumprope" type="Control" parent="." unique_id=434713253]
 visible = false

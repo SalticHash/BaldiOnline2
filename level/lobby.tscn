@@ -106,407 +106,299 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("7_xufcl")
-poster_able = true
-crash_game = false
 
 [node name="Wall2" parent="Walls" unique_id=908540124 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("7_xufcl")
-poster_able = true
-crash_game = false
 
 [node name="Wall3" parent="Walls" unique_id=1245000835 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("7_xufcl")
-poster_able = true
-crash_game = false
 
 [node name="Wall4" parent="Walls" unique_id=414488068 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("7_xufcl")
-poster_able = true
-crash_game = false
 
 [node name="Wall5" parent="Walls" unique_id=788463431 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("7_xufcl")
-poster_able = true
-crash_game = false
 
 [node name="Wall6" parent="Walls" unique_id=2027738563 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("7_xufcl")
-poster_able = true
-crash_game = false
 
 [node name="Wall7" parent="Walls" unique_id=1404343193 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, -1.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall8" parent="Walls" unique_id=622684424 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, -2.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall13" parent="Walls" unique_id=1841535938 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, -5.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall14" parent="Walls" unique_id=1626737392 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, -4.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall15" parent="Walls" unique_id=1314145706 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, -3.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall16" parent="Walls" unique_id=1719973574 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -5.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall17" parent="Walls" unique_id=570774059 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -5.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall18" parent="Walls" unique_id=991418782 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -5.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall19" parent="Walls" unique_id=1709790222 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, -6.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall20" parent="Walls" unique_id=848137841 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -6.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall21" parent="Walls" unique_id=1622055562 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, -6.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall22" parent="Walls" unique_id=1190159077 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -5.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall23" parent="Walls" unique_id=1938574382 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -5.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall24" parent="Walls" unique_id=1811443483 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -5.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall25" parent="Walls" unique_id=568947908 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, -5.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall26" parent="Walls" unique_id=2128475301 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, -4.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall27" parent="Walls" unique_id=1100320897 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, -3.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall28" parent="Walls" unique_id=65883000 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, -2.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall29" parent="Walls" unique_id=1135234204 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, -1.5)
 front_texture = ExtResource("7_xufcl")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall9" parent="Walls" unique_id=714074261 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall10" parent="Walls" unique_id=724629329 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall11" parent="Walls" unique_id=1005948094 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, 2.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall12" parent="Walls" unique_id=280286875 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, 3.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall30" parent="Walls" unique_id=1527738327 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, 4.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall31" parent="Walls" unique_id=909661198 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall32" parent="Walls" unique_id=359310002 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall33" parent="Walls" unique_id=1618583137 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall34" parent="Walls" unique_id=53416146 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall35" parent="Walls" unique_id=1190210596 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall36" parent="Walls" unique_id=1884093773 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall37" parent="Walls" unique_id=1330671202 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall38" parent="Walls" unique_id=1263590677 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall39" parent="Walls" unique_id=2128272263 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall40" parent="Walls" unique_id=1556655507 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall41" parent="Walls" unique_id=1948180068 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall42" parent="Walls" unique_id=818742278 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall43" parent="Walls" unique_id=1382530498 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 1.5, 0, 6.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall44" parent="Walls" unique_id=7347874 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5, 0, 6.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall45" parent="Walls" unique_id=1385605382 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.5, 0, 6.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall46" parent="Walls" unique_id=1363907450 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, 0, 6.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall47" parent="Walls" unique_id=1267046713 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall48" parent="Walls" unique_id=1441239039 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall49" parent="Walls" unique_id=1972365629 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 5.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall50" parent="Walls" unique_id=384588249 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 4.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall51" parent="Walls" unique_id=2130213653 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 3.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall52" parent="Walls" unique_id=2101545710 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 2.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall53" parent="Walls" unique_id=768424770 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall54" parent="Walls" unique_id=1163661208 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall55" parent="Walls" unique_id=89287718 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall56" parent="Walls" unique_id=1337618068 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5, 0, 7.5)
 front_texture = ExtResource("8_fhiyp")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall57" parent="Walls" unique_id=214748753 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.5, 0, 7.5)
 front_texture = ExtResource("9_o248v")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall58" parent="Walls" unique_id=683793598 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 2.5, 0, 7.5)
 front_texture = ExtResource("10_m0vj4")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Door" parent="Walls" unique_id=1711912784 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -5.5, 0, 5.5)
@@ -517,43 +409,31 @@ back_texture = ExtResource("6_n6k1y")
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5, 0, 3.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall65" parent="Walls" unique_id=721559754 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5, 0, 3.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall66" parent="Walls" unique_id=1946766332 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.5, 0, 3.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall67" parent="Walls" unique_id=693398876 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5, 0, 3.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall68" parent="Walls" unique_id=1508330203 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -4.5, 0, 3.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall69" parent="Walls" unique_id=1819298723 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -4.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Swinging Door" parent="Walls" unique_id=1266870234 instance=ExtResource("10_wvjlo")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -0.5, 0, 1.5)
@@ -574,539 +454,393 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5
 front_texture = ExtResource("13_j2pt6")
 back_texture = ExtResource("13_j2pt6")
 poster_able = false
-crash_game = false
 
 [node name="Wall86" parent="Walls" unique_id=1796359761 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.5, 0, 5.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall59" parent="Walls" unique_id=1632810518 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -7.5, 0, 5.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall60" parent="Walls" unique_id=1665821563 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.5, 0, 5.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall61" parent="Walls" unique_id=476350100 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -8.5, 0, 5.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall62" parent="Walls" unique_id=1356691526 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -8.5, 0, 4.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall63" parent="Walls" unique_id=264395851 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -8.5, 0, 3.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall70" parent="Walls" unique_id=1708654411 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -8.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall71" parent="Walls" unique_id=1691942780 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -8.5, 0, 1.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall72" parent="Walls" unique_id=26818258 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 1.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall73" parent="Walls" unique_id=1964020340 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 1.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall74" parent="Walls" unique_id=864293728 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 1.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall75" parent="Walls" unique_id=580053185 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 1.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall76" parent="Walls" unique_id=877182907 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -4.5, 0, 0.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall77" parent="Walls" unique_id=950866327 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -4.5, 0, -0.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall78" parent="Walls" unique_id=1157606674 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -0.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall79" parent="Walls" unique_id=625158964 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -0.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall80" parent="Walls" unique_id=783375163 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -0.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall81" parent="Walls" unique_id=267924502 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_ktfth")
-poster_able = true
-crash_game = false
 
 [node name="Wall82" parent="Walls" unique_id=1855081976 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 5.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall83" parent="Walls" unique_id=1107803948 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 5.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall84" parent="Walls" unique_id=1168904846 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 5.5)
 front_texture = ExtResource("13_j2pt6")
 back_texture = ExtResource("13_j2pt6")
 poster_able = false
-crash_game = false
 
 [node name="Wall87" parent="Walls" unique_id=106762426 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, 4.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall88" parent="Walls" unique_id=93896312 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, 3.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("11_wgd1h")
-poster_able = true
-crash_game = false
 
 [node name="Wall89" parent="Walls" unique_id=15121010 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.5, 1, 3.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall90" parent="Walls" unique_id=137070191 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 1, 3.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall91" parent="Walls" unique_id=261284487 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.5, 1, 3.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall92" parent="Walls" unique_id=1752876869 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.5, 1, 3.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall93" parent="Walls" unique_id=175222503 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 1, 3.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall94" parent="Walls" unique_id=1730430753 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 1, 2.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall95" parent="Walls" unique_id=1397121954 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 1, 1.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall96" parent="Walls" unique_id=1427645766 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 1, 0.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall97" parent="Walls" unique_id=628181738 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1, 0.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall98" parent="Walls" unique_id=1910856062 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1, 0.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall99" parent="Walls" unique_id=626913508 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1, 0.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall100" parent="Walls" unique_id=1879542505 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1, 0.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall101" parent="Walls" unique_id=258308234 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 6.5, 1, 0.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall102" parent="Walls" unique_id=150578342 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 6.5, 1, 1.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall103" parent="Walls" unique_id=1633962864 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 6.5, 1, 2.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall104" parent="Walls" unique_id=1403154140 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 6.5, 1, 3.5)
 front_texture = ExtResource("13_3q7vd")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall105" parent="Walls" unique_id=284368482 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.5, 0, 3.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall106" parent="Walls" unique_id=1199130604 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, 3.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall107" parent="Walls" unique_id=1508747220 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.5, 0, 3.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall108" parent="Walls" unique_id=2024135087 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.5, 0, 3.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall109" parent="Walls" unique_id=1298918436 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 0, 3.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall110" parent="Walls" unique_id=1693146792 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 0, 2.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
-poster_able = true
-crash_game = false
 
 [node name="Wall111" parent="Walls" unique_id=123645940 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 0, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall112" parent="Walls" unique_id=524797606 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("6_n6k1y")
 poster_able = false
-crash_game = false
 
 [node name="Wall113" parent="Walls" unique_id=539291918 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall114" parent="Walls" unique_id=489925486 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall115" parent="Walls" unique_id=363385600 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall116" parent="Walls" unique_id=1608717996 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall117" parent="Walls" unique_id=999394590 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 10.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall118" parent="Walls" unique_id=87062862 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 11.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall119" parent="Walls" unique_id=972470750 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall120" parent="Walls" unique_id=1445213414 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 13.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall121" parent="Walls" unique_id=1245097144 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 14.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall122" parent="Walls" unique_id=231446687 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall123" parent="Walls" unique_id=962715184 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 16.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall124" parent="Walls" unique_id=1262605329 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 17.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall125" parent="Walls" unique_id=1372330172 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 18.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall126" parent="Walls" unique_id=1328359187 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 19.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall127" parent="Walls" unique_id=540764795 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall128" parent="Walls" unique_id=658607986 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall129" parent="Walls" unique_id=1889739034 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall130" parent="Walls" unique_id=1070339699 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall131" parent="Walls" unique_id=690052096 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall132" parent="Walls" unique_id=1666772697 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall133" parent="Walls" unique_id=1184202268 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall134" parent="Walls" unique_id=231206425 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall135" parent="Walls" unique_id=638956807 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall136" parent="Walls" unique_id=1423059317 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall138" parent="Walls" unique_id=1691268600 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("13_3q7vd")
 poster_able = false
-crash_game = false
 
 [node name="Wall139" parent="Walls" unique_id=1705252128 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = ExtResource("13_3q7vd")
 poster_able = false
-crash_game = false
 
 [node name="Wall141" parent="Walls" unique_id=1237767305 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall142" parent="Walls" unique_id=414842199 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.5, 0, 2.5)
 front_texture = ExtResource("11_wgd1h")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall137" parent="Walls" unique_id=1480835042 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.5, 0, 2.5)
 front_texture = ExtResource("13_j2pt6")
 back_texture = ExtResource("13_j2pt6")
 poster_able = false
-crash_game = false
 
 [node name="Window" parent="Walls" unique_id=1296971378 instance=ExtResource("13_oajn8")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, 0, 2.5)
@@ -1117,238 +851,175 @@ back_texture = ExtResource("6_n6k1y")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall143" parent="Walls" unique_id=713686746 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall144" parent="Walls" unique_id=1410634785 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall145" parent="Walls" unique_id=236107429 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall146" parent="Walls" unique_id=32227974 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall147" parent="Walls" unique_id=428055496 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 10.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall148" parent="Walls" unique_id=535096693 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 11.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall149" parent="Walls" unique_id=803319989 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall150" parent="Walls" unique_id=118614844 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 13.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall151" parent="Walls" unique_id=1354814767 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 14.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall152" parent="Walls" unique_id=1126687086 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall153" parent="Walls" unique_id=1857664776 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 16.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall154" parent="Walls" unique_id=1780093461 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 17.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall155" parent="Walls" unique_id=216146548 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 18.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall156" parent="Walls" unique_id=1697349876 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 19.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("13_3q7vd")
 poster_able = false
-crash_game = false
 
 [node name="Wall157" parent="Walls" unique_id=1936856996 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("13_3q7vd")
 poster_able = false
-crash_game = false
 
 [node name="Wall158" parent="Walls" unique_id=1863620255 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("13_3q7vd")
 poster_able = false
-crash_game = false
 
 [node name="Wall159" parent="Walls" unique_id=1733117607 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall160" parent="Walls" unique_id=2063710298 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall161" parent="Walls" unique_id=464911513 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall162" parent="Walls" unique_id=316949144 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall163" parent="Walls" unique_id=1134827865 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall164" parent="Walls" unique_id=178064736 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall165" parent="Walls" unique_id=540736838 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall166" parent="Walls" unique_id=2135699752 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall167" parent="Walls" unique_id=881529990 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall168" parent="Walls" unique_id=1192203360 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall169" parent="Walls" unique_id=1156425833 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall170" parent="Walls" unique_id=1885525346 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall171" parent="Walls" unique_id=2059658898 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall172" parent="Walls" unique_id=907786744 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall173" parent="Walls" unique_id=1801456936 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall174" parent="Walls" unique_id=1991382249 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 22.5, 0, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("13_3q7vd")
 poster_able = false
-crash_game = false
 
 [node name="Wall175" parent="Walls" unique_id=330317205 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 22.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("13_3q7vd")
-poster_able = true
 crash_game = true
 
 [node name="Wall176" parent="Walls" unique_id=44302489 instance=ExtResource("4_kmpcy")]
@@ -1356,270 +1027,193 @@ transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 22.5
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("13_3q7vd")
 poster_able = false
-crash_game = false
 
 [node name="Wall177" parent="Walls" unique_id=1212273055 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 22.5, 0, 2.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall178" parent="Walls" unique_id=367660290 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 23.5, 0, 2.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall179" parent="Walls" unique_id=1205957170 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 24.5, 0, 2.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall180" parent="Walls" unique_id=276766653 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.5, 0, 2.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall181" parent="Walls" unique_id=1305723995 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.5, 0, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall182" parent="Walls" unique_id=1115343314 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.5, 0, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall183" parent="Walls" unique_id=794364830 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall184" parent="Walls" unique_id=537791858 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall185" parent="Walls" unique_id=740289052 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall186" parent="Walls" unique_id=240601256 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall187" parent="Walls" unique_id=770531818 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, -1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_a1fu7")
-poster_able = true
-crash_game = false
 
 [node name="Wall188" parent="Walls" unique_id=17084841 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, 0, -0.5)
 front_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall189" parent="Walls" unique_id=1069830969 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, 0, 1.5)
 front_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall190" parent="Walls" unique_id=84181106 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, 0, 0.5)
 front_texture = ExtResource("13_3q7vd")
-poster_able = true
-crash_game = false
 
 [node name="Wall191" parent="Walls" unique_id=211377396 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -1, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall192" parent="Walls" unique_id=1714831836 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -1, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall193" parent="Walls" unique_id=1274670609 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -1, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall194" parent="Walls" unique_id=601616397 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -1, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall195" parent="Walls" unique_id=1750310203 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, -1, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall196" parent="Walls" unique_id=1804230602 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, -1, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall197" parent="Walls" unique_id=383881954 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -1, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall198" parent="Walls" unique_id=508939900 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -1, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall199" parent="Walls" unique_id=1296122926 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -1, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall200" parent="Walls" unique_id=1180366279 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.5, -1, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall201" parent="Walls" unique_id=1095673750 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.5, -1, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall202" parent="Walls" unique_id=580234261 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 19.5, -1, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall203" parent="Walls" unique_id=1680054757 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -2, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall204" parent="Walls" unique_id=650863361 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -2, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall205" parent="Walls" unique_id=1498889749 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 19.5, -2, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall206" parent="Walls" unique_id=1887252375 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -2, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall207" parent="Walls" unique_id=1486623857 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, -2, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall208" parent="Walls" unique_id=761990846 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, -2, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall209" parent="Walls" unique_id=1115598607 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -2, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall210" parent="Walls" unique_id=408743963 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -2, 0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall211" parent="Walls" unique_id=9282790 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, -2, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall212" parent="Walls" unique_id=1283059381 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.5, -2, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall213" parent="Walls" unique_id=34438174 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.5, -2, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Wall214" parent="Walls" unique_id=938238715 instance=ExtResource("4_kmpcy")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 19.5, -2, 1.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = SubResource("PlaceholderTexture2D_bjwaq")
-poster_able = true
-crash_game = false
 
 [node name="Door2" parent="Walls" unique_id=616367074 instance=ExtResource("7_wx3wp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21.5, 0, -1.5)
@@ -2264,3 +1858,43 @@ font = ExtResource("26_sa33f")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1665927089]
 environment = SubResource("Environment_jkwt3")
+
+[node name="SelectMap" type="Node3D" parent="." unique_id=981683266]
+
+[node name="0" parent="SelectMap" unique_id=373943911 instance=ExtResource("23_rfmgs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -0.5)
+
+[node name="Label3D" type="Label3D" parent="SelectMap/0" unique_id=618270883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18999997, -0.48000002)
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+text = "Classic"
+font = ExtResource("26_sa33f")
+
+[node name="1" parent="SelectMap" unique_id=471566331 instance=ExtResource("23_rfmgs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -0.5)
+color = Color(0, 0, 1, 1)
+
+[node name="Label3D2" type="Label3D" parent="SelectMap/1" unique_id=199451405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18999997, -0.48000002)
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+text = "Fun"
+font = ExtResource("26_sa33f")
+
+[node name="2" parent="SelectMap" unique_id=996900749 instance=ExtResource("23_rfmgs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.5)
+color = Color(0, 1, 0, 1)
+
+[node name="Label3D2" type="Label3D" parent="SelectMap/2" unique_id=1303970591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18999997, -0.48000002)
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+text = "Tall school"
+font = ExtResource("26_sa33f")

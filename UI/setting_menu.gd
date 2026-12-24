@@ -14,10 +14,16 @@ func _ready() -> void:
 	size_changed()
 
 func exit() -> void:
-	Server.round_started = false
+	if Server.round_started and is_multiplayer_authority():
+		Server.player_exited.emit()
+		close()
+		return
+	Server.end_round()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hide()
-	multiplayer.multiplayer_peer.close()
-	get_tree().reload_current_scene()
+	get_node("/root/Game").server_disconnect()
+	get_tree().change_scene_to_file("res://multiplayer/multiplayer.tscn")
+
 func open() -> void:
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

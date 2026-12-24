@@ -98,7 +98,9 @@ const FOG_RANGE: float = 16.0 #4m range
 var event = false
 func _process(delta: float) -> void:
 	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE * 1.5
-	if !multiplayer.has_multiplayer_peer() or !is_multiplayer_authority(): return
+	if !multiplayer.has_multiplayer_peer(): return
+	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer: return
+	if !is_multiplayer_authority(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
 	if time_left < 415 and !event:

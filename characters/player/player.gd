@@ -55,6 +55,7 @@ func _physics_process(delta: float) -> void:
 	
 	if !is_multiplayer_authority(): return
 	if lost: return
+	if !Server.round_started: stamina = 1.0
 	if glove_time > 0.0: glove_time -= delta
 	if faculty_time > 0.0: faculty_time -= delta
 	if boot_time > 0.0: boot_time -= delta
@@ -142,14 +143,11 @@ func interacted():
 		var dist2 = global_position.distance_squared_to(obj.global_position)
 		var dir = Vector3(sin(rotation.y), 0.0, cos(rotation.y))
 		if dir.dot(dir2balloon) > 0.0 or dist2 < 0.0025:
-			print("agarrando globo")
-			
 			var ignored_balloon = obj
 			$Camera/InteractRay.add_exception(ignored_balloon)
 			$Camera/InteractRay.force_raycast_update()
 			obj = $Camera/InteractRay.get_collider()
 			$Camera/InteractRay.remove_exception(ignored_balloon)
-			print("Ignorado temporalmente")
 		
 		
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
@@ -395,6 +393,12 @@ func _process(delta: float) -> void:
 	var target_color = Color.DIM_GRAY.r if !visible else Color.WHITE.r
 	current_hud_color = move_toward(current_hud_color, target_color, delta * 2.0)
 	color_hud(Color(current_hud_color, current_hud_color, current_hud_color, 1.0))
+	if !Server.round_started:
+		$UI/Stamina.hide()
+		$UI/Notebooks.hide()
+	else:
+		$UI/Stamina.show()
+		$UI/Notebooks.show()
 	if selecting:
 		$Touch/VirtualJoystick.hide()
 		$UI.hide()

@@ -1,6 +1,6 @@
 extends Node
 
-var peer = ENetMultiplayerPeer.new()
+var peer = OfflineMultiplayerPeer.new()
 
 func _ready() -> void:
 	print(IP.get_local_addresses())
@@ -8,42 +8,54 @@ func _ready() -> void:
 		OS.request_permissions()
 
 
+var next_map_idx: int = 0
+const maps = [
+	"res://level/maps/classic.tscn",
+	"res://level/maps/original.tscn",
+	"res://level/maps/level_3.tscn",
+]
+var lobby = "res://level/lobby.tscn"
 
-@onready var level1 = preload("res://level/maps/classic.tscn")
-@onready var level2 = preload("res://level/maps/original.tscn")
-@onready var level3 = preload("res://level/maps/level_3.tscn")
-@onready var lobby = preload("res://level/lobby.tscn")
 
-	
 
-#################### HOST ######################
+#region Host
 var playerSpawner: MultiplayerSpawner
 func load_world() -> void:
-	await $World.change_map(level3)
+	var map = load(maps[next_map_idx])
+	print("Loading world")
+	await $World.change_map(map)
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
 
 func load_lobby() -> void:
 	Server.end_round()
-	await $World.change_map(lobby)
+	var map = load(lobby)
+	await $World.change_map(map)
 	for player in Server.players.values():
 		var p = player.duplicate()
 		p.set("type", 0)
 		$World/PlayerSpawner.spawn(p)
 	
 	if !is_multiplayer_authority(): return
-	$World/Map/Lobby/StartButton.pressed.connect(func(id):
-		if id == 1:
-			await load_world()
-			Server.start_round()
-	)
+	$World/Map/Lobby/StartButton.pressed.connect(start_game_button)
+	for btn_idx in range($World/Map/Lobby/SelectMap.get_child_count()):
+		$World/Map/Lobby/SelectMap.get_child(btn_idx).pressed.connect(func(id):
+			if id == 1: next_map_idx = btn_idx
+		)
 	$World/Map/Lobby/SelectButton.pressed.connect(func(id):
 		show_select_screen.rpc_id(id)
 	)
 	$SelectScreen.player_list_changed(Server.players)
 
+func start_game_button(id: int) -> void:
+	if Server.round_started: return
+	$World/Map/Lobby/StartButton.pressed.disconnect(start_game_button)
+	if id == 1:
+		await load_world()
+		Server.start_round()
+
 func _on_host_pressed() -> void:
-	
+	peer = ENetMultiplayerPeer.new()
 	peer.create_server(8080, 4)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
@@ -57,34 +69,36 @@ func _on_host_pressed() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func show_select_screen():
-	$SelectScreen.show()
+	$SelectPad.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Server.get_id_instance(multiplayer.get_unique_id()).selecting = true
 
 func player_exited():
 	load_lobby()
 
+#endregion
 
-#################### CLIENT ######################
-
+#region Client
 
 func _on_connect_pressed() -> void:
-	
+	peer = ENetMultiplayerPeer.new()
 	peer.create_client(%Remote.text, 8080)
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
 	await multiplayer.connected_to_server
 	connected.rpc_id(1)
-	multiplayer.server_disconnected.connect(get_tree().quit)
+	multiplayer.server_disconnected.connect(Settings.exit)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
-
+func server_disconnect():
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	peer.close()
 
 func _on_button_pressed() -> void:
 	%Remote.text = DisplayServer.clipboard_get().strip_edges()
 
 
-
+#endregion
 # Multiplayer connection and info mamager
 
 

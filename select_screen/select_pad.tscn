@@ -5,12 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://dumsya0erj35l" path="res://select_screen/textures/Blue Button (Normal).png" id="3_4sonp"]
 [ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="3_6s58l"]
 [ext_resource type="Texture2D" uid="uid://o0xjpk6beonr" path="res://select_screen/textures/GO! Button (Pressed).png" id="3_7ys3v"]
+[ext_resource type="Script" uid="uid://delyjuyty33ds" path="res://select_screen/select_pad.gd" id="4_6s58l"]
 [ext_resource type="Texture2D" uid="uid://dmk048ku6ms58" path="res://select_screen/textures/Blue Button (Pressed).png" id="4_7ys3v"]
 [ext_resource type="Texture2D" uid="uid://bbg8lv8dlq0ix" path="res://select_screen/thumb/player.png" id="6_hwwd2"]
 [ext_resource type="Texture2D" uid="uid://dlbb8x088qjsd" path="res://select_screen/thumb/baldi.png" id="7_wdxtg"]
 [ext_resource type="Texture2D" uid="uid://btirfh7bdma2s" path="res://select_screen/thumb/students/0.png" id="8_jght1"]
 [ext_resource type="Texture2D" uid="uid://c15tuvdhnym3n" path="res://select_screen/thumb/playtime.png" id="9_s6q4b"]
 [ext_resource type="Texture2D" uid="uid://duk5nvdjaupne" path="res://select_screen/thumb/1st_prize.png" id="10_7v0s8"]
+[ext_resource type="Texture2D" uid="uid://npvsquh0o76d" path="res://select_screen/thumb/sweep.png" id="10_672vp"]
 [ext_resource type="Texture2D" uid="uid://bcss5l772rrfk" path="res://select_screen/thumb/arts_and_crafters.png" id="11_0o84p"]
 [ext_resource type="Texture2D" uid="uid://dkd1qtva0qky1" path="res://select_screen/thumb/principal.png" id="12_j3dne"]
 [ext_resource type="Texture2D" uid="uid://b8cw2v3kj7w77" path="res://select_screen/thumb/beans.png" id="13_6s58l"]
@@ -20,7 +22,7 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1d8oa"]
 texture = ExtResource("14_0o84p")
 texture_margin_left = 16.0
-texture_margin_top = 24.0
+texture_margin_top = 28.0
 texture_margin_right = 16.0
 axis_stretch_horizontal = 1
 
@@ -39,6 +41,7 @@ LineEdit/styles/focus = SubResource("StyleBoxTexture_1d8oa")
 LineEdit/styles/normal = SubResource("StyleBoxTexture_1d8oa")
 
 [node name="SelectPad" type="Control" unique_id=1189564848]
+z_index = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,6 +49,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_jh3y0")
+script = ExtResource("4_6s58l")
+
+[node name="Panel" type="ColorRect" parent="." unique_id=1330714201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.52000004)
 
 [node name="Pad" type="TextureRect" parent="." unique_id=162654507]
 layout_mode = 1
@@ -78,6 +91,7 @@ offset_left = 183.0
 offset_top = 103.0
 offset_right = 287.0
 offset_bottom = 192.0
+color = Color(1, 0, 0, 1)
 
 [node name="1" type="ColorRect" parent="Pad/Background" unique_id=1863621127]
 layout_mode = 1
@@ -142,7 +156,6 @@ offset_left = 503.0
 offset_top = 264.0
 offset_right = 601.0
 offset_bottom = 353.0
-color = Color(0.50840276, 0.50840276, 0.5084027, 1)
 
 [node name="9" type="ColorRect" parent="Pad/Background" unique_id=45715875]
 layout_mode = 1
@@ -203,21 +216,31 @@ texture = ExtResource("9_s6q4b")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="FirstPrize" type="TextureRect" parent="Pad/Icons" unique_id=1491733278]
+[node name="Sweep" type="TextureRect" parent="Pad/Icons" unique_id=85587450]
 layout_mode = 0
 offset_left = 578.0
-offset_top = 130.0
+offset_top = 125.0
 offset_right = 701.0
-offset_bottom = 213.0
+offset_bottom = 245.0
+texture = ExtResource("10_672vp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FirstPrize" type="TextureRect" parent="Pad/Icons" unique_id=1491733278]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 274.0
+offset_right = 301.0
+offset_bottom = 357.0
 texture = ExtResource("10_7v0s8")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="ArtsAndCrafters" type="TextureRect" parent="Pad/Icons" unique_id=494764430]
 layout_mode = 0
-offset_left = 203.0
+offset_left = 324.0
 offset_top = 274.0
-offset_right = 280.0
+offset_right = 401.0
 offset_bottom = 357.0
 texture = ExtResource("11_0o84p")
 expand_mode = 1
@@ -225,20 +248,20 @@ stretch_mode = 6
 
 [node name="Principal" type="TextureRect" parent="Pad/Icons" unique_id=944004327]
 layout_mode = 0
-offset_left = 292.0
-offset_top = 278.0
-offset_right = 387.0
-offset_bottom = 385.0
+offset_left = 382.0
+offset_top = 284.0
+offset_right = 477.0
+offset_bottom = 391.0
 texture = ExtResource("12_j3dne")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Principal2" type="TextureRect" parent="Pad/Icons" unique_id=1522436596]
+[node name="Beans" type="TextureRect" parent="Pad/Icons" unique_id=1522436596]
 layout_mode = 0
-offset_left = 398.0
-offset_top = 282.0
-offset_right = 490.0
-offset_bottom = 382.0
+offset_left = 502.0
+offset_top = 280.0
+offset_right = 594.0
+offset_bottom = 380.0
 texture = ExtResource("13_6s58l")
 expand_mode = 1
 stretch_mode = 6
@@ -340,13 +363,11 @@ texture_disabled = ExtResource("4_7ys3v")
 stretch_mode = 3
 
 [node name="8" type="TextureButton" parent="Pad/Buttons" unique_id=1667367235]
-modulate = Color(0.50840276, 0.50840276, 0.5084027, 1)
 layout_mode = 0
 offset_left = 504.0
 offset_top = 343.0
 offset_right = 592.0
 offset_bottom = 392.0
-disabled = true
 texture_normal = ExtResource("3_4sonp")
 texture_pressed = ExtResource("4_7ys3v")
 texture_disabled = ExtResource("4_7ys3v")
@@ -374,15 +395,16 @@ offset_bottom = 320.0
 texture_normal = ExtResource("2_optt5")
 texture_pressed = ExtResource("3_7ys3v")
 
-[node name="LineEdit" type="LineEdit" parent="." unique_id=1535445996]
+[node name="Username" type="LineEdit" parent="." unique_id=1535445996]
 layout_mode = 0
 offset_right = 270.0
 offset_bottom = 116.0
+text = "Player #1"
 placeholder_text = "Username"
 max_length = 30
 expand_to_text_length = true
 
-[node name="Label" type="Label" parent="LineEdit" unique_id=135957578]
+[node name="Label" type="Label" parent="Username" unique_id=135957578]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0

@@ -51,9 +51,9 @@ func use_sound() -> void:
 	$Sound.play()
 
 func get_item_id() -> int:
-	if crazy: return randi_range(2, ITEM.MAX)
+	if crazy: return randi_range(ITEM.Type.BSODA, ITEM.Type.WHISTLE)
 	match type:
-		"bsoda": return 2
-		"diet": return 3
-		"zesty": return 4
+		"bsoda": return ITEM.Type.BSODA
+		"diet": return ITEM.Type.DIET
+		"zesty": return ITEM.Type.ZESTY
 	return 0

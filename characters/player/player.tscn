@@ -316,6 +316,9 @@ properties/7/replication_mode = 1
 properties/8/path = NodePath(".:boot_time")
 properties/8/spawn = true
 properties/8/replication_mode = 1
+properties/9/path = NodePath(".:selecting")
+properties/9/spawn = false
+properties/9/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5dc8e"]
 properties/0/path = NodePath(".:rotation")

@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="4_0u810"]
 [ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="5_rw2oe"]
 [ext_resource type="PackedScene" uid="uid://cukouf10ripje" path="res://select_screen/select_screen.tscn" id="6_rw2oe"]
+[ext_resource type="PackedScene" uid="uid://d10g522cmmyit" path="res://select_screen/select_pad.tscn" id="7_kvucw"]
 [ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/world.tscn" id="7_pg840"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uwdxy"]
@@ -121,6 +122,9 @@ theme_override_fonts/font = ExtResource("5_rw2oe")
 text = "Paste from Clipboard"
 
 [node name="SelectScreen" parent="." unique_id=138034390 instance=ExtResource("6_rw2oe")]
+visible = false
+
+[node name="SelectPad" parent="." unique_id=1189564848 instance=ExtResource("7_kvucw")]
 visible = false
 
 [node name="World" parent="." unique_id=330580091 instance=ExtResource("7_pg840")]
