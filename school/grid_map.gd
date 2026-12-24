@@ -6,7 +6,7 @@ func _ready() -> void:
 	if !Engine.is_editor_hint(): return
 	clear()
 	var editor_interface = Engine.get_singleton("EditorInterface")
-	var editor_undo_redo: EditorUndoRedoManager = editor_interface.get_editor_undo_redo()
+	var editor_undo_redo = editor_interface.get_editor_undo_redo()
 	var his_id = editor_undo_redo.get_object_history_id(self)
 	undo_redo = editor_undo_redo.get_history_undo_redo(his_id)
 	undo_redo.version_changed.connect(version_changed)

@@ -14,6 +14,7 @@ func _ready() -> void:
 		DisplayServer.clipboard_set(%IPList.get_item_text(index)))
 	gui_scale_signals()
 	size_changed()
+	move_to_front.call_deferred()
 
 func exit() -> void:
 	if Server.round_started and is_multiplayer_authority():

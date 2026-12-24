@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by1gv0y7wph0p"
-path="res://.godot/imported/CursorSprite.png-da71ca5399259608ef84a6e73e5b6e9a.ctex"
+uid="uid://cbcstxb1jsqb8"
+path="res://.godot/imported/GumCooldown_GaugeIcon.png-6a8a95d614abba5b58a9445d9bc018fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://characters/beans/CursorSprite.png"
-dest_files=["res://.godot/imported/CursorSprite.png-da71ca5399259608ef84a6e73e5b6e9a.ctex"]
+source_file="res://characters/base/StatusGauge/GumCooldown_GaugeIcon.png"
+dest_files=["res://.godot/imported/GumCooldown_GaugeIcon.png-6a8a95d614abba5b58a9445d9bc018fd.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

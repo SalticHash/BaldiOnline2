@@ -12,7 +12,7 @@ const SWEEP_TIME: float = 60.0
 @onready var sweep_trigger: Area3D = get_node("/root/Game/World/Map/School/SweepTrigger")
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
-	#global_position = sweep_trigger.global_position
+	global_position = sweep_trigger.global_position
 
 var input_dir: Vector2 = Vector2.ZERO
 var path_dir: float = 1.0
@@ -170,15 +170,12 @@ func _process(delta: float) -> void:
 		$Sprite.show()
 		$TopCamera/Sprite.hide()
 		$UI/Cursor.show()
-	
-	if OS.has_feature("mobile"):
-		%VirtualJoystick.visible = !sweeping
-		%Arrows.visible = sweeping
+
 
 	$UI.show()
 
 
-var interactions = [&"door", &"gum"]
+var interactions = [&"gum"]
 func interact() -> void:
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
@@ -205,7 +202,6 @@ func interacted():
 		&"gum":
 			obj.disappear()
 			add_points(25)
-		&"door": obj.open_door(self)
 		
 @rpc("authority", "call_local", "reliable")
 func cleaned():

@@ -7,19 +7,13 @@
 [ext_resource type="AudioStream" uid="uid://d101drvj66sq3" path="res://characters/1st_prize/sounds/1PR_Reverse.wav" id="6_nqfqr"]
 [ext_resource type="AudioStream" uid="uid://b0v3x7rbj2mqq" path="res://characters/1st_prize/sounds/Bang.wav" id="6_oabyg"]
 [ext_resource type="Script" uid="uid://cs4cbc6cle8y6" path="res://characters/1st_prize/sprite.gd" id="8_jlchs"]
-[ext_resource type="Texture2D" uid="uid://cxom6anclqpeb" path="res://characters/sweep/textures/ui/left_nopress.png" id="8_m3fdn"]
-[ext_resource type="Texture2D" uid="uid://s1oslmvk51as" path="res://characters/sweep/textures/ui/left_press.png" id="9_oabyg"]
-[ext_resource type="Texture2D" uid="uid://c278ar8w1sx0f" path="res://characters/sweep/textures/ui/right_nopress.png" id="10_nqfqr"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="10_vvex1"]
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="11_boac2"]
-[ext_resource type="Texture2D" uid="uid://iuu0fk21lwht" path="res://characters/sweep/textures/ui/right_press.png" id="11_d40g3"]
 [ext_resource type="Texture2D" uid="uid://btpdrvaeg4pk1" path="res://characters/1st_prize/bar_fg.png" id="11_obmvh"]
 [ext_resource type="Texture2D" uid="uid://csmpjb2t4p0o2" path="res://characters/sweep/textures/ui/up_nopress.png" id="12_bp4ru"]
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="12_sib04"]
 [ext_resource type="Script" uid="uid://bn1v2ty6typ7u" path="res://characters/1st_prize/input_sync.gd" id="13_krpk4"]
 [ext_resource type="Texture2D" uid="uid://b848kpdpfxd1l" path="res://characters/sweep/textures/ui/up_press.png" id="13_vvex1"]
-[ext_resource type="Texture2D" uid="uid://dgftj0xpsykbf" path="res://characters/player/textures/UI/mirror_non.png" id="14_m3fdn"]
-[ext_resource type="Texture2D" uid="uid://buhggptwbnodg" path="res://characters/player/textures/UI/mirror_press.png" id="15_oabyg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jh3y0"]
 radius = 0.10498047
@@ -78,6 +72,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 target_position = Vector3(0, 0, -0.5)
 collision_mask = 5
 collide_with_bodies = true
+
+[node name="DarkShader" parent="Camera" index="1" unique_id=1802815922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Sprite" type="Sprite3D" parent="." index="2" unique_id=2062004087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36422092, 0)
@@ -172,24 +169,14 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="LeftButton" type="TouchScreenButton" parent="UI/Buttons" index="0" unique_id=536246551]
-position = Vector2(-257.99994, -141.99997)
-scale = Vector2(0.716, 0.716)
-texture_normal = ExtResource("8_m3fdn")
-texture_pressed = ExtResource("9_oabyg")
-shape = SubResource("CircleShape2D_lhviu")
-shape_visible = false
-action = "left"
-visibility_mode = 1
-
-[node name="RightButton" type="TouchScreenButton" parent="UI/Buttons" index="1" unique_id=503252704]
+[node name="Accelerate" type="TouchScreenButton" parent="UI/Buttons" index="0" unique_id=503252704]
 position = Vector2(-134.99994, -145.99997)
 scale = Vector2(0.716, 0.716)
-texture_normal = ExtResource("10_nqfqr")
-texture_pressed = ExtResource("11_d40g3")
+texture_normal = ExtResource("12_bp4ru")
+texture_pressed = ExtResource("13_vvex1")
 shape = SubResource("CircleShape2D_lhviu")
 shape_visible = false
-action = "right"
+action = "run"
 visibility_mode = 1
 
 [node name="Advance" type="Control" parent="UI" index="4" unique_id=99266837]
@@ -198,26 +185,6 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 grow_vertical = 0
-
-[node name="ForwardButton" type="TouchScreenButton" parent="UI/Advance" index="0" unique_id=1959455404]
-position = Vector2(30.000061, -141.99997)
-scale = Vector2(0.716, 0.716)
-texture_normal = ExtResource("12_bp4ru")
-texture_pressed = ExtResource("13_vvex1")
-shape = SubResource("CircleShape2D_lhviu")
-shape_visible = false
-action = "forward"
-visibility_mode = 1
-
-[node name="ForwardButton2" type="TouchScreenButton" parent="UI/Advance" index="1" unique_id=1775712927]
-position = Vector2(150.00006, -141.99997)
-scale = Vector2(0.716, 0.716)
-texture_normal = ExtResource("14_m3fdn")
-texture_pressed = ExtResource("15_oabyg")
-shape = SubResource("CircleShape2D_lhviu")
-shape_visible = false
-action = "run"
-visibility_mode = 1
 
 [node name="ServerSync" type="MultiplayerSynchronizer" parent="." index="11" unique_id=1932033064]
 replication_config = SubResource("SceneReplicationConfig_yr61q")

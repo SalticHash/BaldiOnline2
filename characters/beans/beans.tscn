@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://civ8vhnxcx713" path="res://characters/base/base.tscn" id="1_48exo"]
 [ext_resource type="Script" uid="uid://cqc474t27msop" path="res://characters/beans/beans.gd" id="2_f353f"]
 [ext_resource type="Texture2D" uid="uid://b2edpfnln08a" path="res://characters/beans/textures/Beans_SpriteSheet.png" id="3_0jj6y"]
-[ext_resource type="Texture2D" uid="uid://by1gv0y7wph0p" path="res://characters/beans/CursorSprite.png" id="4_bw7uq"]
+[ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="4_bw7uq"]
 [ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="5_637xa"]
 [ext_resource type="AudioStream" uid="uid://y5w5pt51hj0o" path="res://characters/beans/sounds/Ben_Spit.wav" id="6_tux1w"]
 [ext_resource type="Texture2D" uid="uid://cfsmcgyw27qkh" path="res://select_screen/thumb/none.png" id="6_x2v2u"]
@@ -17,7 +17,11 @@
 [ext_resource type="AudioStream" uid="uid://bn04ennil434c" path="res://characters/beans/sounds/spit/Ben_Spit_Scream.wav" id="12_hjcb0"]
 [ext_resource type="AudioStream" uid="uid://c4a4jkgkcvrlw" path="res://characters/beans/sounds/spit/Ben_Spit_SorryAdvance.wav" id="13_mne6o"]
 [ext_resource type="AudioStream" uid="uid://b7fqw35conbd7" path="res://characters/beans/sounds/spit/Ben_Spit_WatchOut.wav" id="14_2qadu"]
+[ext_resource type="Texture2D" uid="uid://cpbb8trm053s" path="res://characters/player/textures/UI/run_non.png" id="20_1arn4"]
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="20_k5hyh"]
+[ext_resource type="Texture2D" uid="uid://jrruauh6hr8a" path="res://characters/player/textures/UI/run_press.png" id="21_hjcb0"]
+[ext_resource type="Texture2D" uid="uid://cge4oppnem641" path="res://characters/player/textures/UI/item_non.png" id="22_mne6o"]
+[ext_resource type="Texture2D" uid="uid://dedgkd561iqel" path="res://characters/player/textures/UI/item_press.png" id="23_2qadu"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="27_otkb6"]
 [ext_resource type="Script" uid="uid://cxn7oskgf4orx" path="res://characters/beans/input_sync.gd" id="51_s7ak2"]
 
@@ -230,7 +234,7 @@ animations = [{
 "speed": 50.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_jh3y0"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ko7to"]
 radius = 71.0
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4cx7u"]
@@ -248,6 +252,9 @@ properties/2/replication_mode = 2
 properties/0/path = NodePath(".:stamina")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+properties/1/path = NodePath(".:shoot_delay")
+properties/1/spawn = true
+properties/1/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5dc8e"]
 properties/0/path = NodePath(".:rotation")
@@ -294,6 +301,9 @@ frustum_offset = Vector2(-0.696, 0.003)
 collision_mask = 22532
 hit_from_inside = true
 collide_with_bodies = true
+
+[node name="DarkShader" parent="Camera" index="1" unique_id=1802815922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="NameLabel" parent="." index="3" unique_id=1285109512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84381783, 0)
@@ -349,7 +359,6 @@ stream = ExtResource("14_2qadu")
 stream = ExtResource("12_h5nwy")
 
 [node name="UI" type="Control" parent="." index="8" unique_id=1681700583]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -400,7 +409,7 @@ position = Vector2(-2, -165)
 scale = Vector2(2, 2)
 smooth_needle = true
 
-[node name="Buttons" type="Control" parent="UI" index="3" unique_id=107808009]
+[node name="Buttons" type="Control" parent="UI" index="3" unique_id=1321193227]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -410,18 +419,22 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="RunButton" type="TouchScreenButton" parent="UI/Buttons" index="0" unique_id=1819168067]
+[node name="RunButton" type="TouchScreenButton" parent="UI/Buttons" index="0" unique_id=853220179]
 position = Vector2(-257.99994, -141.99997)
 scale = Vector2(0.716, 0.716)
-shape = SubResource("CircleShape2D_jh3y0")
+texture_normal = ExtResource("20_1arn4")
+texture_pressed = ExtResource("21_hjcb0")
+shape = SubResource("CircleShape2D_ko7to")
 shape_visible = false
 action = "run"
 visibility_mode = 1
 
-[node name="UseButton" type="TouchScreenButton" parent="UI/Buttons" index="1" unique_id=231205043]
+[node name="UseButton" type="TouchScreenButton" parent="UI/Buttons" index="1" unique_id=1304573661]
 position = Vector2(-134.99994, -145.99997)
 scale = Vector2(0.716, 0.716)
-shape = SubResource("CircleShape2D_jh3y0")
+texture_normal = ExtResource("22_mne6o")
+texture_pressed = ExtResource("23_2qadu")
+shape = SubResource("CircleShape2D_ko7to")
 shape_visible = false
 action = "use"
 visibility_mode = 1

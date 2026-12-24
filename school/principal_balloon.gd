@@ -28,7 +28,7 @@ func change_dir(set_instant: bool = false):
 		c_pos.x + randf_range(-c_size.x, c_size.x),
 		0.0, c_pos.z + randf_range(-c_size.z, c_size.z)
 	)
-	last_position = global_position
-	target_position = last_position if set_instant else random_target
+	last_position = random_target if set_instant else global_position
+	target_position = random_target
 	dist = last_position.distance_to(target_position)
 	progress = 0.0

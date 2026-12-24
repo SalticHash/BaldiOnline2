@@ -753,6 +753,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collide_with_areas = false
 collide_with_bodies = true
 
+[node name="DarkShader" parent="Camera" index="1" unique_id=1802815922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
 [node name="NameLabel" parent="." index="2" unique_id=1285109512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
 

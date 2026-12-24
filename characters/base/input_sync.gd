@@ -15,9 +15,9 @@ func _ready() -> void:
 	
 	%Points.show()
 	%Points/Increment/Animation.animation_finished.connect(player.increment_reached)
-
+	
 const SENS_MULTIPLIER = 0.00115191730375644
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("click"):
 		player.jump.rpc_id(1)
 	
@@ -33,21 +33,16 @@ func _input(event: InputEvent) -> void:
 				if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE\
 				else Input.MOUSE_MODE_VISIBLE
 	
-	var mouse_motion = 0.0
-	var touch_motion = 0.0
 	if event is InputEventMouseMotion and !OS.has_feature("mobile"):
+		var mouse_motion = 0.0
 		mouse_motion = -event.screen_relative.x
-	if event is InputEventScreenDrag:
-		var inside_touch_area: bool = %TouchArea.get_global_rect().has_point(event.position)
-		if !inside_touch_area: return
-		touch_motion = -event.screen_relative.x 
-	player.rotate_y((touch_motion + mouse_motion) * Settings.screen_sensitivity * SENS_MULTIPLIER)
+		player.rotate_y(mouse_motion * Settings.screen_sensitivity * SENS_MULTIPLIER)
 
 
 var last_touch_idx: int = -1
 var last_touch_epoch: int = 0 
 func _touch_input(event: InputEvent) -> void:
-	if player.selecting: return
+	if (player.type == Server.TYPE.PLAYER and player.selecting) or Settings.visible: return
 	if event is InputEventScreenTouch:
 		if event.is_pressed():
 			last_touch_idx = event.index
@@ -60,4 +55,8 @@ func _touch_input(event: InputEvent) -> void:
 				return
 			Input.action_press("click")
 			Input.action_release("click")
+	if event is InputEventScreenDrag:
+		var touch_motion = 0.0
+		touch_motion = -event.screen_relative.x 
+		player.rotate_y(touch_motion * Settings.screen_sensitivity * SENS_MULTIPLIER)
 		

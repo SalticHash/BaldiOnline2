@@ -16,7 +16,7 @@ var stamina: float = 1.0 :
 
 var shoot_delay: float = 0.0
 const CHARGE_TIME: float = 2.10
-const SHOOT_DELAY: float = 3.0
+const SHOOT_DELAY: float = 15.0
 
 #region SERVER
 
@@ -158,6 +158,7 @@ func _process(delta: float) -> void:
 	
 	$UI.show()
 	$UI/Stamina/Bar.value = stamina
+	$Status.update_gauge("gum_cooldown", shoot_delay)
 	interact()
 
 var hovered_balloon: Node3D = null

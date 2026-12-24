@@ -69,7 +69,6 @@ Button/styles/normal = SubResource("StyleBoxFlat_mn6w0")
 Button/styles/pressed = SubResource("StyleBoxFlat_mn6w0")
 
 [node name="SettingsMenu" type="Control" unique_id=1639388330]
-z_index = 10
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

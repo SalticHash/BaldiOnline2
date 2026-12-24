@@ -99,6 +99,14 @@ top_level = true
 max_value = 10.0
 icon = &"gum"
 
+[node name="gum_cooldown" type="Control" parent="Gauges" unique_id=2116038628]
+layout_mode = 2
+
+[node name="Gauge" parent="Gauges/gum_cooldown" unique_id=642966950 instance=ExtResource("1_7taqn")]
+top_level = true
+max_value = 15.0
+icon = &"gum_cooldown"
+
 [node name="ruler" type="Control" parent="Gauges" unique_id=70947629]
 layout_mode = 2
 
