@@ -76,20 +76,29 @@ func _spawn_player(data) -> Node:
 	player.id = data.get("id")
 	player.name = str(data.get("id"))
 	player.username = data.get("username")
-	if player.type == Server.TYPE.BALDI:
-		var n = $Map.get_child(0).get_node("BaldiSpawnPos")
-		player.position = n.global_position
-		player.rotation = n.rotation
-	elif player.type == Server.TYPE.PLAYER:
-		var n = $Map.get_child(0).get_node("SpawnPos")
-		player.position = n.global_position
-		player.rotation = n.rotation
-	else:
-		var g: GridMap = $Map.get_child(0).get_node("Floor")
-		var floor_cells: Array[Vector3i] = g.get_used_cells().filter(func(v): return v.y == 0)
-		var cell: Vector3i = floor_cells.pick_random()
-		var p: Vector3 = Vector3(cell) + Vector3(0.5, 0.0, 0.5)
-		player.position = p
+	match player.type:
+		Server.TYPE.BALDI:
+			var n = $Map.get_child(0).get_node("BaldiSpawnPos")
+			player.position = n.global_position
+			player.rotation = n.rotation
+		Server.TYPE.PLAYER:
+			var n = $Map.get_child(0).get_node("SpawnPos")
+			player.position = n.global_position
+			player.rotation = n.rotation
+		Server.TYPE.SWEEP:
+			var n = $Map.get_child(0).get_node("SweepTrigger")
+			player.position = n.global_position
+			player.rotation = n.rotation
+		Server.TYPE.PRINCIPAL:
+			var n = $Map.get_child(0).get_node("PrincipalOffice/PrincipalDetentionPos")
+			player.position = n.global_position
+			player.rotation = n.rotation
+		_:
+			var g: GridMap = $Map.get_child(0).get_node("Floor")
+			var floor_cells: Array[Vector3i] = g.get_used_cells().filter(func(v): return v.y == 0)
+			var cell: Vector3i = floor_cells.pick_random()
+			var p: Vector3 = Vector3(cell) + Vector3(0.5, 0.0, 0.5)
+			player.position = p
 	
 	if type == 2: player.skin = data.get("skin")
 	return player

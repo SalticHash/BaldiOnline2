@@ -20,6 +20,8 @@ func start_party(time: float) -> void:
 	update_party.rpc(true)
 
 func end_party() -> void:
+	$PrincipalOffice/PrizeItem.hide()
+	$PrincipalOffice/PrizeItem.item_id = ITEM.Type.NONE
 	update_party.rpc(false)
 
 @rpc("authority", "call_local", "reliable")
