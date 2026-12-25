@@ -359,6 +359,7 @@ stream = ExtResource("14_2qadu")
 stream = ExtResource("12_h5nwy")
 
 [node name="UI" type="Control" parent="." index="8" unique_id=1681700583]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -416,11 +417,14 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -267.0
+offset_top = -157.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_behavior_recursive = 2
 
 [node name="RunButton" type="TouchScreenButton" parent="UI/Buttons" index="0" unique_id=853220179]
-position = Vector2(-257.99994, -141.99997)
+position = Vector2(9.000061, 15.0000305)
 scale = Vector2(0.716, 0.716)
 texture_normal = ExtResource("20_1arn4")
 texture_pressed = ExtResource("21_hjcb0")
@@ -430,7 +434,7 @@ action = "run"
 visibility_mode = 1
 
 [node name="UseButton" type="TouchScreenButton" parent="UI/Buttons" index="1" unique_id=1304573661]
-position = Vector2(-134.99994, -145.99997)
+position = Vector2(132.00006, 11.0000305)
 scale = Vector2(0.716, 0.716)
 texture_normal = ExtResource("22_mne6o")
 texture_pressed = ExtResource("23_2qadu")

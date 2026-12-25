@@ -359,7 +359,6 @@ public_visibility = false
 script = ExtResource("5_d6syc")
 
 [node name="UI" type="Control" parent="." index="11" unique_id=1681700583]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -447,11 +446,14 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -169.0
+offset_top = -165.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_behavior_recursive = 2
 
 [node name="UseButton" type="TouchScreenButton" parent="UI/Sweep" index="0" unique_id=616041238]
-position = Vector2(-134.99994, -145.99997)
+position = Vector2(34.00006, 19.00003)
 scale = Vector2(0.716, 0.716)
 texture_normal = ExtResource("12_qjwtt")
 texture_pressed = ExtResource("13_lxw3g")
