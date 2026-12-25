@@ -45,6 +45,9 @@ shape = SubResource("CapsuleShape3D_jh3y0")
 [node name="Camera" parent="." index="1" unique_id=1168804949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
+[node name="DarkShader" parent="Camera" index="1" unique_id=1802815922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
 [node name="Sprite" type="Sprite3D" parent="." index="2" unique_id=1546434845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.512, 0)
 pixel_size = 0.002
@@ -66,6 +69,7 @@ stream = ExtResource("5_ide4y")
 volume_db = -7.135
 
 [node name="UI" type="Control" parent="." index="7" unique_id=1681700583]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

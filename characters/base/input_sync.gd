@@ -11,7 +11,7 @@ func _ready() -> void:
 	player.camera.make_current()
 	if OS.has_feature("mobile"):
 		%Touch.show()
-		%TouchArea.gui_input.connect(_touch_input)
+		%Touch.gui_input.connect(_touch_input)
 	
 	%Points.show()
 	%Points/Increment/Animation.animation_finished.connect(player.increment_reached)

@@ -166,11 +166,14 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -156.0
+offset_top = -169.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_behavior_recursive = 2
 
 [node name="Accelerate" type="TouchScreenButton" parent="UI/Buttons" index="0" unique_id=503252704]
-position = Vector2(-134.99994, -145.99997)
+position = Vector2(21.000061, 23.00003)
 scale = Vector2(0.716, 0.716)
 texture_normal = ExtResource("12_bp4ru")
 texture_pressed = ExtResource("13_vvex1")

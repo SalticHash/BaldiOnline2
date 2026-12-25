@@ -64,7 +64,7 @@ func start_round() -> void:
 	for id in players.keys():
 		players.get(id).set("points", 0)
 	$BaldiTV.clear_queue()
-	time_left = 540
+	time_left = 1#540
 	notebooks = 0
 	exits = 0
 	alert_times = []
