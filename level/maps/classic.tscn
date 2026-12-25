@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://dm2ock0hh0rx2" path="res://school/deco/chalkboard/chk_wow.png" id="33_ixo6w"]
 [ext_resource type="Texture2D" uid="uid://civwge3hb56e2" path="res://school/deco/sprites/food.png" id="34_2j3rh"]
 [ext_resource type="PackedScene" uid="uid://cbdcr8rgqnj2m" path="res://activity/math_machine/math_activity.tscn" id="35_hpcgt"]
+[ext_resource type="PackedScene" uid="uid://jfwhlpx8swve" path="res://school/deco/sprites/scenes/fern.tscn" id="35_ll7tn"]
 [ext_resource type="PackedScene" uid="uid://gvqf7t301os" path="res://school/objects/exit_trigger/exit_trigger.tscn" id="36_ll7tn"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_yiesh"]
@@ -3939,18 +3940,203 @@ item_id = 7
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, 12.5)
 item_id = 4
 
-[node name="Item12" parent="Instances/Items" index="11" unique_id=1623355559 instance=ExtResource("10_l1ufd")]
+[node name="Item16" parent="Instances/Items" index="11" unique_id=330126347 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0.53, 11)
+lost_spawner = true
+item_id = 23
+
+[node name="Item17" parent="Instances/Items" index="12" unique_id=1434274991 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9500003, 0.53, 9.6)
+lost_spawner = true
+item_id = 23
+
+[node name="Item18" parent="Instances/Items" index="13" unique_id=508999183 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3500004, 0.53, 14.35)
+lost_spawner = true
+item_id = 23
+
+[node name="Item19" parent="Instances/Items" index="14" unique_id=1599620796 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.53, 10.35)
+lost_spawner = true
+item_id = 23
+
+[node name="Item20" parent="Instances/Items" index="15" unique_id=1316297504 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6000004, 0.53, 7.9500003)
+lost_spawner = true
+item_id = 23
+
+[node name="Item21" parent="Instances/Items" index="16" unique_id=2012695405 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0000005, 0.53, 6)
+lost_spawner = true
+item_id = 23
+
+[node name="Item22" parent="Instances/Items" index="17" unique_id=19852081 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.55, 0.53, 0.75)
+lost_spawner = true
+item_id = 23
+
+[node name="Item23" parent="Instances/Items" index="18" unique_id=1722191834 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.53, 1.35)
+lost_spawner = true
+item_id = 23
+
+[node name="Item24" parent="Instances/Items" index="19" unique_id=683802480 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.95, 0.53, -1.5000001)
+lost_spawner = true
+item_id = 23
+
+[node name="Item25" parent="Instances/Items" index="20" unique_id=1114154370 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1999996, 0.53, 2.1499999)
+lost_spawner = true
+item_id = 23
+
+[node name="Item26" parent="Instances/Items" index="21" unique_id=531137041 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84999955, 0.53, -1.0500002)
+lost_spawner = true
+item_id = 23
+
+[node name="Item27" parent="Instances/Items" index="22" unique_id=12207436 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0500005, 0.53, 0.24999988)
+lost_spawner = true
+item_id = 23
+
+[node name="Item28" parent="Instances/Items" index="23" unique_id=130716630 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8500006, 0.53, 5.35)
+lost_spawner = true
+item_id = 23
+
+[node name="Item29" parent="Instances/Items" index="24" unique_id=2050804101 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9000006, 0.53, 7.5999994)
+lost_spawner = true
+item_id = 23
+
+[node name="Item30" parent="Instances/Items" index="25" unique_id=1835000185 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.150001, 0.53, 9.15)
+lost_spawner = true
+item_id = 23
+
+[node name="Item31" parent="Instances/Items" index="26" unique_id=1258671233 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1500006, 0.53, 9.95)
+lost_spawner = true
+item_id = 23
+
+[node name="Item32" parent="Instances/Items" index="27" unique_id=474295735 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5500007, 0.53, 5.85)
+lost_spawner = true
+item_id = 23
+
+[node name="Item33" parent="Instances/Items" index="28" unique_id=1890747897 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3000004, 0.53, 13.549999)
+lost_spawner = true
+item_id = 23
+
+[node name="Item34" parent="Instances/Items" index="29" unique_id=308265842 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000004, 0.53, 15.099998)
+lost_spawner = true
+item_id = 23
+
+[node name="Item35" parent="Instances/Items" index="30" unique_id=333931349 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1999996, 0.53, 14.099998)
+lost_spawner = true
+item_id = 23
+
+[node name="Item36" parent="Instances/Items" index="31" unique_id=2001334563 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.53, 15.299998)
+lost_spawner = true
+item_id = 23
+
+[node name="Item37" parent="Instances/Items" index="32" unique_id=339015837 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1999998, 0.53, 12.499998)
+lost_spawner = true
+item_id = 23
+
+[node name="Item38" parent="Instances/Items" index="33" unique_id=1720154659 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.53, 0.94999796)
+lost_spawner = true
+item_id = 23
+
+[node name="Item39" parent="Instances/Items" index="34" unique_id=782262939 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2000003, 0.53, -0.8500021)
+lost_spawner = true
+item_id = 23
+
+[node name="Item40" parent="Instances/Items" index="35" unique_id=250704720 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3999996, 0.53, -6.4000025)
+lost_spawner = true
+item_id = 23
+
+[node name="Item41" parent="Instances/Items" index="36" unique_id=98635043 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2999997, 0.53, -3.7500024)
+lost_spawner = true
+item_id = 23
+
+[node name="Item42" parent="Instances/Items" index="37" unique_id=1612914431 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0.53, -5.200002)
+lost_spawner = true
+item_id = 23
+
+[node name="Item43" parent="Instances/Items" index="38" unique_id=324378325 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0.53, -7.6000023)
+lost_spawner = true
+item_id = 23
+
+[node name="Item44" parent="Instances/Items" index="39" unique_id=144704097 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0.53, -12.000002)
+lost_spawner = true
+item_id = 23
+
+[node name="Item45" parent="Instances/Items" index="40" unique_id=763109647 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.53, -14.100002)
+lost_spawner = true
+item_id = 23
+
+[node name="Item46" parent="Instances/Items" index="41" unique_id=1826157302 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0.53, -15.000002)
+lost_spawner = true
+item_id = 23
+
+[node name="Item47" parent="Instances/Items" index="42" unique_id=276490263 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.53, -12.050002)
+lost_spawner = true
+item_id = 23
+
+[node name="Item48" parent="Instances/Items" index="43" unique_id=513025501 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 0.53, -11.500002)
+lost_spawner = true
+item_id = 23
+
+[node name="Item49" parent="Instances/Items" index="44" unique_id=998447043 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0.53, -8.6500025)
+lost_spawner = true
+item_id = 23
+
+[node name="Item50" parent="Instances/Items" index="45" unique_id=1578400660 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2499995, 0.53, -9.800003)
+lost_spawner = true
+item_id = 23
+
+[node name="Item51" parent="Instances/Items" index="46" unique_id=1048092953 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0499995, 0.53, -15.650003)
+lost_spawner = true
+item_id = 23
+
+[node name="Item52" parent="Instances/Items" index="47" unique_id=1345635682 instance=ExtResource("10_l1ufd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9500005, 0.53, -9.800003)
+lost_spawner = true
+item_id = 23
+
+[node name="Item12" parent="Instances/Items" index="48" unique_id=1623355559 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.5, -0.5)
 item_id = 9
 
-[node name="Item13" parent="Instances/Items" index="12" unique_id=429913939 instance=ExtResource("10_l1ufd")]
+[node name="Item13" parent="Instances/Items" index="49" unique_id=429913939 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, 1.95)
 
-[node name="Item14" parent="Instances/Items" index="13" unique_id=2004629194 instance=ExtResource("10_l1ufd")]
+[node name="Item14" parent="Instances/Items" index="50" unique_id=2004629194 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3999999, 0.5, -4.1699996)
 item_id = 10
 
-[node name="Item15" parent="Instances/Items" index="14" unique_id=1901509719 instance=ExtResource("10_l1ufd")]
+[node name="Item15" parent="Instances/Items" index="51" unique_id=1901509719 instance=ExtResource("10_l1ufd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.660001, 0.5, -9.420001)
 item_id = 17
 
@@ -5717,6 +5903,24 @@ surface_material_override/0 = SubResource("StandardMaterial3D_utlji")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14, 0.951, -1.5)
 mesh = SubResource("BoxMesh_vdtqp")
 surface_material_override/0 = SubResource("StandardMaterial3D_utlji")
+
+[node name="Sprite3D" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="25" unique_id=990017649 instance=ExtResource("35_ll7tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -8.200001)
+
+[node name="Sprite3D2" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="26" unique_id=1337726648 instance=ExtResource("35_ll7tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -7.8000007)
+
+[node name="Sprite3D4" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="27" unique_id=1784572492 instance=ExtResource("35_ll7tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -6.8000007)
+
+[node name="Sprite3D5" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="28" unique_id=938427776 instance=ExtResource("35_ll7tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4000006, 0, 2.5499992)
+
+[node name="Sprite3D6" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="29" unique_id=78191158 instance=ExtResource("35_ll7tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7000005, 0, 10.049999)
+
+[node name="Sprite3D3" parent="Instances" parent_id_path=PackedInt32Array(724953512) index="30" unique_id=22078637 instance=ExtResource("35_ll7tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.150001, 0, -7.8000007)
 
 [node name="MathActivity" parent="MathMachine" parent_id_path=PackedInt32Array(987619738) index="0" unique_id=788833514 instance=ExtResource("35_hpcgt")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, 6)
