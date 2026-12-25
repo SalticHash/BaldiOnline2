@@ -98,6 +98,15 @@ _data = {
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qaw7a"]
 texture = ExtResource("3_2fb1k")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jh3y0"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_pmdg0"]
 radius = 71.0
 
@@ -219,7 +228,7 @@ animations = [{
 
 [sub_resource type="LabelSettings" id="LabelSettings_q5ix5"]
 font = ExtResource("5_lu5uo")
-font_size = 64
+font_size = 32
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_px8ho"]
@@ -506,7 +515,7 @@ action_right = &"right"
 action_up = &"forward"
 action_down = &"backward"
 
-[node name="TouchArea" type="ColorRect" parent="Touch" unique_id=503815257]
+[node name="TouchArea" type="Panel" parent="Touch" unique_id=215283885]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -519,7 +528,7 @@ offset_top = 0.17599487
 offset_bottom = -0.17602539
 grow_horizontal = 0
 grow_vertical = 0
-color = Color(1, 0.2716998, 0.2716998, 0.18400002)
+theme_override_styles/panel = SubResource("StyleBoxFlat_jh3y0")
 
 [node name="Settings" type="Control" parent="Touch" unique_id=2005835195]
 layout_mode = 1
@@ -542,12 +551,11 @@ visibility_mode = 1
 [node name="Jumprope" type="Control" parent="." unique_id=434713253]
 visible = false
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
 mouse_filter = 2
+script = ExtResource("3_tw0pb")
 
 [node name="Rope" type="AnimatedSprite2D" parent="Jumprope" unique_id=923372896]
 scale = Vector2(2.4, 1.8)
@@ -562,14 +570,35 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -41.0
-offset_top = -11.5
-offset_right = 41.0
-offset_bottom = 11.5
+offset_left = -55.0
+offset_top = 2.6666565
+offset_right = 55.0
+offset_bottom = 77.33331
 grow_horizontal = 2
 grow_vertical = 2
-text = "Jumps: 0/5"
+text = "0/5"
 label_settings = SubResource("LabelSettings_q5ix5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Jumprope" unique_id=965285389]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -267.0
+offset_top = -116.16666
+offset_right = 267.0
+offset_bottom = 36.166656
+grow_horizontal = 2
+grow_vertical = 2
+text = "Time to jump rope!
+Click to jump!"
+label_settings = SubResource("LabelSettings_q5ix5")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RopeSync" type="MultiplayerSynchronizer" parent="Jumprope" unique_id=1131652111]
 root_path = NodePath("../..")

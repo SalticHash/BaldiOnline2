@@ -55,6 +55,7 @@ func _touch_input(event: InputEvent) -> void:
 				return
 			Input.action_press("click")
 			Input.action_release("click")
+			player.jump.rpc_id(1)
 	if event is InputEventScreenDrag:
 		var touch_motion = 0.0
 		touch_motion = -event.screen_relative.x 

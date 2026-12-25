@@ -33,7 +33,6 @@ func _physics_process(delta: float) -> void:
 	jump_physics(delta)
 	update_detention_state(delta)
 	if gum_time > 0.0: gum_time -= delta
-	velocity *= 0.25
 
 func _process(delta: float) -> void:
 	$GumWad.visible = gum_time > 0.0
@@ -59,13 +58,14 @@ func jump_physics(delta): # Auth
 		global_position.y = 0.0
 
 func update_rope(): # Owner
-	$Jumprope/Label.text = str(jump_count)
+	$Jumprope/Label.text = "%d/5" % jump_count
 	$Jumprope.visible = jumping_rope
 
 @rpc("any_peer", "call_local", "reliable")
 func jump(): # Invoked by owner, run in auth
 	if !is_multiplayer_authority(): return
 	if !jumping_rope: return
+	if jumping: return
 	jumping = true
 	velocity.y = 1.0
 

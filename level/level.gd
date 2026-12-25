@@ -123,7 +123,7 @@ func set_cell_light(cell: Vector3i, strength: float):
 
 func update_cell_strength(cell: Vector3i, strength: float):
 	if !cell_strength.has(cell) or cell_strength[cell] > strength:
-		cell_strength[cell] = strength
+		cell_strength[cell] = clampf(strength, 0.0, 1.0)
 		set_cell_light.rpc(cell, strength)
 
 func turn_off_light(cell: Vector3i) -> void:
