@@ -208,7 +208,7 @@ data = {
 metadata/trigger_tile = Vector3i(19, 0, 1)
 
 [node name="SweepTrigger" parent="." index="3" unique_id=481440116]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 0.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 0, 0.5)
 
 [node name="Wall" parent="Walls" parent_id_path=PackedInt32Array(582951073) index="0" unique_id=374692266 instance=ExtResource("2_npfia")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -7.5, 0, 12.5)

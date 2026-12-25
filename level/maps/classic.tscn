@@ -105,7 +105,7 @@ data = {
 metadata/trigger_tile = Vector3i(19, 0, 40)
 
 [node name="SweepTrigger" parent="." index="3" unique_id=481440116]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 13.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.5, 0, 13.5)
 
 [node name="Walls" parent="." index="4" unique_id=582951073]
 metadata/_editor_floor_ = Vector3(0, 3, 0)

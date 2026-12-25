@@ -64,10 +64,6 @@ func start_round() -> void:
 	for id in players.keys():
 		players.get(id).set("points", 0)
 	$BaldiTV.clear_queue()
-	EVENTS = ["MysteryRoom", "Fog", "Ruler", "Party"]
-	EVENTS.shuffle()
-	event_time = 0.0
-	event_delay = initial_event_delay
 	time_left = 540
 	notebooks = 0
 	exits = 0
@@ -80,8 +76,14 @@ func start_round() -> void:
 		alert_times.push_back(180)
 	if time_left > 300:
 		alert_times.push_back(300)
+	
+	EVENTS = ["MysteryRoom", "Fog", "Party"]
 	if get_tree().get_node_count_in_group(&"baldi") == 0:
 		countdown_finished = true
+	else: EVENTS.push_back("Ruler")
+	EVENTS.shuffle()
+	event_time = 0.0
+	event_delay = initial_event_delay
 
 func end_round() -> void:
 	round_started = false

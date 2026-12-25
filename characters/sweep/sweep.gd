@@ -10,9 +10,6 @@ const SWEEP_DELAY: float = 120.0
 const SWEEP_TIME: float = 60.0
 @onready var sweep_grid: GridMap = get_node("/root/Game/World/Map/School/Sweep")
 @onready var sweep_trigger: Area3D = get_node("/root/Game/World/Map/School/SweepTrigger")
-func _ready() -> void:
-	if !is_multiplayer_authority(): return
-	global_position = sweep_trigger.global_position
 
 var input_dir: Vector2 = Vector2.ZERO
 var path_dir: float = 1.0
