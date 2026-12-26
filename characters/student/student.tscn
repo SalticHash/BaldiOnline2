@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="11_5du2e"]
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="11_vfeg6"]
 [ext_resource type="AudioStream" uid="uid://b7w2cdusir1go" path="res://characters/student/Student_Yay.wav" id="12_emmfn"]
+[ext_resource type="SpriteFrames" uid="uid://by1mdtlm1aavo" path="res://characters/player/items.tres" id="13_5qoyk"]
 [ext_resource type="AudioStream" uid="uid://dxxg7wx8aghxl" path="res://characters/student/Student_Where.wav" id="14_1g21h"]
 [ext_resource type="AudioStream" uid="uid://dnr1v7wulr3i3" path="res://sounds/YTPPickup_0.wav" id="15_4jdhl"]
 [ext_resource type="AudioStream" uid="uid://62872fmxt5b4" path="res://sounds/YTPPickup_1.wav" id="16_5qoyk"]
@@ -152,7 +153,7 @@ max_polyphony = 3
 root_node = NodePath("../Sprite")
 libraries/ = SubResource("AnimationLibrary_vfeg6")
 
-[node name="UI" type="Control" parent="." index="8" unique_id=1681700583]
+[node name="UI" type="Control" parent="." index="9" unique_id=1681700583]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -170,8 +171,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
@@ -184,10 +187,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = -64.0
-offset_right = 64.0
-offset_bottom = 64.0
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_lft8o")
@@ -202,15 +205,13 @@ offset_top = 7.9999995
 offset_right = -7.999878
 offset_bottom = 72.0
 grow_horizontal = 0
-scale = Vector2(2.5, 2.5)
 pivot_offset_ratio = Vector2(1, 0)
 texture = ExtResource("7_5du2e")
 flip_h = true
 
 [node name="Item" type="AnimatedSprite2D" parent="UI/Slot" index="0" unique_id=177683670]
-position = Vector2(15.199982, 13.2)
-scale = Vector2(0.6, 0.6)
-sprite_frames = ExtResource("8_emmfn")
+position = Vector2(18, 16)
+sprite_frames = ExtResource("13_5qoyk")
 animation = &"l0"
 centered = false
 
@@ -219,10 +220,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -76.8
-offset_top = 53.600006
-offset_right = -44.8
-offset_bottom = 85.600006
+offset_left = -76.0
+offset_top = 54.0
+offset_right = -43.999996
+offset_bottom = 86.0
 grow_horizontal = 0
 scale = Vector2(0.807, 0.807)
 texture = ExtResource("9_tpk6k")

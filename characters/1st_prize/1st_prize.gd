@@ -41,6 +41,9 @@ func _physics_process(delta: float) -> void:
 	move_and_modify()
 	
 	$Wall/Collision.disabled = speed <= 1.1
+	for b in $HugArea.get_overlapping_bodies():
+		if b.type == Server.TYPE.PLAYER and b.boot_time > 0.0: $Wall.add_collision_exception_with(b)
+		else: $Wall.remove_collision_exception_with(b)
 	if speed > 1.1:
 		fraction_points += delta * 10.0 * floorf($HugArea.get_overlapping_bodies().size())
 		if fraction_points > 1.0:

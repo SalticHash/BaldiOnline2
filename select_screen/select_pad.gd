@@ -8,6 +8,7 @@ func size_changed() -> void:
 	anchor_right = 0.0
 	anchor_top = 0.0
 	size = window_size / Settings.gui_scale
+	position = Vector2.ZERO
 	scale = Settings.gui_scale * Vector2.ONE
 
 

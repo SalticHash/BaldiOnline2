@@ -33,4 +33,3 @@ script = ExtResource("1_h2aw8")
 
 [node name="BaldiTV" parent="." unique_id=1669068727 instance=ExtResource("2_2ej82")]
 z_index = 10
-scale = Vector2(1.5, 1.5)

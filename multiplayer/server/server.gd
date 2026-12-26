@@ -100,7 +100,7 @@ func end_round() -> void:
 
 
 var fog: float = 0.0
-const FOG_RANGE: float = 16.0 #4m range
+const FOG_RANGE: float = 12.25 #3.5m range
 var event_time: float = 0.0
 var event_delay: float = initial_event_delay
 var initial_event_delay: float = 60.0 #Starting event time

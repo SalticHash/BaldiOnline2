@@ -25,7 +25,7 @@ offset_top = -92.0
 offset_bottom = -4.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/separation = 88
+theme_override_constants/separation = 44
 alignment = 2
 
 [node name="time" type="Control" parent="Gauges" unique_id=1883465924]

@@ -2,22 +2,22 @@
 
 [ext_resource type="Script" uid="uid://cloo2aia4vqhi" path="res://elevator/elevator.gd" id="1_i5fw4"]
 [ext_resource type="Texture2D" uid="uid://c21d07mroanhm" path="res://elevator/ElevatorBase.png" id="1_wytmq"]
-[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="3_cod7t"]
 [ext_resource type="Texture2D" uid="uid://cj17m604xg6rg" path="res://elevator/PlacePainting.png" id="3_d8cnr"]
 [ext_resource type="Texture2D" uid="uid://bfen3mp7256lo" path="res://elevator/ElDoorLWood.png" id="3_pgn72"]
 [ext_resource type="Texture2D" uid="uid://ygutnxfxub8j" path="res://elevator/ElDoorRWood.png" id="4_plkkd"]
-[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="6_j72su"]
+[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="6_j72su"]
+[ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="7_aj2vo"]
 [ext_resource type="AudioStream" uid="uid://daleqqjtqic1w" path="res://elevator/Ev5_Loop.mp3" id="7_plkkd"]
 [ext_resource type="AudioStream" uid="uid://4gr33g3n8sx3" path="res://elevator/Elv_Buzz.wav" id="8_25gb5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jh3y0"]
 font = ExtResource("6_j72su")
-font_size = 20
+font_size = 18
 font_color = Color(1, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_aj2vo"]
-font = ExtResource("3_cod7t")
-font_size = 28
+font = ExtResource("7_aj2vo")
+font_size = 12
 font_color = Color(1, 0, 0, 1)
 
 [sub_resource type="Animation" id="Animation_i5fw4"]
@@ -25,50 +25,38 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("All:scale")
+tracks/0/path = NodePath("All/BG/ElDooL:offset_transform_position_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(5, 5)]
+"values": [Vector2(-1, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("All:position")
+tracks/1/path = NodePath("All/BG/ElDoorR:offset_transform_position_ratio")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -122.026)]
+"values": [Vector2(1, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("All/ElDooL:position")
+tracks/2/path = NodePath("All:offset_transform_scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(300, 209)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("All/ElDoorR:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(722, 209)]
+"values": [Vector2(5, 5)]
 }
 
 [sub_resource type="Animation" id="Animation_25gb5"]
@@ -76,161 +64,50 @@ resource_name = "appear"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("All:scale")
+tracks/0/path = NodePath("All/BG/ElDoorR:offset_transform_position_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(5, 5), Vector2(1, 1)]
+"values": [Vector2(1, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("All:position")
+tracks/1/path = NodePath("All/BG/ElDooL:offset_transform_position_ratio")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -122.026), Vector2(0, 0)]
+"values": [Vector2(-1, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("All/ElDoorR:position")
+tracks/2/path = NodePath("All:offset_transform_scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(722, 209)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("All/ElDooL:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(300, 209)]
-}
-
-[sub_resource type="Animation" id="Animation_cod7t"]
-resource_name = "appear_closed"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("All:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(5, 5), Vector2(1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("All:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, -122.026), Vector2(0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("All/ElDoorR:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(581, 209)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("All/ElDooL:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(441, 209)]
 }
 
 [sub_resource type="Animation" id="Animation_j72su"]
 resource_name = "close"
 length = 0.5
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("All/ElDooL:position")
+tracks/0/path = NodePath("Music")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(300, 209), Vector2(441, 209)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("All/ElDoorR:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(722, 209), Vector2(581, 209)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("All:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("All:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/4/type = "method"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Music")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0.5),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -238,115 +115,34 @@ tracks/4/keys = {
 "method": &"play"
 }]
 }
-
-[sub_resource type="Animation" id="Animation_aj2vo"]
-resource_name = "disappear"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("All:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(5, 5)]
-}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("All:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(0, -122.026)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("All/ElDoorR:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(722, 209)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("All/ElDooL:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(300, 209)]
-}
-tracks/4/type = "method"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Music")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"stop"
-}]
-}
-
-[sub_resource type="Animation" id="Animation_cssla"]
-resource_name = "open"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("All/ElDooL:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(441, 209), Vector2(300, 209)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("All/ElDoorR:position")
+tracks/1/path = NodePath("All/BG/ElDoorR:offset_transform_position_ratio")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(581, 209), Vector2(722, 209)]
+"values": [Vector2(1, 0), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("All:position")
+tracks/2/path = NodePath("All/BG/ElDooL:offset_transform_position_ratio")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(-1, 0), Vector2(0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("All:scale")
+tracks/3/path = NodePath("All:offset_transform_scale")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -355,27 +151,16 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
-tracks/4/type = "method"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Buzz")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [0.0],
-"method": &"play"
-}]
-}
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Music")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
+
+[sub_resource type="Animation" id="Animation_aj2vo"]
+resource_name = "disappear"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Music")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -383,12 +168,115 @@ tracks/5/keys = {
 "method": &"stop"
 }]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("All/BG/ElDoorR:offset_transform_position_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("All/BG/ElDooL:offset_transform_position_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("All:offset_transform_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_cssla"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Buzz")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Music")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("All/BG/ElDoorR:offset_transform_position_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("All/BG/ElDooL:offset_transform_position_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("All:offset_transform_scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_d8cnr"]
 _data = {
 &"RESET": SubResource("Animation_i5fw4"),
 &"appear": SubResource("Animation_25gb5"),
-&"appear_closed": SubResource("Animation_cod7t"),
 &"close": SubResource("Animation_j72su"),
 &"disappear": SubResource("Animation_aj2vo"),
 &"open": SubResource("Animation_cssla")
@@ -405,116 +293,116 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_i5fw4")
 
-[node name="All" type="TextureRect" parent="." unique_id=1311249210]
+[node name="All" type="HBoxContainer" parent="." unique_id=79084193]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(5, 5)
 pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(5, 5)
+theme_override_constants/separation = 0
+
+[node name="Left" type="ColorRect" parent="All" unique_id=632346631]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
+
+[node name="BG" type="TextureRect" parent="All" unique_id=1507109371]
+layout_mode = 2
 texture = ExtResource("1_wytmq")
+expand_mode = 3
 stretch_mode = 5
 
-[node name="ElDooL" type="TextureRect" parent="All" unique_id=327314746]
+[node name="ElDooL" type="TextureRect" parent="All/BG" unique_id=327314746]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.38300002
-anchor_top = 0.323
-anchor_right = 0.5
-anchor_bottom = 0.753
-offset_left = -141.216
-offset_top = -0.3040161
-offset_right = -134.99982
-offset_bottom = 0.055999756
+anchor_left = 0.34375
+anchor_top = 0.32222223
+anchor_right = 0.5104167
+anchor_bottom = 0.76666665
+offset_right = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-1, 0)
 texture = ExtResource("3_pgn72")
-expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
-[node name="ElDoorR" type="TextureRect" parent="All" unique_id=784339625]
+[node name="ElDoorR" type="TextureRect" parent="All/BG" unique_id=784339625]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.504
-anchor_top = 0.323
-anchor_right = 0.62700003
-anchor_bottom = 0.753
-offset_left = 141.39197
-offset_top = -0.3040161
-offset_right = 140.69598
-offset_bottom = 0.055999756
+anchor_left = 0.50208336
+anchor_top = 0.32222223
+anchor_right = 0.66875
+anchor_bottom = 0.76666665
+offset_left = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(1, 0)
 texture = ExtResource("4_plkkd")
-expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
-[node name="Painting" type="TextureRect" parent="All" unique_id=387400983]
+[node name="Painting" type="TextureRect" parent="All/BG" unique_id=387400983]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.64900005
-anchor_top = 0.35500002
-anchor_right = 0.72800004
-anchor_bottom = 0.54800004
-offset_left = 0.42791748
-offset_top = -0.26701355
-offset_right = 0.46594238
-offset_bottom = 0.14996338
+anchor_left = 0.7
+anchor_top = 0.35555556
+anchor_right = 0.8041667
+anchor_bottom = 0.5472222
+offset_bottom = 1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_d8cnr")
-expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
-[node name="Left" type="ColorRect" parent="All" unique_id=1737540878]
+[node name="FloorText" type="Label" parent="All/BG" unique_id=512842753]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.125
-anchor_bottom = 1.0
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Right" type="ColorRect" parent="All" unique_id=1810109513]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.87500006
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -6.1035156e-05
-grow_horizontal = 0
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="FloorText" type="Label" parent="All" unique_id=512842753]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.46
-anchor_top = 0.23300001
-anchor_right = 0.54200006
-anchor_bottom = 0.29200003
-offset_left = 0.08001709
-offset_top = 0.015991211
-offset_right = -0.3840332
-offset_bottom = -0.21601868
+anchor_left = 0.44303334
+anchor_top = 0.23027776
+anchor_right = 0.55833334
+anchor_bottom = 0.2997222
 grow_horizontal = 2
 grow_vertical = 2
 text = "MENU"
 label_settings = SubResource("LabelSettings_jh3y0")
 horizontal_alignment = 1
 vertical_alignment = 1
+clip_text = true
+resize_font_to_fit = true
+minimum_font_size = 18
+maximum_font_size = 90
+metadata/_edit_use_anchors_ = true
 
-[node name="MapText" type="Label" parent="All" unique_id=631301009]
+[node name="MapText" type="Label" parent="All/BG" unique_id=631301009]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.578
-anchor_top = 0.23300001
-anchor_right = 0.74500006
-anchor_bottom = 0.29200003
-offset_left = -0.35601807
-offset_top = 0.015991211
-offset_right = -0.24005127
-offset_bottom = -0.21601868
+anchor_left = 0.6041667
+anchor_top = 0.24861111
+anchor_right = 0.8229167
+anchor_bottom = 0.29027778
 grow_horizontal = 2
 grow_vertical = 2
 text = "-"
 label_settings = SubResource("LabelSettings_aj2vo")
 vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+resize_font_to_fit = true
+minimum_font_size = 12
+metadata/_edit_use_anchors_ = true
+
+[node name="Right" type="ColorRect" parent="All" unique_id=566909829]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2084054473]
 libraries/ = SubResource("AnimationLibrary_d8cnr")

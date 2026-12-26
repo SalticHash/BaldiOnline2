@@ -22,9 +22,6 @@ func _enter_tree() -> void:
 	$OwnerSync.set_visibility_for(id, true)
 	$Jumprope/RopeSync.set_visibility_for(id, true)
 	$NameLabel.text = username
-	
-	if !is_multiplayer_authority(): return
-	$Jumprope/Rope.frame_changed.connect(count_jump)
 
 var next_movement_modifier_id: int = 0
 var next_combine_modifier_id: int = 0
@@ -114,7 +111,7 @@ func jump(): # Invoked by owner, run in auth
 	jump_velocity = 1.0
 
 func count_jump(): # Connected to frame_changed in auth
-	if $Jumprope/Rope.frame != 12: return
+	if !is_multiplayer_authority(): return
 	if jumping:
 		jump_count += 1
 		playtime_inst.play_sound.rpc(str(jump_count))
@@ -128,12 +125,16 @@ func count_jump(): # Connected to frame_changed in auth
 
 @rpc("authority", "call_local", "reliable")
 func jump_rope(): # Invoked by auth, run in owner
-	$Jumprope/Rope.play()
+	$Jumprope/Rope/AnimationPlayer.play("rope")
+
+@rpc("authority", "call_local", "reliable")
+func finish_jump_rope(): # Invoked by auth, run in owner
+	$Jumprope/Rope/AnimationPlayer.play("RESET")
 
 func start_jumping_rope(inst): # Called by auth
 	playtime_inst = inst
 	jumping_rope = true
-	$Jumprope/Rope.play()
+	$Jumprope/Rope/AnimationPlayer.play("rope")
 	jump_rope.rpc_id(id)
 	jump_count = 0
 	jump_rope_award = 25
@@ -145,7 +146,8 @@ func finish_jumping_rope(): # Called by auth
 	playtime_inst.finished()
 	jumping_rope = false
 	jump_count = 0
-	$Jumprope/Rope.stop()
+	$Jumprope/Rope/AnimationPlayer.play("RESET")
+	finish_jump_rope.rpc_id(id)
 	playtime_inst = null
 
 #endregion
@@ -208,9 +210,9 @@ func update_points(delta) -> void:
 	if int(current_points) != target_points: screen_delay = 0.5
 	elif screen_delay > 0.0: screen_delay -= delta
 	if $Points/Increment/Animation.is_playing() or screen_delay > 0.0:
-		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 0.0, delta * 256.0 )
+		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 0.0, delta * 128.0 )
 	else:
-		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 128.0, delta * 256.0 )
+		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 64.0, delta * 128.0 )
 #endregion
 
 #region DETENTION

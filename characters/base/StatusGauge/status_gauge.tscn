@@ -112,7 +112,6 @@ animations = [{
 }]
 
 [node name="StatusGauge" type="Node2D" unique_id=201092279]
-scale = Vector2(2, 2)
 script = ExtResource("1_xrur4")
 
 [node name="GaugeBgSprite" type="Sprite2D" parent="." unique_id=1643427389]

@@ -437,8 +437,7 @@ func _process(delta: float) -> void:
 	$Camera/Darkness.show()
 	$Camera/Hand3D.hide()
 	$Camera/Darkness.global_position = $Camera.global_position
-	$UI/Notebooks/Curr.text = str(Server.notebooks)
-	$UI/Notebooks/Total.text = str(Server.level_notebooks)
+	$UI/Notebooks/Amount.text = str(Server.notebooks) + "/" + str(Server.level_notebooks)
 	
 	$UI/Stamina/Bar.value = stamina
 	

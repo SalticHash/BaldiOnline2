@@ -19,16 +19,6 @@ size = Vector3(0.333, 0.333, 0.333)
 [resource]
 item/0/name = "Incomplete"
 item/0/mesh = SubResource("BoxMesh_s31tc")
-item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/0/mesh_cast_shadow = 1
-item/0/shapes = []
-item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/0/navigation_layers = 1
 item/1/name = "Complete"
 item/1/mesh = SubResource("BoxMesh_5q4i4")
-item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/1/mesh_cast_shadow = 1
-item/1/shapes = []
-item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/1/navigation_layers = 1
 metadata/_editor_source_scene = "res://school/tiles/libraries/sweep_mesh_scene.tscn"

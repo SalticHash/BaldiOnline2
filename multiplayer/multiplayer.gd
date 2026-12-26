@@ -47,7 +47,7 @@ func load_lobby() -> void:
 	$World/Map/Lobby/SelectButton.pressed.connect(func(id):
 		show_select_screen.rpc_id(id)
 	)
-	$SelectScreen.player_list_changed(Server.players)
+	#$SelectScreen.player_list_changed(Server.players)
 
 func start_game_button(id: int) -> void:
 	if Server.round_started: return
@@ -76,7 +76,12 @@ func _on_host_pressed() -> void:
 	await Elevator.play("appear")
 	await Elevator.play("close")
 	peer = ENetMultiplayerPeer.new()
-	peer.create_server(8080, 4)
+	var e = peer.create_server(8080, 4)
+	if e == ERR_CANT_CREATE:
+		Elevator.set_text("ERROR", "Couldn't create!")
+		Elevator.play("open")
+		Elevator.play_q("disappear")
+		return
 	multiplayer.multiplayer_peer = peer
 	Server.player_exited.connect(player_exited)
 	await load_lobby()
@@ -166,7 +171,7 @@ func connected():
 	if $World/Map.has_node("Lobby"):
 		p.set("type", 0)
 	$World/PlayerSpawner.spawn(p)
-	$SelectScreen.player_list_changed.rpc(Server.players)
+	#$SelectScreen.player_list_changed.rpc(Server.players)
 	
 
 
@@ -175,7 +180,7 @@ func selected_name(username: String):
 	if !is_multiplayer_authority(): return
 	var sender_id = multiplayer.get_remote_sender_id()
 	Server.players[sender_id]["username"] = username
-	$SelectScreen.player_list_changed.rpc(Server.players)
+	#$SelectScreen.player_list_changed.rpc(Server.players)
 
 @rpc("any_peer", "call_local", "reliable")
 func selected_character(type: int, skin: int = -1):
@@ -183,7 +188,7 @@ func selected_character(type: int, skin: int = -1):
 	var sender_id = multiplayer.get_remote_sender_id()
 	Server.players[sender_id]["type"] = type
 	Server.players[sender_id]["skin"] = skin
-	$SelectScreen.player_list_changed.rpc(Server.players)
+	#$SelectScreen.player_list_changed.rpc(Server.players)
 
 @rpc("authority", "call_local", "reliable")
 func reset_light():

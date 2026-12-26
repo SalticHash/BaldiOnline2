@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="6_a43dg"]
 [ext_resource type="Texture2D" uid="uid://cw5ofnci4s1xa" path="res://characters/sweep/just_broom.png" id="6_lhss5"]
 [ext_resource type="Texture2D" uid="uid://bbhtst4a7tat0" path="res://characters/sweep/textures/ui/fg.png" id="8_q5ix5"]
-[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="9_lhss5"]
+[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="9_qjwtt"]
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="10_578nf"]
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="10_erimn"]
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="11_ob37t"]
@@ -246,14 +246,6 @@ properties/0/path = NodePath(".:input_dir")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[sub_resource type="LabelSettings" id="LabelSettings_jh3y0"]
-font = ExtResource("9_lhss5")
-font_size = 32
-font_color = Color(0, 0, 0, 1)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_xkydp"]
-radius = 71.0
-
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3l585"]
 streams_count = 3
 stream_0/stream = ExtResource("13_463ic")
@@ -269,6 +261,14 @@ stream_0/stream = ExtResource("13_jtahp")
 stream_1/stream = ExtResource("14_463ic")
 stream_2/stream = ExtResource("15_lek3s")
 stream_3/stream = ExtResource("16_6hhhf")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jh3y0"]
+font = ExtResource("9_qjwtt")
+font_size = 18
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xkydp"]
+radius = 71.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
 size = Vector3(0.9, 1, 0.9)
@@ -358,127 +358,23 @@ replication_config = SubResource("SceneReplicationConfig_xxgcw")
 public_visibility = false
 script = ExtResource("5_d6syc")
 
-[node name="UI" type="Control" parent="." index="11" unique_id=1681700583]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Cursor" type="ColorRect" parent="UI" index="0" unique_id=1540905466]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Hand" type="TextureRect" parent="UI" index="1" unique_id=494472546]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = -64.0
-offset_right = 64.0
-offset_bottom = 64.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("6_a43dg")
-
-[node name="Time" type="Label" parent="UI" index="2" unique_id=289655561]
-visible = false
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -69.0
-offset_right = 69.0
-offset_bottom = 49.0
-grow_horizontal = 2
-text = "It's Sweepin' Time!
-Head to the suplies closet to start sweeping"
-label_settings = SubResource("LabelSettings_jh3y0")
-horizontal_alignment = 1
-
-[node name="Over" type="Label" parent="UI" index="3" unique_id=1512766577]
-visible = false
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -69.0
-offset_right = 69.0
-offset_bottom = 49.0
-grow_horizontal = 2
-text = "Sweepin' Time is over
-Head back to the suplies closet ASAP"
-label_settings = SubResource("LabelSettings_jh3y0")
-horizontal_alignment = 1
-
-[node name="Stamina" type="Control" parent="UI" index="4" unique_id=833292055]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-grow_vertical = 0
-
-[node name="Bar" parent="UI/Stamina" index="0" unique_id=1606940395 instance=ExtResource("10_erimn")]
-position = Vector2(-2, -164)
-scale = Vector2(2, 2)
-overflow_max = -1.0
-fg_texture = ExtResource("8_q5ix5")
-
-[node name="Sweep" type="Control" parent="UI" index="5" unique_id=2020687076]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -169.0
-offset_top = -165.0
-grow_horizontal = 0
-grow_vertical = 0
-mouse_behavior_recursive = 2
-
-[node name="UseButton" type="TouchScreenButton" parent="UI/Sweep" index="0" unique_id=616041238]
-position = Vector2(34.00006, 19.00003)
-scale = Vector2(0.716, 0.716)
-texture_normal = ExtResource("12_qjwtt")
-texture_pressed = ExtResource("13_lxw3g")
-shape = SubResource("CircleShape2D_xkydp")
-shape_visible = false
-action = "use"
-visibility_mode = 1
-
-[node name="PickupSound" type="AudioStreamPlayer" parent="." index="12" unique_id=49951168]
+[node name="PickupSound" type="AudioStreamPlayer" parent="." index="11" unique_id=49951168]
 stream = ExtResource("10_578nf")
 max_polyphony = 2
 
-[node name="Cleaned" type="AudioStreamPlayer" parent="." index="13" unique_id=623453001]
+[node name="Cleaned" type="AudioStreamPlayer" parent="." index="12" unique_id=623453001]
 stream = SubResource("AudioStreamRandomizer_3l585")
 max_polyphony = 2
 
-[node name="ErrorSound" type="AudioStreamPlayer" parent="." index="14" unique_id=1143442546]
+[node name="ErrorSound" type="AudioStreamPlayer" parent="." index="13" unique_id=1143442546]
 stream = ExtResource("11_ob37t")
 max_polyphony = 2
 
-[node name="BrushSound" type="AudioStreamPlayer3D" parent="." index="15" unique_id=1942430387]
+[node name="BrushSound" type="AudioStreamPlayer3D" parent="." index="14" unique_id=1942430387]
 stream = SubResource("AudioStreamRandomizer_jh3y0")
 max_polyphony = 8
 
-[node name="Sounds" type="Node3D" parent="." index="16" unique_id=1235062783]
+[node name="Sounds" type="Node3D" parent="." index="15" unique_id=1235062783]
 
 [node name="sad" type="AudioStreamPlayer3D" parent="Sounds" index="0" unique_id=1456863394]
 stream = ExtResource("13_cuy42")
@@ -515,6 +411,120 @@ stream = ExtResource("23_cwyn8")
 
 [node name="5" type="AudioStreamPlayer3D" parent="Sounds" index="11" unique_id=919204051]
 stream = ExtResource("24_h3m6b")
+
+[node name="UI" type="Control" parent="." index="17" unique_id=1681700583]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Cursor" type="ColorRect" parent="UI" index="0" unique_id=1540905466]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Hand" type="TextureRect" parent="UI" index="1" unique_id=494472546]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_a43dg")
+
+[node name="Time" type="Label" parent="UI" index="2" unique_id=289655561]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -163.0
+offset_top = 48.0
+offset_right = 163.0
+offset_bottom = 101.0
+grow_horizontal = 2
+text = "It's Sweepin' Time!
+Head to the suplies closet to start sweeping"
+label_settings = SubResource("LabelSettings_jh3y0")
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 18
+maximum_font_size = 90
+
+[node name="Over" type="Label" parent="UI" index="3" unique_id=1512766577]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -139.0
+offset_top = 48.0
+offset_right = 139.0
+offset_bottom = 101.0
+grow_horizontal = 2
+text = "Sweepin' Time is over
+Head back to the suplies closet ASAP"
+label_settings = SubResource("LabelSettings_jh3y0")
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 18
+maximum_font_size = 90
+
+[node name="Stamina" type="Control" parent="UI" index="4" unique_id=833292055]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Bar" parent="UI/Stamina" index="0" unique_id=1606940395 instance=ExtResource("10_erimn")]
+position = Vector2(-1, -82)
+overflow_max = -1.0
+fg_texture = ExtResource("8_q5ix5")
+
+[node name="Sweep" type="Control" parent="UI" index="5" unique_id=2020687076]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -96.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_behavior_recursive = 2
+
+[node name="UseButton" type="TouchScreenButton" parent="UI/Sweep" index="0" unique_id=616041238]
+position = Vector2(16, 16)
+scale = Vector2(0.427, 0.427)
+texture_normal = ExtResource("12_qjwtt")
+texture_pressed = ExtResource("13_lxw3g")
+shape = SubResource("CircleShape2D_xkydp")
+shape_visible = false
+action = "use"
+visibility_mode = 1
 
 [node name="PushArea" type="Area3D" parent="." index="19" unique_id=2075094682 groups=["sweep_area"]]
 collision_layer = 536870912

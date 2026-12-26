@@ -86,6 +86,7 @@ func size_changed() -> void:
 	anchor_right = 0.0
 	anchor_top = 0.0
 	set_deferred(&"size", window_size / gui_scale)
+	set_deferred(&"position", Vector2.ZERO)
 	scale = gui_scale * Vector2.ONE
 
 func drag_gui_scale(value_changed: bool) -> void:

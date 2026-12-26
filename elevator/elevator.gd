@@ -17,5 +17,5 @@ func play(n: StringName):
 	await anim.animation_finished
 
 func set_text(place: String, extra: String = "-"):
-	$All/FloorText.text = place
-	$All/MapText.text = extra
+	$All/BG/FloorText.text = place
+	$All/BG/MapText.text = extra

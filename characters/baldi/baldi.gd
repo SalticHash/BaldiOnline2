@@ -272,9 +272,9 @@ func owner_logic():
 	baldicator()
 	
 	if Server.time_out:
-		$UI/Stamina/Anger.text = ("%d" % roundi(anger))
-	else:
 		$UI/Stamina/Anger.text = ("%.1f" % anger)
+	else:
+		$UI/Stamina/Anger.text = ("%d" % roundi(anger))
 	$UI.show()
 	
 	var obj = $Camera/InteractRay.get_collider()

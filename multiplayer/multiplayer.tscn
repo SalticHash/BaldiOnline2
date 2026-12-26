@@ -5,26 +5,25 @@
 [ext_resource type="Texture2D" uid="uid://cb8cpxqcgf4m3" path="res://select_screen/Room Selection Screen (Opened).png" id="3_uwdxy"]
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="4_0u810"]
 [ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="5_rw2oe"]
-[ext_resource type="PackedScene" uid="uid://cukouf10ripje" path="res://select_screen/select_screen.tscn" id="6_rw2oe"]
 [ext_resource type="AudioStream" uid="uid://c5khv4abga2ld" path="res://item/ItemPickup.wav" id="7_hy4vt"]
 [ext_resource type="PackedScene" uid="uid://d10g522cmmyit" path="res://select_screen/select_pad.tscn" id="7_kvucw"]
 [ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/world.tscn" id="7_pg840"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uwdxy"]
 atlas = ExtResource("2_nhdnw")
-region = Rect2(283, 21, 114, 193)
+region = Rect2(203, 21, 114, 193)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rw2oe"]
 atlas = ExtResource("3_uwdxy")
-region = Rect2(283, 21, 114, 193)
+region = Rect2(203, 21, 114, 193)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_50t2w"]
 atlas = ExtResource("2_nhdnw")
-region = Rect2(123, 22, 105, 189)
+region = Rect2(43, 22, 105, 189)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0u810"]
 atlas = ExtResource("3_uwdxy")
-region = Rect2(123, 22, 105, 189)
+region = Rect2(43, 22, 105, 189)
 
 [node name="Game" type="Node" unique_id=1826616497]
 script = ExtResource("1_jiv4u")
@@ -33,9 +32,6 @@ script = ExtResource("1_jiv4u")
 stream = ExtResource("7_hy4vt")
 
 [node name="World" parent="." unique_id=330580091 instance=ExtResource("7_pg840")]
-
-[node name="SelectScreen" parent="." unique_id=138034390 instance=ExtResource("6_rw2oe")]
-visible = false
 
 [node name="SelectPad" parent="." unique_id=1189564848 instance=ExtResource("7_kvucw")]
 visible = false
@@ -50,27 +46,38 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="UI" unique_id=290508300]
+[node name="All" type="HBoxContainer" parent="UI" unique_id=96494705]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_nhdnw")
+theme_override_constants/separation = 0
 
-[node name="Host" type="TextureButton" parent="UI" unique_id=1137681370]
+[node name="Left" type="ColorRect" parent="UI/All" unique_id=395794216]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
+
+[node name="BG" type="TextureRect" parent="UI/All" unique_id=290508300]
+layout_mode = 2
+texture = ExtResource("2_nhdnw")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Host" type="TextureButton" parent="UI/All/BG" unique_id=1137681370]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.44200003
-anchor_top = 0.063
-anchor_right = 0.61700004
+anchor_left = 0.423
+anchor_top = 0.058000002
+anchor_right = 0.66
 anchor_bottom = 0.59000003
-offset_left = -0.184021
-offset_top = 0.17599869
-offset_right = -0.3640747
-offset_bottom = -0.32000732
+offset_left = -0.040008545
+offset_top = 0.11999893
+offset_right = 0.19998169
+offset_bottom = 1.5999908
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = SubResource("AtlasTexture_uwdxy")
@@ -79,18 +86,18 @@ texture_hover = SubResource("AtlasTexture_rw2oe")
 texture_focused = SubResource("AtlasTexture_rw2oe")
 stretch_mode = 0
 
-[node name="Connect" type="TextureButton" parent="UI" unique_id=231251671]
+[node name="Connect" type="TextureButton" parent="UI/All/BG" unique_id=231251671]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.192
-anchor_top = 0.087000005
-anchor_right = 0.35300002
+anchor_left = 0.09
+anchor_top = 0.061000004
+anchor_right = 0.30800003
 anchor_bottom = 0.58000004
-offset_left = -0.18400574
-offset_top = -15.376003
-offset_right = 0.45495605
-offset_bottom = 0.15997314
+offset_left = -0.20000076
+offset_top = 0.03999901
+offset_right = 0.1599884
+offset_bottom = 2.1999817
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = SubResource("AtlasTexture_50t2w")
@@ -99,7 +106,7 @@ texture_hover = SubResource("AtlasTexture_0u810")
 texture_focused = SubResource("AtlasTexture_0u810")
 stretch_mode = 0
 
-[node name="Remote" type="LineEdit" parent="UI" unique_id=849003175]
+[node name="Remote" type="LineEdit" parent="UI/All/BG" unique_id=849003175]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -110,7 +117,7 @@ anchor_bottom = 0.878
 offset_left = 0.55996704
 offset_top = 0.2079773
 offset_right = -0.37609863
-offset_bottom = 0.05596924
+offset_bottom = 0.56796265
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("4_0u810")
 theme_override_font_sizes/font_size = 24
@@ -119,7 +126,7 @@ placeholder_text = "Remote Host"
 caret_blink = true
 caret_blink_interval = 0.5
 
-[node name="PasteIP" type="Button" parent="UI" unique_id=717989808]
+[node name="PasteIP" type="Button" parent="UI/All/BG" unique_id=717989808]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.39200002
@@ -129,10 +136,15 @@ anchor_bottom = 0.938
 offset_left = 0.4159851
 offset_top = 0.039978027
 offset_right = -0.23199463
-offset_bottom = -6.8240356
+offset_bottom = 12.559967
 theme_override_fonts/font = ExtResource("5_rw2oe")
 text = "Paste from Clipboard"
 
-[connection signal="pressed" from="UI/Host" to="." method="_on_host_pressed"]
-[connection signal="pressed" from="UI/Connect" to="." method="_on_connect_pressed"]
-[connection signal="pressed" from="UI/PasteIP" to="." method="_on_button_pressed"]
+[node name="Right" type="ColorRect" parent="UI/All" unique_id=2001914322]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="UI/All/BG/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="UI/All/BG/Connect" to="." method="_on_connect_pressed"]
+[connection signal="pressed" from="UI/All/BG/PasteIP" to="." method="_on_button_pressed"]

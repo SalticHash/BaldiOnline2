@@ -74,6 +74,7 @@ func scan_visible_characters() -> Array[BaseController]:
 		if c == self or !character_mask.has(c.type): continue
 		if !c.visible: continue
 		if targets.has(c): continue
+		if c.type == Server.TYPE.PLAYER and c.faculty_time > 0.0: continue
 		if Server.fog:
 			var d2 = c.global_position.distance_squared_to(global_position)
 			if d2 > Server.FOG_RANGE: continue
