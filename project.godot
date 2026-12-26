@@ -25,6 +25,7 @@ driver/enable_input=true
 
 Server="*uid://dusxv7g2ndwbx"
 MeshHelper="*uid://buvddv1q6t8cb"
+Elevator="*uid://cag8c7rjeecgy"
 Settings="*uid://il7jgupvin75"
 
 [display]

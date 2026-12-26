@@ -156,11 +156,7 @@ func server_logic(delta) -> void:
 	if !jumping_rope: move(delta)
 	else: velocity = Vector3(0, velocity.y, 0)
 	
-	if override_velocity:
-		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
-	elif gum_time > 0.0: velocity *= 0.25
-	move_and_slide()
-	global_position.y = max(global_position.y, 0.0)
+	move_and_modify()
 
 func catch_player():
 	for player in $Area.get_overlapping_bodies():
@@ -181,7 +177,7 @@ func stun():
 	reset_delay()
 	velocity.x = 0
 	velocity.z = 0
-	move_and_slide()
+	move_and_modify()
 
 
 

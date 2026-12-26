@@ -52,12 +52,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 
-	if override_velocity:
-		var overrided_vel = override_velocity.velocity * 0.99 + velocity * 0.3
-		velocity = overrided_vel
-	elif gum_time > 0.0: velocity *= 0.25
-	move_and_slide()
-	global_position.y = max(global_position.y, 0.0)
+	move_and_modify()
 
 #region LOCKER
 var in_locker: bool = false

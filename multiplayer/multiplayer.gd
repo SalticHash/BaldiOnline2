@@ -25,6 +25,7 @@ func load_world() -> void:
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
 
+var map_names: Array[String] = ["Classic", "Fun", "Tall house"]
 func load_lobby() -> void:
 	reset_light.rpc()
 	
@@ -41,6 +42,7 @@ func load_lobby() -> void:
 	for btn_idx in range($World/Map/Lobby/SelectMap.get_child_count()):
 		$World/Map/Lobby/SelectMap.get_child(btn_idx).pressed.connect(func(id):
 			if id == 1: next_map_idx = btn_idx
+			$World/Map/Lobby/MapScreen/Name.text = map_names[next_map_idx]
 		)
 	$World/Map/Lobby/SelectButton.pressed.connect(func(id):
 		show_select_screen.rpc_id(id)
@@ -51,18 +53,38 @@ func start_game_button(id: int) -> void:
 	if Server.round_started: return
 	if id == 1:
 		$World/Map/Lobby/StartButton.pressed.disconnect(start_game_button)
+		game_started_pressed.rpc(map_names[next_map_idx])
+		await get_tree().create_timer(5.0).timeout
 		await load_world()
+		game_started.rpc()
 		Server.start_round()
 
+@rpc("authority", "call_local", "reliable")
+func game_started_pressed(map: String):
+	Elevator.set_text("SCHOOL", map + " Map")
+	Elevator.play("appear")
+	Elevator.play_q("close")
+
+@rpc("authority", "call_local", "reliable")
+func game_started():
+	Elevator.play("open")
+	Elevator.play_q("disappear")
+
 func _on_host_pressed() -> void:
+	$Pressed.play()
+	Elevator.set_text("HOST", "Creating...")
+	await Elevator.play("appear")
+	await Elevator.play("close")
 	peer = ENetMultiplayerPeer.new()
 	peer.create_server(8080, 4)
 	multiplayer.multiplayer_peer = peer
-	$UI.hide()
 	Server.player_exited.connect(player_exited)
 	await load_lobby()
+	$UI.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	connected.rpc_id(1)
+	Elevator.play("open")
+	Elevator.play_q("disappear")
 	
 
 
@@ -73,28 +95,52 @@ func show_select_screen():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Server.get_id_instance(multiplayer.get_unique_id()).selecting = true
 
-func player_exited():
-	load_lobby()
+func player_exited(reason: StringName):
+	match reason:
+		"Force": game_ended.rpc("Forced exit...")
+		"Lost": game_ended.rpc("Baldi won!")
+		"Escape": game_ended.rpc("Players won!")
+	await get_tree().create_timer(5.0).timeout
+	await load_lobby()
+	game_end_change.rpc()
 
+
+@rpc("authority", "call_local", "reliable")
+func game_ended(state: String):
+	Elevator.set_text("LOBBY", state)
+	Elevator.play("appear")
+	Elevator.play_q("close")
+
+@rpc("authority", "call_local", "reliable")
+func game_end_change():
+	Elevator.play("open")
+	Elevator.play_q("disappear")
 #endregion
 
 #region Client
 
 func _on_connect_pressed() -> void:
+	$Pressed.play()
+	Elevator.set_text("JOIN", "Connecting...")
+	await Elevator.play("appear")
+	await Elevator.play("close")
 	peer = ENetMultiplayerPeer.new()
 	peer.create_client(%Remote.text, 8080)
 	multiplayer.multiplayer_peer = peer
-	$UI.hide()
 	await multiplayer.connected_to_server
+	Elevator.play("open")
+	Elevator.play_q("disappear")
+	$UI.hide()
 	connected.rpc_id(1)
 	multiplayer.server_disconnected.connect(Settings.exit)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	
+
 func server_disconnect():
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	peer.close()
 
 func _on_button_pressed() -> void:
+	$Pressed.play()
 	%Remote.text = DisplayServer.clipboard_get().strip_edges()
 
 

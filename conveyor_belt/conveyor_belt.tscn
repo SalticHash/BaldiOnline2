@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://clhvoyy6gtaa3"]
+
+[ext_resource type="Script" uid="uid://cowy4w8o61hiu" path="res://conveyor_belt/conveyor_belt.gd" id="1_m002l"]
+[ext_resource type="Texture2D" uid="uid://k1w0jmk7x0g6" path="res://conveyor_belt/belt.png" id="1_tg8mm"]
+[ext_resource type="AudioStream" uid="uid://nmcy87e25s66" path="res://conveyor_belt/ConveyorBeltLoop.wav" id="2_ferdf"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]
+resource_local_to_scene = true
+orientation = 1
+
+[sub_resource type="Shader" id="Shader_ferdf"]
+code = "shader_type spatial;
+uniform sampler2D albedo: hint_default_white, filter_nearest;
+uniform float speed = 1.0;
+uniform float len = 1.0;
+
+void fragment() {
+	vec2 uv = vec2(UV.x, UV.y * len + TIME * speed);
+	ALBEDO.rgb = texture(albedo, uv).rgb;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ferdf"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ferdf")
+shader_parameter/albedo = ExtResource("1_tg8mm")
+shader_parameter/speed = 1.0
+shader_parameter/len = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
+size = Vector3(1, 0.1, 1)
+
+[node name="ConveyorBelt" type="Area3D" unique_id=1152544763]
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+script = ExtResource("1_m002l")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=977634074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = SubResource("QuadMesh_jh3y0")
+surface_material_override/0 = SubResource("ShaderMaterial_ferdf")
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=766742795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+stream = ExtResource("2_ferdf")
+autoplay = true
+max_distance = 2.0
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=891842905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.5)
+shape = SubResource("BoxShape3D_jh3y0")

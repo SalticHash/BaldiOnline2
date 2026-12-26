@@ -18,11 +18,7 @@ func _physics_process(delta: float) -> void:
 	var speed = SPEED_WALK if play_cooldown > 0.0 else SPEED_RUN
 	if playing: speed = 0.0
 	velocity = Vector3(direction.x * speed, velocity.y, direction.z * speed)
-	if override_velocity:
-		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
-	elif gum_time > 0.0: velocity *= 0.25
-	move_and_slide()
-	global_position.y = max(global_position.y, 0.0)
+	move_and_modify()
 
 
 var interactions: Array[StringName] = [&"door", &"item"]

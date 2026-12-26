@@ -49,18 +49,14 @@ func _physics_process(delta: float) -> void:
 
 func move():
 	var speed = SPEED_WALK
-
+	# TODO Make BSODA work
 
 	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	velocity = Vector3(direction.x * speed, velocity.y, direction.z * speed)
 	if jumping_rope:
 		velocity.x = 0
 		velocity.z = 0
-	if override_velocity:
-		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
-	elif gum_time > 0.0: velocity *= 0.25
-	move_and_slide()
-	global_position.y = max(global_position.y, 0.0)
+	move_and_modify()
 
 #region SWEEP
 const OFFSETS: Array[Vector3i] = [
@@ -101,6 +97,9 @@ func sweep_move(delta: float):
 			last_cell = current_cell
 			current_cell = a
 			direction = current_cell - last_cell
+			velocity = SPEED_SWEEP * direction
+		else:
+			velocity = Vector3.ZERO
 	
 	progress += delta * SPEED_SWEEP * (1.0 if gum_time <= 0.0 else 0.25)
 	var tp = sweep_grid.map_to_local(current_cell)

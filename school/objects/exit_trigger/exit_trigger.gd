@@ -11,7 +11,7 @@ func _ready() -> void:
 	)
 	$ExitButton.pressed.connect(func(_body):
 		if Server.exits < (Server.level_exits - 1): return
-		Server.player_exited.emit()
+		Server.player_exited.emit("Escape")
 	)
 		
 

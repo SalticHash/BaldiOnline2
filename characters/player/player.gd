@@ -53,8 +53,7 @@ func visibility() -> void:
 		var strength = level.cell_strength.get(map.local_to_map(global_position), 1.0)
 		in_shadow = strength <= 0.2
 	#endregion
-	can_be_seen = !(in_locker or in_chalk or invisibility_potion_time > 0.0 or in_shadow)
-	$Sprite.visible = can_be_seen
+	can_be_seen = !(in_locker or in_chalk or invisibility_potion_time > 0.0 or in_shadow or lost)
 
 func can_interact() -> bool:
 	return !lost and !locker
@@ -88,17 +87,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 
-	if override_velocity:
-		var overrided_vel = override_velocity.velocity * 0.99 + velocity * 0.3
-		if boot_time <= 0.0: velocity = overrided_vel
-		else:
-			# Is going faster
-			if overrided_vel.length_squared() > velocity.length_squared() and \
-				velocity.normalized().dot(overrided_vel.normalized()) > 0.5:
-					velocity = direction * overrided_vel.length()
-	elif gum_time > 0.0 and boot_time <= 0.0: velocity *= 0.25
-	move_and_slide()
-	global_position.y = max(global_position.y, 0.0)
+	move_and_modify(boot_time > 0.0, direction)
 
 #region LOCKER
 var in_locker: bool = false
@@ -340,7 +329,11 @@ func use_item(cursor):
 			teleporting = false
 			return
 		ITEM.Type.SCISSORS:
-			if interact_id == &"1st_prize" and c.cut_time <= 0.0:
+			if gum_time > 0.0:
+				gum_time = 0.0
+				inventory[cursor] = ITEM.Type.NONE
+				play_sound.rpc("scissors")
+			elif interact_id == &"1st_prize" and c.cut_time <= 0.0:
 				c.cut()
 				Server.add_trash(global_position, &"cables")
 				inventory[cursor] = ITEM.Type.NONE
@@ -375,8 +368,11 @@ func lose(b):
 	if lost: return
 	lost = true
 	got_by_baldi.rpc(b.get_path())
+	remove_from_group(&"player")
+	add_points(-points)
 	await get_tree().create_timer(3.0).timeout
-	Server.player_exited.emit()
+	if get_tree().get_node_count_in_group(&"player") == 0:
+		Server.player_exited.emit("Lost")
 
 func has_item(item: ITEM.Type) -> int:
 	if !is_multiplayer_authority():
@@ -557,8 +553,6 @@ func got_by_baldi(path):
 	if multiplayer.get_unique_id() != id:
 		$Particles.restart()
 		$Kill.play()
-		$Sprite.hide()
-		$Camera/Hand3D.hide()
 		return
 	$VoiceChat.stop()
 	$Lose.play()

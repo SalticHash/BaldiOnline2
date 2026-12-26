@@ -66,11 +66,7 @@ func _physics_process(delta: float) -> void:
 	if jumping_rope:
 		velocity.x = 0
 		velocity.z = 0
-	if override_velocity:
-		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
-	elif gum_time > 0.0: velocity *= 0.25
-	move_and_slide()
-	global_position.y = max(global_position.y, 0.0)
+	move_and_modify()
 
 
 func _process(delta: float) -> void:

@@ -9,7 +9,7 @@ func _ready() -> void:
 var progress: float = 0.0
 var last_position: Vector3 = Vector3.ZERO
 var target_position: Vector3 = Vector3.ZERO
-var speed: float = 0.025
+var speed: float = 0.05
 var dist: float = 0.0
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
@@ -28,7 +28,10 @@ func change_dir(set_instant: bool = false):
 		c_pos.x + randf_range(-c_size.x, c_size.x),
 		0.0, c_pos.z + randf_range(-c_size.z, c_size.z)
 	)
-	last_position = random_target if set_instant else global_position
+	if set_instant:
+		global_position = random_target
+		return
+	last_position = global_position
 	target_position = random_target
 	dist = last_position.distance_to(target_position)
 	progress = 0.0

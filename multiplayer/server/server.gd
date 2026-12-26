@@ -17,7 +17,7 @@ enum TYPE {
 }
 
 @warning_ignore_start("unused_signal")
-signal player_exited
+signal player_exited(reason: StringName)
 signal open_mystery_room(time: float)
 signal break_ruler(time: float)
 signal start_party(time: float)
@@ -64,7 +64,7 @@ func start_round() -> void:
 	for id in players.keys():
 		players.get(id).set("points", 0)
 	$BaldiTV.clear_queue()
-	time_left = 1#540
+	time_left = 540
 	notebooks = 0
 	exits = 0
 	alert_times = []
@@ -87,7 +87,7 @@ func start_round() -> void:
 
 func end_round() -> void:
 	round_started = false
-	$BaldiTV.clear_queue()
+	if is_multiplayer_authority(): clear_baldi_tv.rpc()
 	time_left = 0.0
 	notebooks = 0
 	exits = 0
@@ -194,6 +194,10 @@ func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 	if player:
 		player.rpc_id(player.id, "baldi_heard")
 	
+
+@rpc("authority", "call_local", "reliable")
+func clear_baldi_tv():
+	$BaldiTV.clear_queue()
 
 @rpc("authority", "call_local", "reliable")
 func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):

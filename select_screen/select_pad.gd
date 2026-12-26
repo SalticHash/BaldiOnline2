@@ -29,7 +29,6 @@ func _ready() -> void:
 	
 	await multiplayer.connected_to_server
 	$Username.text = "Player #" + str(multiplayer.get_unique_id())
-	move_to_front.call_deferred()
 
 func _on_character_item_selected(index: int) -> void:
 	if index == selected_idx:

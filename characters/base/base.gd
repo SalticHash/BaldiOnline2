@@ -26,13 +26,54 @@ func _enter_tree() -> void:
 	if !is_multiplayer_authority(): return
 	$Jumprope/Rope.frame_changed.connect(count_jump)
 
+var next_movement_modifier_id: int = 0
+var next_combine_modifier_id: int = 0
+var movement_modifiers: Dictionary[int, float] = {}
+var combine_modifiers: Dictionary[int, Node3D] = {}
 func _physics_process(delta: float) -> void:
 	if !is_server(): return
 	if Input.is_action_just_pressed("activate_surprise_event"):
 		Server.queue_event.rpc(BaldiTV.AnnouncementType.EVENT, "Mariah")
-	jump_physics(delta)
 	update_detention_state(delta)
-	if gum_time > 0.0: gum_time -= delta
+	jump_physics(delta)
+	gum_process(delta)
+
+#region MOVE LOGIC
+func move_and_modify(ignore_combine: bool = false, direction: Vector3 = Vector3.ZERO) -> bool:
+	var modifier = movement_modifiers.values().reduce(func(accum, n): return n * accum, 1.0)
+	velocity *= modifier
+	var carry = combine_modifiers.values().reduce(func(accum, n): return accum + n.velocity, Vector3.ZERO)
+	if ignore_combine:
+		var out_direction = carry.normalized()
+		var d = direction.dot(out_direction)
+		if d <= 0.0: d = 0.1
+		velocity = velocity + carry * d
+	else: velocity += carry
+	var v: bool = move_and_slide()
+	global_position.y = jump_y
+	return v
+
+func add_movement_modifier(modifier: float) -> int:
+	var mid = next_movement_modifier_id
+	next_movement_modifier_id += 1
+	movement_modifiers[mid] = modifier
+	return mid
+
+func remove_movement_modifier(mid: int) -> int:
+	if movement_modifiers.has(mid): movement_modifiers.erase(mid)
+	return -1
+
+func add_combine_modifier(modifier: Node3D) -> int:
+	var mid = next_combine_modifier_id
+	next_combine_modifier_id += 1
+	combine_modifiers[mid] = modifier
+	return mid
+
+func remove_combine_modifier(mid: int) -> int:
+	if combine_modifiers.has(mid): combine_modifiers.erase(mid)
+	return -1
+
+#endregion
 
 func _process(delta: float) -> void:
 	$GumWad.visible = gum_time > 0.0
@@ -48,14 +89,17 @@ var jump_count = 0 # Synced with owner
 var playtime_inst = null
 var jumping = false
 var jump_rope_award: int = 25
+var jump_velocity = 0.0
+var jump_y = 0.0
 func jump_physics(delta): # Auth
+	jump_y = clampf(jump_y + jump_velocity * delta, 0.0, 1.0)
 	if jumping:
-		velocity.y -= 2.0 * delta
-		if global_position.y <= 0.0 and velocity.y < 0:
+		jump_velocity -= 2.0 * delta
+		if jump_y <= 0.0 and jump_velocity < 0:
 			jumping = false
 	else:
-		velocity.y = 0.0
-		global_position.y = 0.0
+		jump_velocity = 0.0
+		jump_y = 0.0
 
 func update_rope(): # Owner
 	$Jumprope/Label.text = "%d/5" % jump_count
@@ -67,7 +111,7 @@ func jump(): # Invoked by owner, run in auth
 	if !jumping_rope: return
 	if jumping: return
 	jumping = true
-	velocity.y = 1.0
+	jump_velocity = 1.0
 
 func count_jump(): # Connected to frame_changed in auth
 	if $Jumprope/Rope.frame != 12: return
@@ -230,8 +274,15 @@ func update_detention_state(delta: float) -> void:
 
 #region GUM
 var gum_time = 0.0
+var gum_modifier_id: int = -1
 func gum_up():
+	remove_movement_modifier(gum_modifier_id)
+	gum_modifier_id = add_movement_modifier(0.25)
 	gum_time = 10.0
+
+func gum_process(delta):
+	if gum_time > 0.0: gum_time -= delta
+	else: gum_modifier_id = remove_movement_modifier(gum_modifier_id)
 
 func update_gum():
 	$Gum.visible = gum_time > 0.0

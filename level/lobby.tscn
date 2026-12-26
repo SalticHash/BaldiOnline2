@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://4bm10tqsav0o" path="res://school/deco/furniture/scenes/table.tscn" id="31_a1fu7"]
 [ext_resource type="PackedScene" uid="uid://db435vq71sspx" path="res://school/deco/furniture/scenes/chair.tscn" id="32_bjwaq"]
 [ext_resource type="Script" uid="uid://7gqtkpo0c8oc" path="res://school/travel_paths_line.gd" id="40_wfey8"]
+[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="42_qehlt"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_kmpcy"]
 orientation = 1
@@ -1849,6 +1850,30 @@ texture_filter = 0
 text = "Character
 Select"
 font = ExtResource("26_sa33f")
+
+[node name="MapScreen" parent="." unique_id=1190781511 instance=ExtResource("24_y0sfh")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5, 0, 7)
+sprite = ExtResource("25_mt8so")
+
+[node name="Text" type="Label3D" parent="MapScreen" unique_id=855612532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6409538, 0.01999998)
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+text = "Next map:"
+font = ExtResource("42_qehlt")
+font_size = 18
+
+[node name="Name" type="Label3D" parent="MapScreen" unique_id=1030726418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54095376, 0.01999998)
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+text = "Classic"
+font = ExtResource("42_qehlt")
+font_size = 18
 
 [node name="PrincipalDetentionPos" type="Marker3D" parent="." unique_id=228627357]
 

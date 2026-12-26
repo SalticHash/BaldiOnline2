@@ -36,12 +36,9 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0
 		speed = 0
 
-	if override_velocity:
-		velocity = override_velocity.velocity * 0.99 + velocity * 0.3
-	elif gum_time > 0.0: velocity *= 0.25
 	var v = velocity
 	
-	move_and_slide()
+	move_and_modify()
 	
 	$Wall/Collision.disabled = speed <= 1.1
 	if speed > 1.1:
@@ -70,7 +67,6 @@ func _physics_process(delta: float) -> void:
 	
 	if dot > 0.1:
 		speed = velocity.length()
-	global_position.y = max(global_position.y, 0.0)
 
 func controls(delta: float):
 	rotation.y += -TURN_SPEED * delta * input_dir.x

@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func exit() -> void:
 	if Server.round_started and is_multiplayer_authority():
-		Server.player_exited.emit()
+		Server.player_exited.emit("Force")
 		close()
 		return
 	Server.end_round()
@@ -26,7 +26,13 @@ func exit() -> void:
 	hide()
 	
 	get_node("/root/Game").server_disconnect()
+	Elevator.set_text("MENU", "Exiting")
+	await Elevator.play("appear")
+	await Elevator.play("close")
 	get_tree().change_scene_to_file("res://multiplayer/multiplayer.tscn")
+	Elevator.play("open")
+	Elevator.play_q("disappear")
+	
 
 func open() -> void:
 	show()

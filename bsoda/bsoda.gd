@@ -16,4 +16,13 @@ func _physics_process(delta: float) -> void:
 
 func _on_despawn_timeout() -> void:
 	if !is_multiplayer_authority(): return
+	for body in movement_modifier_ids.keys():
+		body.remove_movement_modifier(movement_modifier_ids.get(body, -1))
 	queue_free()
+
+var movement_modifier_ids: Dictionary[Node3D, int]
+func _body_exited(body: Node3D):
+	body.remove_movement_modifier(movement_modifier_ids.get(body, -1))
+
+func _body_entered(body: Node3D) -> void:
+	movement_modifier_ids[body] = body.add_movement_modifier(0.0)

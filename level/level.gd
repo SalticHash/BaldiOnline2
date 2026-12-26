@@ -107,9 +107,6 @@ func place_lights():
 	RenderingServer.global_shader_parameter_set("light_map", light_tex)
 	RenderingServer.global_shader_parameter_set("map_origin", origin)
 	RenderingServer.global_shader_parameter_set("map_size", size)
-	
-	for cell in floor_cells:
-		set_cell_light(cell, 1.0)
 
 @rpc("authority", "call_local", "reliable")
 func set_cell_light(cell: Vector3i, strength: float):
