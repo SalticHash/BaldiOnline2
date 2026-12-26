@@ -111,7 +111,7 @@ var minEventGap: float = 30
 var maxEventGap: float = 120
 var EVENTS = ["MysteryRoom", "Fog", "Ruler", "Party"]
 func _process(delta: float) -> void:
-	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE * 1.5
+	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE
 	if !multiplayer.has_multiplayer_peer(): return
 	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer: return
 	if !is_multiplayer_authority(): return

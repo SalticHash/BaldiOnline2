@@ -98,7 +98,7 @@ _data = {
 texture = ExtResource("3_2fb1k")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pmdg0"]
-radius = 48.0
+radius = 24.0
 
 [sub_resource type="Animation" id="Animation_pmdg0"]
 length = 0.001
@@ -436,6 +436,7 @@ grow_vertical = 2
 theme_override_styles/normal_tip = SubResource("StyleBoxTexture_qaw7a")
 theme_override_styles/pressed_tip = SubResource("StyleBoxTexture_qaw7a")
 joystick_mode = 1
+tip_size = 48.0
 initial_offset_ratio = Vector2(0.5, 0.8)
 action_left = &"left"
 action_right = &"right"
@@ -455,7 +456,6 @@ size_flags_vertical = 0
 
 [node name="SettingsButton" type="TouchScreenButton" parent="Touch/Settings" unique_id=1477816211]
 position = Vector2(8, 8)
-scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("6_tw0pb")
 texture_pressed = ExtResource("6_tw0pb")
 shape = SubResource("CircleShape2D_pmdg0")

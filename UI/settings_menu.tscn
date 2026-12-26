@@ -4,6 +4,8 @@
 [ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="2_bh3j5"]
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="3_mn6w0"]
 [ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="4_jqcb0"]
+[ext_resource type="Texture2D" uid="uid://crt32tmfnoy7j" path="res://select_screen/Grabber.png" id="4_mn6w0"]
+[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="5_jqcb0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8ngv6"]
 font = ExtResource("2_bh3j5")
@@ -13,21 +15,15 @@ font_size = 36
 font = ExtResource("3_mn6w0")
 font_size = 24
 
-[sub_resource type="Gradient" id="Gradient_80a2v"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_oedur"]
-gradient = SubResource("Gradient_80a2v")
-width = 32
-height = 32
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3pt1a"]
 bg_color = Color(0.09573028, 0.09573028, 0.09573028, 1)
 corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-expand_margin_top = 10.0
-expand_margin_bottom = 10.0
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jh3y0"]
 bg_color = Color(0, 0.7172749, 0.3767534, 1)
@@ -36,11 +32,12 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 corner_detail = 20
-expand_margin_top = 16.0
-expand_margin_bottom = 16.0
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
+anti_aliasing = false
 
 [sub_resource type="LabelSettings" id="LabelSettings_exjv2"]
-font = ExtResource("4_jqcb0")
+font = ExtResource("5_jqcb0")
 font_size = 18
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jh3y0"]
@@ -146,8 +143,8 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_icons/grabber = SubResource("GradientTexture2D_oedur")
-theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_oedur")
+theme_override_icons/grabber = ExtResource("4_mn6w0")
+theme_override_icons/grabber_highlight = ExtResource("4_mn6w0")
 theme_override_styles/slider = SubResource("StyleBoxFlat_3pt1a")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_jh3y0")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jh3y0")
@@ -183,8 +180,8 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_icons/grabber = SubResource("GradientTexture2D_oedur")
-theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_oedur")
+theme_override_icons/grabber = ExtResource("4_mn6w0")
+theme_override_icons/grabber_highlight = ExtResource("4_mn6w0")
 theme_override_styles/slider = SubResource("StyleBoxFlat_3pt1a")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_jh3y0")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jh3y0")
@@ -267,7 +264,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_jh3y0")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_jqcb0")
+theme_override_fonts/font = ExtResource("5_jqcb0")
 theme_override_font_sizes/font_size = 18
 text = "Exit settings"
 
@@ -280,7 +277,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_jh3y0")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_jqcb0")
+theme_override_fonts/font = ExtResource("5_jqcb0")
 theme_override_font_sizes/font_size = 18
 text = "Exit"
 
