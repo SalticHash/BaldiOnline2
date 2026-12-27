@@ -2,7 +2,7 @@ extends Control
 
 
 var screen_sensitivity: float = 1.0
-
+var flee: bool = false
 
 
 func _ready() -> void:
