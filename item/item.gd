@@ -47,6 +47,48 @@ enum Type {
 	LOST_TRAIN,
 }
 
+var item_name: Dictionary[Type, String] = {
+	Type.NONE: "Nothing",
+	Type.QUARTER: "Quarter",
+	Type.BSODA: "BSODA",
+	Type.DIET: "Diet BSODA",
+	Type.ZESTY: "Energy Flavored Zesty Bar",
+	Type.LOCK: "Swinging Door Lock",
+	Type.GLOVE: "Super Stretchy Glove",
+	Type.ANTI_HEARING_TAPE: "Baldi's Least Favorite Tape",
+	Type.APPLE: "An Apple for Baldi",
+	Type.ALARM_CLOCK: "Alarm Clock",
+	Type.SCISSORS: "Safety Scissors",
+	Type.PORTAL_POSTER: "Portal Poster",
+	Type.WD40: "WD-NoSquee",
+	Type.FACULTY_NAME_TAG: "Faculty Nametag",
+	Type.TELEPORTER: "Dangerous Teleporter",
+
+	Type.CHALK_ERASER: "Dirty Chalk Eraser",
+	Type.INVISIBILITY_POTION: "Invisibility Elixir",
+	Type.TECHNO_BOOTS: "Techno-Boots",
+	Type.KEYS: "Principal's Keys",
+	Type.WHISTLE: "Principal Whistle",
+	Type.HOOK_1: "(1) Grappling Hook",
+	Type.HOOK_2: "(2) Grappling Hook",
+	Type.HOOK_3: "(3) Grappling Hook",
+	Type.HOOK_4: "(4) Grappling Hook",
+	Type.HOOK_5: "(5) Grappling Hook",
+	Type.BANANA: "'Nana Peel",
+	Type.BUS_PASS: "Bus Pass",
+	
+	Type.LOST_BOOK: "Lost Book",
+	Type.LOST_CARDS: "Lost Playing Cards",
+	Type.LOST_CONTROLLER: "Lost Controller",
+	Type.LOST_FIGURE: "Lost Action Figure",
+	Type.LOST_FLOPPY: "Lost Floppy Disk",
+	Type.LOST_MARKER: "Lost Marker",
+	Type.LOST_PLUSH: "Lost Stuffed Animal",
+	Type.LOST_PUPPET: "Lost Hand Puppet",
+	Type.LOST_TAPE: "Lost Video Tape",
+	Type.LOST_TRAIN: "Lost Toy Train",
+}
+
 const RARE = [Type.APPLE, Type.PORTAL_POSTER, Type.TELEPORTER, Type.INVISIBILITY_POTION, Type.HOOK_5]
 static func get_rare_id():
 	return RARE.pick_random()
