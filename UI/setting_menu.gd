@@ -126,7 +126,7 @@ func update_timer_text() -> void:
 #region SAVING
 func save_settings():
 	var save_file = FileAccess.open("user://settings.json", FileAccess.WRITE)
-	var json_string = JSON.stringify({"gui_scale": gui_scale, "screen_sensitivity": screen_sensitivity})
+	var json_string = JSON.stringify({"gui_scale": gui_scale, "screen_sensitivity": screen_sensitivity, "flee": flee})
 	save_file.store_string(json_string)
 
 func load_settings():
@@ -146,6 +146,7 @@ func load_settings():
 	
 	var data: Dictionary = json.data
 	gui_scale = data.get("gui_scale", 1.0)
+	flee = data.get("flee", false)
 	screen_sensitivity = data.get("screen_sensitivity", 1.0)
 	%SensitivityValue.text = "(%.3f)" % screen_sensitivity
 	%Sensitivity.value = screen_sensitivity
