@@ -15,11 +15,7 @@ func _ready() -> void:
 	set_item()
 
 func set_item(source: Node = null) -> void:
-	var last_item = item
-	var lost = randi_range(1, 10)
-	item = ITEM.MAX + lost
-	if item == last_item:
-		item = wrapi(item - lost, 0, 9) + ITEM.MAX + 1
+	item = ITEM.get_lost_id(item)
 	var spawners = get_tree().get_nodes_in_group(&"lost_item_spawner")
 	spawners.shuffle()
 	var winner = null

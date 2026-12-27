@@ -1,13 +1,12 @@
 extends Node3D
 
-const LOOT = [ITEM.Type.APPLE, ITEM.Type.PORTAL_POSTER, ITEM.Type.TELEPORTER, ITEM.Type.INVISIBILITY_POTION]
 
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
 	$Disappear.timeout.connect(close)
 	Server.open_mystery_room.connect(func(time: float): server_open(time))
 	$Item.show()
-	$Item.item_id = LOOT.pick_random()
+	$Item.item_id = ITEM.get_rare_id()
 	await get_tree().create_timer(1.0).timeout
 	for player in get_tree().get_nodes_in_group(&"player"):
 		$BlockEntrance.add_collision_exception_with(player)

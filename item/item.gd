@@ -19,7 +19,7 @@ enum Type {
 	WD40,
 	FACULTY_NAME_TAG,
 	TELEPORTER,
-	# NEW
+
 	CHALK_ERASER,
 	INVISIBILITY_POTION,
 	TECHNO_BOOTS,
@@ -43,6 +43,54 @@ enum Type {
 	LOST_TRAIN,
 }
 
+const RARE = [Type.APPLE, Type.PORTAL_POSTER, Type.TELEPORTER, Type.INVISIBILITY_POTION]
+static func get_rare_id():
+	return RARE.pick_random()
+
+const NORMAL = [
+	Type.BSODA,
+	Type.DIET,
+	Type.ZESTY,
+	Type.LOCK,
+	Type.GLOVE,
+	Type.ANTI_HEARING_TAPE,
+	Type.ALARM_CLOCK,
+	Type.SCISSORS,
+	Type.WD40,
+	Type.FACULTY_NAME_TAG,
+	Type.CHALK_ERASER,
+	Type.TECHNO_BOOTS,
+	Type.KEYS,
+	Type.WHISTLE,
+]
+static func get_normal_id(exclude_quarter: bool = false):
+	var n = NORMAL.duplicate()
+	if !exclude_quarter: n.append(Type.QUARTER)
+	return n.pick_random()
+
+static func get_random_id(rare_chance: float):
+	return get_normal_id() if randf() > rare_chance else get_rare_id()
+
+const LOST = [
+	Type.LOST_BOOK,
+	Type.LOST_CARDS,
+	Type.LOST_CONTROLLER,
+	Type.LOST_FIGURE,
+	Type.LOST_FLOPPY,
+	Type.LOST_MARKER,
+	Type.LOST_PLUSH,
+	Type.LOST_PUPPET,
+	Type.LOST_TAPE,
+	Type.LOST_TRAIN,
+]
+static func get_lost_id(exclude_id: Type = Type.NONE):
+	var n = LOST.duplicate()
+	if n.has(exclude_id): n.erase(exclude_id)
+	return n.pick_random()
+
+static func is_lost_id(item: Type):
+	return LOST.has(item)
+
 @export var lost_spawner: bool = false
 @export var present: bool = false
 @export var storage_slot: bool = false
@@ -63,7 +111,9 @@ enum Type {
 
 const YTP_VALUES: Array[int] = [25, 50, 100, 250]
 func updated():
-	if ytp:
+	if present:
+		$Sprite.animation = "present"
+	elif ytp:
 		$Sprite.animation = "ytp%d" % ytp_value
 	else:
 		var lost_i = item_id > MAX
@@ -78,8 +128,7 @@ func _ready() -> void:
 		item_id = Type.NONE
 		add_to_group(&"lost_item_spawner")
 	if present:
-		item_id = randi_range(1, MAX) as Type
-		$Sprite.animation = "present"
+		item_id = get_random_id(0.2)
 
 func spawn_lost_item(t: Type) -> void:
 	show()

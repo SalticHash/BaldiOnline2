@@ -216,7 +216,7 @@ func use_item(cursor):
 			var b = (bsoda if item == ITEM.Type.BSODA else diet).instantiate()
 			b.rotation = $Camera.global_rotation
 			var off = global_basis * Vector3.FORWARD * 0.2
-			b.position = global_position - off
+			b.position = global_position + off
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			play_sound.rpc("bsoda")
 			inventory[cursor] = ITEM.Type.NONE
@@ -347,7 +347,7 @@ func use_item(cursor):
 				$InvalidUse.play()
 				return
 		_:
-			if item <= ITEM.MAX: return
+			if !ITEM.is_lost_id(item): return
 			if interact_id == &"student" and c.item == item:
 				play_sound.rpc("quarter")
 				add_points(student_award)
