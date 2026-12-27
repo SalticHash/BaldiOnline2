@@ -2,6 +2,7 @@
 extends Area3D
 class_name ITEM
 
+@export var infinite: bool = false
 const MAX: int = int(Type.LOST_BOOK) - 1
 enum Type {
 	NONE,
@@ -221,6 +222,6 @@ func pickup(character: BaseController) -> void:
 	var held_item = inv[cursor_pos]
 	if lost_spawner and held_item != 0: return
 	inv[cursor_pos] = item_id
-	item_id = held_item
+	if !infinite: item_id = held_item
 	if !storage_slot and item_id == 0: hide()
 		

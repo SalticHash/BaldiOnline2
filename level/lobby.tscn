@@ -45,7 +45,9 @@
 [ext_resource type="PackedScene" uid="uid://e23xkwejcc4m" path="res://school/deco/picnic_table/PicnicTable.tscn" id="39_jw2v2"]
 [ext_resource type="PackedScene" uid="uid://d25kvjbm2p6wi" path="res://school/deco/furniture/scenes/cafe_table.tscn" id="40_kmpcy"]
 [ext_resource type="Script" uid="uid://7gqtkpo0c8oc" path="res://school/travel_paths_line.gd" id="40_wfey8"]
+[ext_resource type="PackedScene" uid="uid://da0cvp0bsci3h" path="res://school/deco/vending_machine/vending_machine.tscn" id="41_kmpcy"]
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="42_qehlt"]
+[ext_resource type="PackedScene" uid="uid://cbdcr8rgqnj2m" path="res://activity/math_machine/math_activity.tscn" id="48_vs4nx"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_kmpcy"]
 orientation = 1
@@ -77,6 +79,9 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 fog_depth_begin = 0.5
 fog_depth_end = 4.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yj2wi"]
+size = Vector3(4, 1, 4)
 
 [node name="Lobby" type="Node3D" unique_id=1693636796]
 
@@ -1347,85 +1352,106 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Item" parent="Instances/Items" unique_id=1310239658 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -2.6000001)
+infinite = true
 
 [node name="Item2" parent="Instances/Items" unique_id=1164605548 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -2.9)
+infinite = true
 item_id = 2
 
 [node name="Item3" parent="Instances/Items" unique_id=1302044349 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -3.2)
+infinite = true
 item_id = 3
 
 [node name="Item4" parent="Instances/Items" unique_id=1060765733 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -3.5)
+infinite = true
 item_id = 4
 
 [node name="Item5" parent="Instances/Items" unique_id=1837178382 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -3.8)
+infinite = true
 item_id = 5
 
 [node name="Item6" parent="Instances/Items" unique_id=1274304068 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -4.1)
+infinite = true
 item_id = 6
 
 [node name="Item7" parent="Instances/Items" unique_id=1061326026 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -4.4)
+infinite = true
 item_id = 7
 
 [node name="Item8" parent="Instances/Items" unique_id=2132105428 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -4.7000003)
+infinite = true
 item_id = 8
 
 [node name="Item9" parent="Instances/Items" unique_id=2061860736 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -5.0000005)
+infinite = true
 item_id = 9
 
 [node name="Item10" parent="Instances/Items" unique_id=1158721321 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0.5, -5.3000007)
+infinite = true
 item_id = 10
 
 [node name="Item11" parent="Instances/Items" unique_id=1076059784 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -2.6400006)
+infinite = true
 item_id = 11
 
 [node name="Item12" parent="Instances/Items" unique_id=1402470179 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -2.9400005)
+infinite = true
 item_id = 12
 
 [node name="Item13" parent="Instances/Items" unique_id=931399305 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -3.2400005)
+infinite = true
 item_id = 13
 
 [node name="Item14" parent="Instances/Items" unique_id=269266138 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -3.5400007)
+infinite = true
 item_id = 14
 
 [node name="Item15" parent="Instances/Items" unique_id=1121571464 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -3.8400006)
+infinite = true
 item_id = 15
 
 [node name="Item16" parent="Instances/Items" unique_id=1677521186 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -4.140001)
+infinite = true
 item_id = 16
 
 [node name="Item17" parent="Instances/Items" unique_id=984892918 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -4.440001)
+infinite = true
 item_id = 17
 
 [node name="Item18" parent="Instances/Items" unique_id=33668451 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -4.740001)
+infinite = true
 item_id = 18
 
 [node name="Item19" parent="Instances/Items" unique_id=120349484 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -5.0400014)
+infinite = true
 item_id = 19
 
 [node name="Item20" parent="Instances/Items" unique_id=1971908216 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -5.3400016)
+infinite = true
 item_id = 25
 
 [node name="Item21" parent="Instances/Items" unique_id=1465266027 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.06, 0.5, -5.7400017)
+infinite = true
 item_id = 24
 
 [node name="Storage Locker" parent="Instances" unique_id=231120480 instance=ExtResource("25_3ip83")]
@@ -1886,6 +1912,15 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5
 [node name="CafeTable2" parent="Instances" unique_id=1766004142 instance=ExtResource("40_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.4, 0, 2.4)
 
+[node name="VendingMachine" parent="Instances" unique_id=1001376569 instance=ExtResource("41_kmpcy")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.4, 0, -0.5)
+crazy = true
+
+[node name="VendingMachine2" parent="Instances" unique_id=149175580 instance=ExtResource("41_kmpcy")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.6999998, 0, -0.5)
+type = "zesty"
+crazy = true
+
 [node name="Travel" type="Node3D" parent="." unique_id=1688019749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 visible = false
@@ -1988,3 +2023,12 @@ alpha_cut = 1
 texture_filter = 0
 text = "Tall school"
 font = ExtResource("26_sa33f")
+
+[node name="MathActivity" parent="." unique_id=788833514 instance=ExtResource("48_vs4nx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.400001, 0, 2.5000002)
+
+[node name="Collision" parent="MathActivity" index="0" unique_id=1342687283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999952, 0.5, -1.5)
+shape = SubResource("BoxShape3D_yj2wi")
+
+[editable path="MathActivity"]

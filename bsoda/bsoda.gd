@@ -17,7 +17,8 @@ func _physics_process(delta: float) -> void:
 
 func _on_despawn_timeout() -> void:
 	if !is_multiplayer_authority(): return
-	for body in movement_modifier_ids.keys():
+	for body: BaseController in movement_modifier_ids.keys():
+		if !body and !body.is_inside_tree(): continue
 		body.remove_movement_modifier(movement_modifier_ids.get(body, -1))
 	queue_free()
 

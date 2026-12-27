@@ -143,7 +143,7 @@ func interacted():
 		var dir2balloon = global_position.direction_to(obj.global_position)
 		var dist2 = global_position.distance_squared_to(obj.global_position)
 		var dir = global_basis * Vector3.FORWARD
-		if dir.dot(dir2balloon) > 0.0 or dist2 < 0.0025:
+		if dir.dot(dir2balloon) < 0.0 or dist2 < 0.0025:
 			var ignored_balloon = obj
 			$Camera/InteractRay.add_exception(ignored_balloon)
 			$Camera/InteractRay.force_raycast_update()
