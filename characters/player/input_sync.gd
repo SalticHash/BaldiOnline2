@@ -1,7 +1,7 @@
 extends BaseInputSync
 
 func _process(_delta: float) -> void:
-	if player.selecting:
+	if player.selecting or Settings.visible:
 		%Touch.hide()
 	elif OS.has_feature("mobile"):
 		%Touch.show()

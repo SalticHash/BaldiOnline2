@@ -551,6 +551,7 @@ activate_surprise_event={
 3d_physics/layer_18="Beans"
 3d_physics/layer_29="trash"
 3d_physics/layer_30="sweep_clean"
+3d_physics/layer_31="BsodaArea"
 3d_physics/layer_32="BeansGum"
 
 [rendering]

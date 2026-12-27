@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bbxrpk27pqpyh"]
+
+[ext_resource type="Script" uid="uid://bc8bboi3ikqkm" path="res://banana/banana.gd" id="1_gq35k"]
+[ext_resource type="Texture2D" uid="uid://dimmr6gu3d40g" path="res://banana/Banana_Entity_Transparent.png" id="2_p6h1w"]
+[ext_resource type="AudioStream" uid="uid://dnys06xypdi4m" path="res://banana/Nana_Sput.wav" id="3_8qhsd"]
+[ext_resource type="AudioStream" uid="uid://bo4csyboex1p5" path="res://banana/Nana_Loop.wav" id="4_wjoif"]
+[ext_resource type="AudioStream" uid="uid://b7uqftcclqp7x" path="res://banana/Nana_Slip.wav" id="5_4ujm5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_utjff"]
+height = 0.1
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p6h1w"]
+height = 0.1
+radius = 0.15
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gq35k"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:slipped")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="Banana" type="CharacterBody3D" unique_id=367428026]
+collision_layer = 0
+script = ExtResource("1_gq35k")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1956493349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.128, 0)
+pixel_size = 0.004
+billboard = 1
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_p6h1w")
+
+[node name="Sput" type="AudioStreamPlayer3D" parent="." unique_id=1495356381]
+stream = ExtResource("3_8qhsd")
+
+[node name="Loop" type="AudioStreamPlayer3D" parent="." unique_id=1345830414]
+stream = ExtResource("4_wjoif")
+
+[node name="Slip" type="AudioStreamPlayer3D" parent="." unique_id=474817574]
+stream = ExtResource("5_4ujm5")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=353513188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("CylinderShape3D_utjff")
+
+[node name="PlayerArea" type="Area3D" parent="." unique_id=1471128064]
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="PlayerArea" unique_id=233058695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("CylinderShape3D_p6h1w")
+
+[node name="SweepArea" type="Area3D" parent="." unique_id=1104540323]
+collision_layer = 0
+collision_mask = 536870912
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="SweepArea" unique_id=1847896335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("CylinderShape3D_p6h1w")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1911354794]
+replication_config = SubResource("SceneReplicationConfig_gq35k")
+
+[node name="Disappear" type="Timer" parent="." unique_id=1077484702]
+wait_time = 2.0
+one_shot = true

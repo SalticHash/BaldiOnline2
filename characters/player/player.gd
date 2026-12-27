@@ -197,6 +197,7 @@ func drink_water():
 
 @onready var bsoda = preload("res://bsoda/bsoda.tscn")
 @onready var diet = preload("res://bsoda/diet.tscn")
+@onready var banana = preload("res://banana/banana.tscn")
 @onready var alarm_clock = preload("res://alarm_clock/alarm_clock.tscn")
 @onready var spray_cloud = preload("res://spray_cloud/spray_cloud.tscn")
 @onready var chalk_cloud = preload("res://chalk_cloud/chalk_cloud.tscn")
@@ -223,6 +224,18 @@ func use_item(cursor):
 			guilt_time = 1.0
 			guilt_reason = GUILT_REASON.DRINK
 			Server.add_trash(global_position, &"bsoda" if item == ITEM.Type.BSODA else &"diet")
+			return
+		ITEM.Type.BANANA:
+			var b = banana.instantiate()
+			b.rotation = $Camera.global_rotation
+			b.position = global_position
+			b.velocity = global_basis * Vector3.FORWARD + velocity
+			
+			get_parent().get_parent().get_node("Instances").add_child(b, true)
+			play_sound.rpc("banana")
+			inventory[cursor] = ITEM.Type.NONE
+			guilt_time = 1.0
+			guilt_reason = GUILT_REASON.EAT
 			return
 		ITEM.Type.ALARM_CLOCK:
 			var cl = alarm_clock.instantiate()
