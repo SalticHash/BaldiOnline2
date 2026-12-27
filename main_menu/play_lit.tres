@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://citcmp13cr78"]
+
+[ext_resource type="Texture2D" uid="uid://dhd3bne3vyvpt" path="res://main_menu/PlayButtons.png" id="1_yeuwq"]
+
+[resource]
+atlas = ExtResource("1_yeuwq")
+region = Rect2(0, 64, 128, 64)

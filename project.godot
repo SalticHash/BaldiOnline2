@@ -12,8 +12,11 @@ config_version=5
 
 config/name="BaldiOnline2"
 config/tags=PackedStringArray("on_development")
-run/main_scene="uid://bvnwjpd0f3oa0"
+run/main_scene="uid://bd3l0wvk87wmu"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/show_image=false
+boot_splash/use_filter=false
 config/icon="uid://dfn8mawx7qioo"
 
 [audio]
@@ -32,6 +35,7 @@ Settings="*uid://il7jgupvin75"
 
 window/size/viewport_width=480
 window/size/viewport_height=360
+window/size/mode=3
 window/stretch/aspect="ignore"
 mouse_cursor/custom_image="uid://trf58n7cv1fj"
 mouse_cursor/custom_image_hotspot=Vector2(24, 19)

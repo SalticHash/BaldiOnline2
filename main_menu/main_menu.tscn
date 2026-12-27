@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://bd3l0wvk87wmu"]
+
+[ext_resource type="Texture2D" uid="uid://ca4k0vnw36yj7" path="res://main_menu/mainMenu.png" id="1_3f7m4"]
+[ext_resource type="Script" uid="uid://bk5hpug5b8o13" path="res://main_menu/main_menu.gd" id="1_ia84y"]
+[ext_resource type="Texture2D" uid="uid://35he7up754ed" path="res://main_menu/exit_transparent.png" id="2_bws42"]
+[ext_resource type="Texture2D" uid="uid://8y6no6eacpl5" path="res://main_menu/exit.png" id="3_3f7m4"]
+[ext_resource type="Texture2D" uid="uid://xftrt3poynye" path="res://main_menu/play.tres" id="4_6tl50"]
+[ext_resource type="Texture2D" uid="uid://citcmp13cr78" path="res://main_menu/play_lit.tres" id="5_t6bnd"]
+[ext_resource type="AudioStream" uid="uid://c5khv4abga2ld" path="res://item/ItemPickup.wav" id="7_6at21"]
+[ext_resource type="Texture2D" uid="uid://brdxn6rocswlp" path="res://main_menu/carmiol_bros.png" id="7_mvfl2"]
+[ext_resource type="AudioStream" uid="uid://uxh1p25nqlor" path="res://main_menu/BAL_ThanksForPlaying.wav" id="8_og6xe"]
+[ext_resource type="AudioStream" uid="uid://bv4jmp3rsxke6" path="res://main_menu/Launcher.wav" id="10_qvn4f"]
+[ext_resource type="AudioStream" uid="uid://oe8ijx02xgtd" path="res://main_menu/TitleFixed.wav" id="11_g1omr"]
+
+[sub_resource type="Animation" id="Animation_kwfav"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Backdrop:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_n70vs"]
+resource_name = "intro"
+length = 12.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Intro")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 2.7399218,
+"start_offset": 0.0,
+"stream": ExtResource("10_qvn4f")
+}, {
+"end_offset": 1.1204687,
+"start_offset": 0.0,
+"stream": ExtResource("11_g1omr")
+}],
+"times": PackedFloat32Array(0, 7.1)
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fade:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Backdrop:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3, 3.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tr6y3"]
+_data = {
+&"RESET": SubResource("Animation_kwfav"),
+&"intro": SubResource("Animation_n70vs")
+}
+
+[node name="MainMenu" type="Control" unique_id=767476192]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ia84y")
+
+[node name="All" type="HBoxContainer" parent="." unique_id=1265386695]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Left" type="ColorRect" parent="All" unique_id=239975011]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
+
+[node name="BG" type="TextureRect" parent="All" unique_id=566687439]
+layout_mode = 2
+texture = ExtResource("1_3f7m4")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Close" type="TextureButton" parent="All/BG" unique_id=521064551]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.82222223
+anchor_right = 0.13333334
+anchor_bottom = 1.0
+grow_vertical = 0
+texture_normal = ExtResource("2_bws42")
+texture_pressed = ExtResource("3_3f7m4")
+texture_hover = ExtResource("3_3f7m4")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Play" type="TextureButton" parent="All/BG" unique_id=538868640]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.73333335
+anchor_top = 0.82222223
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("4_6tl50")
+texture_pressed = ExtResource("5_t6bnd")
+texture_hover = ExtResource("5_t6bnd")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Right" type="ColorRect" parent="All" unique_id=2048349441]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=888922746]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Logo" type="TextureRect" parent="Backdrop" unique_id=1141451137]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.033333335
+anchor_top = 0.2777778
+anchor_right = 0.96666664
+anchor_bottom = 0.7222222
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_mvfl2")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1498448227]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Pressed" type="AudioStreamPlayer" parent="." unique_id=1106729365]
+stream = ExtResource("7_6at21")
+
+[node name="Exit" type="AudioStreamPlayer" parent="." unique_id=539147407]
+stream = ExtResource("8_og6xe")
+
+[node name="Intro" type="AudioStreamPlayer" parent="." unique_id=1911307173]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1204482210]
+libraries/ = SubResource("AnimationLibrary_tr6y3")
+
+[connection signal="pressed" from="All/BG/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="All/BG/Play" to="." method="_on_play_pressed"]
