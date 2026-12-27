@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://uf2sjwetw3bq"]
 
 [ext_resource type="Script" uid="uid://7f5yd0vm7nuc" path="res://characters/sweep/trash/trash.gd" id="1_lfska"]
+[ext_resource type="Texture2D" uid="uid://dqbrk6l7oypte" path="res://characters/sweep/trash/trash_cables.png" id="2_7j0fq"]
 [ext_resource type="Texture2D" uid="uid://dk77ldn6k12g7" path="res://bsoda/DietBsodaSpray_Sprite_Transparent.png" id="3_3d8w1"]
+[ext_resource type="Texture2D" uid="uid://ceexgh4j760pk" path="res://characters/sweep/trash/trash_rope.png" id="3_fyum8"]
 [ext_resource type="Texture2D" uid="uid://dau720ogboxl3" path="res://characters/sweep/trash/trash_apple.png" id="3_nvuk4"]
-[ext_resource type="Texture2D" uid="uid://b2ulscfq8umul" path="res://item/textures/SafetyScissorsIcon_Large.png" id="4_t816g"]
 [ext_resource type="Texture2D" uid="uid://dibbvh12gp888" path="res://characters/sweep/trash/trash_bsoda.png" id="4_yl8px"]
 [ext_resource type="Texture2D" uid="uid://fuddlqjodv50" path="res://bsoda/BsodaSpray_Sprite_Transparent.png" id="5_aq0gt"]
 [ext_resource type="Texture2D" uid="uid://dwevm2bfgmnv3" path="res://item/textures/ChalkEraserIcon_Large.png" id="6_yl8px"]
@@ -17,6 +18,22 @@
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mn6w0"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7j0fq")
+}],
+"loop": 1,
+"name": &"cables",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fyum8")
+}],
+"loop": 1,
+"name": &"rope",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("5_aq0gt")
@@ -54,7 +71,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_t816g")
+"texture": ExtResource("2_7j0fq")
 }],
 "loop": 1,
 "name": &"cables",
@@ -94,7 +111,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_t816g")
+"texture": ExtResource("3_fyum8")
 }],
 "loop": 1,
 "name": &"rope",
@@ -201,7 +218,7 @@ collision_layer = 268435456
 collision_mask = 536870912
 script = ExtResource("1_lfska")
 
-[node name="Drip" type="AnimatedSprite3D" parent="." unique_id=532124902]
+[node name="Floor" type="AnimatedSprite3D" parent="." unique_id=532124902]
 transform = Transform3D(0.8, 0, 0, 0, -3.4969112e-08, 0.8, 0, -0.8, -3.4969112e-08, 0, 0.01, 0)
 visible = false
 pixel_size = 0.0078125
@@ -210,7 +227,7 @@ double_sided = false
 alpha_cut = 3
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_mn6w0")
-animation = &"soda"
+animation = &"rope"
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1112282364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -221,7 +238,7 @@ double_sided = false
 alpha_cut = 3
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_jh3y0")
-animation = &"potion"
+animation = &"apple"
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=464351266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)

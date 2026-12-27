@@ -335,12 +335,12 @@ func use_item(cursor):
 				play_sound.rpc("scissors")
 			elif interact_id == &"1st_prize" and c.cut_time <= 0.0:
 				c.cut()
-				Server.add_trash(global_position, &"cables")
+				Server.add_trash(c.global_position, &"cables")
 				inventory[cursor] = ITEM.Type.NONE
 				play_sound.rpc("scissors")
 			elif interact_id == &"playtime" and (c.play_cooldown >= 0.0 or c.playing):
 				play_sound.rpc("scissors")
-				Server.add_trash(global_position, &"rope")
+				Server.add_trash(c.global_position, &"rope")
 				c.cut_rope()
 				inventory[cursor] = ITEM.Type.NONE
 			else:

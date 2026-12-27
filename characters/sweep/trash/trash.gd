@@ -34,17 +34,18 @@ func _physics_process(delta: float) -> void:
 			p.add_points(roundi(50.0 / float(prize.size())))
 			p.cleaned.rpc_id(p.id)
 
+const floor_anims = [&"soda", &"soda_diet", &"rope", &"cables"]
 func _process(_delta: float) -> void:
 
 	var inst = Server.get_id_instance(multiplayer.get_unique_id())
 	if inst and (inst.type == Server.TYPE.BALDI or inst.type == Server.TYPE.PRINCIPAL):
 		hide()
 		return
-	if $Sprite.animation.begins_with("soda"):
-		$Drip.animation = $Sprite.animation
+	if $Sprite.animation in floor_anims:
+		$Floor.animation = $Sprite.animation
 		if !$AnimationPlayer.is_playing():
-			$Drip.show()
+			$Floor.show()
 			$Sprite.hide()
-		$Drip.transparency = min(1.0 - health, 1.0)
+		$Floor.transparency = min(1.0 - health, 1.0)
 	else: $Sprite.transparency = min(1.0 - health, 1.0)
 	
