@@ -19,7 +19,7 @@ func _ready() -> void:
 var can_rotate: bool = true
 const SENS_MULTIPLIER = 0.00115191730375644
 func _unhandled_input(event: InputEvent) -> void:
-	if !player.selecting and !Settings.visible:
+	if !(player.type == Server.TYPE.PLAYER and player.selecting) and !Settings.visible:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
 	if Input.is_action_just_pressed("click"):

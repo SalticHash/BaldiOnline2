@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 	$PushArea.monitoring = sweeping
 	$PushArea.monitorable = sweeping
 	$BroomArea.monitorable = brushing
-	if sweeping:
+	if sweeping and !pushed_by_bsoda:
 		if sweep_time > 0.0:
 			sweep_time -= delta
 			point_loss_fraction = 0.0
@@ -48,13 +48,26 @@ func _physics_process(delta: float) -> void:
 				point_loss_fraction -= floorf(point_loss_fraction)
 		sweep_move(delta)
 	else:
-		if sweep_delay < SWEEP_DELAY: sweep_delay += delta
+		if sweep_delay < SWEEP_DELAY and !sweeping: sweep_delay += delta
 		move()
 
 func move():
 	var speed = SPEED_WALK
 	# TODO Make BSODA work
-
+	if pushed_by_bsoda and !$BSodaDeactivate.has_overlapping_areas():
+		pushed_by_bsoda = false
+		var d: float = INF
+		var ccell: Vector3i = Vector3i.MAX
+		for cell in sweep_grid.get_used_cells():
+			var p = sweep_grid.map_to_local(cell)
+			var _d = p.distance_squared_to(global_position)
+			if _d < d:
+				d = _d
+				ccell = cell
+		if ccell != Vector3i.MAX:
+			current_cell = ccell
+			last_cell = current_cell
+		return
 	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	velocity = Vector3(direction.x * speed, velocity.y, direction.z * speed)
 	if jumping_rope:
@@ -84,7 +97,12 @@ func get_neighbors(cell: Vector3i, test_offsets: Array[Vector3i]) -> Vector3i:
 var progress: float = 0.0
 const THIRD: float = (1.0/3.0)
 var last_cell: Vector3i
+var pushed_by_bsoda: bool = false
 func sweep_move(delta: float):
+	if pushed_by_bsoda: return
+	if $BSodaDeactivate.has_overlapping_areas():
+		pushed_by_bsoda = true
+		return
 	var i = Vector3(sign(input_dir.x), 0, sign(input_dir.y))
 
 	if progress >= THIRD:

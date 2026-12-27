@@ -215,7 +215,7 @@ func use_item(cursor):
 		ITEM.Type.BSODA, ITEM.Type.DIET:
 			var b = (bsoda if item == ITEM.Type.BSODA else diet).instantiate()
 			b.rotation = $Camera.global_rotation
-			var off = global_basis * Vector3.FORWARD * 0.2
+			var off = $Camera.global_basis * Vector3.FORWARD * 0.2
 			b.position = global_position + off
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			play_sound.rpc("bsoda")

@@ -273,6 +273,9 @@ radius = 71.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
 size = Vector3(0.9, 1, 0.9)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_u74yd"]
+size = Vector3(0.3, 1, 0.3)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_1d8oa"]
 size = Vector3(0.5576172, 0.1, 0.46)
 
@@ -541,7 +544,18 @@ shape = SubResource("BoxShape3D_jh3y0")
 [node name="gotta_sweep" type="AudioStreamPlayer3D" parent="PushArea" index="1" unique_id=1775522418]
 stream = ExtResource("31_wi7a8")
 
-[node name="BroomArea" type="Area3D" parent="." index="24" unique_id=244152004 groups=["broom_area"]]
+[node name="BSodaDeactivate" type="Area3D" parent="." index="20" unique_id=1962528254]
+collision_layer = 536870912
+collision_mask = 1073741824
+gravity_point_center = Vector3(1000, 0, 0)
+gravity_direction = Vector3(1000, 0, 0)
+gravity = 10000.0
+
+[node name="Collision" type="CollisionShape3D" parent="BSodaDeactivate" index="0" unique_id=379601147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_u74yd")
+
+[node name="BroomArea" type="Area3D" parent="." index="25" unique_id=244152004 groups=["broom_area"]]
 collision_layer = 536870912
 collision_mask = 0
 
