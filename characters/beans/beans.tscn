@@ -359,6 +359,7 @@ stream = ExtResource("14_2qadu")
 stream = ExtResource("12_h5nwy")
 
 [node name="UI" type="Control" parent="." index="8" unique_id=1681700583]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

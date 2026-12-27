@@ -6,6 +6,7 @@ var screen_sensitivity: float = 1.0
 
 
 func _ready() -> void:
+	load_settings()
 	hide()
 	%Sensitivity.value_changed.connect(sensitivity_value_changed)
 	%Close.pressed.connect(close)
@@ -58,6 +59,7 @@ func _process(_delta: float) -> void:
 func sensitivity_value_changed(value: float) -> void:
 	%SensitivityValue.text = "(%.3f)" % value
 	screen_sensitivity = value
+	save_settings()
 
 
 #region GUI_SCALE
@@ -75,7 +77,6 @@ func gui_scale_signals() -> void:
 	%ApplyGUIScale.pressed.connect(apply_gui_scale)
 	%GUITimer.timeout.connect(revert_gui_scale)
 	%RevertGUIScale.pressed.connect(revert_gui_scale)
-	
 	gui_scale_changed.connect(size_changed)
 	get_window().size_changed.connect(size_changed)
 
@@ -104,6 +105,7 @@ func drag_gui_scale(value_changed: bool) -> void:
 
 func apply_gui_scale() -> void:
 	warning = false
+	save_settings()
 	%GUIScaleWarning.hide()
 	%GUITimer.stop()
 	$Settings.show()
@@ -120,4 +122,33 @@ func revert_gui_scale() -> void:
 
 func update_timer_text() -> void:
 	%GUIScaleRevertTime.text = "%ds" % (%GUITimer.time_left + 1.0)
+#endregion
+
+#region SAVING
+func save_settings():
+	var save_file = FileAccess.open("user://settings.json", FileAccess.WRITE)
+	var json_string = JSON.stringify({"gui_scale": gui_scale, "screen_sensitivity": screen_sensitivity})
+	save_file.store_string(json_string)
+
+func load_settings():
+	if not FileAccess.file_exists("user://settings.json"):
+		save_settings()
+		return
+
+	var save_file = FileAccess.open("user://settings.json", FileAccess.READ)
+	var json = JSON.new()
+	var json_string = save_file.get_as_text()
+	var parse_result = json.parse(json_string)
+	
+	if not parse_result == OK:
+		save_settings()
+		print("JSON Parse Error: ", json.get_error_message(), " in ", json_string, " at line ", json.get_error_line())
+		return
+	
+	var data: Dictionary = json.data
+	gui_scale = data.get("gui_scale", 1.0)
+	screen_sensitivity = data.get("screen_sensitivity", 1.0)
+	%SensitivityValue.text = "(%.3f)" % screen_sensitivity
+	%Sensitivity.value = screen_sensitivity
+	%GUIScale.value = gui_scale
 #endregion

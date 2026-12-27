@@ -22,6 +22,7 @@ func _enter_tree() -> void:
 	$OwnerSync.set_visibility_for(id, true)
 	$Jumprope/RopeSync.set_visibility_for(id, true)
 	$NameLabel.text = username
+	if get_node_or_null("UI"): get_node("UI").hide()
 
 var next_movement_modifier_id: int = 0
 var next_combine_modifier_id: int = 0
