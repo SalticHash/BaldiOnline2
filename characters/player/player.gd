@@ -567,6 +567,7 @@ func interact() -> void:
 
 
 func update_inventory():
+	$UI/InventoryText/Text.text = ITEM.item_name[inventory[cursor_pos]]
 	for i in range(inventory.size()):
 		var slot = $UI/Inventory.get_child(i)
 		

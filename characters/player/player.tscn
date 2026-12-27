@@ -21,7 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://cae78tmpqm2rq" path="res://characters/base/MeterProgressBar/MeterProgressBar.tscn" id="13_8v65i"]
 [ext_resource type="AudioStream" uid="uid://du6il2nq2bq12" path="res://sounds/Slap.wav" id="13_bakn2"]
 [ext_resource type="AudioStream" uid="uid://dypso22xwoas0" path="res://sounds/NoSquee.wav" id="14_2xk8k"]
-[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="14_5rrwf"]
 [ext_resource type="AudioStream" uid="uid://bnr1df7405ua" path="res://characters/player/NotebookCollect.wav" id="14_icpky"]
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="15_4cx7u"]
 [ext_resource type="AudioStream" uid="uid://b1u4pcxfc3q2w" path="res://characters/player/ChipCrunch.wav" id="15_8l73k"]
@@ -46,6 +45,7 @@
 [ext_resource type="Texture2D" uid="uid://dedgkd561iqel" path="res://characters/player/textures/UI/item_press.png" id="24_2xk8k"]
 [ext_resource type="AudioStream" uid="uid://2tc4wc4ey0iu" path="res://characters/player/sounds/lose/Lose_What.wav" id="24_3a7m8"]
 [ext_resource type="AudioStream" uid="uid://cbgxmp8flr2ua" path="res://characters/player/GloveSnapOn.wav" id="28_e0pgg"]
+[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="31_kr20l"]
 [ext_resource type="AudioStream" uid="uid://drfqkwm1fr1n4" path="res://item/Scissors.wav" id="35_jepfe"]
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="36_iopkm"]
 [ext_resource type="AudioStream" uid="uid://c8iibfmkxvcg4" path="res://characters/player/kill.wav" id="38_2qgir"]
@@ -194,8 +194,9 @@ animations = [{
 }]
 
 [sub_resource type="LabelSettings" id="LabelSettings_m2lrt"]
-font = ExtResource("14_5rrwf")
-font_size = 24
+line_spacing = -6.0
+font = ExtResource("31_kr20l")
+font_size = 18
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Animation" id="Animation_i1mdy"]
@@ -800,6 +801,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="InventoryText" type="Control" parent="UI" index="10" unique_id=567010820]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+
+[node name="Text" type="Label" parent="UI/InventoryText" index="0" unique_id=1786781989]
+custom_minimum_size = Vector2(153, 44)
+layout_mode = 0
+offset_left = -166.0
+offset_top = 43.0
+offset_right = -13.0
+offset_bottom = 87.0
+text = "Nothing"
+label_settings = SubResource("LabelSettings_m2lrt")
+horizontal_alignment = 2
+autowrap_mode = 3
+minimum_font_size = 24
+maximum_font_size = 120
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." index="11" unique_id=49951168]
 stream = ExtResource("9_rpf03")

@@ -47,7 +47,7 @@ enum Type {
 	LOST_TRAIN,
 }
 
-var item_name: Dictionary[Type, String] = {
+const item_name: Dictionary[Type, String] = {
 	Type.NONE: "Nothing",
 	Type.QUARTER: "Quarter",
 	Type.BSODA: "BSODA",
