@@ -2,7 +2,7 @@ extends StaticBody3D
 
 var speed = 2
 var drip_time = 0.0
-
+@export var diet: bool = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
@@ -11,7 +11,8 @@ func _physics_process(delta: float) -> void:
 	drip_time += delta
 	if drip_time > 1.0:
 		drip_time = 0.0
-		Server.add_trash(global_position, &"soda")
+		if diet: Server.add_trash(global_position, &"soda_diet")
+		else: Server.add_trash(global_position, &"soda")
 
 
 func _on_despawn_timeout() -> void:

@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cbcstxb1jsqb8" path="res://characters/base/StatusGauge/GumCooldown_GaugeIcon.png" id="10_i14nr"]
 [ext_resource type="Texture2D" uid="uid://bb2emutkai1f1" path="res://item/textures/thumb/SafetyScissorsIcon_Small.png" id="11_itvsw"]
 [ext_resource type="Texture2D" uid="uid://dlosaky6yhm60" path="res://characters/base/StatusGauge/Ruler_GaugeIcon.png" id="12_m3plk"]
+[ext_resource type="Texture2D" uid="uid://ch68gmnftan8x" path="res://item/textures/thumb/WhistleIcon_Small.png" id="16_qlnol"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jh3y0"]
 atlas = ExtResource("4_o46su")
@@ -108,6 +109,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"time",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_qlnol")
+}],
+"loop": 1,
+"name": &"whistle",
 "speed": 5.0
 }]
 

@@ -145,7 +145,10 @@ func server_logic(delta) -> void:
 	if broken_ruler_time > 0.0: broken_ruler_time -= delta
 	if Server.time_out: anger += delta * 0.1 # Each second increases by 0.1
 	
-	if apple > 0.0: apple -= delta
+	if apple > 0.0:
+		apple -= delta
+		if apple <= 0.0: 
+			Server.add_trash(global_position, &"apple")
 	if praise_time > 0.0: praise_time -= delta
 	if locker or apple > 0.0 or praise_time > 0.0:
 		stun()
@@ -166,7 +169,6 @@ func catch_player():
 			add_points(5000)
 			player.lose(self)
 			continue
-		Server.add_trash(global_position, &"apple")
 		player.set_item(apple_slot, ITEM.Type.NONE)
 		apple = 15.0
 		get_apple.rpc()
@@ -286,18 +288,23 @@ func owner_logic():
 
 func baldicator() -> void:
 	var anim = $UI/Baldicator/AnimationPlayer
-	if !lastest_loudest_higlight:
+	highlights_sorted = highlights_sorted.filter(func(n): return n and n.is_inside_tree())
+	
+	if highlights_sorted.size() == 0:
 		if anim.current_animation == "left" or anim.current_animation == "right" or anim.current_animation == "forward":
 			anim.play("lost")
 		return
 	
+	
+	var lastest_loudest_higlight = highlights_sorted.front()
 	var baldi_pos = Vector2(global_position.x, global_position.z)
 	var sound_pos = Vector2(lastest_loudest_higlight.position.x, lastest_loudest_higlight.position.z)
-	var direction = Vector2(cos(rotation.y), sin(rotation.x))
+	var forward := global_basis * Vector3.FORWARD
+	var direction := Vector2(forward.x, forward.z)
 	var angle = baldi_pos.angle_to_point(sound_pos)
 	var sound_direction = Vector2(cos(angle), sin(angle))
 	var diff = direction.angle_to(sound_direction)
-	if anim.current_animation != "shake":
+	if anim.current_animation != "shake" and anim.current_animation != "got":
 		if abs(diff) < 0.39269908169872414: #22.5
 			anim.play("forward")
 		elif diff < 0.0:
@@ -306,12 +313,11 @@ func baldicator() -> void:
 			anim.play("right")
 
 	
-var lastest_loudest_higlight: Node3D
+var highlights_sorted: Array[Node3D]
 @onready var player_hightlight = preload("res://characters/baldi/player_highlight.tscn")
 @rpc("authority", "call_local", "reliable")
 func spawn_highlight(player_position: Vector3, loudness: float):
 	# Is not baldi owner
-	if Server.anti_hearing_active: return
 	$UI/Baldicator/AnimationPlayer.play("shake")
 	if multiplayer.get_unique_id() != id:
 		push_error("Spawn highlight invoked for non baldi owner")
@@ -322,12 +328,15 @@ func spawn_highlight(player_position: Vector3, loudness: float):
 	inst.loudness = loudness
 	inst.position = player_position
 	$Highlights.add_child(inst)
-	if !lastest_loudest_higlight or loudness >= lastest_loudest_higlight.loudness:
-		lastest_loudest_higlight = inst
+	highlights_sorted.append(inst)
+	highlights_sorted = highlights_sorted.filter(func(n): return n and n.is_inside_tree())
+	highlights_sorted.sort_custom(func(a, b): return a.loudness > b.loudness)
+	print(highlights_sorted.map(func(a): return a.loudness))
 
 func got_highlight(pos: Vector3) -> void:
 	$UI/Baldicator/AnimationPlayer.play(&"got")
-	lastest_loudest_higlight = null
+	# Sophisticated Devin version of .erase() idk if we need it
+	highlights_sorted = highlights_sorted.filter(func(n): return is_instance_valid(n) and not n.position.is_equal_approx(pos))
 	get_highlight.rpc_id(1, pos)
 
 @rpc("any_peer", "call_local", "reliable")
@@ -336,6 +345,6 @@ func get_highlight(pos: Vector3):
 	if !loudness: return
 	Server.baldi_highlights.erase(pos)
 	if global_position.distance_squared_to(pos) < 1.0:
-		add_points(10)
+		add_points(loudness)
 		
 #endregion

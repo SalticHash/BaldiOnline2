@@ -26,6 +26,10 @@ var current_cell: Vector3i :
 			painted_tile.rpc_id(id, v)
 			add_points(1)
 
+func _ready() -> void:
+	# Not necessary in theory
+	rotation.y = sweep_trigger.rotation.y
+
 var point_loss_fraction: float = 0.0
 func _physics_process(delta: float) -> void:
 	super(delta)
@@ -140,6 +144,7 @@ func _process(delta: float) -> void:
 	
 	interact()
 	if sweeping:
+		rotation.y = sweep_trigger.rotation.y
 		$UI/Stamina/Bar.value = sweep_time
 		$UI/Stamina/Bar.max_value = SWEEP_TIME
 		sweep_grid.show()
@@ -155,6 +160,7 @@ func _process(delta: float) -> void:
 		$UI/Time.hide()
 		if sweep_time <= 0.0: $UI/Over.show()
 		else: $UI/Over.hide()
+		$UI/Sweep.hide()
 	else:
 		$UI/Over.hide()
 		if sweep_delay >= SWEEP_DELAY: $UI/Time.show()
@@ -166,6 +172,7 @@ func _process(delta: float) -> void:
 		$Sprite.show()
 		$TopCamera/Sprite.hide()
 		$UI/Cursor.show()
+		$UI/Sweep.show()
 
 
 	$UI.show()

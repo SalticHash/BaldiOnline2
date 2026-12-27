@@ -181,6 +181,7 @@ func get_player_reach() -> float:
 var baldi_highlights: Dictionary[Vector3, float] = {}
 func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 	if !countdown_finished: return
+	if Server.anti_hearing_active: return
 	if get_tree().get_node_count_in_group(&"baldi") == 0: return
 	if position == Vector3.INF: position = player.global_position
 	for spray in get_tree().get_nodes_in_group(&"spray_cloud"):

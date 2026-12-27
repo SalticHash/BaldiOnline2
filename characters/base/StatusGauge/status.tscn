@@ -114,3 +114,11 @@ layout_mode = 2
 top_level = true
 max_value = 10.0
 icon = &"ruler"
+
+[node name="whistle" type="Control" parent="Gauges" unique_id=139749384]
+layout_mode = 2
+
+[node name="Gauge" parent="Gauges/whistle" unique_id=153816651 instance=ExtResource("1_7taqn")]
+top_level = true
+max_value = 30.0
+icon = &"whistle"

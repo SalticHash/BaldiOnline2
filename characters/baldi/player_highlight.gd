@@ -10,6 +10,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if baldi.type != Server.TYPE.BALDI: return
 	if lifetime <= 0.0:
 		queue_free()
 		return
@@ -19,4 +20,4 @@ func _process(delta: float) -> void:
 		queue_free()
 	
 	var s: StandardMaterial3D = $Mesh.material_override
-	s.albedo_color.a = remap(lifetime, max_lifetime, 0.0, 0.8, 0.0)
+	s.albedo_color.a = remap(lifetime, max_lifetime, 0.0, 1.0, 0.0)

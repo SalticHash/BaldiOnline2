@@ -3,6 +3,7 @@ extends BaseController
 
 var knock_time: float = 0.0
 const SPEED_WALK: float = 2.6
+const SPEED_WHISTLE: float = 8.0
 var targets: Array[BaseController] = []
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
@@ -19,9 +20,18 @@ func _physics_process(delta: float) -> void:
 		if knock_time <= 0.0: 
 			knocked_door.open_door(self)
 	
-	if !detention: find_guilty()
+	if whistle_time > 0.0:
+		whistle_time -= delta
+		if whistle_time <= 0.0:
+			lost_whistle_target()
+			return
+		if global_position.distance_squared_to(whistle_target) < 1.0:
+			get_whistle_target()
+			
+	if !detention and whistle_time <= 0.0: find_guilty()
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	velocity = Vector3(direction.x * SPEED_WALK, velocity.y, direction.z * SPEED_WALK)
+	var speed = SPEED_WHISTLE if whistle_time > 0.0 else SPEED_WALK
+	velocity = Vector3(direction.x * speed, velocity.y, direction.z * speed)
 	if jumping_rope or knock_time > 0.0:
 		velocity.x = 0
 		velocity.z = 0
@@ -95,6 +105,8 @@ func _process(delta: float) -> void:
 		return
 	$UI.show()
 	
+	$Status.update_gauge("whistle", whistle_time)
+	$UI/Call.visible = whistle_time > 0.0
 	if knock_time > 0.0:
 		$UI/Hand.hide()
 		return
@@ -119,6 +131,10 @@ func interacted():
 
 var knocked_door: Node3D = null
 func open_door(door) -> void:
+	if targets.size() > 0 or whistle_time > 0.0:
+		door.open_door(self)
+		return
+	
 	var a1 = door.rotation.y
 	var a2 = rotation.y
 	if (door.door_front == "faculty" or door.door_back == "faculty") and !door.open:
@@ -188,6 +204,49 @@ func sent_to_detention(c: NodePath):
 	node_c.get_node("NameLabel").hide()
 	rotation = principal_detention_node.rotation
 
-func call_whistle(_pos: Vector3):
+var whistle_target: Vector3 = Vector3.ZERO
+var whistle_time: float = 0.0
+const WHISTLE_TIME: float = 30.0
+func call_whistle(pos: Vector3):
+	whistle_time = WHISTLE_TIME
 	play_sound.rpc("coming")
-	pass
+	spawn_highlight.rpc_id(id, pos)
+	whistle_target = pos
+
+@onready var player_hightlight = preload("res://characters/baldi/player_highlight.tscn")
+@rpc("authority", "call_local", "reliable")
+func spawn_highlight(player_position: Vector3):
+	if multiplayer.get_unique_id() != id:
+		push_error("Spawn highlight invoked for non baldi owner")
+		return
+	
+	var inst = player_hightlight.instantiate()
+	inst.position = player_position
+	for c in $Highlights.get_children():
+		c.queue_free()
+	$Highlights.add_child(inst)
+
+	look_at(player_position)
+	$Boink.play()
+	for c in get_tree().get_nodes_in_group("character"):
+		if c == self: continue
+		c.hide()
+	rotation.x = 0.0
+	rotation.z = 0.0
+
+func get_whistle_target() -> void:
+	add_points(100)
+	whistle_time = 0.0
+	remove_targets.rpc_id(id)
+
+func lost_whistle_target() -> void:
+	add_points(-100)
+	whistle_time = 0.0
+	remove_targets.rpc_id(id)
+	
+@rpc("authority", "call_local", "reliable")
+func remove_targets() -> void:
+	for c in get_tree().get_nodes_in_group("character"):
+		c.show()
+	for c in $Highlights.get_children():
+		c.queue_free()

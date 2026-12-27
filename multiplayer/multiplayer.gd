@@ -83,6 +83,7 @@ func _on_host_pressed() -> void:
 		Elevator.play_q("disappear")
 		return
 	multiplayer.multiplayer_peer = peer
+	multiplayer.peer_disconnected.connect(peer_disconnected)
 	Server.player_exited.connect(player_exited)
 	await load_lobby()
 	$UI.hide()
@@ -91,7 +92,10 @@ func _on_host_pressed() -> void:
 	Elevator.play("open")
 	Elevator.play_q("disappear")
 	
-
+func peer_disconnected(id: int):
+	Server.players.erase(id)
+	var n = $World/Players.get_node_or_null(str(id))
+	if n: n.queue_free()
 
 
 @rpc("authority", "call_local", "reliable")

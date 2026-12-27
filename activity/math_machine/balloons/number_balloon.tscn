@@ -14,8 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://bnoapi47h87qg" path="res://activity/BalloonPop_Sheet.png" id="12_m2lrt"]
 [ext_resource type="AudioStream" uid="uid://cvgifgs34a3t5" path="res://activity/Gen_Pop.wav" id="13_iorwe"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_jh3y0"]
-size = Vector3(0.461, 0.922, 0.461)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7j0fq"]
+height = 1.0
+radius = 0.2
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7dgni"]
 atlas = ExtResource("12_m2lrt")
@@ -138,9 +139,6 @@ properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_m2lrt"]
-size = Vector3(0.307, 0.922, 0.307)
-
 [node name="NumberBalloon" type="CharacterBody3D" unique_id=2026888385 groups=["interact", "number_balloon"]]
 collision_layer = 20
 collision_mask = 11
@@ -149,7 +147,7 @@ metadata/interact_id = &"number_balloon"
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1016698681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.461, 0)
-shape = SubResource("BoxShape3D_jh3y0")
+shape = SubResource("CylinderShape3D_7j0fq")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1382901626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.461, 0)
@@ -173,7 +171,7 @@ collision_mask = 17
 
 [node name="Collision" type="CollisionShape3D" parent="Bounce" unique_id=529148358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.461, 0)
-shape = SubResource("BoxShape3D_m2lrt")
+shape = SubResource("CylinderShape3D_7j0fq")
 
 [node name="PopTimer" type="Timer" parent="." unique_id=869465984]
 wait_time = 0.5

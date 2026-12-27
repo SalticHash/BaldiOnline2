@@ -7,11 +7,13 @@ var health = 1.0
 var prize = []
 
 func _ready() -> void:
+	$AnimationPlayer.play("fall")
 	if !is_multiplayer_authority(): return
 	$Sprite.animation = sprite
 
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
+	if health <= 0.0: return
 	broom = false
 	sweep = false
 	for area: Area3D in get_overlapping_areas():
@@ -33,9 +35,16 @@ func _physics_process(delta: float) -> void:
 			p.cleaned.rpc_id(p.id)
 
 func _process(_delta: float) -> void:
+
 	var inst = Server.get_id_instance(multiplayer.get_unique_id())
 	if inst and (inst.type == Server.TYPE.BALDI or inst.type == Server.TYPE.PRINCIPAL):
 		hide()
 		return
-	$Sprite.transparency = min(1.0 - health, 1.0)
+	if $Sprite.animation.begins_with("soda"):
+		$Drip.animation = $Sprite.animation
+		if !$AnimationPlayer.is_playing():
+			$Drip.show()
+			$Sprite.hide()
+		$Drip.transparency = min(1.0 - health, 1.0)
+	else: $Sprite.transparency = min(1.0 - health, 1.0)
 	

@@ -142,7 +142,7 @@ func interacted():
 	if obj.is_in_group("number_balloon"):
 		var dir2balloon = global_position.direction_to(obj.global_position)
 		var dist2 = global_position.distance_squared_to(obj.global_position)
-		var dir = Vector3(sin(rotation.y), 0.0, cos(rotation.y))
+		var dir = global_basis * Vector3.FORWARD
 		if dir.dot(dir2balloon) > 0.0 or dist2 < 0.0025:
 			var ignored_balloon = obj
 			$Camera/InteractRay.add_exception(ignored_balloon)
@@ -215,7 +215,7 @@ func use_item(cursor):
 		ITEM.Type.BSODA, ITEM.Type.DIET:
 			var b = (bsoda if item == ITEM.Type.BSODA else diet).instantiate()
 			b.rotation = $Camera.global_rotation
-			var off = Vector3(sin(b.rotation.y), 0.0, cos(b.rotation.y)) * 0.2
+			var off = global_basis * Vector3.FORWARD * 0.2
 			b.position = global_position - off
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			play_sound.rpc("bsoda")
@@ -404,7 +404,23 @@ func color_hud(modulate: Color) -> void:
 var current_hud_color: float = 1.0
 func _process(delta: float) -> void:
 	super(delta)
-	if multiplayer.get_unique_id() != id: return
+	if multiplayer.get_unique_id() != id:
+		var inst = Server.get_id_instance(multiplayer.get_unique_id())
+		if !inst: return
+		var is_faculty_hidden = inst.type == Server.TYPE.FIRST_PRIZE or inst.type == Server.TYPE.PLAYTIME or inst.type == Server.TYPE.BEANS
+		if faculty_time > 0.0:
+			$Camera/Hand3D/Hand.hide()
+			$Camera/Hand3D/Tag.show()
+		else:
+			$Camera/Hand3D/Hand.show()
+			$Camera/Hand3D/Tag.hide()
+		if is_faculty_hidden and faculty_time > 0.0:
+			$Sprite.hide()
+			$Camera/Hand3D.hide()
+		else:
+			$Sprite.visible = can_be_seen
+			$Camera/Hand3D.visible = can_be_seen
+		return
 	var target_color = Color.DIM_GRAY.r if !can_be_seen else Color.WHITE.r
 	current_hud_color = move_toward(current_hud_color, target_color, delta * 2.0)
 	color_hud(Color(current_hud_color, current_hud_color, current_hud_color, 1.0))

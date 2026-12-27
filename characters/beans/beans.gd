@@ -131,6 +131,7 @@ func shoot_gum():
 	b.gum_owner = self
 	guilt_time = 1.0
 	guilt_reason = GUILT_REASON.EAT
+	Server.add_trash(global_position, &"gum")
 	shoot_effect.rpc()
 
 #endregion

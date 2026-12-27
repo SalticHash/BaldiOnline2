@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://trf58n7cv1fj" path="res://characters/player/CursorSprite.png" id="4_5dc8e"]
 [ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="5_bakn2"]
 [ext_resource type="Texture2D" uid="uid://rgm44vm7qmbx" path="res://characters/player/ItemSlotLeft.png" id="5_idpv6"]
+[ext_resource type="Texture2D" uid="uid://dkyl6i6x4nl7d" path="res://characters/player/textures/tag0000.png" id="5_xvmlt"]
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="6_gro5v"]
 [ext_resource type="SpriteFrames" uid="uid://by1mdtlm1aavo" path="res://characters/player/items.tres" id="6_rpf03"]
 [ext_resource type="Texture2D" uid="uid://0iq5jvqurwn5" path="res://characters/player/ItemSlotMiddle.png" id="7_x5dtk"]
@@ -366,14 +367,24 @@ top_level = true
 visible = false
 mesh = SubResource("BoxMesh_6pj1p")
 
-[node name="Hand3D" type="Sprite3D" parent="Camera" index="1" unique_id=1821306592]
+[node name="Hand3D" type="Node3D" parent="Camera" index="1" unique_id=692662353]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.2)
+
+[node name="Hand" type="Sprite3D" parent="Camera/Hand3D" index="0" unique_id=735567422]
 flip_h = true
 pixel_size = 0.0065
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("4_5dc8e")
+
+[node name="Tag" type="Sprite3D" parent="Camera/Hand3D" index="1" unique_id=313585765]
+visible = false
+pixel_size = 0.00325
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_xvmlt")
 
 [node name="InteractRay" parent="Camera" index="2" unique_id=395788229]
 collision_mask = 22532
