@@ -42,8 +42,8 @@
 [ext_resource type="PackedScene" uid="uid://db435vq71sspx" path="res://school/deco/furniture/scenes/chair.tscn" id="32_bjwaq"]
 [ext_resource type="PackedScene" uid="uid://jfwhlpx8swve" path="res://school/deco/sprites/scenes/fern.tscn" id="37_jw2v2"]
 [ext_resource type="PackedScene" uid="uid://bdfgarbcbdj76" path="res://school/deco/sprites/scenes/tree.tscn" id="38_kmpcy"]
-[ext_resource type="PackedScene" uid="uid://dyheircakhq1g" path="res://school/deco/picnic_table/PicnicTable.glb" id="39_vs4nx"]
-[ext_resource type="PackedScene" uid="uid://d37y8nmwowxx4" path="res://school/deco/furniture/mesh/CafeTable.glb" id="40_n6k1y"]
+[ext_resource type="PackedScene" uid="uid://e23xkwejcc4m" path="res://school/deco/picnic_table/PicnicTable.tscn" id="39_jw2v2"]
+[ext_resource type="PackedScene" uid="uid://d25kvjbm2p6wi" path="res://school/deco/furniture/scenes/cafe_table.tscn" id="40_kmpcy"]
 [ext_resource type="Script" uid="uid://7gqtkpo0c8oc" path="res://school/travel_paths_line.gd" id="40_wfey8"]
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="42_qehlt"]
 
@@ -1873,13 +1873,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2000017, 0, -1.1000009)
 [node name="Tree7" parent="Instances" unique_id=1201965671 instance=ExtResource("38_kmpcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.900002, 0, 0.5999992)
 
-[node name="PicnicTable" parent="Instances" unique_id=678000520 instance=ExtResource("39_vs4nx")]
+[node name="PicnicTable2" parent="Instances" unique_id=932765933 instance=ExtResource("39_jw2v2")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 3)
 
-[node name="PicnicTable2" parent="Instances" unique_id=1760444412 instance=ExtResource("39_vs4nx")]
+[node name="PicnicTable3" parent="Instances" unique_id=710446573 instance=ExtResource("39_jw2v2")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 0, 3)
 
-[node name="CafeTable" parent="Instances" unique_id=1568071302 instance=ExtResource("40_n6k1y")]
+[node name="CafeTable2" parent="Instances" unique_id=1766004142 instance=ExtResource("40_kmpcy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.4, 0, 2.4)
 
 [node name="Travel" type="Node3D" parent="." unique_id=1688019749]

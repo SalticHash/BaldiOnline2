@@ -14,11 +14,13 @@ config/name="Baldi's Basics Fun"
 config/version="1.0"
 config/tags=PackedStringArray("on_development")
 run/main_scene="uid://bd3l0wvk87wmu"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="baldionline"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(1, 1, 1, 1)
 boot_splash/show_image=false
 boot_splash/use_filter=false
-config/icon="uid://dfn8mawx7qioo"
+config/icon="uid://di1kvv34e7ssq"
 
 [audio]
 
@@ -557,7 +559,6 @@ activate_surprise_event={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-renderer/rendering_method.mobile="forward_plus"
 textures/vram_compression/import_etc2_astc=true
 textures/decals/filter=0
 textures/light_projectors/filter=0
