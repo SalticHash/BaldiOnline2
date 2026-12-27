@@ -246,15 +246,16 @@ func player_list_changed(up_players: Dictionary):
 		c.get_node("UI/SelectedCharacter").texture = icon
 		c.get_node("UI/SelectedCharacter").show()
 
+var default_light_tex: ImageTexture
 @rpc("authority", "call_local", "reliable")
 func reset_light():
 	var light_img = Image.create_empty(1, 1, false, Image.FORMAT_L8)
 	light_img.fill(Color.WHITE)
 
-	var light_tex = ImageTexture.create_from_image(light_img)
+	default_light_tex = ImageTexture.create_from_image(light_img)
 
 	var origin = Vector2(0, 0)
 	var size = Vector2(1, 1)
-	RenderingServer.global_shader_parameter_set("light_map", light_tex)
+	RenderingServer.global_shader_parameter_set("light_map", default_light_tex)
 	RenderingServer.global_shader_parameter_set("map_origin", origin)
 	RenderingServer.global_shader_parameter_set("map_size", size)

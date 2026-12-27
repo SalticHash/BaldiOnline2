@@ -92,7 +92,7 @@ func place_lights():
 		min_z = mini(min_z, cell.z)
 		max_z = maxi(max_z, cell.z)
 	
-	min_cell = Vector2i(min_x - 1, min_z - 1)
+	min_cell = Vector2i(min_x, min_z)
 	var width = max_x - min_x + 1
 	var height = max_z - min_z + 1
 

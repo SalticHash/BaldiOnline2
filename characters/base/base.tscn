@@ -331,8 +331,10 @@ collide_with_areas = true
 collide_with_bodies = false
 
 [node name="DarkShader" type="MeshInstance3D" parent="Camera" unique_id=1802815922]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1828394, 0)
 top_level = true
+visible = false
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_jh3y0")

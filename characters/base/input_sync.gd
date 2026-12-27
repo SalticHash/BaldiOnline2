@@ -12,6 +12,7 @@ func _ready() -> void:
 	if OS.has_feature("mobile"):
 		%Touch.show()
 		%Touch.gui_input.connect(_touch_input)
+	%DarkShader.show()
 	
 	%Points.show()
 	%Points/Increment/Animation.animation_finished.connect(player.increment_reached)

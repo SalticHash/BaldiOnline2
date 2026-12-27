@@ -26,9 +26,9 @@ void fragment() {
 
 	vec2 map_uv = (world_pos.xz - map_origin) / map_size;
 	float strength = texture(light_map, map_uv).r;
-	#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
-	ALBEDO = vec3(pow(strength, 2.2));
+	#if CURRENT_RENDERER == RENDERER_MOBILE
+	ALBEDO = vec3(pow(strength, 2.2) * 2.0);
 	#else
-		ALBEDO = vec3(strength);
+	ALBEDO = vec3(pow(strength, 2.2));
 	#endif
 }
