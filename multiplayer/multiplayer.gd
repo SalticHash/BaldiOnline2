@@ -87,7 +87,6 @@ func _on_host_pressed() -> void:
 	Server.player_exited.connect(player_exited)
 	await load_lobby()
 	$UI.hide()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	connected.rpc_id(1)
 	Elevator.play("open")
 	Elevator.play_q("disappear")
@@ -142,7 +141,6 @@ func _on_connect_pressed() -> void:
 	$UI.hide()
 	connected.rpc_id(1)
 	multiplayer.server_disconnected.connect(Settings.exit)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func server_disconnect():
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()

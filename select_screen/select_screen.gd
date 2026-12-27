@@ -10,7 +10,6 @@ func _on_character_item_selected(index: int) -> void:
 	%StudentSkin.visible = index == 2
 	%Deselect.disabled = false
 	get_parent().selected_character.rpc_id(1, index, get_student_skin() if index == 2 else -1)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Server.get_id_instance(multiplayer.get_unique_id()).selecting = false
 
 	hide()

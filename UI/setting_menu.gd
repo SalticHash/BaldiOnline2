@@ -15,7 +15,7 @@ func _ready() -> void:
 		DisplayServer.clipboard_set(%IPList.get_item_text(index)))
 	gui_scale_signals()
 	size_changed()
-	move_to_front.call_deferred()
+	get_tree().tree_changed.connect(func(): move_to_front.call_deferred())
 
 func exit() -> void:
 	if Server.round_started and is_multiplayer_authority():
@@ -47,7 +47,6 @@ func open() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func close() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hide()
 
 func _process(_delta: float) -> void:

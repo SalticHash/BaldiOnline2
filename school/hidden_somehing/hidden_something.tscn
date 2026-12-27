@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dk5rv5srpf8do"]
+
+[ext_resource type="Script" uid="uid://nmyfh2bvcmf0" path="res://school/hidden_somehing/hidden_something.gd" id="1_nhhap"]
+[ext_resource type="Texture2D" uid="uid://d60pr2b5yy8t" path="res://school/hidden_somehing/something made.png" id="1_pqhxh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nhhap"]
+
+[sub_resource type="Animation" id="Animation_nhhap"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_uca1t"]
+resource_name = "flee"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2.5, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -4.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_svi0n"]
+_data = {
+&"RESET": SubResource("Animation_nhhap"),
+&"flee": SubResource("Animation_uca1t")
+}
+
+[node name="HiddenSomething" type="Node3D" unique_id=1352615532]
+script = ExtResource("1_nhhap")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1798605453]
+offset = Vector2(0, 71)
+pixel_size = 0.009
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_pqhxh")
+
+[node name="Area" type="Area3D" parent="." unique_id=907405953]
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="Area" unique_id=1390133781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_nhhap")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=640049340]
+libraries/ = SubResource("AnimationLibrary_svi0n")
+
+[connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]

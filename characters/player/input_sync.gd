@@ -13,7 +13,4 @@ func _process(_delta: float) -> void:
 		return
 	player.running = Input.is_action_pressed("run")
 	player.input_dir = Input.get_vector("left", "right", "forward", "backward").normalized()
-
-func _unhandled_input(event: InputEvent) -> void:
-	if player.locker or player.lost or player.selecting or Settings.visible: return
-	super(event)
+	can_rotate = !(player.locker or player.lost or player.selecting or Settings.visible)

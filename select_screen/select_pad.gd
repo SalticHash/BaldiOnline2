@@ -44,7 +44,6 @@ func open():
 	show()
 
 func close():
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	$Go.play()
 	Server.get_id_instance(multiplayer.get_unique_id()).selecting = false
 	hide()
