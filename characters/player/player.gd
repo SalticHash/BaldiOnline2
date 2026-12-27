@@ -201,6 +201,7 @@ func drink_water():
 @onready var alarm_clock = preload("res://alarm_clock/alarm_clock.tscn")
 @onready var spray_cloud = preload("res://spray_cloud/spray_cloud.tscn")
 @onready var chalk_cloud = preload("res://chalk_cloud/chalk_cloud.tscn")
+@onready var hook = preload("res://hook/hook.tscn")
 
 var student_award: int = 100
 var teleporting: bool = false
@@ -225,6 +226,19 @@ func use_item(cursor):
 			guilt_reason = GUILT_REASON.DRINK
 			Server.add_trash(global_position, &"bsoda" if item == ITEM.Type.BSODA else &"diet")
 			return
+		ITEM.Type.HOOK_1, ITEM.Type.HOOK_2, ITEM.Type.HOOK_3, ITEM.Type.HOOK_4, ITEM.Type.HOOK_5:
+			if item == ITEM.Type.HOOK_1: inventory[cursor] = ITEM.Type.NONE
+			if item == ITEM.Type.HOOK_2: inventory[cursor] = ITEM.Type.HOOK_1
+			if item == ITEM.Type.HOOK_3: inventory[cursor] = ITEM.Type.HOOK_2
+			if item == ITEM.Type.HOOK_4: inventory[cursor] = ITEM.Type.HOOK_3
+			if item == ITEM.Type.HOOK_5: inventory[cursor] = ITEM.Type.HOOK_4
+			var b = hook.instantiate()
+			play_sound.rpc("hook")
+			b.player = self
+			b.rotation = $Camera.global_rotation
+			b.position = global_position
+			
+			get_parent().get_parent().get_node("Instances").add_child(b, true)
 		ITEM.Type.BANANA:
 			var b = banana.instantiate()
 			b.rotation = $Camera.global_rotation
@@ -561,9 +575,7 @@ func update_inventory():
 		
 		var anim: AnimatedSprite2D = slot.get_node("Item")
 		var it = inventory[i]
-		var lost_i = it > ITEM.MAX
-		var rid = it - (ITEM.MAX + 1) if lost_i else it
-		anim.animation = ("l" if lost_i else "") + str(rid)
+		anim.animation = ITEM.Type.keys()[it]
 	
 	if !can_interact(): return
 	if Input.is_action_just_pressed("scroll_up"): cursor_pos -= 1

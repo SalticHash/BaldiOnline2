@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://xi743li0eg0t"]
+
+[ext_resource type="Script" uid="uid://w6vyri0jmycr" path="res://hook/hook.gd" id="1_psfbn"]
+[ext_resource type="Texture2D" uid="uid://dcoxbigx5y42m" path="res://hook/GrapplingHookSprite.png" id="2_rk6f8"]
+[ext_resource type="Material" uid="uid://coqwpxks5prlj" path="res://school/deco/Black.tres" id="3_rk6f8"]
+[ext_resource type="AudioStream" uid="uid://djk3ce6r6481y" path="res://hook/GrappleLoop.wav" id="3_uyf4f"]
+[ext_resource type="AudioStream" uid="uid://cb64k1uyimkvg" path="res://hook/GrappleClang.wav" id="4_enu3i"]
+[ext_resource type="AudioStream" uid="uid://dbo84g1ka6dor" path="res://characters/baldi/sounds/BAL_Break.wav" id="6_uyf4f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_apqh1"]
+resource_local_to_scene = true
+material = ExtResource("3_rk6f8")
+flip_faces = true
+size = Vector3(0.025, 0.025, 0)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_soi8v"]
+radius = 0.1
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_j5soy"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:hit")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:player_position")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:speed")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
+[node name="Hook" type="Area3D" unique_id=2101503364 groups=["hook", "interact"]]
+collision_layer = 4
+collision_mask = 3
+collision_priority = 0.5
+script = ExtResource("1_psfbn")
+metadata/interact_id = &"gum"
+
+[node name="Ray" type="RayCast3D" parent="." unique_id=1074505128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, 0, -1000)
+collision_mask = 3
+
+[node name="Line" type="MeshInstance3D" parent="." unique_id=795501478]
+top_level = true
+mesh = SubResource("BoxMesh_apqh1")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1057119175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+sorting_offset = 2.192
+pixel_size = 0.005
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_rk6f8")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1480650358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_soi8v")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=702085106]
+replication_config = SubResource("SceneReplicationConfig_j5soy")
+
+[node name="Whosh" type="AudioStreamPlayer3D" parent="." unique_id=165822660]
+stream = ExtResource("3_uyf4f")
+
+[node name="Splat" type="AudioStreamPlayer3D" parent="." unique_id=271355576]
+stream = ExtResource("4_enu3i")
+
+[node name="Break" type="AudioStreamPlayer3D" parent="." unique_id=2103825465]
+stream = ExtResource("6_uyf4f")

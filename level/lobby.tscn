@@ -1422,7 +1422,11 @@ item_id = 19
 
 [node name="Item20" parent="Instances/Items" unique_id=1971908216 instance=ExtResource("15_k02ua")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66, 0.5, -5.3400016)
-item_id = 21
+item_id = 25
+
+[node name="Item21" parent="Instances/Items" unique_id=1465266027 instance=ExtResource("15_k02ua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.06, 0.5, -5.7400017)
+item_id = 24
 
 [node name="Storage Locker" parent="Instances" unique_id=231120480 instance=ExtResource("25_3ip83")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6, 0, 4.5)

@@ -25,7 +25,11 @@ enum Type {
 	TECHNO_BOOTS,
 	KEYS,
 	WHISTLE,
-	HOOK,
+	HOOK_1,
+	HOOK_2,
+	HOOK_3,
+	HOOK_4,
+	HOOK_5,
 	BANANA,
 	BUS_PASS,
 	
@@ -43,7 +47,7 @@ enum Type {
 	LOST_TRAIN,
 }
 
-const RARE = [Type.APPLE, Type.PORTAL_POSTER, Type.TELEPORTER, Type.INVISIBILITY_POTION]
+const RARE = [Type.APPLE, Type.PORTAL_POSTER, Type.TELEPORTER, Type.INVISIBILITY_POTION, Type.HOOK_5]
 static func get_rare_id():
 	return RARE.pick_random()
 
@@ -117,9 +121,7 @@ func updated():
 	elif ytp:
 		$Sprite.animation = "ytp%d" % ytp_value
 	else:
-		var lost_i = item_id > MAX
-		var rid = item_id - (MAX + 1) if lost_i else item_id
-		$Sprite.animation = ("l" if lost_i else "") + str(rid)
+		$Sprite.animation = ITEM.Type.keys()[item_id]
 
 func _ready() -> void:
 	if Engine.is_editor_hint(): return

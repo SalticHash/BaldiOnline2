@@ -38,162 +38,10 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_3oh8h")
+"texture": ExtResource("10_k4ryp")
 }],
 "loop": 1,
-"name": &"0",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_4c5gf")
-}],
-"loop": 1,
-"name": &"1",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_06syi")
-}],
-"loop": 1,
-"name": &"10",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_yo6fy")
-}],
-"loop": 1,
-"name": &"11",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("5_0hjd1")
-}],
-"loop": 1,
-"name": &"12",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("6_a1bju")
-}],
-"loop": 1,
-"name": &"13",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_eu1du")
-}],
-"loop": 1,
-"name": &"14",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("8_28dp4")
-}],
-"loop": 1,
-"name": &"15",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("9_t5tvj")
-}],
-"loop": 1,
-"name": &"16",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10_snkft")
-}],
-"loop": 1,
-"name": &"17",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("11_gyxfy")
-}],
-"loop": 1,
-"name": &"18",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("12_15ecb")
-}],
-"loop": 1,
-"name": &"19",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_50gee")
-}],
-"loop": 1,
-"name": &"2",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("14_1t6tx")
-}],
-"loop": 1,
-"name": &"20",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("15_0u3nl")
-}],
-"loop": 1,
-"name": &"21",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("16_kmk54")
-}],
-"loop": 1,
-"name": &"22",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_4c5gf")
-}],
-"loop": 1,
-"name": &"3",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_f2voh")
-}],
-"loop": 1,
-"name": &"4",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_h3mna")
-}],
-"loop": 1,
-"name": &"5",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("5_4c5gf")
-}],
-"loop": 1,
-"name": &"6",
+"name": &"ALARM_CLOCK",
 "speed": 5.0
 }, {
 "frames": [{
@@ -201,7 +49,7 @@ animations = [{
 "texture": ExtResource("6_h3mna")
 }],
 "loop": 1,
-"name": &"7",
+"name": &"ANTI_HEARING_TAPE",
 "speed": 5.0
 }, {
 "frames": [{
@@ -209,15 +57,199 @@ animations = [{
 "texture": ExtResource("9_mbvmy")
 }],
 "loop": 1,
-"name": &"8",
+"name": &"APPLE",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("10_k4ryp")
+"texture": ExtResource("15_0u3nl")
 }],
 "loop": 1,
-"name": &"9",
+"name": &"BANANA",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_50gee")
+}],
+"loop": 1,
+"name": &"BSODA",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_kmk54")
+}],
+"loop": 1,
+"name": &"BUS_PASS",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_28dp4")
+}],
+"loop": 1,
+"name": &"CHALK_ERASER",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_4c5gf")
+}],
+"loop": 1,
+"name": &"DIET",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_a1bju")
+}],
+"loop": 1,
+"name": &"FACULTY_NAME_TAG",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_4c5gf")
+}],
+"loop": 1,
+"name": &"GLOVE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_1t6tx")
+}],
+"loop": 1,
+"name": &"HOOK_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_1t6tx")
+}],
+"loop": 1,
+"name": &"HOOK_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_1t6tx")
+}],
+"loop": 1,
+"name": &"HOOK_3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_1t6tx")
+}],
+"loop": 1,
+"name": &"HOOK_4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_1t6tx")
+}],
+"loop": 1,
+"name": &"HOOK_5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_t5tvj")
+}],
+"loop": 1,
+"name": &"INVISIBILITY_POTION",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_gyxfy")
+}],
+"loop": 1,
+"name": &"KEYS",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_h3mna")
+}],
+"loop": 1,
+"name": &"LOCK",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3oh8h")
+}],
+"loop": 1,
+"name": &"NONE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_yo6fy")
+}],
+"loop": 1,
+"name": &"PORTAL_POSTER",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_4c5gf")
+}],
+"loop": 1,
+"name": &"QUARTER",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_06syi")
+}],
+"loop": 1,
+"name": &"SCISSORS",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_snkft")
+}],
+"loop": 1,
+"name": &"TECHNO_BOOTS",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_eu1du")
+}],
+"loop": 1,
+"name": &"TELEPORTER",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0hjd1")
+}],
+"loop": 1,
+"name": &"WD40",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_15ecb")
+}],
+"loop": 1,
+"name": &"WHISTLE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_f2voh")
+}],
+"loop": 1,
+"name": &"ZESTY",
 "speed": 5.0
 }, {
 "frames": [{

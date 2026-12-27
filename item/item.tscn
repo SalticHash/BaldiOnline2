@@ -32,7 +32,7 @@ alpha_cut = 1
 alpha_scissor_threshold = 0.25
 texture_filter = 0
 sprite_frames = ExtResource("2_6t40p")
-animation = &"1"
+animation = &"QUARTER"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1050767804]
 replication_config = SubResource("SceneReplicationConfig_0yflk")

@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 	$Sprite.yay = $Sounds/yay.playing
 	if !$Sounds/yay.playing: $AnimationPlayer.play("RESET")
 	$Sprite.walking = walking
-	var anim = "l" + str(item - (ITEM.MAX + 1))
+	var anim = ITEM.Type.keys()[item]
 	$Cloud/Item.animation = anim
 	if multiplayer.get_unique_id() != id: return
 	$UI.show()

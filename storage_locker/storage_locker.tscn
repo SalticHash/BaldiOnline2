@@ -48,37 +48,34 @@ stream = ExtResource("4_b1om3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.5, 0.1)
 storage_slot = true
 item_id = 0
-type = "NONE"
 
 [node name="Collision" parent="Item1" index="0" unique_id=1670937426]
 shape = SubResource("BoxShape3D_upxoy")
 
 [node name="Sprite" parent="Item1" index="1" unique_id=1463689509]
-animation = &"0"
+animation = &"NONE"
 
 [node name="Item2" parent="." unique_id=943787314 instance=ExtResource("6_b1om3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.1)
 storage_slot = true
 item_id = 0
-type = "NONE"
 
 [node name="Collision" parent="Item2" index="0" unique_id=1670937426]
 shape = SubResource("BoxShape3D_upxoy")
 
 [node name="Sprite" parent="Item2" index="1" unique_id=1463689509]
-animation = &"0"
+animation = &"NONE"
 
 [node name="Item3" parent="." unique_id=317555156 instance=ExtResource("6_b1om3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.5, 0.1)
 storage_slot = true
 item_id = 0
-type = "NONE"
 
 [node name="Collision" parent="Item3" index="0" unique_id=1670937426]
 shape = SubResource("BoxShape3D_upxoy")
 
 [node name="Sprite" parent="Item3" index="1" unique_id=1463689509]
-animation = &"0"
+animation = &"NONE"
 
 [node name="SP" type="Marker3D" parent="." unique_id=1612106625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.55)
