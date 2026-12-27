@@ -176,7 +176,7 @@ func play_sound(sound: String, slug: String = ""):
 
 var detention: bool = false
 func send_to_detention(character: BaseController) -> void:
-	if character == self or character.type == Server.TYPE.PRINCIPAL or detention: return
+	if character == self or character.type == Server.TYPE.PRINCIPAL or detention or whistle_time > 0.0: return
 	if !targets.has(character): return
 	targets.erase(character)
 	detention = true
