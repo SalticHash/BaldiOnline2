@@ -62,6 +62,7 @@ const NORMAL = [
 	Type.TECHNO_BOOTS,
 	Type.KEYS,
 	Type.WHISTLE,
+	Type.BANANA,
 ]
 static func get_normal_id(exclude_quarter: bool = false):
 	var n = NORMAL.duplicate()
