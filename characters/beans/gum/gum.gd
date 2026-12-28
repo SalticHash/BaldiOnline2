@@ -16,6 +16,8 @@ func _physics_process(delta: float) -> void:
 	if hit or hit_wall: return
 	var direction := (transform.basis * Vector3.FORWARD).normalized()
 	position += direction * speed * delta
+	for b in $PushArea.has_overlapping_bodies():
+		position += b.velocity
 
 func on_hit(body: Node3D) -> void:
 	if body == gum_owner: return

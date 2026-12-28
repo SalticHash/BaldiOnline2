@@ -49,5 +49,14 @@ max_distance = 3.0
 stream = ExtResource("4_p7nvr")
 max_distance = 5.0
 
+[node name="PushArea" type="Area3D" parent="." unique_id=1402346438]
+collision_layer = 0
+collision_mask = 1073741824
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="PushArea" unique_id=1735290802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_soi8v")
+
 [node name="Disappear" type="Timer" parent="." unique_id=1154606023]
 wait_time = 10.0

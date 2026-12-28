@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	if collision:
 		var before_bounce = velocity
 		velocity = velocity.bounce(collision.get_normal())
-		if !velocity.is_equal_approx(before_bounce):
+		if !velocity.is_equal_approx(before_bounce) and slipped:
 			bounces -= 1
 			var dot = collision.get_normal().dot(velocity.normalized())
 			if bounces == 0 or abs(dot) > 0.95:
