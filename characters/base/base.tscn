@@ -488,6 +488,7 @@ offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-4, -2)
 offset_transform_scale = Vector2(5, 3)
 offset_transform_pivot_ratio = Vector2(0, 0)
+mouse_filter = 2
 texture = ExtResource("3_px8ho")
 expand_mode = 1
 

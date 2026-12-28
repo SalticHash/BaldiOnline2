@@ -139,7 +139,7 @@ func interacted():
 	if !is_multiplayer_authority(): return
 	if teleporting: return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
-	if obj.is_in_group("number_balloon"):
+	if obj and obj.is_in_group("number_balloon"):
 		var dir2balloon = global_position.direction_to(obj.global_position)
 		var dist2 = global_position.distance_squared_to(obj.global_position)
 		var dir = global_basis * Vector3.FORWARD
