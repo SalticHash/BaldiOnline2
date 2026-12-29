@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://ct55ed2upwnfk"]
+
+[ext_resource type="Script" uid="uid://bxcnisijth4l2" path="res://UI/slider/slider.gd" id="1_infpi"]
+[ext_resource type="Texture2D" uid="uid://bktyk806cic4f" path="res://UI/arrows/left_dither.tres" id="1_qvsb2"]
+[ext_resource type="Texture2D" uid="uid://c264pr6ugyj6t" path="res://UI/arrows/left.tres" id="2_infpi"]
+[ext_resource type="Texture2D" uid="uid://xxmtdmx7qf8v" path="res://UI/arrows/right_dither.tres" id="3_3ymmd"]
+[ext_resource type="Texture2D" uid="uid://c4osvcn7oddpd" path="res://UI/bar_dither.tres" id="4_qvsb2"]
+[ext_resource type="Texture2D" uid="uid://k08v422l0nq5" path="res://UI/arrows/right.tres" id="6_3ymmd"]
+
+[node name="Slider" type="Control" unique_id=812017997]
+layout_mode = 3
+anchor_right = 0.34583333
+anchor_bottom = 0.08888889
+script = ExtResource("1_infpi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bars" type="Control" parent="." unique_id=2041032562]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="1" type="TextureRect" parent="Bars" unique_id=571946714]
+layout_mode = 0
+anchor_left = 0.20481928
+anchor_right = 0.25301206
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="2" type="TextureRect" parent="Bars" unique_id=2078421613]
+layout_mode = 0
+anchor_left = 0.26506025
+anchor_right = 0.31325302
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="3" type="TextureRect" parent="Bars" unique_id=906379450]
+layout_mode = 0
+anchor_left = 0.3253012
+anchor_right = 0.37349397
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="4" type="TextureRect" parent="Bars" unique_id=433191581]
+layout_mode = 0
+anchor_left = 0.38554215
+anchor_right = 0.43373495
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="5" type="TextureRect" parent="Bars" unique_id=423747770]
+layout_mode = 0
+anchor_left = 0.44578314
+anchor_right = 0.4939759
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="6" type="TextureRect" parent="Bars" unique_id=437931717]
+layout_mode = 0
+anchor_left = 0.5060241
+anchor_right = 0.55421686
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="7" type="TextureRect" parent="Bars" unique_id=1889607923]
+layout_mode = 0
+anchor_left = 0.56626505
+anchor_right = 0.61445785
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="8" type="TextureRect" parent="Bars" unique_id=736506028]
+layout_mode = 0
+anchor_left = 0.62650603
+anchor_right = 0.67469877
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="9" type="TextureRect" parent="Bars" unique_id=1500684768]
+layout_mode = 0
+anchor_left = 0.686747
+anchor_right = 0.73493975
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="10" type="TextureRect" parent="Bars" unique_id=1807334356]
+layout_mode = 0
+anchor_left = 0.74698794
+anchor_right = 0.79518074
+anchor_bottom = 1.0
+texture = ExtResource("4_qvsb2")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Less" type="TextureButton" parent="." unique_id=1513643186]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.19277108
+anchor_bottom = 1.0
+texture_normal = ExtResource("1_qvsb2")
+texture_pressed = ExtResource("2_infpi")
+texture_hover = ExtResource("2_infpi")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="More" type="TextureButton" parent="." unique_id=613060047]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8072289
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_normal = ExtResource("3_3ymmd")
+texture_pressed = ExtResource("6_3ymmd")
+texture_hover = ExtResource("6_3ymmd")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Less" to="." method="_on_less_pressed"]
+[connection signal="pressed" from="More" to="." method="_on_more_pressed"]

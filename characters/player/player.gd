@@ -1,11 +1,5 @@
 extends BaseController
 
-var selecting_cooldown: float = 0.0
-var selecting: bool = false :
-	set(v):
-		selecting = v
-		if selecting: selecting_cooldown = 0.5
-
 var lost: bool = false
 var cursor_pos: int = 0
 const SPEED_RUN: float = 2.4
@@ -116,10 +110,11 @@ func entered_locker():
 @rpc("any_peer","call_local","reliable")
 func exit_locker():
 	if !is_server(): return
-	if is_instance_valid(locker): locker.play_sound.rpc()
+	if is_instance_valid(locker):
+		locker.play_sound.rpc()
+		Server.alert_baldi(78, self, locker.get_node("SP").global_position)
 	guilt_time = 1.0
 	guilt_reason = GUILT_REASON.LOCKERS
-	Server.alert_baldi(78, self, locker.get_node("SP").global_position)
 	locker = null
 	exited_locker.rpc()
 
@@ -248,7 +243,7 @@ func use_item(cursor):
 			
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			play_sound.rpc("banana")
-			inventory[cursor] = ITEM.Type.NONE
+			#inventory[cursor] = ITEM.Type.NONE
 			guilt_time = 1.0
 			guilt_reason = GUILT_REASON.EAT
 			return
@@ -290,7 +285,7 @@ func use_item(cursor):
 			return
 		ITEM.Type.PORTAL_POSTER:
 			if interact_id != &"tile" or !c.can_poster:
-				if !c.can_poster: invalid_use.rpc_id(id)
+				invalid_use.rpc_id(id)
 				return
 			inventory[cursor] = ITEM.Type.NONE
 			c.open_portal()
@@ -453,13 +448,7 @@ func _process(delta: float) -> void:
 	else:
 		$UI/Stamina.show()
 		$UI/Notebooks.show()
-	if selecting:
-		$Touch/VirtualJoystick.hide()
-		$UI.hide()
-		return
-	else:
-		$Touch/VirtualJoystick.show()
-		$UI.show()
+
 	if lost:
 		get_node("/root/Game/World/Skybox").hide()
 		var s = $Camera/Darkness.mesh.size.x
@@ -506,7 +495,6 @@ func _process(delta: float) -> void:
 	# Update inventory
 	update_inventory()
 	
-	if !selecting and selecting_cooldown > 0.0: selecting_cooldown -= delta
 	
 	interact()
 	if Input.is_action_just_pressed("use"):
@@ -544,7 +532,7 @@ func interact() -> void:
 	elif hovered_balloon:
 		hovered_balloon.hovered = false
 		hovered_balloon = null
-	if !Input.is_action_just_pressed("click") or selecting_cooldown > 0.0: return
+	if !Input.is_action_just_pressed("click") or (Settings.visible or Settings.selecting): return
 	interacted.rpc_id(1)
 	match interact_id:
 		&"item":

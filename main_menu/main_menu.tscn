@@ -144,6 +144,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_sounds/pressed_sound = ExtResource("7_6at21")
 texture_normal = ExtResource("4_6tl50")
 texture_pressed = ExtResource("5_t6bnd")
 texture_hover = ExtResource("5_t6bnd")
@@ -187,9 +188,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="Pressed" type="AudioStreamPlayer" parent="." unique_id=1106729365]
-stream = ExtResource("7_6at21")
 
 [node name="Exit" type="AudioStreamPlayer" parent="." unique_id=539147407]
 stream = ExtResource("8_og6xe")

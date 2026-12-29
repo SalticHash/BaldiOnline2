@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://c4osvcn7oddpd"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wkss5"]
+load_path = "res://.godot/imported/MenuBarSheet.png-1c2e9ff9a50e6ed0c1088952bcaedbce.ctex"
+
+[resource]
+atlas = SubResource("CompressedTexture2D_wkss5")
+region = Rect2(8, 0, 8, 32)

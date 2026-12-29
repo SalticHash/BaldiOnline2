@@ -72,6 +72,9 @@ const entities = [
 
 func _spawn_player(data) -> Node:
 	var type = data.get("type")
+	if $Players.has_node(str(data.get("id", -1))):
+		push_warning("Double spawn")
+		return
 	var player = entities[type].instantiate()
 	player.id = data.get("id")
 	player.name = str(data.get("id"))

@@ -1,75 +1,33 @@
 [gd_scene format=3 uid="uid://il7jgupvin75"]
 
 [ext_resource type="Script" uid="uid://qgmieiyyup2d" path="res://UI/setting_menu.gd" id="1_80a2v"]
-[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="2_bh3j5"]
-[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="3_mn6w0"]
+[ext_resource type="Theme" uid="uid://dpbodlhytvyd7" path="res://UI/theme.tres" id="1_fvsn7"]
+[ext_resource type="Texture2D" uid="uid://00pys5e4vbpm" path="res://UI/CheckBoxMarked.png" id="2_fvsn7"]
+[ext_resource type="Texture2D" uid="uid://b8g44awrdfxl8" path="res://UI/CheckBox.png" id="3_15b7j"]
+[ext_resource type="Texture2D" uid="uid://kbc27cf3w1pr" path="res://UI/OptionsClipboard.png" id="4_78ss6"]
 [ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="4_jqcb0"]
-[ext_resource type="Texture2D" uid="uid://crt32tmfnoy7j" path="res://select_screen/Grabber.png" id="4_mn6w0"]
-[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="5_jqcb0"]
+[ext_resource type="Texture2D" uid="uid://bktyk806cic4f" path="res://UI/arrows/left_dither.tres" id="6_63evs"]
+[ext_resource type="Texture2D" uid="uid://c264pr6ugyj6t" path="res://UI/arrows/left.tres" id="7_ilxf4"]
+[ext_resource type="Texture2D" uid="uid://xxmtdmx7qf8v" path="res://UI/arrows/right_dither.tres" id="8_fvsn7"]
+[ext_resource type="Texture2D" uid="uid://cuw6xg7ji8dka" path="res://UI/back_dither.tres" id="9_3bdrp"]
+[ext_resource type="PackedScene" uid="uid://ct55ed2upwnfk" path="res://UI/slider/slider.tscn" id="9_78ss6"]
+[ext_resource type="Texture2D" uid="uid://k08v422l0nq5" path="res://UI/arrows/right.tres" id="9_nnlw7"]
+[ext_resource type="Texture2D" uid="uid://di8kumeqtvr2n" path="res://UI/back.tres" id="10_h82co"]
+[ext_resource type="Texture2D" uid="uid://35he7up754ed" path="res://main_menu/exit_transparent.png" id="16_xnwap"]
+[ext_resource type="Texture2D" uid="uid://8y6no6eacpl5" path="res://main_menu/exit.png" id="17_s02xw"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_8ngv6"]
-font = ExtResource("2_bh3j5")
-font_size = 36
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_423ej"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_jh3y0"]
-font = ExtResource("3_mn6w0")
-font_size = 24
+[sub_resource type="LabelSettings" id="LabelSettings_h82co"]
+font = ExtResource("4_jqcb0")
+font_size = 12
+font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3pt1a"]
-bg_color = Color(0.09573028, 0.09573028, 0.09573028, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_top = 8.0
-expand_margin_bottom = 8.0
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jh3y0"]
-bg_color = Color(0, 0.7172749, 0.3767534, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-corner_detail = 20
-expand_margin_top = 8.0
-expand_margin_bottom = 8.0
-anti_aliasing = false
-
-[sub_resource type="LabelSettings" id="LabelSettings_exjv2"]
-font = ExtResource("5_jqcb0")
-font_size = 18
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jh3y0"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1d8oa"]
-bg_color = Color(0, 0, 0, 0.92600006)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bh3j5"]
-bg_color = Color(0.7845677, 1, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn6w0"]
-content_margin_left = 16.0
-content_margin_top = 2.0
-content_margin_right = 16.0
-content_margin_bottom = 2.0
-bg_color = Color(1, 1, 1, 1)
-
-[sub_resource type="Theme" id="Theme_jh3y0"]
-default_font = ExtResource("4_jqcb0")
-Button/colors/font_color = Color(0, 0, 0, 1)
-Button/colors/font_focus_color = Color(0, 0, 0, 1)
-Button/colors/font_hover_color = Color(3.7142645e-08, 3.7142723e-08, 3.7142893e-08, 1)
-Button/colors/font_hover_pressed_color = Color(4.0773543e-06, 4.0773543e-06, 4.077354e-06, 1)
-Button/colors/font_pressed_color = Color(0, 0, 0, 1)
-Button/styles/focus = SubResource("StyleBoxFlat_bh3j5")
-Button/styles/hover = SubResource("StyleBoxFlat_mn6w0")
-Button/styles/normal = SubResource("StyleBoxFlat_mn6w0")
-Button/styles/pressed = SubResource("StyleBoxFlat_mn6w0")
+[sub_resource type="LabelSettings" id="LabelSettings_s02xw"]
+font = ExtResource("4_jqcb0")
+font_size = 12
+font_color = Color(0, 0, 0, 1)
 
 [node name="SettingsMenu" type="Control" unique_id=1639388330]
 z_index = 2
@@ -79,9 +37,32 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_fvsn7")
 script = ExtResource("1_80a2v")
 
-[node name="Panel" type="Panel" parent="." unique_id=1646328741]
+[node name="All" type="HBoxContainer" parent="." unique_id=113503069]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 0
+
+[node name="Left" type="ColorRect" parent="All" unique_id=1038850255]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
+
+[node name="BG" type="TextureRect" parent="All" unique_id=380980008]
+layout_mode = 2
+texture = ExtResource("4_78ss6")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Color" type="ColorRect" parent="All/BG" unique_id=1282822788]
+show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,268 +70,256 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Settings" type="HBoxContainer" parent="." unique_id=202313245]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.06203317
-anchor_top = 0.074
-anchor_right = 0.93796694
-anchor_bottom = 0.92600006
-offset_left = 0.22399902
-offset_top = 0.048000336
-offset_right = -0.2241211
-offset_bottom = -0.048034668
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 32
-
-[node name="IPList" type="ItemList" parent="Settings" unique_id=465945328]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("2_bh3j5")
-theme_override_font_sizes/font_size = 24
-allow_reselect = true
-
-[node name="UI" type="VBoxContainer" parent="Settings" unique_id=2072288126]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="Label" type="Label" parent="Settings/UI" unique_id=1022681576]
-layout_mode = 2
-text = "Settings"
-label_settings = SubResource("LabelSettings_8ngv6")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SensitivityLabel" type="Label" parent="Settings/UI" unique_id=1105067375]
-layout_mode = 2
-text = "Camera Sensitivity: "
-label_settings = SubResource("LabelSettings_jh3y0")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Slider1" type="HBoxContainer" parent="Settings/UI" unique_id=1139597981]
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-alignment = 1
-
-[node name="Sensitivity" type="HSlider" parent="Settings/UI/Slider1" unique_id=749985781]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-theme_override_icons/grabber = ExtResource("4_mn6w0")
-theme_override_icons/grabber_highlight = ExtResource("4_mn6w0")
-theme_override_styles/slider = SubResource("StyleBoxFlat_3pt1a")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_jh3y0")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jh3y0")
-min_value = 0.1
-max_value = 10.0
-step = 0.05
-value = 1.0
-exp_edit = true
-
-[node name="SensitivityValue" type="Label" parent="Settings/UI/Slider1" unique_id=1529445507]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(64, 0)
-layout_mode = 2
-text = "(1.000)"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="GUIScaleLabel" type="Label" parent="Settings/UI" unique_id=218293359]
-layout_mode = 2
-text = "GUI Scale: "
-label_settings = SubResource("LabelSettings_jh3y0")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Slider2" type="VBoxContainer" parent="Settings/UI" unique_id=1847828506]
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-alignment = 1
-
-[node name="GUIScale" type="HSlider" parent="Settings/UI/Slider2" unique_id=293218139]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-theme_override_icons/grabber = ExtResource("4_mn6w0")
-theme_override_icons/grabber_highlight = ExtResource("4_mn6w0")
-theme_override_styles/slider = SubResource("StyleBoxFlat_3pt1a")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_jh3y0")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jh3y0")
-max_value = 6.0
-step = 0.5
-value = 3.0
-tick_count = 7
-ticks_on_borders = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Settings/UI/Slider2" unique_id=714731476]
-visible = false
-custom_minimum_size = Vector2(608.622, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 64
-alignment = 1
-
-[node name="Hint1" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=1409063829]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "1/4"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Hint4" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=56646054]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "1/3"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Hint7" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=1061989211]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "1/2"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Hint9" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=3499922]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "1"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Hint10" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=2116245100]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "2"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Hint13" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=1271706133]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "3"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Hint15" type="Label" parent="Settings/UI/Slider2/HBoxContainer" unique_id=426084096]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "4"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Separator" type="HSeparator" parent="Settings/UI" unique_id=1925819303]
-layout_mode = 2
-theme_override_constants/separation = 13
-theme_override_styles/separator = SubResource("StyleBoxEmpty_jh3y0")
-
-[node name="Close" type="Button" parent="Settings/UI" unique_id=1791650977]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_jqcb0")
-theme_override_font_sizes/font_size = 18
-text = "Exit settings"
-
-[node name="Separator2" type="HSeparator" parent="Settings/UI" unique_id=1884155010]
-layout_mode = 2
-theme_override_constants/separation = 3
-theme_override_styles/separator = SubResource("StyleBoxEmpty_jh3y0")
-
-[node name="Exit" type="Button" parent="Settings/UI" unique_id=1547440331]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_jqcb0")
-theme_override_font_sizes/font_size = 18
-text = "Exit"
-
-[node name="GUIScaleWarning" type="Panel" parent="." unique_id=1027432644]
+[node name="GeneralSettings" type="Control" parent="All/BG" unique_id=1222071061]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3142361
-anchor_top = 0.17438272
-anchor_right = 0.6857639
-anchor_bottom = 0.8256173
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_1d8oa")
+
+[node name="SensLabel" type="Label" parent="All/BG/GeneralSettings" unique_id=1696949854]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20416667
+anchor_top = 0.5
+anchor_right = 0.49791667
+anchor_bottom = 0.5777778
+offset_bottom = -1.5258789e-05
+text = "Camera Sens"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+
+[node name="SensSlider" parent="All/BG/GeneralSettings" unique_id=996419751 instance=ExtResource("9_78ss6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.51666665
+anchor_top = 0.49999997
+anchor_right = 0.8625
+anchor_bottom = 0.5888888
+min_value = 0.5
+max_value = 5.0
+
+[node name="SkipLabel" type="Label" parent="All/BG/GeneralSettings" unique_id=1066941066]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5541667
+anchor_top = 0.87777776
+anchor_right = 0.79200006
+anchor_bottom = 0.95600003
+offset_right = -0.16003418
+offset_bottom = -0.16000366
+text = "Skip Intro"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+
+[node name="SkipLabelUnderline" type="ColorRect" parent="All/BG/GeneralSettings/SkipLabel" unique_id=199881876]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0714285
+anchor_right = 0.98245615
+anchor_bottom = 1.1428574
+color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GUIScaleWarning" unique_id=1738202777]
+[node name="SkipIntro" type="TextureButton" parent="All/BG/GeneralSettings" unique_id=1536150088]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.77916664
+anchor_top = 0.85555553
+anchor_right = 0.87916666
+anchor_bottom = 0.98888886
+layout_direction = 2
+toggle_mode = true
+texture_normal = ExtResource("3_15b7j")
+texture_pressed = ExtResource("2_fvsn7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SkipExpandButton" type="Button" parent="All/BG/GeneralSettings" unique_id=2053064849]
+layout_mode = 0
+anchor_left = 0.5375
+anchor_top = 0.8666667
+anchor_right = 0.87291664
+anchor_bottom = 0.9777778
+theme_override_styles/normal = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/hover = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/focus = SubResource("StyleBoxFlat_423ej")
+metadata/_edit_use_anchors_ = true
+
+[node name="Exit" type="TextureButton" parent="All/BG/GeneralSettings" unique_id=834368168]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12916666
+anchor_top = 0.82222223
+anchor_right = 0.2625
+anchor_bottom = 1.0
+grow_vertical = 0
+texture_normal = ExtResource("16_xnwap")
+texture_pressed = ExtResource("17_s02xw")
+texture_hover = ExtResource("17_s02xw")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ExitLabel" type="Label" parent="All/BG/GeneralSettings/Exit" unique_id=58518564]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32812503
+anchor_top = -0.15625
+anchor_right = 0.67187506
+anchor_bottom = 0.078125
+text = "Exit"
+label_settings = SubResource("LabelSettings_h82co")
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 12
+metadata/_edit_use_anchors_ = true
+
+[node name="IPSettings" type="Control" parent="All/BG" unique_id=1537450522]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 1
 
-[node name="Label" type="Label" parent="GUIScaleWarning/VBoxContainer" unique_id=177628201]
-layout_mode = 2
-text = "GUI Scale"
-label_settings = SubResource("LabelSettings_8ngv6")
+[node name="IPList" type="ItemList" parent="All/BG/IPSettings" unique_id=465945328]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1625
+anchor_top = 0.34166667
+anchor_right = 0.84375
+anchor_bottom = 0.9722222
+size_flags_horizontal = 3
+allow_reselect = true
+text_overrun_behavior = 5
+item_count = 7
+item_0/text = "192.128.32.32 "
+item_1/text = "192.128.32.32 "
+item_2/text = "192.128.32.32 "
+item_3/text = "192.128.32.32 "
+item_4/text = "192.128.32.32 "
+item_5/text = "192.128.192.128.32.32 19.32 "
+item_6/text = "192.128.192.128.32.32 19.32 "
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="Label" parent="All/BG" unique_id=1175418088]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 55.999996)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.40625
+anchor_top = 0.14861113
+anchor_right = 0.59791666
+anchor_bottom = 0.30416667
+text = "General Settings"
+horizontal_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+
+[node name="Right" type="Label" parent="All/BG" unique_id=935786790]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 34)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.709375
+anchor_top = 0.14722222
+anchor_right = 0.8364583
+anchor_bottom = 0.24444444
+offset_right = 3.0
+offset_bottom = -1.0
+text = "IP Settings"
+label_settings = SubResource("LabelSettings_s02xw")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+minimum_font_size = 12
+metadata/_edit_use_anchors_ = true
 
-[node name="GUIScaleText" type="Label" parent="GUIScaleWarning/VBoxContainer" unique_id=1832156797]
+[node name="Left" type="Label" parent="All/BG" unique_id=1164227976]
 unique_name_in_owner = true
-layout_mode = 2
-text = "Set to: 1.0x"
-label_settings = SubResource("LabelSettings_jh3y0")
+custom_minimum_size = Vector2(64, 34)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.159375
+anchor_top = 0.14722222
+anchor_right = 0.28645834
+anchor_bottom = 0.23888889
+label_settings = SubResource("LabelSettings_s02xw")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+minimum_font_size = 12
+metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GUIScaleWarning/VBoxContainer" unique_id=1732078218]
-layout_mode = 2
-theme = SubResource("Theme_jh3y0")
-alignment = 1
+[node name="ChangeMenuLeft" type="TextureButton" parent="All/BG" unique_id=1144548569]
+layout_mode = 0
+anchor_left = 0.3
+anchor_top = 0.14722222
+anchor_right = 0.36666667
+anchor_bottom = 0.2361111
+texture_normal = ExtResource("6_63evs")
+texture_pressed = ExtResource("7_ilxf4")
+texture_hover = ExtResource("7_ilxf4")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="ApplyGUIScale" type="Button" parent="GUIScaleWarning/VBoxContainer/HBoxContainer" unique_id=1063763403]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Accept"
+[node name="ChangeMenuRight" type="TextureButton" parent="All/BG" unique_id=1840579054]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6333333
+anchor_top = 0.14722222
+anchor_right = 0.7
+anchor_bottom = 0.2361111
+texture_normal = ExtResource("8_fvsn7")
+texture_pressed = ExtResource("9_nnlw7")
+texture_hover = ExtResource("9_nnlw7")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="RevertGUIScale" type="Button" parent="GUIScaleWarning/VBoxContainer/HBoxContainer" unique_id=699367454]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Revert"
+[node name="Back" type="TextureButton" parent="All/BG" unique_id=1656211433]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.0027777778
+anchor_right = 0.06666667
+anchor_bottom = 0.09166667
+offset_top = -1.0
+offset_bottom = -1.0
+texture_normal = ExtResource("9_3bdrp")
+texture_pressed = ExtResource("10_h82co")
+texture_hover = ExtResource("10_h82co")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="Hint1" type="Label" parent="GUIScaleWarning/VBoxContainer" unique_id=641100996]
+[node name="Right" type="ColorRect" parent="All" unique_id=1062685393]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Returning to original in..."
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
+color = Color(0, 0, 0, 1)
 
-[node name="GUIScaleRevertTime" type="Label" parent="GUIScaleWarning/VBoxContainer" unique_id=184039822]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "5s"
-label_settings = SubResource("LabelSettings_exjv2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="GUITimer" type="Timer" parent="GUIScaleWarning" unique_id=1390218635]
-unique_name_in_owner = true
-wait_time = 5.0
-one_shot = true
+[connection signal="value_changed" from="All/BG/GeneralSettings/SensSlider" to="." method="sensitivity_value_changed"]
+[connection signal="mouse_entered" from="All/BG/GeneralSettings/SkipExpandButton" to="." method="_on_skip_expand_button_mouse_entered"]
+[connection signal="mouse_exited" from="All/BG/GeneralSettings/SkipExpandButton" to="." method="_on_skip_expand_button_mouse_exited"]
+[connection signal="pressed" from="All/BG/GeneralSettings/SkipExpandButton" to="." method="_on_skip_expand_button_pressed"]
+[connection signal="pressed" from="All/BG/GeneralSettings/Exit" to="." method="exit"]
+[connection signal="item_selected" from="All/BG/IPSettings/IPList" to="." method="_on_ip_selected"]
+[connection signal="pressed" from="All/BG/ChangeMenuLeft" to="." method="_on_change_menu_left_pressed"]
+[connection signal="pressed" from="All/BG/ChangeMenuRight" to="." method="_on_change_menu_right_pressed"]
+[connection signal="pressed" from="All/BG/Back" to="." method="close"]

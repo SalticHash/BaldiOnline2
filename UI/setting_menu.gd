@@ -1,23 +1,22 @@
 extends Control
 
+var selecting: bool = false
+var entering_main_manually: bool = false
 
 var screen_sensitivity: float = 1.0
 var flee: bool = false
-var skip_main_menu: bool = true
-var username: String = ""
+var skip_main_menu: bool = false
+var username: String = "NULL"
 var character: int = 0
 var skin: int = 0
 var last_ip: String = ""
+
+var voice_chat_active: bool = false
+var mic_active: bool = false
 func _ready() -> void:
-	load_settings()
 	hide()
-	%Sensitivity.value_changed.connect(sensitivity_value_changed)
-	%Close.pressed.connect(close)
-	%Exit.pressed.connect(exit)
-	%IPList.item_selected.connect(func(index):
-		DisplayServer.clipboard_set(%IPList.get_item_text(index)))
-	gui_scale_signals()
-	size_changed()
+	load_settings()
+	get_window().size_changed.connect(refresh_gui_scale)
 	get_tree().tree_changed.connect(func(): move_to_front.call_deferred())
 
 func exit() -> void:
@@ -31,98 +30,52 @@ func exit() -> void:
 	get_node("/root/Game").disconnect_multiplayer()
 
 func open() -> void:
+	if Settings.selecting: return
 	show()
 	if Server.is_server():
+		menu_names = ["General Settings", "IP Settings"]
+		menus = [%GeneralSettings, %IPSettings]
 		%IPList.show()
 		%IPList.clear()
 		for ip in IP.get_local_addresses():
 			%IPList.add_item(ip)
 	else:
-		%IPList.hide()
+		menu_names = ["General Settings"]
+		menus = [%GeneralSettings]
+	
+	%Exit.visible = Server.is_peer_connected()
+	
+	menu_page = menu_page
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func close() -> void:
 	hide()
 
 func _process(_delta: float) -> void:
-	gui_scale = get_window().size.y / 360.0
-	update_timer_text()
 	if Input.is_action_just_pressed("open_settings"):
 		if visible: close()
 		else: open()
 
 func sensitivity_value_changed(value: float) -> void:
-	%SensitivityValue.text = "(%.3f)" % value
 	screen_sensitivity = value
 	save_settings()
 
 
-#region GUI_SCALE
-var warning: bool = false
-var last_gui_scale: float = 1.0
+func refresh_gui_scale() -> void:
+	gui_scale = get_window().size.y / 360.0
+
 signal gui_scale_changed
 var gui_scale: float = 1.0 :
 	set(v): 
 		if v == gui_scale: return
 		gui_scale = v
+		%IPList.add_theme_font_size_override("font_size", 17 * gui_scale)
 		gui_scale_changed.emit()
-
-func gui_scale_signals() -> void:
-	%GUIScale.drag_ended.connect(drag_gui_scale)
-	%ApplyGUIScale.pressed.connect(apply_gui_scale)
-	%GUITimer.timeout.connect(revert_gui_scale)
-	%RevertGUIScale.pressed.connect(revert_gui_scale)
-	gui_scale_changed.connect(size_changed)
-	get_window().size_changed.connect(size_changed)
-
-func size_changed() -> void:
-	var window_size = get_window().size
-	anchor_bottom = 0.0
-	anchor_left = 0.0
-	anchor_right = 0.0
-	anchor_top = 0.0
-	set_deferred(&"size", window_size / gui_scale)
-	set_deferred(&"position", Vector2.ZERO)
-	scale = gui_scale * Vector2.ONE
-
-func drag_gui_scale(value_changed: bool) -> void:
-	if !value_changed: return
-	if warning: return
-	var v = %GUIScale.value
-	var rv = (v - 2) if v >= 3 else (1.0 / ((2 - v) + 2))
-	last_gui_scale = gui_scale
-	gui_scale = rv
-	%GUIScaleText.text = "Set to: %.2fx" % rv
-	$GUIScaleWarning.show()
-	warning = true
-	$Settings.hide()
-	%GUITimer.start()
-
-func apply_gui_scale() -> void:
-	warning = false
-	save_settings()
-	%GUIScaleWarning.hide()
-	%GUITimer.stop()
-	$Settings.show()
-
-func revert_gui_scale() -> void:
-	warning = false
-	gui_scale = last_gui_scale
-	var lv = last_gui_scale
-	%GUIScale.value = (lv + 2) if lv >= 1.0 else (2.0 - (1.0 / (lv))) + 2
-	%GUIScaleWarning.hide()
-	%GUITimer.stop()
-	$Settings.show()
-	
-
-func update_timer_text() -> void:
-	%GUIScaleRevertTime.text = "%ds" % (%GUITimer.time_left + 1.0)
-#endregion
 
 #region SAVING
 func save_settings():
 	var save_file = FileAccess.open("user://settings.json", FileAccess.WRITE)
-	var json_string = JSON.stringify({"screen_sensitivity": screen_sensitivity, "flee": flee, "username": username, "character": character, "skin": skin})
+	var json_string = JSON.stringify({"screen_sensitivity": screen_sensitivity, "flee": flee, "username": username, "character": character, "skin": skin, "skip_main_menu": skip_main_menu})
 	save_file.store_string(json_string)
 
 func load_settings():
@@ -145,9 +98,42 @@ func load_settings():
 	flee = data.get("flee", false)
 	character = data.get("character", 0)
 	skin = data.get("skin", 0)
-	username = data.get("username", "")
-	screen_sensitivity = data.get("screen_sensitivity", 1.0)
-	%SensitivityValue.text = "(%.3f)" % screen_sensitivity
-	%Sensitivity.value = screen_sensitivity
-	%GUIScale.value = gui_scale
+	username = data.get("username", "Player #%d" % randi())
+	screen_sensitivity = data.get("screen_sensitivity", 2.5)
+	skip_main_menu = data.get("skip_main_menu", false)
+	%SkipIntro.button_pressed = skip_main_menu
+	%SensSlider.set_bar_on_value(screen_sensitivity)
 #endregion
+
+var menu_names = ["General Settings", "IP Settings"]
+@onready var menus = [%GeneralSettings, %IPSettings]
+var menu_page: int = 0 :
+	set(v):
+		menu_page = wrapi(v, 0, menus.size())
+		%Title.text = menu_names[menu_page]
+		%Right.text = menu_names[wrapi(menu_page + 1, 0, menus.size())]
+		%Left.text = menu_names[wrapi(menu_page - 1, 0, menus.size())]
+		if !is_node_ready(): return
+		for menu in menus:
+			menu.hide()
+		menus[menu_page].show()
+
+func _on_change_menu_left_pressed() -> void:
+	menu_page -= 1
+
+
+func _on_change_menu_right_pressed() -> void:
+	menu_page += 1
+
+
+func _on_ip_selected(index: int) -> void:
+	DisplayServer.clipboard_set(%IPList.get_item_text(index))
+	%IPList.deselect_all()
+
+
+func _on_skip_expand_button_pressed() -> void:
+	%SkipIntro.button_pressed = !%SkipIntro.button_pressed
+	skip_main_menu = %SkipIntro.button_pressed
+	save_settings()
+func _on_skip_expand_button_mouse_entered() -> void: %SkipLabelUnderline.show()
+func _on_skip_expand_button_mouse_exited() -> void: %SkipLabelUnderline.hide()

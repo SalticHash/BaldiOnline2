@@ -8,24 +8,20 @@ var skin = 0 :
 		%Student.texture = load("select_screen/thumb/students/%d.png" % skin)
 
 func _ready() -> void:
-	$Username/LineEdit.text_changed.connect(_on_username_text_submitted)
 	%Go.pressed.connect(close)
-	for i in range(9):
+	for i in range(10):
 		var button = %Buttons.get_child(i)
 		var bg = %Background.get_child(i)
 		button.pressed.connect(_on_character_item_selected.bind(i))
 		bg.gui_input.connect(bg_select_input.bind(i))
 
-	await multiplayer.connected_to_server
-	if Settings.username == "":
-		$Username/LineEdit.text = "Player #" + str(multiplayer.get_unique_id())
-		_on_username_text_submitted($Username/LineEdit.text)
-
 func bg_select_input(event: InputEvent, idx: int):
+	var button = %Buttons.get_child(idx)
 	if event is InputEventMouseButton and event.is_pressed(): 
-		_on_character_item_selected(idx)
+		button.press()
 	if event is InputEventScreenTouch and event.is_pressed():
-		_on_character_item_selected(idx)
+		button.press()
+
 func _on_character_item_selected(index: int) -> void:
 	if index == selected_idx:
 		if index == 2: skin += 1
@@ -35,25 +31,23 @@ func _on_character_item_selected(index: int) -> void:
 	%Background.get_child(index).color = Color.RED
 	Settings.character = selected_idx
 	Settings.skin = skin
-	get_parent().selected_character.rpc_id(1, index, skin if index == 2 else 0)
-	$Pressed.play()
+	if Server.is_peer_connected(): get_parent().selected_character.rpc_id(1, index, skin if index == 2 else 0)
 
-func _on_username_text_submitted(new_text: String) -> void:
+func _on_username_changed(new_text: String) -> void:
 	Settings.username = new_text
-	get_parent().selected_name.rpc_id(1, new_text)
-	$Username/InputText.text = $Username/LineEdit.text
-	$Type.play()
+	if Server.is_peer_connected(): get_parent().selected_name.rpc_id(1, new_text)
 
 func open():
+	Settings.selecting = true
+	%Background.get_child(selected_idx).color = Color.WHITE
+	selected_idx = Settings.character
+	%Background.get_child(selected_idx).color = Color.RED
+	skin = Settings.skin
+	%Username.set_text(Settings.username)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	show()
 
 func close():
 	Settings.save_settings()
-	$Go.play()
-	Server.get_id_instance(multiplayer.get_unique_id()).selecting = false
+	Settings.selecting = false
 	hide()
-
-func _process(_delta: float) -> void:
-	$Username/LineEdit.deselect()
-	$Username/LineEdit.caret_column = $Username/LineEdit.text.length()

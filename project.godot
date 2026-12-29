@@ -40,8 +40,8 @@ window/size/viewport_width=480
 window/size/viewport_height=360
 window/size/mode=3
 window/stretch/aspect="ignore"
-mouse_cursor/custom_image="uid://trf58n7cv1fj"
-mouse_cursor/custom_image_hotspot=Vector2(24, 19)
+mouse_cursor/custom_image="uid://mdrch4tsht4l"
+mouse_cursor/custom_image_hotspot=Vector2(20, 2)
 
 [editor_plugins]
 

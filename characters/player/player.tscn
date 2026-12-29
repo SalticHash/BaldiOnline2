@@ -411,6 +411,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="NameLabel" parent="." index="3" unique_id=1285109512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84381783, 0)
+alpha_cut = 1
 texture_filter = 0
 modulate = Color(0, 0, 0, 1)
 text = "<name>"

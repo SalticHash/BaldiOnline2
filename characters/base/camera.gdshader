@@ -25,10 +25,9 @@ void fragment() {
 	world_pos += normalize(CAMERA_POSITION_WORLD - world_pos) * 0.01;
 
 	vec2 map_uv = (world_pos.xz - map_origin) / map_size;
-	float strength = texture(light_map, map_uv).r;
+	vec3 col = texture(light_map, map_uv).rgb;
+	ALBEDO = col;
 	#if CURRENT_RENDERER == RENDERER_MOBILE
-	ALBEDO = vec3(pow(strength, 2.2) * 2.0);
-	#else
-	ALBEDO = vec3(pow(strength, 2.2));
+	ALBEDO *= 2.0;
 	#endif
 }

@@ -5,6 +5,8 @@ extends Node3D
 
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
+	if name == "Lobby":
+		place_lights()
 	Server.start_party.connect(start_party)
 	Server.start_fog.connect(start_fog)
 	$PrincipalOffice/EndParty.timeout.connect(end_party)
@@ -95,11 +97,17 @@ func place_lights():
 	min_cell = Vector2i(min_x, min_z)
 	var width = max_x - min_x + 1
 	var height = max_z - min_z + 1
-
-	light_img = Image.create_empty(width, height, false, Image.FORMAT_L8)
-	light_img.fill(Color.WHITE)
-
-	light_tex = ImageTexture.create_from_image(light_img)
+	
+	if name == "Lobby":
+		light_img = load("res://light2.png").get_image()
+		light_tex = ImageTexture.create_from_image(light_img)
+	else:
+		light_img = Image.create_empty(width, height, false, Image.FORMAT_L8)
+		light_img.fill(Color.WHITE)
+		light_tex = ImageTexture.create_from_image(light_img)
+	#for cell in floor_cells:
+	#	set_cell_light(cell, 1.0)
+	#light_img.save_png("res://light.png")
 
 	var origin = Vector2(min_cell.x, min_cell.y)
 	var size = Vector2(width, height)

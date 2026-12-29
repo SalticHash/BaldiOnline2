@@ -3,19 +3,16 @@
 [ext_resource type="Script" uid="uid://b4qtvrrr8kdou" path="res://multiplayer/multiplayer.gd" id="1_jiv4u"]
 [ext_resource type="Texture2D" uid="uid://dpo8qfntyypp8" path="res://select_screen/Room Selection Screen.png" id="2_nhdnw"]
 [ext_resource type="Texture2D" uid="uid://cb8cpxqcgf4m3" path="res://select_screen/Room Selection Screen (Opened).png" id="3_uwdxy"]
-[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="4_0u810"]
-[ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="5_rw2oe"]
+[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="6_hy4vt"]
 [ext_resource type="AudioStream" uid="uid://c5khv4abga2ld" path="res://item/ItemPickup.wav" id="7_hy4vt"]
 [ext_resource type="PackedScene" uid="uid://d10g522cmmyit" path="res://select_screen/select_pad.tscn" id="7_kvucw"]
 [ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/world.tscn" id="7_pg840"]
+[ext_resource type="Texture2D" uid="uid://cuw6xg7ji8dka" path="res://UI/back_dither.tres" id="8_hy4vt"]
+[ext_resource type="PackedScene" uid="uid://m6nuercttiul" path="res://UI/line_edit/line_edit.tscn" id="9_kf40g"]
+[ext_resource type="Texture2D" uid="uid://di8kumeqtvr2n" path="res://UI/back.tres" id="9_wy0l8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uwdxy"]
-atlas = ExtResource("2_nhdnw")
-region = Rect2(203, 21, 114, 193)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rw2oe"]
-atlas = ExtResource("3_uwdxy")
-region = Rect2(203, 21, 114, 193)
+[sub_resource type="Theme" id="Theme_mvfl2"]
+BaseButton/sounds/pressed_sound = ExtResource("7_hy4vt")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_50t2w"]
 atlas = ExtResource("2_nhdnw")
@@ -25,16 +22,26 @@ region = Rect2(43, 22, 105, 189)
 atlas = ExtResource("3_uwdxy")
 region = Rect2(43, 22, 105, 189)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwdxy"]
+atlas = ExtResource("2_nhdnw")
+region = Rect2(203, 21, 114, 193)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rw2oe"]
+atlas = ExtResource("3_uwdxy")
+region = Rect2(203, 21, 114, 193)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey6gi"]
+atlas = ExtResource("2_nhdnw")
+region = Rect2(363, 22, 105, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbww0"]
+atlas = ExtResource("3_uwdxy")
+region = Rect2(363, 22, 105, 189)
+
 [node name="Game" type="Node" unique_id=1826616497]
 script = ExtResource("1_jiv4u")
 
-[node name="Pressed" type="AudioStreamPlayer" parent="." unique_id=302840820]
-stream = ExtResource("7_hy4vt")
-
 [node name="World" parent="." unique_id=330580091 instance=ExtResource("7_pg840")]
-
-[node name="SelectPad" parent="." unique_id=1189564848 instance=ExtResource("7_kvucw")]
-visible = false
 
 [node name="UI" type="Control" parent="." unique_id=1044657320]
 process_mode = 3
@@ -45,6 +52,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = SubResource("Theme_mvfl2")
 
 [node name="All" type="HBoxContainer" parent="UI" unique_id=96494705]
 layout_mode = 1
@@ -66,26 +74,6 @@ texture = ExtResource("2_nhdnw")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Host" type="TextureButton" parent="UI/All/BG" unique_id=1137681370]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.423
-anchor_top = 0.058000002
-anchor_right = 0.66
-anchor_bottom = 0.59000003
-offset_left = -0.040008545
-offset_top = 0.11999893
-offset_right = 0.19998169
-offset_bottom = 1.5999908
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = SubResource("AtlasTexture_uwdxy")
-texture_pressed = SubResource("AtlasTexture_rw2oe")
-texture_hover = SubResource("AtlasTexture_rw2oe")
-texture_focused = SubResource("AtlasTexture_rw2oe")
-stretch_mode = 0
-
 [node name="Connect" type="TextureButton" parent="UI/All/BG" unique_id=231251671]
 unique_name_in_owner = true
 layout_mode = 1
@@ -106,44 +94,90 @@ texture_hover = SubResource("AtlasTexture_0u810")
 texture_focused = SubResource("AtlasTexture_0u810")
 stretch_mode = 0
 
-[node name="Remote" type="LineEdit" parent="UI/All/BG" unique_id=849003175]
+[node name="Host" type="TextureButton" parent="UI/All/BG" unique_id=1137681370]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.34500003
-anchor_top = 0.77900004
-anchor_right = 0.83800006
-anchor_bottom = 0.878
-offset_left = 0.55996704
-offset_top = 0.2079773
-offset_right = -0.37609863
-offset_bottom = 0.56796265
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("4_0u810")
-theme_override_font_sizes/font_size = 24
-placeholder_text = "Remote Host"
-caret_blink = true
-caret_blink_interval = 0.5
+anchor_left = 0.423
+anchor_top = 0.058000002
+anchor_right = 0.66
+anchor_bottom = 0.59000003
+offset_left = -0.040008545
+offset_top = 0.11999893
+offset_right = 0.19998169
+offset_bottom = 1.5999908
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_uwdxy")
+texture_pressed = SubResource("AtlasTexture_rw2oe")
+texture_hover = SubResource("AtlasTexture_rw2oe")
+texture_focused = SubResource("AtlasTexture_rw2oe")
+stretch_mode = 0
 
-[node name="PasteIP" type="Button" parent="UI/All/BG" unique_id=717989808]
+[node name="Character" type="TextureButton" parent="UI/All/BG" unique_id=1464138555]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.39200002
-anchor_top = 0.89500004
-anchor_right = 0.791
-anchor_bottom = 0.938
-offset_left = 0.4159851
-offset_top = 0.039978027
-offset_right = -0.23199463
-offset_bottom = 12.559967
-theme_override_fonts/font = ExtResource("5_rw2oe")
+anchor_left = 0.75625
+anchor_top = 0.058333334
+anchor_right = 0.99375
+anchor_bottom = 0.59444445
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_ey6gi")
+texture_pressed = SubResource("AtlasTexture_tbww0")
+texture_hover = SubResource("AtlasTexture_tbww0")
+texture_focused = SubResource("AtlasTexture_tbww0")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Back" type="TextureButton" parent="UI/All/BG" unique_id=523179080]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.0027777778
+anchor_right = 0.06666667
+anchor_bottom = 0.09166667
+offset_top = -1.0
+offset_bottom = -1.0
+texture_normal = ExtResource("8_hy4vt")
+texture_pressed = ExtResource("9_wy0l8")
+texture_hover = ExtResource("9_wy0l8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Remote" parent="UI/All/BG" unique_id=583995888 instance=ExtResource("9_kf40g")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.18541667
+anchor_top = 0.62222224
+anchor_right = 0.97083336
+anchor_bottom = 0.80277777
+top_text = "Join IP"
+placeholder_text = "IP"
+
+[node name="PasteIP" type="Button" parent="UI/All/BG" unique_id=717989808]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.56458336
+anchor_top = 0.8194444
+anchor_right = 0.9729167
+anchor_bottom = 0.9722222
+theme_override_fonts/font = ExtResource("6_hy4vt")
+theme_override_font_sizes/font_size = 18
 text = "Paste from Clipboard"
+metadata/_edit_use_anchors_ = true
 
 [node name="Right" type="ColorRect" parent="UI/All" unique_id=2001914322]
 layout_mode = 2
 size_flags_horizontal = 3
 color = Color(0, 0, 0, 1)
 
-[connection signal="pressed" from="UI/All/BG/Host" to="." method="_on_host_pressed"]
+[node name="SelectPad" parent="." unique_id=1189564848 instance=ExtResource("7_kvucw")]
+visible = false
+
 [connection signal="pressed" from="UI/All/BG/Connect" to="." method="_on_connect_pressed"]
+[connection signal="pressed" from="UI/All/BG/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="UI/All/BG/Character" to="." method="_on_character_pressed"]
+[connection signal="pressed" from="UI/All/BG/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="UI/All/BG/PasteIP" to="." method="_on_button_pressed"]

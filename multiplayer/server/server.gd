@@ -114,7 +114,7 @@ func _process(delta: float) -> void:
 	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE
 	if !multiplayer.has_multiplayer_peer(): return
 	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer: return
-	if !Server.is_peer_connected(): return
+	if !Server.is_server(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
 	if anti_hearing > 0.0: anti_hearing -= delta
@@ -198,7 +198,10 @@ func alert_baldi(noise: int, player: Node3D, position: Vector3 = Vector3.INF):
 	if !countdown_finished: return
 	if Server.anti_hearing_active: return
 	if get_tree().get_node_count_in_group(&"baldi") == 0: return
-	if position == Vector3.INF: position = player.global_position
+	if position == Vector3.INF:
+		if !is_instance_valid(player):
+			return
+		position = player.global_position
 	for spray in get_tree().get_nodes_in_group(&"spray_cloud"):
 		if spray.inside_cloud(position): return
 	
@@ -217,6 +220,7 @@ func clear_baldi_tv():
 
 @rpc("authority", "call_local", "reliable")
 func queue_event(type: BaldiTV.AnnouncementType, slug: String = ""):
+	if !is_multiplayer_authority(): return
 	$BaldiTV.queue_event(type, slug)
 	
 func set_points(id: int, amount: int):

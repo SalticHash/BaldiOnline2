@@ -187,8 +187,10 @@ func add_points(amount: int):
 var queued_points: int = 0
 var current_points: float = 0.0
 var last_queued_points: int = 0
+var target_points: int = 0
 @rpc("authority", "call_local", "reliable")
 func add_points_owner(amount: int):
+	if amount == 0: return
 	queued_points += amount
 	if queued_points >= 0:
 		$Points/Increment.text = "+%d" % queued_points
@@ -204,15 +206,16 @@ func add_points_owner(amount: int):
 
 func increment_reached(_anim_name: StringName) -> void:
 	if queued_points > 0: $Points/Bell.play()
+	target_points += queued_points
 	last_queued_points = queued_points
 	queued_points = 0
 
 var screen_delay: float = 0.0
 func update_points(delta) -> void:
 	$Points.scale = Settings.gui_scale * Vector2.ONE
-	current_points = move_toward(current_points, points, abs(last_queued_points) * delta * 10.0)
+	current_points = move_toward(current_points, target_points, abs(last_queued_points) * delta * 10.0)
 	$Points/Screen/Points.text = str(floori(current_points))
-	if int(current_points) != points: screen_delay = 0.5
+	if int(current_points) != target_points: screen_delay = 0.5
 	elif screen_delay > 0.0: screen_delay -= delta
 	var in_lobby_store = has_node("/root/Game/World/Map/Lobby") and global_position.z < -1.0
 	if $Points/Increment/Animation.is_playing() or screen_delay > 0.0 or in_lobby_store:

@@ -2,7 +2,6 @@
 extends Area3D
 class_name ITEM
 
-@export var infinite: bool = false
 const MAX: int = int(Type.LOST_BOOK) - 1
 enum Type {
 	NONE,
@@ -157,6 +156,11 @@ static func is_lost_id(item: Type):
 		ytp_value = value
 		updated()
 
+@export_group("Sell Item")
+@export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var sell: bool = false
+@export var cost: int = 0
+
+
 const YTP_VALUES: Array[int] = [25, 50, 100, 250]
 func updated():
 	if present:
@@ -175,6 +179,11 @@ func _ready() -> void:
 		add_to_group(&"lost_item_spawner")
 	if present:
 		item_id = get_random_id(0.2)
+	if sell:
+		$PriceTag.show()
+		$PriceTag/Label.text = str(abs(cost))
+		if cost <= 0:
+			$PriceTag/Label.modulate = Color.GREEN
 
 func spawn_lost_item(t: Type) -> void:
 	show()
@@ -196,7 +205,7 @@ func _process(delta: float) -> void:
 func pickup(character: BaseController) -> void:
 	if !visible: return
 	if !is_multiplayer_authority(): return
-	if infinite and character.points < 10: return
+	if sell and character.points < cost: return
 	
 	if ytp:
 		character.add_points(YTP_VALUES[ytp_value])
@@ -223,8 +232,8 @@ func pickup(character: BaseController) -> void:
 	var held_item = inv[cursor_pos]
 	if lost_spawner and held_item != 0: return
 	inv[cursor_pos] = item_id
-	if !infinite: item_id = held_item
+	if !sell: item_id = held_item
 	else:
-		character.add_points(-10)
+		character.add_points(-cost)
 	if !storage_slot and item_id == 0: hide()
 		

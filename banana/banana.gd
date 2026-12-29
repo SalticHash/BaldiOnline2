@@ -7,7 +7,7 @@ var bounces: int = 10
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
 	global_position.y = 0.35
-	bounces = randi_range(10, 12)
+	bounces = randi_range(5, 12)
 	$PlayerArea.body_exited.connect(_body_exited)
 	$Disappear.timeout.connect(disappear)
 
@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		if !velocity.is_equal_approx(before_bounce) and slipped:
 			bounces -= 1
 			var dot = collision.get_normal().dot(velocity.normalized())
-			if bounces == 0 or abs(dot) > 0.95:
+			if bounces == 0 or abs(dot) > 0.98:
 				use()
 			else: play_sound.rpc("Sput")
 

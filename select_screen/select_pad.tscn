@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://d10g522cmmyit"]
 
-[ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="1_0rvg8"]
-[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="3_6s58l"]
-[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="3_kd6cg"]
+[ext_resource type="Theme" uid="uid://dpbodlhytvyd7" path="res://UI/theme.tres" id="1_672vp"]
 [ext_resource type="Script" uid="uid://delyjuyty33ds" path="res://select_screen/select_pad.gd" id="4_6s58l"]
 [ext_resource type="Texture2D" uid="uid://d1g6fc8usiucy" path="res://select_screen/textures/yssp_small.png" id="6_0rvg8"]
 [ext_resource type="Texture2D" uid="uid://bbg8lv8dlq0ix" path="res://select_screen/thumb/player.png" id="6_hwwd2"]
@@ -14,34 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://bcss5l772rrfk" path="res://select_screen/thumb/arts_and_crafters.png" id="11_0o84p"]
 [ext_resource type="Texture2D" uid="uid://dkd1qtva0qky1" path="res://select_screen/thumb/principal.png" id="12_j3dne"]
 [ext_resource type="Texture2D" uid="uid://b8cw2v3kj7w77" path="res://select_screen/thumb/beans.png" id="13_6s58l"]
-[ext_resource type="Texture2D" uid="uid://d3nybfu7h7vk6" path="res://select_screen/textures/Paper.png" id="14_0o84p"]
 [ext_resource type="Texture2D" uid="uid://l5o5t8by0j6a" path="res://select_screen/textures/yssp_normal.png" id="16_kd6cg"]
 [ext_resource type="Texture2D" uid="uid://dcop0cra5vje2" path="res://select_screen/textures/yssp_press.png" id="17_u24rd"]
 [ext_resource type="Texture2D" uid="uid://cjgtkkybujhba" path="res://select_screen/textures/yssp_normal_go.png" id="18_tbww0"]
-[ext_resource type="AudioStream" uid="uid://c5khv4abga2ld" path="res://item/ItemPickup.wav" id="19_0rvg8"]
+[ext_resource type="PackedScene" uid="uid://m6nuercttiul" path="res://UI/line_edit/line_edit.tscn" id="18_u24rd"]
 [ext_resource type="Texture2D" uid="uid://dx5buyomtbwuh" path="res://select_screen/textures/yssp_press_go.png" id="19_ey6gi"]
 [ext_resource type="AudioStream" uid="uid://bfk6eokmkl1vy" path="res://button/Sfx_Button_Press.wav" id="20_kd6cg"]
-
-[sub_resource type="Theme" id="Theme_jh3y0"]
-default_font = ExtResource("3_kd6cg")
-default_font_size = 18
-Label/font_sizes/font_size = 12
-Label/fonts/font = ExtResource("1_0rvg8")
-LineEdit/colors/caret_color = Color(0, 0, 0, 1)
-LineEdit/colors/font_color = Color(0, 0, 0, 1)
-LineEdit/colors/font_placeholder_color = Color(0, 0, 0, 0.363)
-LineEdit/colors/font_selected_color = Color(1, 1, 1, 1)
-LineEdit/colors/selection_color = Color(0, 0.7432059, 1, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_u24rd"]
-font = ExtResource("3_6s58l")
-font_size = 36
-font_color = Color(0, 0, 0, 1)
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u24rd"]
-random_pitch = 1.3348398
-streams_count = 1
-stream_0/stream = ExtResource("19_0rvg8")
 
 [node name="SelectPad" type="Control" unique_id=1189564848]
 z_index = 2
@@ -51,7 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_jh3y0")
+theme = ExtResource("1_672vp")
 script = ExtResource("4_6s58l")
 
 [node name="Panel" type="ColorRect" parent="." unique_id=1330714201]
@@ -61,7 +37,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.52000004)
 
 [node name="All" type="HBoxContainer" parent="." unique_id=101810740]
 layout_mode = 1
@@ -74,10 +49,11 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="Left" type="Control" parent="All" unique_id=201081861]
+[node name="Left" type="ColorRect" parent="All" unique_id=1009996654]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_behavior_recursive = 1
+color = Color(0, 0, 0, 1)
 
 [node name="Pad" type="TextureRect" parent="All" unique_id=843131826]
 layout_mode = 2
@@ -502,80 +478,25 @@ anchor_left = 0.84166664
 anchor_top = 0.42222223
 anchor_right = 0.9770833
 anchor_bottom = 0.6027778
+theme_override_sounds/pressed_sound = ExtResource("20_kd6cg")
 texture_normal = ExtResource("18_tbww0")
 texture_pressed = ExtResource("19_ey6gi")
 ignore_texture_size = true
 stretch_mode = 0
 metadata/_edit_use_anchors_ = true
 
-[node name="Right" type="Control" parent="All" unique_id=959296703]
+[node name="Username" parent="All/Pad" unique_id=583995888 instance=ExtResource("18_u24rd")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = -0.089000024
+anchor_bottom = 0.052666653
+top_text = "My name is..."
+placeholder_text = "Username"
+
+[node name="Right" type="ColorRect" parent="All" unique_id=181194341]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_behavior_recursive = 1
+color = Color(0, 0, 0, 1)
 
-[node name="Username" type="Control" parent="." unique_id=1167249326]
-layout_mode = 1
-anchor_right = 0.6666667
-anchor_bottom = 0.17777778
-metadata/_edit_use_anchors_ = true
-
-[node name="TextureRect" type="TextureRect" parent="Username" unique_id=93292926]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("14_0o84p")
-expand_mode = 1
-
-[node name="Label" type="Label" parent="Username" unique_id=135957578]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.012579452
-anchor_right = 1.0
-anchor_bottom = 0.24695446
-grow_horizontal = 2
-text = "Hello! My name is..."
-horizontal_alignment = 1
-resize_font_to_fit = true
-minimum_font_size = 12
-metadata/_edit_use_anchors_ = true
-
-[node name="InputText" type="Label" parent="Username" unique_id=2102980905]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.01875
-anchor_top = 0.203125
-anchor_right = 0.990625
-anchor_bottom = 0.984375
-grow_horizontal = 2
-text = "Player #1"
-label_settings = SubResource("LabelSettings_u24rd")
-clip_text = true
-text_overrun_behavior = 5
-resize_font_to_fit = true
-minimum_font_size = 36
-maximum_font_size = 180
-metadata/_edit_use_anchors_ = true
-
-[node name="LineEdit" type="LineEdit" parent="Username" unique_id=1848135758]
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Player #1"
-max_length = 22
-
-[node name="Pressed" type="AudioStreamPlayer" parent="." unique_id=1079062315]
-stream = ExtResource("19_0rvg8")
-
-[node name="Go" type="AudioStreamPlayer" parent="." unique_id=953233376]
-stream = ExtResource("20_kd6cg")
-
-[node name="Type" type="AudioStreamPlayer" parent="." unique_id=939509731]
-stream = SubResource("AudioStreamRandomizer_u24rd")
-pitch_scale = 8.0
+[connection signal="text_changed" from="All/Pad/Username" to="." method="_on_username_changed"]

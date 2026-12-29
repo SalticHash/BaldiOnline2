@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cpof5qthv3j8q" path="res://characters/base/Stick.png" id="3_2fb1k"]
 [ext_resource type="Texture2D" uid="uid://ef5ybmhyi5t5" path="res://characters/playtime/textures/JumpropeSheet.png" id="3_px8ho"]
 [ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="3_tw0pb"]
+[ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="4_pmdg0"]
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="5_lu5uo"]
 [ext_resource type="Texture2D" uid="uid://bfim04eoi5fb0" path="res://characters/base/Pause.png" id="6_tw0pb"]
 [ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="6_vgied"]
@@ -93,6 +94,11 @@ _data = {
 &"show_warning": SubResource("Animation_px8ho"),
 &"wait": SubResource("Animation_2fb1k")
 }
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pmdg0"]
+properties/0/path = NodePath(".:voice_chat_active")
+properties/0/spawn = true
+properties/0/replication_mode = 2
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qaw7a"]
 texture = ExtResource("3_2fb1k")
@@ -369,7 +375,6 @@ max_polyphony = 2
 wait_time = 0.5
 
 [node name="UI" type="Control" parent="VoiceChat" unique_id=105553557]
-visible = false
 z_index = 5
 layout_mode = 3
 anchors_preset = 15
@@ -382,43 +387,57 @@ mouse_filter = 2
 [node name="Warning" type="RichTextLabel" parent="VoiceChat/UI" unique_id=166817171]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -339.0
-offset_top = -49.0
-offset_right = 339.0
+anchors_preset = -1
+anchor_left = 0.008333334
+anchor_top = 0.84444445
+anchor_right = 0.9916667
+anchor_bottom = 0.9611111
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("4_pmdg0")
+theme_override_fonts/bold_font = ExtResource("8_54y2e")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 18
 bbcode_enabled = true
 text = "There's been a problem with the voice chat, check your mic input is connected properlly
 [b](Press F12 to try connecting the mic again)[/b]"
 horizontal_alignment = 1
 vertical_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 12
+maximum_font_size = 90
+metadata/_edit_use_anchors_ = true
 
 [node name="Wait" type="RichTextLabel" parent="VoiceChat/UI" unique_id=521171087]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -339.0
-offset_top = -49.0
-offset_right = 339.0
+anchors_preset = -1
+anchor_left = 0.175
+anchor_top = 0.84444445
+anchor_right = 0.825
+anchor_bottom = 0.95555556
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("4_pmdg0")
+theme_override_fonts/bold_font = ExtResource("8_54y2e")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 18
 bbcode_enabled = true
 text = "Please wait!
 [b](Retrying mic connection...)[/b]"
+fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 12
+maximum_font_size = 90
+metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="VoiceChat/UI" unique_id=606188526]
 libraries/ = SubResource("AnimationLibrary_2fb1k")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="VoiceChat" unique_id=208920385]
+replication_config = SubResource("SceneReplicationConfig_pmdg0")
 
 [node name="Touch" type="Control" parent="." unique_id=1773990876]
 unique_name_in_owner = true

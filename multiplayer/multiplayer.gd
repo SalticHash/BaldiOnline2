@@ -5,11 +5,13 @@ var peer = OfflineMultiplayerPeer.new()
 func _ready() -> void:
 	if OS.is_debug_build():
 		Settings.last_ip = "127.0.0.1"
-	%Remote.text = Settings.last_ip
+	%Remote.set_text(Settings.last_ip)
 	if OS.get_name() == "Android":
 		OS.request_permissions()
 	multiplayer.connection_failed.connect(connection_failed)
 	multiplayer.connected_to_server.connect(connected_to_server)
+	Settings.gui_scale_changed.connect(func(): %PasteIP.add_theme_font_size_override("font_size", roundi(18 * Settings.gui_scale)))
+	%PasteIP.add_theme_font_size_override("font_size", roundi(18 * Settings.gui_scale))
 
 
 var next_map_idx: int = 0
@@ -18,7 +20,7 @@ const maps = [
 	"res://level/maps/original.tscn",
 	"res://level/maps/level_3.tscn",
 ]
-var lobby = "res://level/lobby.tscn"
+var lobby = "res://level/maps/lobby.tscn"
 
 @rpc("authority", "call_remote", "reliable")
 func kick():
@@ -26,13 +28,15 @@ func kick():
 
 func disconnect_multiplayer(max_players: bool = false):
 	if max_players:
-		Elevator.set_text("EXIT", "Server full")
+		Elevator.set_text("ERROR", "Server full")
+		await get_tree().create_timer(2.0).timeout
 	else:
 		Elevator.set_text("EXIT", "Manual disconnect")
 	await Elevator.play("appear")
 	await Elevator.play("close")
 	get_tree().change_scene_to_file("res://multiplayer/multiplayer.tscn")
 	peer.close()
+	Server.players = {}
 	peer = OfflineMultiplayerPeer.new()
 	#multiplayer.multiplayer_peer = peer
 	Elevator.play("open")
@@ -96,19 +100,17 @@ const MAX_PLAYERS: int = 20
 func _on_host_pressed() -> void:
 	if trying_or_connected: return
 	trying_or_connected = true
-	$Pressed.play()
 	Elevator.set_text("HOST", "Creating...")
 	await Elevator.play("appear")
 	await Elevator.play("close")
 	peer = ENetMultiplayerPeer.new()
 	var e = peer.create_server(8080, MAX_PLAYERS + 5)
-	if e == ERR_CANT_CREATE:
+	if e != OK:
 		Elevator.set_text("ERROR", "Couldn't create!")
+		await get_tree().create_timer(2.0).timeout
 		Elevator.play("open")
 		Elevator.play_q("disappear")
-		print(1)
 		return
-	print(2)
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_disconnected.connect(peer_disconnected)
 	Server.player_exited.connect(player_exited)
@@ -127,9 +129,7 @@ func peer_disconnected(id: int):
 
 @rpc("authority", "call_local", "reliable")
 func show_select_screen():
-	$SelectPad.show()
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	Server.get_id_instance(multiplayer.get_unique_id()).selecting = true
+	$SelectPad.open()
 
 func player_exited(reason: StringName):
 	match reason:
@@ -191,6 +191,7 @@ func selected_name(username: String):
 func selected_character(type: int, skin: int = -1):
 	if !is_multiplayer_authority(): return
 	var sender_id = multiplayer.get_remote_sender_id()
+	if !Server.players.has(sender_id): return
 	Server.players[sender_id]["type"] = type
 	Server.players[sender_id]["skin"] = skin
 	player_list_changed.rpc(Server.players)
@@ -203,13 +204,19 @@ func _on_connect_pressed() -> void:
 	if trying_or_connected: return
 	if %Remote.text == "": return
 	Settings.last_ip = %Remote.text
+	Settings.save_settings()
 	trying_or_connected = true
-	$Pressed.play()
 	Elevator.set_text("JOIN", "Connecting...")
 	await Elevator.play("appear")
 	await Elevator.play("close")
 	peer = ENetMultiplayerPeer.new()
-	peer.create_client(%Remote.text, 8080)
+	var err = peer.create_client(%Remote.text, 8080)
+	if err != OK:
+		Elevator.set_text("ERROR", "Could'nt connect...")
+		await get_tree().create_timer(2.0).timeout
+		Elevator.play("open")
+		Elevator.play_q("disappear")
+		return
 	multiplayer.multiplayer_peer = peer
 
 
@@ -223,7 +230,8 @@ func connected_to_server():
 
 func connection_failed():
 	trying_or_connected = false
-	Elevator.set_text("EXIT", "Connection failed")
+	Elevator.set_text("ERROR", "Connection failed")
+	await get_tree().create_timer(2.0).timeout
 	Elevator.play("open")
 	Elevator.play_q("disappear")
 	peer.close()
@@ -236,7 +244,8 @@ func server_disconnected():
 	
 	trying_or_connected = false
 	Server.end_round()
-	Elevator.set_text("EXIT", "Server disconnect")
+	Elevator.set_text("ERROR", "Server disconnect")
+	await get_tree().create_timer(2.0).timeout
 	await Elevator.play("appear")
 	await Elevator.play("close")
 	get_tree().change_scene_to_file("res://multiplayer/multiplayer.tscn")
@@ -254,9 +263,9 @@ func server_disconnected():
 
 
 func _on_button_pressed() -> void:
-	$Pressed.play()
-	%Remote.text = DisplayServer.clipboard_get().strip_edges()
+	%Remote.set_text(DisplayServer.clipboard_get().strip_edges())
 	Settings.last_ip = %Remote.text
+	Settings.save_settings()
 
 
 
@@ -328,3 +337,12 @@ func reset_light():
 	RenderingServer.global_shader_parameter_set("light_map", default_light_tex)
 	RenderingServer.global_shader_parameter_set("map_origin", origin)
 	RenderingServer.global_shader_parameter_set("map_size", size)
+
+
+func _on_character_pressed() -> void:
+	$SelectPad.open()
+
+
+func _on_back_pressed() -> void:
+	Settings.entering_main_manually = true
+	get_tree().change_scene_to_file("res://main_menu/main_menu.tscn")
