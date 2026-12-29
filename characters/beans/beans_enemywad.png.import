@@ -3,31 +3,32 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdya4duc1eooe"
-path.s3tc="res://.godot/imported/beans_enemywad.png-bf17e7a840777e7b6672ca030a03acb2.s3tc.ctex"
-path.etc2="res://.godot/imported/beans_enemywad.png-bf17e7a840777e7b6672ca030a03acb2.etc2.ctex"
+path="res://.godot/imported/beans_enemywad.png-bf17e7a840777e7b6672ca030a03acb2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://characters/beans/beans_enemywad.png"
-dest_files=["res://.godot/imported/beans_enemywad.png-bf17e7a840777e7b6672ca030a03acb2.s3tc.ctex", "res://.godot/imported/beans_enemywad.png-bf17e7a840777e7b6672ca030a03acb2.etc2.ctex"]
+dest_files=["res://.godot/imported/beans_enemywad.png-bf17e7a840777e7b6672ca030a03acb2.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
-compress/channel_pack=0
-mipmaps/generate=true
+compress/channel_pack=1
+mipmaps/generate=false
 mipmaps/limit=-1
-roughness/mode=0
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
+roughness/mode=1
 roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1

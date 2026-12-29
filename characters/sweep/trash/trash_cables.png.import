@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqbrk6l7oypte"
-path.s3tc="res://.godot/imported/trash_cables.png-1db04a1cc83b4d3a2f7406292c12699d.s3tc.ctex"
-path.etc2="res://.godot/imported/trash_cables.png-1db04a1cc83b4d3a2f7406292c12699d.etc2.ctex"
+path="res://.godot/imported/trash_cables.png-1db04a1cc83b4d3a2f7406292c12699d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://characters/sweep/trash/trash_cables.png"
-dest_files=["res://.godot/imported/trash_cables.png-1db04a1cc83b4d3a2f7406292c12699d.s3tc.ctex", "res://.godot/imported/trash_cables.png-1db04a1cc83b4d3a2f7406292c12699d.etc2.ctex"]
+dest_files=["res://.godot/imported/trash_cables.png-1db04a1cc83b4d3a2f7406292c12699d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -25,12 +23,12 @@ compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
-compress/channel_pack=0
-mipmaps/generate=true
+compress/channel_pack=1
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
-roughness/mode=0
+roughness/mode=1
 roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
