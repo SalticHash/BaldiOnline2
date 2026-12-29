@@ -5,7 +5,7 @@ extends Area3D
 var combine_modifier_ids: Dictionary[Node3D, int]
 var movement_modifier_ids: Dictionary[Node3D, int]
 func _ready() -> void:
-	if !is_multiplayer_authority(): return
+	if !Server.is_server(): return
 	body_exited.connect(_body_exited)
 	body_entered.connect(_body_entered)
 

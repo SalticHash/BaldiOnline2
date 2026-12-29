@@ -11,7 +11,7 @@ func _enter_tree() -> void:
 	$Sprite.skin = skin
 
 func _ready() -> void:
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	set_item()
 
 func set_item(source: Node = null) -> void:
@@ -31,7 +31,7 @@ func set_item(source: Node = null) -> void:
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	var d2 = Server.get_closest(Server.TYPE.PLAYER, global_position)[1]
 	if d2 < 1.0 and !$Sounds/yay.playing:
 		if !$Cloud.visible: play_sound.rpc("ask")
@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 	$Sprite.walking = walking
 	var anim = ITEM.Type.keys()[item]
 	$Cloud/Item.animation = anim
-	if multiplayer.get_unique_id() != id: return
+	if !is_owner(): return
 	$UI.show()
 	$UI/Slot/Item.animation = anim
 	
@@ -101,7 +101,7 @@ func play_sound(sound):
 	$Sounds.get_node(sound).play()
 
 func got_item(source: Node):
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	play_sound.rpc("yay")
 	add_points(10 if source.is_in_group(&"player") else 100)
 	set_item(source)

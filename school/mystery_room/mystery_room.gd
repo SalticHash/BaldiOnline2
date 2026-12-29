@@ -18,8 +18,8 @@ func server_open(time: float) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func open() -> void:
-	var inst: BaseController = Server.get_id_instance(multiplayer.get_unique_id())
-	if inst and inst.type == Server.TYPE.PLAYER: $WallMesh.hide()
+	var itype = Server.get_local_type()
+	if itype == Server.TYPE.PLAYER: $WallMesh.hide()
 	$Wall.position.y = -1
 
 func close():

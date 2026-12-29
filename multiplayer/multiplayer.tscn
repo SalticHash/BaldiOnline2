@@ -121,7 +121,6 @@ offset_bottom = 0.56796265
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("4_0u810")
 theme_override_font_sizes/font_size = 24
-text = "127.0.0.1"
 placeholder_text = "Remote Host"
 caret_blink = true
 caret_blink_interval = 0.5

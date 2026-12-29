@@ -17,7 +17,9 @@ func _ready() -> void:
 		bg.gui_input.connect(bg_select_input.bind(i))
 
 	await multiplayer.connected_to_server
-	$Username/LineEdit.text = "Player #" + str(multiplayer.get_unique_id())
+	if Settings.username == "":
+		$Username/LineEdit.text = "Player #" + str(multiplayer.get_unique_id())
+		_on_username_text_submitted($Username/LineEdit.text)
 
 func bg_select_input(event: InputEvent, idx: int):
 	if event is InputEventMouseButton and event.is_pressed(): 
@@ -31,10 +33,13 @@ func _on_character_item_selected(index: int) -> void:
 	%Background.get_child(selected_idx).color = Color.WHITE
 	selected_idx = index
 	%Background.get_child(index).color = Color.RED
+	Settings.character = selected_idx
+	Settings.skin = skin
 	get_parent().selected_character.rpc_id(1, index, skin if index == 2 else 0)
 	$Pressed.play()
 
 func _on_username_text_submitted(new_text: String) -> void:
+	Settings.username = new_text
 	get_parent().selected_name.rpc_id(1, new_text)
 	$Username/InputText.text = $Username/LineEdit.text
 	$Type.play()
@@ -44,6 +49,7 @@ func open():
 	show()
 
 func close():
+	Settings.save_settings()
 	$Go.play()
 	Server.get_id_instance(multiplayer.get_unique_id()).selecting = false
 	hide()

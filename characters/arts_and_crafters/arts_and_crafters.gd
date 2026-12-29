@@ -24,7 +24,7 @@ extends BaseController
 const SPEED_WALK: float = 5.0
 
 func _ready() -> void:
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	add_points(1000)
 func scan_visible_characters() -> Array[BaseController]:
 	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
@@ -54,7 +54,7 @@ var input_dir: Vector2 = Vector2.ZERO
 var fract: float = 0.0
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if scan_visible_characters().size() > 0:
 		fract += delta * 100.0
 		if fract > 1.0:
@@ -71,5 +71,5 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
-	if multiplayer.get_unique_id() != id: return
+	if !is_owner(): return
 	$UI.show()

@@ -5,14 +5,14 @@ var hit: bool = false
 var hit_wall: bool = false
 var gum_owner: Node3D = null
 func _ready() -> void:
-	if !is_multiplayer_authority(): return
+	if !Server.is_server(): return
 	body_entered.connect(on_hit)
 	area_entered.connect(on_hit)
 	$Disappear.connect("timeout", disappear)
 
 
 func _physics_process(delta: float) -> void:
-	if !is_multiplayer_authority(): return
+	if !Server.is_server(): return
 	if hit or hit_wall: return
 	var direction := (transform.basis * Vector3.FORWARD).normalized()
 	position += direction * speed * delta

@@ -6,13 +6,13 @@ const SPEED_WALK: float = 2.6
 const SPEED_WHISTLE: float = 8.0
 var targets: Array[BaseController] = []
 func _ready() -> void:
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	$Area.body_entered.connect(send_to_detention)
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	
 	
 	if knock_time > 0.0:
@@ -98,9 +98,9 @@ func scan_visible_characters() -> Array[BaseController]:
 var interactions: Array[StringName] = [&"door"]
 func _process(delta: float) -> void:
 	super(delta)
-	if multiplayer.get_unique_id() != id:
+	if !is_owner():
 		var inst = Server.get_id_instance(multiplayer.get_unique_id())
-		if !inst: return
+		if !is_instance_valid(inst): return
 		$Sprite.play("arm_up" if inst.sentenced else "arm_down")
 		return
 	$UI.show()
@@ -216,7 +216,7 @@ func call_whistle(pos: Vector3):
 @onready var player_hightlight = preload("res://characters/baldi/player_highlight.tscn")
 @rpc("authority", "call_local", "reliable")
 func spawn_highlight(player_position: Vector3):
-	if multiplayer.get_unique_id() != id:
+	if !is_owner():
 		push_error("Spawn highlight invoked for non baldi owner")
 		return
 	

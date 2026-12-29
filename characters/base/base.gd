@@ -4,10 +4,10 @@ class_name BaseController
 
 #region HELPERS
 func is_server() -> bool:
-	return is_multiplayer_authority()
+	return Server.is_server()
 
 func is_owner() -> bool:
-	return id == multiplayer.get_unique_id()
+	return Server.is_peer_connected() and id == multiplayer.get_unique_id()
 #endregion
 
 var override_velocity: Node3D = null
@@ -105,14 +105,14 @@ func update_rope(): # Owner
 
 @rpc("any_peer", "call_local", "reliable")
 func jump(): # Invoked by owner, run in auth
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if !jumping_rope: return
 	if jumping: return
 	jumping = true
 	jump_velocity = 1.0
 
 func count_jump(): # Connected to frame_changed in auth
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if jumping:
 		jump_count += 1
 		playtime_inst.play_sound.rpc(str(jump_count))
@@ -168,19 +168,24 @@ func prepare_exit_client() -> void:
 	$PeerSync.public_visibility = false
 
 #region POINTS
-var points: int = 0
+var points: int = 0 :
+	set(v):
+		var last_points = points
+		points = v
+		if !Server.is_server(): return
+		Server.set_points(id, points)
+		var change = points - last_points
+		add_points_owner.rpc_id.call_deferred(id, change)
+		
 func add_points(amount: int):
-	if !is_multiplayer_authority():
+	if !is_server():
 		push_error("Add points is a server function")
 		return
 	points += amount
-	Server.set_points(id, points)
-	add_points_owner.rpc_id(id, amount)
 
 
 var queued_points: int = 0
 var current_points: float = 0.0
-var target_points: int = 0
 var last_queued_points: int = 0
 @rpc("authority", "call_local", "reliable")
 func add_points_owner(amount: int):
@@ -199,18 +204,18 @@ func add_points_owner(amount: int):
 
 func increment_reached(_anim_name: StringName) -> void:
 	if queued_points > 0: $Points/Bell.play()
-	target_points += queued_points
 	last_queued_points = queued_points
 	queued_points = 0
 
 var screen_delay: float = 0.0
 func update_points(delta) -> void:
 	$Points.scale = Settings.gui_scale * Vector2.ONE
-	current_points = move_toward(current_points, target_points, abs(last_queued_points) * delta * 10.0)
+	current_points = move_toward(current_points, points, abs(last_queued_points) * delta * 10.0)
 	$Points/Screen/Points.text = str(floori(current_points))
-	if int(current_points) != target_points: screen_delay = 0.5
+	if int(current_points) != points: screen_delay = 0.5
 	elif screen_delay > 0.0: screen_delay -= delta
-	if $Points/Increment/Animation.is_playing() or screen_delay > 0.0:
+	var in_lobby_store = has_node("/root/Game/World/Map/Lobby") and global_position.z < -1.0
+	if $Points/Increment/Animation.is_playing() or screen_delay > 0.0 or in_lobby_store:
 		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 0.0, delta * 128.0 )
 	else:
 		$Points/Screen.position.y = move_toward($Points/Screen.position.y, 64.0, delta * 128.0 )

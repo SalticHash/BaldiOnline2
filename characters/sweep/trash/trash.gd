@@ -8,11 +8,11 @@ var prize = []
 
 func _ready() -> void:
 	$AnimationPlayer.play("fall")
-	if !is_multiplayer_authority(): return
+	if !Server.is_server(): return
 	$Sprite.animation = sprite
 
 func _physics_process(delta: float) -> void:
-	if !is_multiplayer_authority(): return
+	if !Server.is_server(): return
 	if health <= 0.0: return
 	broom = false
 	sweep = false
@@ -37,8 +37,8 @@ func _physics_process(delta: float) -> void:
 const floor_anims = [&"soda", &"soda_diet", &"rope", &"cables"]
 func _process(_delta: float) -> void:
 
-	var inst = Server.get_id_instance(multiplayer.get_unique_id())
-	if inst and (inst.type == Server.TYPE.BALDI or inst.type == Server.TYPE.PRINCIPAL):
+	var itype = Server.get_local_type()
+	if itype == Server.TYPE.BALDI or itype == Server.TYPE.PRINCIPAL:
 		hide()
 		return
 	if $Sprite.animation in floor_anims:

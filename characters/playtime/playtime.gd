@@ -6,12 +6,12 @@ const SPEED_WALK: float = 1.3
 const SPEED_RUN: float = 2.6
 
 func _ready() -> void:
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if !playing and play_cooldown > 0.0: play_cooldown -= delta
 	
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 var interactions: Array[StringName] = [&"door", &"item"]
 func _process(delta: float) -> void:
 	super(delta)
-	if multiplayer.get_unique_id() != id: return
+	if !is_owner(): return
 	$UI/Stamina/Bar.value = 15.0 - play_cooldown
 	$Music.stop()
 	$UI.show()
@@ -42,7 +42,7 @@ func play_sound(sound):
 var play_cooldown: float = 0.0
 var victim: Node3D = null
 func _on_area_body_entered(body: Node3D) -> void:
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if body == self: return
 	if play_cooldown > 0.0: return
 	if body.is_in_group("player") and body.faculty_time > 0.0: return
@@ -63,7 +63,7 @@ func finished():
 	add_points(100)
 
 func cut_rope(deduce_points: bool = true):
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	play_cooldown = 15.0
 	play_sound.rpc("sad")
 	if deduce_points: add_points(-100)

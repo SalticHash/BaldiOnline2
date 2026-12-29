@@ -45,11 +45,12 @@
 [ext_resource type="Texture2D" uid="uid://dedgkd561iqel" path="res://characters/player/textures/UI/item_press.png" id="24_2xk8k"]
 [ext_resource type="AudioStream" uid="uid://2tc4wc4ey0iu" path="res://characters/player/sounds/lose/Lose_What.wav" id="24_3a7m8"]
 [ext_resource type="AudioStream" uid="uid://cbgxmp8flr2ua" path="res://characters/player/GloveSnapOn.wav" id="28_e0pgg"]
-[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="31_kr20l"]
+[ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="31_kr20l"]
 [ext_resource type="AudioStream" uid="uid://drfqkwm1fr1n4" path="res://item/Scissors.wav" id="35_jepfe"]
 [ext_resource type="AudioStream" uid="uid://cpc2t68hrn3u1" path="res://item/CoinDrop.wav" id="36_iopkm"]
 [ext_resource type="AudioStream" uid="uid://c8iibfmkxvcg4" path="res://characters/player/kill.wav" id="38_2qgir"]
 [ext_resource type="AudioStream" uid="uid://djj08x8gmrka8" path="res://sounds/WaterSlurp.wav" id="39_5rrwf"]
+[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="39_bdpt7"]
 [ext_resource type="AudioStream" uid="uid://dnr1v7wulr3i3" path="res://sounds/YTPPickup_0.wav" id="41_6d2wq"]
 [ext_resource type="AudioStream" uid="uid://62872fmxt5b4" path="res://sounds/YTPPickup_1.wav" id="42_kr20l"]
 [ext_resource type="AudioStream" uid="uid://cy1q3px277jqn" path="res://sounds/YTPPickup_2.wav" id="43_bdpt7"]
@@ -94,6 +95,11 @@ material = SubResource("StandardMaterial3D_a4u0j")
 shape = 0
 size = 0.025
 section_segments = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_kvucw"]
+font = ExtResource("31_kr20l")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jh3y0"]
 size = Vector2(32, 32)
@@ -196,7 +202,7 @@ animations = [{
 [sub_resource type="LabelSettings" id="LabelSettings_m2lrt"]
 line_spacing = -6.0
 font = ExtResource("31_kr20l")
-font_size = 18
+font_size = 24
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Animation" id="Animation_i1mdy"]
@@ -263,6 +269,12 @@ _data = {
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jh3y0"]
 radius = 71.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_83gp4"]
+line_spacing = -6.0
+font = ExtResource("39_bdpt7")
+font_size = 18
+font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jh3y0"]
 streams_count = 8
@@ -491,6 +503,14 @@ offset_right = 64.0
 offset_bottom = 64.0
 texture = ExtResource("8_bakn2")
 expand_mode = 1
+
+[node name="Username" type="Label" parent="UI/SelectedCharacter" index="0" unique_id=1096326295]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 5.0
+offset_right = 362.0
+offset_bottom = 33.0
+label_settings = SubResource("LabelSettings_kvucw")
 
 [node name="LockerOverlay" type="HBoxContainer" parent="UI" index="1" unique_id=462757907]
 visible = false
@@ -773,7 +793,7 @@ action = "flip"
 visibility_mode = 1
 
 [node name="RunButton" type="TouchScreenButton" parent="UI/Buttons" index="1" unique_id=1819168067]
-position = Vector2(96, 13)
+position = Vector2(96, 16)
 scale = Vector2(0.427, 0.427)
 texture_normal = ExtResource("19_5rrwf")
 texture_pressed = ExtResource("20_gro5v")
@@ -783,7 +803,7 @@ action = "run"
 visibility_mode = 1
 
 [node name="UseButton" type="TouchScreenButton" parent="UI/Buttons" index="2" unique_id=231205043]
-position = Vector2(176, 9)
+position = Vector2(176, 16)
 scale = Vector2(0.427, 0.427)
 texture_normal = ExtResource("23_bakn2")
 texture_pressed = ExtResource("24_2xk8k")
@@ -817,7 +837,7 @@ offset_top = 43.0
 offset_right = -13.0
 offset_bottom = 87.0
 text = "Nothing"
-label_settings = SubResource("LabelSettings_m2lrt")
+label_settings = SubResource("LabelSettings_83gp4")
 horizontal_alignment = 2
 autowrap_mode = 3
 minimum_font_size = 24

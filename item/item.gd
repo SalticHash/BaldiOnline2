@@ -196,6 +196,7 @@ func _process(delta: float) -> void:
 func pickup(character: BaseController) -> void:
 	if !visible: return
 	if !is_multiplayer_authority(): return
+	if infinite and character.points < 10: return
 	
 	if ytp:
 		character.add_points(YTP_VALUES[ytp_value])
@@ -223,5 +224,7 @@ func pickup(character: BaseController) -> void:
 	if lost_spawner and held_item != 0: return
 	inv[cursor_pos] = item_id
 	if !infinite: item_id = held_item
+	else:
+		character.add_points(-10)
 	if !storage_slot and item_id == 0: hide()
 		

@@ -3,8 +3,11 @@ extends Control
 
 var screen_sensitivity: float = 1.0
 var flee: bool = false
-
-
+var skip_main_menu: bool = true
+var username: String = ""
+var character: int = 0
+var skin: int = 0
+var last_ip: String = ""
 func _ready() -> void:
 	load_settings()
 	hide()
@@ -22,22 +25,14 @@ func exit() -> void:
 		Server.player_exited.emit("Force")
 		close()
 		return
-	Server.end_round()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hide()
 	
-	get_node("/root/Game").server_disconnect()
-	Elevator.set_text("MENU", "Exiting")
-	await Elevator.play("appear")
-	await Elevator.play("close")
-	get_tree().change_scene_to_file("res://multiplayer/multiplayer.tscn")
-	Elevator.play("open")
-	Elevator.play_q("disappear")
-	
+	get_node("/root/Game").disconnect_multiplayer()
 
 func open() -> void:
 	show()
-	if is_multiplayer_authority():
+	if Server.is_server():
 		%IPList.show()
 		%IPList.clear()
 		for ip in IP.get_local_addresses():
@@ -50,6 +45,7 @@ func close() -> void:
 	hide()
 
 func _process(_delta: float) -> void:
+	gui_scale = get_window().size.y / 360.0
 	update_timer_text()
 	if Input.is_action_just_pressed("open_settings"):
 		if visible: close()
@@ -126,7 +122,7 @@ func update_timer_text() -> void:
 #region SAVING
 func save_settings():
 	var save_file = FileAccess.open("user://settings.json", FileAccess.WRITE)
-	var json_string = JSON.stringify({"gui_scale": gui_scale, "screen_sensitivity": screen_sensitivity, "flee": flee})
+	var json_string = JSON.stringify({"screen_sensitivity": screen_sensitivity, "flee": flee, "username": username, "character": character, "skin": skin})
 	save_file.store_string(json_string)
 
 func load_settings():
@@ -145,8 +141,11 @@ func load_settings():
 		return
 	
 	var data: Dictionary = json.data
-	gui_scale = data.get("gui_scale", 1.0)
+	#gui_scale = data.get("gui_scale", 1.0)
 	flee = data.get("flee", false)
+	character = data.get("character", 0)
+	skin = data.get("skin", 0)
+	username = data.get("username", "")
 	screen_sensitivity = data.get("screen_sensitivity", 1.0)
 	%SensitivityValue.text = "(%.3f)" % screen_sensitivity
 	%Sensitivity.value = screen_sensitivity

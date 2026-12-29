@@ -12,7 +12,7 @@ var speed: float = 0.0
 var cut_time: float = 0.0
 
 func _ready() -> void:
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 
 
 func get_hugged_player() -> BaseController:
@@ -24,7 +24,7 @@ var input_dir: Vector2 = Vector2.ZERO
 var fraction_points = 0.0
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	
 	
 	if cut_time > 0.0: cut_time -= delta
@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 		$Reverse.stop()
 		$Motor.pitch_scale = 1.0 + speed / 5.0
 	
-	if multiplayer.get_unique_id() != id: return
+	if !is_owner(): return
 	$UI.show()
 	$UI/Stamina/Bar.value = abs(speed)
 	$Status.update_gauge("scissor", cut_time)

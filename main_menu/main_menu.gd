@@ -2,6 +2,9 @@ extends Control
 
 
 func _ready() -> void:
+	if Settings.skip_main_menu:
+		get_tree().change_scene_to_file.call_deferred("res://multiplayer/multiplayer.tscn")
+		return
 	await get_tree().create_timer(0.5).timeout
 	$AnimationPlayer.play("intro")
 

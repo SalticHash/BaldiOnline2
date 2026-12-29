@@ -17,7 +17,7 @@ func _ready() -> void:
 	$Sprite.play("wave")
 	await get_tree().create_timer(1.0).timeout
 	$"Intro/1".play()
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 
 	Server.break_ruler.connect(break_ruler)
 	await $"Intro/1".finished
@@ -27,13 +27,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	animate()
 	super(delta)
-	if multiplayer.get_unique_id() != id: return
+	if !is_owner(): return
 	owner_logic()
 
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	server_logic(delta)
 
 func _on_eat_sound_timeout() -> void:
@@ -79,7 +79,7 @@ func count_effect(current_count) -> void:
 
 func animate():
 	if !finished_countdown: return
-	if praise_time > 0.0:
+	if praise_time > 0.0 or locker:
 		if $Sprite.animation != &"talk": $Sprite.play(&"talk")
 	elif apple > 0.0:
 		if apple <= 10.0:
@@ -220,16 +220,19 @@ func slap() -> void:
 	slap_effect.rpc()
 
 var locker: Node3D = null
+var inspecting_locker: bool = false
 func inspect_locker(new_locker):
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if locker: return
 	if !new_locker: return
 	locker = new_locker
+	inspecting_locker = true
 	$InspectLockerTimer.start()
 	check_locker.rpc()
 	await $InspectLockerTimer.timeout
 	get_tree().call_group(&"player", &"inspected_locker", locker)
 	locker = null
+	inspecting_locker = false
 	slap_effect.rpc(true)
 
 
@@ -238,7 +241,7 @@ func anger_baldi(value: float, count_during_countdown: bool = true) -> void:
 	anger += value
 
 func praise(activity: StringName):
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if !finished_countdown: return
 	match activity:
 		&"math":
@@ -247,7 +250,7 @@ func praise(activity: StringName):
 
 @rpc("any_peer", "call_local", "reliable")
 func interacted():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	var obj = $Camera/InteractRay.get_collider()
 	if !obj or !obj.is_in_group("interact") or obj.get_meta(&"interact_id") != &"blue_locker": return
 	inspect_locker(obj)
@@ -319,7 +322,7 @@ var highlights_sorted: Array[Node3D]
 func spawn_highlight(player_position: Vector3, loudness: float):
 	# Is not baldi owner
 	$UI/Baldicator/AnimationPlayer.play("shake")
-	if multiplayer.get_unique_id() != id:
+	if !is_owner():
 		push_error("Spawn highlight invoked for non baldi owner")
 		return
 	

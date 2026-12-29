@@ -29,7 +29,7 @@ var time_out: bool = false
 var time_left: float = 0.0 :
 	set(value):
 		time_left = max(value, 0.0)
-		if !is_multiplayer_authority(): return
+		if !Server.is_server(): return
 		if !round_started: return
 		if alert_times.size() > 0 and time_left < (alert_times.back() + 2.25):
 			alert_times.pop_back()
@@ -87,7 +87,7 @@ func start_round() -> void:
 
 func end_round() -> void:
 	round_started = false
-	if is_multiplayer_authority(): clear_baldi_tv.rpc()
+	if Server.is_server(): clear_baldi_tv.rpc()
 	time_left = 0.0
 	notebooks = 0
 	exits = 0
@@ -114,7 +114,7 @@ func _process(delta: float) -> void:
 	$BaldiTV.scale = Settings.gui_scale * Vector2.ONE
 	if !multiplayer.has_multiplayer_peer(): return
 	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer: return
-	if !is_multiplayer_authority(): return
+	if !Server.is_peer_connected(): return
 	if !round_started: return
 	if !time_out and countdown_finished: time_left -= delta
 	if anti_hearing > 0.0: anti_hearing -= delta
@@ -128,7 +128,7 @@ func _process(delta: float) -> void:
 var notebooks: int = 0 :
 	set(v):
 		notebooks = v
-		if !is_multiplayer_authority(): return
+		if !Server.is_server(): return
 		if !round_started: return
 		if notebooks == level_notebooks:
 			var slug = "All"
@@ -144,9 +144,24 @@ func get_type_id(type: int) -> int:
 			return player_id
 	return -1
 
-func get_id_type(id: int) -> int:
-	return players.get(id).get("type")
-	
+func get_local_type() -> Server.TYPE:
+	if !multiplayer.has_multiplayer_peer(): return Server.TYPE.NONE
+	var inst = get_id_instance(multiplayer.get_unique_id())
+	if !is_instance_valid(inst) or !inst.is_inside_tree(): return Server.TYPE.NONE
+	return inst.type
+
+func is_server() -> bool:
+	return is_peer_connected() and is_multiplayer_authority()
+
+func is_peer_connected() -> bool:
+	if !multiplayer.has_multiplayer_peer():
+		return false
+	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		return false
+	if multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
+		return false
+	return true
+
 func get_type_instance(type: int) -> Node3D:
 	var id = get_type_id(type)
 	return get_id_instance(id)

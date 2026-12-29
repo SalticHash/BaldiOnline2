@@ -3,8 +3,8 @@ extends Node3D
 const RADIUS_SQUARED: float = 6.25 # 2.5 radius
 
 func _ready() -> void:
-	var local_inst: BaseController = Server.get_id_instance(multiplayer.get_unique_id())
-	if local_inst.type == Server.TYPE.BALDI or local_inst.type == Server.TYPE.PRINCIPAL:
+	var itype = Server.get_local_type()
+	if itype == Server.TYPE.BALDI or itype == Server.TYPE.PRINCIPAL:
 		$Particles.emitting = false
 		hide()
 	$ParticleTimer.timeout.connect(func(): $Particles.emitting = false)

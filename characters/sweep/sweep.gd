@@ -33,7 +33,7 @@ func _ready() -> void:
 var point_loss_fraction: float = 0.0
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	$PushArea.monitoring = sweeping
 	$PushArea.monitorable = sweeping
 	$BroomArea.monitorable = brushing
@@ -155,7 +155,7 @@ func _process(delta: float) -> void:
 	else: anim.play("idle")
 	
 	super(delta)
-	if multiplayer.get_unique_id() != id:
+	if !is_owner():
 		$Sprite.visible = !sweeping
 		$Riding.visible = sweeping
 		return
@@ -216,7 +216,7 @@ func interact() -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func interacted():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	match interact_id:

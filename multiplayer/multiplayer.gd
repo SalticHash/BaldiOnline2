@@ -3,8 +3,13 @@ extends Node
 var peer = OfflineMultiplayerPeer.new()
 
 func _ready() -> void:
+	if OS.is_debug_build():
+		Settings.last_ip = "127.0.0.1"
+	%Remote.text = Settings.last_ip
 	if OS.get_name() == "Android":
 		OS.request_permissions()
+	multiplayer.connection_failed.connect(connection_failed)
+	multiplayer.connected_to_server.connect(connected_to_server)
 
 
 var next_map_idx: int = 0
@@ -15,7 +20,23 @@ const maps = [
 ]
 var lobby = "res://level/lobby.tscn"
 
+@rpc("authority", "call_remote", "reliable")
+func kick():
+	disconnect_multiplayer(true)
 
+func disconnect_multiplayer(max_players: bool = false):
+	if max_players:
+		Elevator.set_text("EXIT", "Server full")
+	else:
+		Elevator.set_text("EXIT", "Manual disconnect")
+	await Elevator.play("appear")
+	await Elevator.play("close")
+	get_tree().change_scene_to_file("res://multiplayer/multiplayer.tscn")
+	peer.close()
+	peer = OfflineMultiplayerPeer.new()
+	#multiplayer.multiplayer_peer = peer
+	Elevator.play("open")
+	Elevator.play_q("disappear")
 
 #region Host
 var playerSpawner: MultiplayerSpawner
@@ -25,7 +46,7 @@ func load_world() -> void:
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
 
-var map_names: Array[String] = ["Classic", "Fun", "Tall house"]
+var map_names: Array[String] = ["Classic", "Fun", "Tall School"]
 func load_lobby() -> void:
 	reset_light.rpc()
 	
@@ -70,31 +91,38 @@ func game_started():
 	Elevator.play("open")
 	Elevator.play_q("disappear")
 
+var trying_or_connected: bool = false
+const MAX_PLAYERS: int = 20
 func _on_host_pressed() -> void:
+	if trying_or_connected: return
+	trying_or_connected = true
 	$Pressed.play()
 	Elevator.set_text("HOST", "Creating...")
 	await Elevator.play("appear")
 	await Elevator.play("close")
 	peer = ENetMultiplayerPeer.new()
-	var e = peer.create_server(8080, 4)
+	var e = peer.create_server(8080, MAX_PLAYERS + 5)
 	if e == ERR_CANT_CREATE:
 		Elevator.set_text("ERROR", "Couldn't create!")
 		Elevator.play("open")
 		Elevator.play_q("disappear")
+		print(1)
 		return
+	print(2)
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_disconnected.connect(peer_disconnected)
 	Server.player_exited.connect(player_exited)
 	await load_lobby()
 	$UI.hide()
-	connected.rpc_id(1)
+	connected.rpc_id(1, Settings.character, Settings.skin, Settings.username)
 	Elevator.play("open")
 	Elevator.play_q("disappear")
 	
 func peer_disconnected(id: int):
 	Server.players.erase(id)
-	var n = $World/Players.get_node_or_null(str(id))
-	if n: n.queue_free()
+	print(Server.players)
+	var n = Server.get_id_instance(id)
+	if is_instance_valid(n) and n.is_inside_tree(): n.queue_free()
 
 
 @rpc("authority", "call_local", "reliable")
@@ -123,66 +151,41 @@ func game_ended(state: String):
 func game_end_change():
 	Elevator.play("open")
 	Elevator.play_q("disappear")
-#endregion
-
-#region Client
-
-func _on_connect_pressed() -> void:
-	$Pressed.play()
-	Elevator.set_text("JOIN", "Connecting...")
-	await Elevator.play("appear")
-	await Elevator.play("close")
-	peer = ENetMultiplayerPeer.new()
-	peer.create_client(%Remote.text, 8080)
-	multiplayer.multiplayer_peer = peer
-	await multiplayer.connected_to_server
-	Elevator.play("open")
-	Elevator.play_q("disappear")
-	$UI.hide()
-	connected.rpc_id(1)
-	multiplayer.server_disconnected.connect(Settings.exit)
-
-func server_disconnect():
-	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
-	peer.close()
-
-func _on_button_pressed() -> void:
-	$Pressed.play()
-	%Remote.text = DisplayServer.clipboard_get().strip_edges()
-
-
-#endregion
-# Multiplayer connection and info mamager
-
 
 
 
 @rpc("any_peer", "call_local", "reliable")
-func connected():
+func connected(character, skin, username):
 	if !is_multiplayer_authority(): return
 	var sender_id = multiplayer.get_remote_sender_id()
 	var player = {
 		"id": sender_id,
-		"username": "Player #" + str(sender_id),
-		"type": 0,#1 if sender_id != 1 else 0,
-		"skin": -1,
-		"points": 0
+		"username": username,
+		"type": character,#1 if sender_id != 1 else 0,
+		"skin": skin,
+		"points": 10
 	}
+	if Server.players.size() >= MAX_PLAYERS:
+		kick.rpc_id(sender_id)
+		await get_tree().create_timer(5.0).timeout
+		if multiplayer.get_peers().has(sender_id):
+			multiplayer.multiplayer_peer.disconnect_peer(sender_id, true)
+		return
+	
 	Server.players[sender_id] = player
+	print(Server.players)
 	var p = player.duplicate()
-	if $World/Map.has_node("Lobby"):
-		p.set("type", 0)
+	if $World/Map.has_node("Lobby"): p.set("type", 0)
 	$World/PlayerSpawner.spawn(p)
 	player_list_changed.rpc(Server.players)
-	
-
 
 @rpc("any_peer", "call_local", "reliable")
 func selected_name(username: String):
 	if !is_multiplayer_authority(): return
 	var sender_id = multiplayer.get_remote_sender_id()
-	Server.players[sender_id]["username"] = username
 	player_list_changed.rpc(Server.players)
+	if Server.players.has(sender_id):
+		Server.players[sender_id]["username"] = username
 
 @rpc("any_peer", "call_local", "reliable")
 func selected_character(type: int, skin: int = -1):
@@ -191,6 +194,71 @@ func selected_character(type: int, skin: int = -1):
 	Server.players[sender_id]["type"] = type
 	Server.players[sender_id]["skin"] = skin
 	player_list_changed.rpc(Server.players)
+
+#endregion
+
+#region Client
+
+func _on_connect_pressed() -> void:
+	if trying_or_connected: return
+	if %Remote.text == "": return
+	Settings.last_ip = %Remote.text
+	trying_or_connected = true
+	$Pressed.play()
+	Elevator.set_text("JOIN", "Connecting...")
+	await Elevator.play("appear")
+	await Elevator.play("close")
+	peer = ENetMultiplayerPeer.new()
+	peer.create_client(%Remote.text, 8080)
+	multiplayer.multiplayer_peer = peer
+
+
+func connected_to_server():
+	Elevator.play("open")
+	Elevator.play_q("disappear")
+	$UI.hide()
+	connected.rpc_id(1, Settings.character, Settings.skin, Settings.username)
+	multiplayer.server_disconnected.connect(server_disconnected)
+
+
+func connection_failed():
+	trying_or_connected = false
+	Elevator.set_text("EXIT", "Connection failed")
+	Elevator.play("open")
+	Elevator.play_q("disappear")
+	peer.close()
+	peer = OfflineMultiplayerPeer.new()
+	multiplayer.multiplayer_peer = peer
+
+func server_disconnected():
+	if multiplayer.server_disconnected.is_connected(server_disconnected):
+		multiplayer.server_disconnected.disconnect(server_disconnected)
+	
+	trying_or_connected = false
+	Server.end_round()
+	Elevator.set_text("EXIT", "Server disconnect")
+	await Elevator.play("appear")
+	await Elevator.play("close")
+	get_tree().change_scene_to_file("res://multiplayer/multiplayer.tscn")
+	peer.close()
+	peer = OfflineMultiplayerPeer.new()
+	#multiplayer.multiplayer_peer = peer
+	Elevator.play_q("open")
+	Elevator.play("disappear")
+
+
+
+
+#endregion
+# Multiplayer connection and info mamager
+
+
+func _on_button_pressed() -> void:
+	$Pressed.play()
+	%Remote.text = DisplayServer.clipboard_get().strip_edges()
+	Settings.last_ip = %Remote.text
+
+
 
 
 
@@ -239,11 +307,12 @@ func player_list_changed(up_players: Dictionary):
 		else:
 			icon = load(icons[character])
 		var c = Server.get_id_instance(id)
-		if c.type != Server.TYPE.PLAYER: continue
+		if !is_instance_valid(c) and c.type != Server.TYPE.PLAYER: continue
 		c.get_node("NameLabel").text = text
 		c.get_node("NameLabel").show()
 		c.get_node("NameLabel/Character").texture = icon
 		c.get_node("UI/SelectedCharacter").texture = icon
+		c.get_node("UI/SelectedCharacter/Username").text = username
 		c.get_node("UI/SelectedCharacter").show()
 
 var default_light_tex: ImageTexture

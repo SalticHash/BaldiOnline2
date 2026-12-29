@@ -23,7 +23,7 @@ const SHOOT_DELAY: float = 15.0
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	is_sprinting = false
 	if !input_dir and stamina < 1.0:
 		stamina += delta * STAM_GAIN_SPEED
@@ -65,7 +65,7 @@ var locker: Node3D = null :
 		else: locker_path = locker.get_path()
 
 func enter_locker(new_locker):
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if !new_locker: return
 	
 	new_locker.play_sound.rpc()
@@ -80,7 +80,7 @@ func entered_locker():
 
 @rpc("any_peer","call_local","reliable")
 func exit_locker():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	locker.play_sound.rpc()
 	guilt_time = 1.0
 	guilt_reason = GUILT_REASON.LOCKERS
@@ -101,7 +101,7 @@ func inspected_locker(ilocker):
 
 @rpc("any_peer", "call_local", "reliable")
 func interacted():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	match interact_id:
@@ -111,7 +111,7 @@ func interacted():
 
 
 func drink_water():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	if interact_id != &"water_fountain": return
@@ -122,7 +122,7 @@ func drink_water():
 @onready var gum = preload("res://characters/beans/gum/gum.tscn")
 
 func shoot_gum():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	add_points(5)
 	var b = gum.instantiate()
 	get_parent().get_parent().get_node("Instances").add_child(b, true)
@@ -150,7 +150,7 @@ func _process(delta: float) -> void:
 		if $Sprite.animation != "sprint": $Sprite.play("sprint")
 	else:
 		if $Sprite.animation != "idle" or !$Sprite.is_playing(): $Sprite.play("idle")
-	if multiplayer.get_unique_id() != id: return
+	if !is_owner(): return
 	
 	$UI.show()
 	$UI/Stamina/Bar.value = stamina

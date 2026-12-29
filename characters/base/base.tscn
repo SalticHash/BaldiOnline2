@@ -301,6 +301,11 @@ font = ExtResource("8_54y2e")
 font_size = 18
 font_color = Color(1, 0, 0, 1)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_tw0pb"]
+properties/0/path = NodePath(".:points")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_54y2e"]
 properties/0/path = NodePath(".:detention_time")
 properties/0/spawn = true
@@ -604,6 +609,10 @@ offset_bottom = -93.0
 text = "0"
 label_settings = SubResource("LabelSettings_jh3y0")
 horizontal_alignment = 2
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Points" unique_id=1251550034]
+root_path = NodePath("../..")
+replication_config = SubResource("SceneReplicationConfig_tw0pb")
 
 [node name="Status" parent="." unique_id=1758046243 instance=ExtResource("10_w4cxq")]
 mouse_filter = 2

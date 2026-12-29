@@ -61,10 +61,10 @@ func can_interact() -> bool:
 var input_dir: Vector2 = Vector2.ZERO
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if is_multiplayer_authority() or multiplayer.get_unique_id() == id:
+	if is_server() or is_owner():
 		$Camera/InteractRay.target_position.z = -100.0 if glove_time > 0.0 else -1.0
 	
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if lost: return
 	if !Server.round_started: stamina = 1.0
 	if glove_time > 0.0: glove_time -= delta
@@ -100,7 +100,7 @@ var locker: Node3D = null :
 		else: locker_path = locker.get_path()
 
 func enter_locker(new_locker):
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if !new_locker: return
 	
 	new_locker.play_sound.rpc()
@@ -115,8 +115,8 @@ func entered_locker():
 
 @rpc("any_peer","call_local","reliable")
 func exit_locker():
-	if !is_multiplayer_authority(): return
-	locker.play_sound.rpc()
+	if !is_server(): return
+	if is_instance_valid(locker): locker.play_sound.rpc()
 	guilt_time = 1.0
 	guilt_reason = GUILT_REASON.LOCKERS
 	Server.alert_baldi(78, self, locker.get_node("SP").global_position)
@@ -136,7 +136,7 @@ func inspected_locker(ilocker):
 
 @rpc("any_peer", "call_local", "reliable")
 func interacted():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if teleporting: return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	if obj and obj.is_in_group("number_balloon"):
@@ -165,7 +165,7 @@ func interacted():
 		&"button": obj.press(multiplayer.get_remote_sender_id())
 var balloon: Node3D = null
 func grab():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	if interact_id != &"number_balloon": return
@@ -179,7 +179,7 @@ func grab():
 	balloon.grab(self)
 
 func give_balloon():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	if interact_id != &"math_machine": return
@@ -187,7 +187,7 @@ func give_balloon():
 	obj.solve(balloon)
 
 func drink_water():
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	var obj: Node3D = $Camera/InteractRay.get_collider()
 	var interact_id = obj.get_meta(&"interact_id", null) if obj and obj.is_in_group("interact") else null
 	if interact_id != &"water_fountain": return
@@ -207,7 +207,7 @@ var student_award: int = 100
 var teleporting: bool = false
 @rpc("any_peer", "call_local", "reliable")
 func use_item(cursor):
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if teleporting: return
 	var item = inventory[cursor]
 	var c = $Camera/InteractRay.get_collider()
@@ -219,6 +219,7 @@ func use_item(cursor):
 			b.rotation = $Camera.global_rotation
 			var off = $Camera.global_basis * Vector3.FORWARD * 0.2
 			b.position = global_position + off
+			b.shooter = self
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			play_sound.rpc("bsoda")
 			inventory[cursor] = ITEM.Type.NONE
@@ -283,24 +284,20 @@ func use_item(cursor):
 			Server.add_trash(global_position, &"zesty")
 			return
 		ITEM.Type.LOCK:
-			if interact_id != &"swingdoor" or c.locked:
-				$InvalidUse.play()
-				return
+			if interact_id != &"swingdoor" or c.locked: return
 			inventory[cursor] = ITEM.Type.NONE
 			c.lock.rpc()
 			return
 		ITEM.Type.PORTAL_POSTER:
 			if interact_id != &"tile" or !c.can_poster:
-				$InvalidUse.play()
+				if !c.can_poster: invalid_use.rpc_id(id)
 				return
 			inventory[cursor] = ITEM.Type.NONE
 			c.open_portal()
 			play_sound.rpc("poster")
 			return
 		ITEM.Type.KEYS:
-			if interact_id != &"door" or !c.locked:
-				$InvalidUse.play()
-				return
+			if interact_id != &"door" or !c.locked: return
 			inventory[cursor] = ITEM.Type.NONE
 			c.unlock()
 			return
@@ -326,15 +323,11 @@ func use_item(cursor):
 			inventory[cursor] = ITEM.Type.NONE
 			boot_time = 60.0
 		ITEM.Type.ANTI_HEARING_TAPE:
-			if interact_id != &"tape_player" or !c.open:
-				$InvalidUse.play()
-				return
+			if interact_id != &"tape_player" or !c.open: return
 			inventory[cursor] = ITEM.Type.NONE
 			c.anti_hearing()
 		ITEM.Type.QUARTER:
-			if !interact_id:
-				$InvalidUse.play()
-				return
+			if !interact_id: return
 			if interact_id == &"payphone":
 				inventory[cursor] = ITEM.Type.NONE
 				c.anti_hearing()
@@ -370,9 +363,7 @@ func use_item(cursor):
 				Server.add_trash(c.global_position, &"rope")
 				c.cut_rope()
 				inventory[cursor] = ITEM.Type.NONE
-			else:
-				$InvalidUse.play()
-				return
+			else: return
 		_:
 			if !ITEM.is_lost_id(item): return
 			if interact_id == &"student" and c.item == item:
@@ -386,12 +377,12 @@ func use_item(cursor):
 				inventory[cursor] = ITEM.Type.NONE
 				return
 			else:
-				$InvalidUse.play()
+				invalid_use.rpc_id(id)
 				
 
 
 func lose(b):
-	if !is_multiplayer_authority(): return
+	if !is_server(): return
 	if lost: return
 	lost = true
 	got_by_baldi.rpc(b.get_path())
@@ -402,19 +393,24 @@ func lose(b):
 		Server.player_exited.emit("Lost")
 
 func has_item(item: ITEM.Type) -> int:
-	if !is_multiplayer_authority():
+	if !is_server():
 		push_error("Cant check as is not authority")
 		return false
 	return inventory.find(item)
 
 func set_item(slot: int, item: ITEM.Type) -> void:
-	if !is_multiplayer_authority():
+	if !is_server():
 		push_error("Cant set as is not authority")
 		return
 	inventory[slot] = item
 #endregion
 
 #region OWNER
+
+@rpc("authority", "call_local", "reliable")
+func invalid_use():
+	$InvalidUse.play()
+
 @rpc("authority", "call_local", "reliable")
 func baldi_heard():
 	$UI/Baldicator/AnimationPlayer.stop()
@@ -431,23 +427,23 @@ func color_hud(modulate: Color) -> void:
 var current_hud_color: float = 1.0
 func _process(delta: float) -> void:
 	super(delta)
-	if multiplayer.get_unique_id() != id:
-		var inst = Server.get_id_instance(multiplayer.get_unique_id())
-		if !inst: return
-		var is_faculty_hidden = inst.type == Server.TYPE.FIRST_PRIZE or inst.type == Server.TYPE.PLAYTIME or inst.type == Server.TYPE.BEANS
-		if faculty_time > 0.0:
-			$Camera/Hand3D/Hand.hide()
-			$Camera/Hand3D/Tag.show()
-		else:
-			$Camera/Hand3D/Hand.show()
-			$Camera/Hand3D/Tag.hide()
-		if is_faculty_hidden and faculty_time > 0.0:
-			$Sprite.hide()
-			$Camera/Hand3D.hide()
-		else:
-			$Sprite.visible = can_be_seen
-			$Camera/Hand3D.visible = can_be_seen
-		return
+	var itype = Server.get_local_type()
+	var is_faculty_hidden = itype == Server.TYPE.FIRST_PRIZE or itype == Server.TYPE.PLAYTIME or itype == Server.TYPE.BEANS
+	if faculty_time > 0.0:
+		$Camera/Hand3D/Hand.hide()
+		$Camera/Hand3D/Tag.show()
+	else:
+		$Camera/Hand3D/Hand.show()
+		$Camera/Hand3D/Tag.hide()
+	if is_faculty_hidden and faculty_time > 0.0:
+		$Sprite.hide()
+		$Camera/Hand3D.hide()
+	else:
+		$Sprite.visible = can_be_seen
+		$NameLabel.visible = can_be_seen
+		$Camera/Hand3D.visible = can_be_seen and id != multiplayer.get_unique_id()
+	
+	if !is_owner(): return
 	var target_color = Color.DIM_GRAY.r if !can_be_seen else Color.WHITE.r
 	current_hud_color = move_toward(current_hud_color, target_color, delta * 2.0)
 	color_hud(Color(current_hud_color, current_hud_color, current_hud_color, 1.0))
@@ -591,7 +587,7 @@ func update_inventory():
 
 @rpc("authority", "call_local", "reliable")
 func got_by_baldi(path):
-	if multiplayer.get_unique_id() != id:
+	if !is_owner():
 		$Particles.restart()
 		$Kill.play()
 		return

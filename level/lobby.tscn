@@ -18,11 +18,18 @@
 [ext_resource type="PackedScene" uid="uid://7oebi5ia8eap" path="res://window/window.tscn" id="13_oajn8"]
 [ext_resource type="PackedScene" uid="uid://p11nrh3ja2t8" path="res://school/objects/wooden_door/wooden_door.tscn" id="13_phhue"]
 [ext_resource type="MeshLibrary" uid="uid://o11ofqkkduu8" path="res://school/tiles/libraries/ceiling_mesh_library.tres" id="14_68m5q"]
+[ext_resource type="Shader" uid="uid://bqwttgurr28ki" path="res://school/tiles/textures/tile.gdshader" id="14_j2pt6"]
+[ext_resource type="Texture2D" uid="uid://bpbmcdabrt60p" path="res://school/objects/swingdoor/AutoDoor_Mask.png" id="15_68m5q"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="15_k02ua"]
+[ext_resource type="Texture2D" uid="uid://byxleow8p4sbi" path="res://school/objects/swingdoor/AutoDoor_Unlocked_Closed_Transparent.png" id="16_k02ua"]
 [ext_resource type="Material" uid="uid://kucdis5qpq2y" path="res://school/lobby/Bus.tres" id="17_rfmgs"]
+[ext_resource type="Texture2D" uid="uid://bpgec86bo3ts5" path="res://school/objects/swingdoor/AutoDoor_Locked_Closed_Transparent.png" id="17_yjku2"]
+[ext_resource type="Texture2D" uid="uid://3n2ixv561kwu" path="res://school/objects/swingdoor/AutoDoor_Open_Transparent.png" id="18_avx4r"]
 [ext_resource type="PackedScene" uid="uid://dmc5t4xlu7tun" path="res://school/deco/counter/counter.tscn" id="18_xufcl"]
+[ext_resource type="AudioStream" uid="uid://r006b1s1umt3" path="res://school/objects/swingdoor/Elv_Open_Real.wav" id="19_3x3t8"]
 [ext_resource type="Texture2D" uid="uid://vd6qcsbbx2r6" path="res://school/lobby/neon/StoreNeon_0.png" id="19_47vkq"]
 [ext_resource type="Texture2D" uid="uid://b3bp7motylv8r" path="res://school/lobby/neon/StoreNeon_1.png" id="20_3ip83"]
+[ext_resource type="AudioStream" uid="uid://0aeteimg7vk0" path="res://school/objects/door/sounds/Doors_StandardLock.wav" id="20_h0cu0"]
 [ext_resource type="Texture2D" uid="uid://dyymbgd1lv7qc" path="res://school/lobby/neon/StoreNeon_2.png" id="21_y0sfh"]
 [ext_resource type="Texture2D" uid="uid://dr55so8u4n33q" path="res://school/lobby/neon/StoreNeon_3.png" id="22_mt8so"]
 [ext_resource type="PackedScene" uid="uid://b312phmaiikah" path="res://button/button.tscn" id="23_rfmgs"]
@@ -46,6 +53,7 @@
 [ext_resource type="PackedScene" uid="uid://d25kvjbm2p6wi" path="res://school/deco/furniture/scenes/cafe_table.tscn" id="40_kmpcy"]
 [ext_resource type="Script" uid="uid://7gqtkpo0c8oc" path="res://school/travel_paths_line.gd" id="40_wfey8"]
 [ext_resource type="PackedScene" uid="uid://da0cvp0bsci3h" path="res://school/deco/vending_machine/vending_machine.tscn" id="41_kmpcy"]
+[ext_resource type="PackedScene" uid="uid://b74x7o51afvy0" path="res://school/deco/locker/cluster/blue_cluster4.tscn" id="42_n6k1y"]
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="42_qehlt"]
 [ext_resource type="PackedScene" uid="uid://cbdcr8rgqnj2m" path="res://activity/math_machine/math_activity.tscn" id="48_vs4nx"]
 
@@ -58,6 +66,53 @@ albedo_texture = ExtResource("2_qehlt")
 texture_filter = 0
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ktfth"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bdpt7"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("14_j2pt6")
+shader_parameter/billboard = false
+shader_parameter/albedo = ExtResource("6_n6k1y")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("15_68m5q")
+shader_parameter/use_overlay = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_di0ei"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("14_j2pt6")
+shader_parameter/billboard = false
+shader_parameter/albedo = ExtResource("7_xufcl")
+shader_parameter/use_mask = true
+shader_parameter/mask = ExtResource("15_68m5q")
+shader_parameter/use_overlay = false
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_apqh1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_k02ua")
+}],
+"loop": 0,
+"name": &"close",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_yjku2")
+}],
+"loop": 0,
+"name": &"lock",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_avx4r")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 1.0
+}]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_a1fu7"]
 
@@ -455,6 +510,21 @@ back_texture = ExtResource("6_n6k1y")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -0.5)
 front_texture = ExtResource("6_n6k1y")
 back_texture = ExtResource("7_xufcl")
+
+[node name="Mesh" parent="Walls/Swinging Door2" index="0" unique_id=587935242]
+surface_material_override/0 = SubResource("ShaderMaterial_bdpt7")
+surface_material_override/1 = SubResource("ShaderMaterial_di0ei")
+
+[node name="Sprite" parent="Walls/Swinging Door2" index="3" unique_id=1764726133]
+flip_h = true
+sprite_frames = SubResource("SpriteFrames_apqh1")
+
+[node name="Sound" parent="Walls/Swinging Door2" index="4" unique_id=471926141]
+stream = ExtResource("19_3x3t8")
+
+[node name="LockSound" parent="Walls/Swinging Door2" index="5" unique_id=1337375703]
+stream = ExtResource("20_h0cu0")
+pitch_scale = 0.8
 
 [node name="WoodenDoor" parent="Walls" unique_id=1475381490 instance=ExtResource("13_phhue")]
 transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -4.5, 0, 1.5)
@@ -1921,6 +1991,9 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.69
 type = "zesty"
 crazy = true
 
+[node name="RedCluster" parent="Instances" unique_id=1668095034 instance=ExtResource("42_n6k1y")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 5.5)
+
 [node name="Travel" type="Node3D" parent="." unique_id=1688019749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 visible = false
@@ -2031,4 +2104,5 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999952, 0.5, -1.5)
 shape = SubResource("BoxShape3D_yj2wi")
 
+[editable path="Walls/Swinging Door2"]
 [editable path="MathActivity"]

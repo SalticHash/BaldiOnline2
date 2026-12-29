@@ -5,8 +5,8 @@ var rang: bool = false
 
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
-	var inst = Server.get_id_instance(multiplayer.get_unique_id())
-	if inst and inst.type == Server.TYPE.BALDI:
+	var itype = Server.get_local_type()
+	if itype == Server.TYPE.BALDI:
 		$Sprite.hide()
 		$Ticking.stop()
 
@@ -38,8 +38,8 @@ func wind() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func play_sound(ring: bool = true):
-	var inst = Server.get_id_instance(multiplayer.get_unique_id())
-	if inst and inst.type == Server.TYPE.BALDI:
+	var itype = Server.get_local_type()
+	if itype == Server.TYPE.BALDI:
 		return
 	if ring:
 		$Ring.play()
