@@ -19,6 +19,7 @@ func _ready() -> void:
 	load_settings()
 	get_window().size_changed.connect(refresh_gui_scale)
 	get_tree().tree_changed.connect(func(): move_to_front.call_deferred())
+	refresh_gui_scale()
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("open_settings"):

@@ -4,9 +4,9 @@ extends Node3D
 @export var dentention_doors: Array[NodePath] = []
 
 func _ready() -> void:
-	if !is_multiplayer_authority(): return
 	if name == "Lobby":
 		place_lights()
+	if !is_multiplayer_authority(): return
 	Server.start_party.connect(start_party)
 	Server.start_fog.connect(start_fog)
 	$PrincipalOffice/EndParty.timeout.connect(end_party)
