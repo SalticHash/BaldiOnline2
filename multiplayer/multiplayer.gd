@@ -6,6 +6,10 @@ var peer = OfflineMultiplayerPeer.new()
 const VERSION_URL = "https://raw.githubusercontent.com/SalticHash/BaldiOnline2/refs/heads/main/version.txt"
 
 func check_version():
+	if OS.is_debug_build():
+		newest_version = "Current"
+		refresh_version()
+		return
 	refresh_version()
 	var error = $VersionRequest.request(VERSION_URL)
 	if error != OK:
@@ -25,6 +29,7 @@ func refresh_version() -> void:
 	var installed_version = version_file.get_as_text().strip_edges()
 	var n = newest_version
 	if newest_version == "": n = "Loading..."
+	if newest_version == installed_version: n = "Current"
 	%Version.text = "Your version: %s\nNewest: %s" % [installed_version, n]
 
 #endregion
