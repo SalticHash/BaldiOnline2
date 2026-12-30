@@ -5,11 +5,10 @@ var effect: AudioEffectRecord
 var recording: AudioStreamWAV
 
 func _enter_tree() -> void:
-	print(int(get_parent().name))
 	$MultiplayerSynchronizer.set_multiplayer_authority(int(get_parent().name))
 
 func is_owner() -> bool:
-	return Server.is_peer_connected() and !is_multiplayer_authority()
+	return Server.is_peer_connected() and is_multiplayer_authority()
 
 var mic_active: bool = false
 var voice_chat_active: bool = false
