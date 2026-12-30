@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b4qtvrrr8kdou" path="res://multiplayer/multiplayer.gd" id="1_jiv4u"]
 [ext_resource type="Texture2D" uid="uid://dpo8qfntyypp8" path="res://select_screen/Room Selection Screen.png" id="2_nhdnw"]
 [ext_resource type="Texture2D" uid="uid://cb8cpxqcgf4m3" path="res://select_screen/Room Selection Screen (Opened).png" id="3_uwdxy"]
+[ext_resource type="FontFile" uid="uid://bela55vvg1rgf" path="res://font/COMIC_12_Pro.fnt" id="5_rw2oe"]
 [ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="6_hy4vt"]
 [ext_resource type="PackedScene" uid="uid://d10g522cmmyit" path="res://select_screen/select_pad.tscn" id="7_kvucw"]
 [ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/world.tscn" id="7_pg840"]
@@ -190,19 +191,22 @@ metadata/_edit_use_anchors_ = true
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.08508339
-anchor_right = 1.0
-anchor_bottom = 0.078
+anchor_left = 0.23091672
+anchor_top = 0.85833335
+anchor_right = 0.5416667
+anchor_bottom = 0.94188887
 offset_left = 0.15997314
 offset_bottom = -0.07999992
 grow_horizontal = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "v0.0 (newest v0.0)"
+theme_override_fonts/font = ExtResource("5_rw2oe")
+theme_override_font_sizes/font_size = 12
+text = "Your version: v0.0
+Newest: v0.0"
 horizontal_alignment = 2
 text_overrun_behavior = 5
 resize_font_to_fit = true
-minimum_font_size = 24
-maximum_font_size = 120
+minimum_font_size = 12
 metadata/_edit_use_anchors_ = true
 
 [node name="Right" type="ColorRect" parent="UI/All" unique_id=2001914322]
@@ -224,6 +228,8 @@ grow_vertical = 2
 mouse_behavior_recursive = 1
 theme = ExtResource("11_nqqjl")
 script = ExtResource("12_nqfhw")
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
 
 [node name="List" type="VBoxContainer" parent="JoinUI" unique_id=2011801637]
 layout_mode = 1
@@ -248,8 +254,11 @@ stream = ExtResource("13_xq5xt")
 [node name="Disconnect" type="AudioStreamPlayer" parent="JoinUI" unique_id=1529345478]
 stream = ExtResource("14_ii7e5")
 
+[node name="VersionRequest" type="HTTPRequest" parent="." unique_id=86392103]
+
 [connection signal="pressed" from="UI/All/BG/Connect" to="." method="_on_connect_pressed"]
 [connection signal="pressed" from="UI/All/BG/Host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="UI/All/BG/Character" to="." method="_on_character_pressed"]
 [connection signal="pressed" from="UI/All/BG/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="UI/All/BG/PasteIP" to="." method="_on_button_pressed"]
+[connection signal="request_completed" from="VersionRequest" to="." method="_on_version_received"]

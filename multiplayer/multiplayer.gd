@@ -2,13 +2,34 @@ extends Node
 
 var peer = OfflineMultiplayerPeer.new()
 
+#region GAME VERSION
+const VERSION_URL = "https://raw.githubusercontent.com/SalticHash/BaldiOnline2/refs/heads/main/version.txt"
+
+func check_version():
+	refresh_version()
+	var error = $VersionRequest.request(VERSION_URL)
+	if error != OK:
+		newest_version = "Loading failed!"
+		refresh_version()
+
+func _on_version_received(_result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray):
+	if response_code == 200:
+		newest_version = body.get_string_from_utf8().strip_edges()
+	else:
+		newest_version = "Loading failed!"
+	refresh_version()
+
+var newest_version = ""
 func refresh_version() -> void:
 	var version_file = FileAccess.open("res://version.txt", FileAccess.READ)
-	var installed_version = version_file.get_as_text()
-	%Version.text = installed_version
+	var installed_version = version_file.get_as_text().strip_edges()
+	var n = newest_version
+	if newest_version == "": n = "Loading..."
+	%Version.text = "Your version: %s\nNewest: %s" % [installed_version, n]
 
+#endregion
 func _ready() -> void:
-	refresh_version()
+	check_version()
 	if OS.has_feature("nofull"):
 		get_window().mode = Window.MODE_WINDOWED
 	if OS.is_debug_build():
