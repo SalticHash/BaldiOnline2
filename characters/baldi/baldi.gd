@@ -334,7 +334,6 @@ func spawn_highlight(player_position: Vector3, loudness: float):
 	highlights_sorted.append(inst)
 	highlights_sorted = highlights_sorted.filter(func(n): return n and n.is_inside_tree())
 	highlights_sorted.sort_custom(func(a, b): return a.loudness > b.loudness)
-	print(highlights_sorted.map(func(a): return a.loudness))
 
 func got_highlight(pos: Vector3) -> void:
 	$UI/Baldicator/AnimationPlayer.play(&"got")

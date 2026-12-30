@@ -12,7 +12,6 @@ var bar: int = 0 :
 		value = remap(floorf(bar), 0, 10, min_value, max_value)
 		value_changed.emit(value)
 		if is_node_ready(): fill_bars(bar)
-		#print(value)
 
 var value: float = 0.0
 

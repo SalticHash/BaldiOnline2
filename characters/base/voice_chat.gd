@@ -5,6 +5,7 @@ var effect: AudioEffectRecord
 var recording: AudioStreamWAV
 
 func _enter_tree() -> void:
+	set_multiplayer_authority(int(get_parent().name))
 	$MultiplayerSynchronizer.set_multiplayer_authority(int(get_parent().name))
 
 func is_owner() -> bool:
@@ -38,7 +39,7 @@ func stop():
 	effect.set_recording_active(false)
 	$SendRecordingTimer.stop()
 
-@rpc("any_peer", "call_remote", "unreliable")
+@rpc("any_peer", "call_remote", "reliable")
 func send_rec_data(rec_data: PackedByteArray):
 	var sample = AudioStreamWAV.new()
 	sample.data = rec_data
@@ -51,6 +52,7 @@ func send_rec_data(rec_data: PackedByteArray):
 @onready var distance_limit = pow($Voice.max_distance, 2.0)
 func _on_send_recording_timer_timeout() -> void:
 	if !is_owner(): return
+	if !effect.is_recording_active(): return
 	recording = effect.get_recording()
 	if !recording or recording.data.is_empty():
 		$UI/Wait.modulate = Color.TRANSPARENT
@@ -58,11 +60,10 @@ func _on_send_recording_timer_timeout() -> void:
 		$SendRecordingTimer.stop()
 		return
 	effect.set_recording_active(false)
-	print(multiplayer.get_peers())
 	for id in multiplayer.get_peers():
 		var inst = Server.get_id_instance(id)
 		if !is_instance_valid(inst): continue
-		#if !inst.get_node("VoiceChat").voice_chat_active: continue
+		if !inst.get_node("VoiceChat").voice_chat_active: continue
 		var inst_p = inst.global_position
 		if global_position.distance_squared_to(inst_p) > distance_limit: continue
 		send_rec_data.rpc_id(id, recording.data)

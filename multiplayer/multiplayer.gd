@@ -388,7 +388,6 @@ func _on_back_pressed() -> void:
 @rpc("authority", "call_local", "reliable")
 func connect_message(username: String, is_connection: bool) -> void:
 	var n = $JoinUI/List/Message.duplicate()
-	print(username)
 	var dname = ("\"%s\""% username) if username.length() > 0 else "Player"
 	n.label_settings = n.label_settings.duplicate()
 	$JoinUI/List.add_child(n)
