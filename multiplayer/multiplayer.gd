@@ -37,8 +37,6 @@ func _ready() -> void:
 	check_version()
 	if OS.has_feature("nofull"):
 		get_window().mode = Window.MODE_WINDOWED
-	if OS.is_debug_build():
-		Settings.last_ip = "127.0.0.1"
 	%Remote.set_text(Settings.last_ip)
 	
 	if OS.get_name() == "Android":

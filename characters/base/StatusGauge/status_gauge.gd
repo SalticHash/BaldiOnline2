@@ -15,7 +15,11 @@ var current_value: float = 0.0
 func _ready() -> void:
 	$Icon.animation = icon
 	if Engine.is_editor_hint(): return
-	Settings.gui_scale_changed.connect(func(v): scale = Vector2(v, v))
+	Settings.gui_scale_changed.connect(updated)
+	updated(Settings.gui_scale)
+
+func updated(v):
+	scale = Vector2(v, v)
 
 func _process(delta: float) -> void:
 	current_value = move_toward(current_value, value, delta * 1.5 * max_value)

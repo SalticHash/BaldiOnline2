@@ -54,7 +54,6 @@ func refresh_gui_scale() -> void:
 signal gui_scale_changed(value: float)
 var gui_scale: float = 1.0 :
 	set(v): 
-		if v == gui_scale: return
 		gui_scale = v
 		%IPList.add_theme_font_size_override("font_size", 17 * gui_scale)
 		%IPList.add_theme_constant_override("h_separation", 32 * gui_scale)
@@ -117,7 +116,7 @@ func load_settings():
 	character = data.get("character", 0)
 	skin = data.get("skin", 0)
 	username = data.get("username", "Player #%d" % randi())
-	points = data.get("skin", 50)
+	points = data.get("points", 50)
 	last_ip = data.get("last_ip", "")
 	screen_sensitivity = data.get("screen_sensitivity", 2.5)
 	%SensSlider.set_bar_on_value(screen_sensitivity)
