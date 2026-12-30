@@ -372,7 +372,7 @@ max_distance = 15.0
 max_polyphony = 2
 
 [node name="SendRecordingTimer" type="Timer" parent="VoiceChat" unique_id=1804520090]
-wait_time = 0.5
+wait_time = 0.1
 
 [node name="UI" type="Control" parent="VoiceChat" unique_id=105553557]
 z_index = 5

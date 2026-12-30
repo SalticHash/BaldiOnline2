@@ -39,7 +39,7 @@ func stop():
 	effect.set_recording_active(false)
 	$SendRecordingTimer.stop()
 
-@rpc("any_peer", "call_remote", "reliable")
+@rpc("any_peer", "call_remote", "unreliable")
 func send_rec_data(rec_data: PackedByteArray):
 	var sample = AudioStreamWAV.new()
 	sample.data = rec_data
