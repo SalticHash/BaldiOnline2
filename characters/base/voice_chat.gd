@@ -5,6 +5,7 @@ var effect: AudioEffectRecord
 var recording: AudioStreamWAV
 
 func _enter_tree() -> void:
+	print(int(get_parent().name))
 	$MultiplayerSynchronizer.set_multiplayer_authority(int(get_parent().name))
 
 func is_owner() -> bool:
@@ -31,7 +32,7 @@ func voice_settings_changed() -> void:
 func activate():
 	if !is_owner(): return
 	effect.set_recording_active(true)
-	if $SendRecordingTimer.is_stopped(): $SendRecordingTimer.start()
+	$SendRecordingTimer.start()
 
 func stop():
 	if !is_owner(): return
