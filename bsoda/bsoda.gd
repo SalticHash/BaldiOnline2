@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_despawn_timeout() -> void:
 	if !is_multiplayer_authority(): return
-	for body: BaseController in movement_modifier_ids.keys():
+	for body in movement_modifier_ids.keys():
 		if !body and !body.is_inside_tree(): continue
 		body.remove_movement_modifier(movement_modifier_ids.get(body, -1))
 		body.remove_combine_modifier(combine_modifier_ids.get(body, -1))
@@ -35,8 +35,11 @@ var movement_modifier_ids: Dictionary[Node3D, int]
 var combine_modifier_ids: Dictionary[Node3D, int]
 func _body_exited(body: Node3D):
 	if body == shooter: return
+	if !is_instance_valid(body): return
 	body.remove_movement_modifier(movement_modifier_ids.get(body, -1))
+	movement_modifier_ids.erase(body)
 	body.remove_combine_modifier(combine_modifier_ids.get(body, -1))
+	combine_modifier_ids.erase(body)
 
 func _body_entered(body: Node3D) -> void:
 	if body == shooter: return

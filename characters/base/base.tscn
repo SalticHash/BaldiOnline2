@@ -27,7 +27,8 @@ material = SubResource("ShaderMaterial_1d8oa")
 flip_faces = true
 size = Vector2(2, 2)
 
-[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_jh3y0"]
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_j3pel"]
+mix_rate = 11025.0
 
 [sub_resource type="Animation" id="Animation_uatdk"]
 length = 0.001
@@ -363,16 +364,12 @@ text = "Plauer"
 script = ExtResource("2_uatdk")
 
 [node name="Mic" type="AudioStreamPlayer" parent="VoiceChat" unique_id=152942405]
-stream = SubResource("AudioStreamMicrophone_jh3y0")
-autoplay = true
 bus = &"Record"
 
 [node name="Voice" type="AudioStreamPlayer3D" parent="VoiceChat" unique_id=174449784]
+stream = SubResource("AudioStreamGenerator_j3pel")
 max_distance = 15.0
 max_polyphony = 2
-
-[node name="SendRecordingTimer" type="Timer" parent="VoiceChat" unique_id=1804520090]
-wait_time = 0.1
 
 [node name="UI" type="Control" parent="VoiceChat" unique_id=105553557]
 z_index = 5
@@ -686,5 +683,3 @@ double_sided = false
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("12_8bnkh")
-
-[connection signal="timeout" from="VoiceChat/SendRecordingTimer" to="VoiceChat" method="_on_send_recording_timer_timeout"]

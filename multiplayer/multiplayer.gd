@@ -41,7 +41,6 @@ func _ready() -> void:
 	
 	if OS.get_name() == "Android":
 		OS.request_permissions()
-	multiplayer.connection_failed.connect(connection_failed)
 	multiplayer.connected_to_server.connect(connected_to_server)
 	Settings.gui_scale_changed.connect(update_paste_ip_size)
 	update_paste_ip_size(Settings.gui_scale)
@@ -131,10 +130,13 @@ func game_started():
 	Elevator.play_q("disappear")
 
 var trying_or_connected: bool = false
+var creating_host: bool = false
 const MAX_PLAYERS: int = 20
 func _on_host_pressed() -> void:
-	if trying_or_connected: return
+	if trying_or_connected or creating_host: return
+	multiplayer.connection_failed.connect(connection_failed)
 	trying_or_connected = true
+	creating_host = true
 	Elevator.set_text("HOST", "Creating...")
 	await Elevator.play("appear")
 	await Elevator.play("close")
@@ -145,7 +147,9 @@ func _on_host_pressed() -> void:
 		await get_tree().create_timer(2.0).timeout
 		Elevator.play("open")
 		Elevator.play_q("disappear")
+		multiplayer.connection_failed.disconnect(connection_failed)
 		trying_or_connected = false
+		creating_host = false
 		return
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_disconnected.connect(peer_disconnected)
@@ -243,12 +247,12 @@ func _on_connect_pressed() -> void:
 	Settings.save_settings()
 	trying_or_connected = true
 	Elevator.set_text("JOIN", "Connecting...")
-	await Elevator.play("appear")
-	await Elevator.play("close")
+	Elevator.play("appear")
+	Elevator.play_q("close")
 	peer = ENetMultiplayerPeer.new()
 	var err = peer.create_client(%Remote.text, 8080)
 	if err != OK:
-		Elevator.set_text("ERROR", "Could'nt connect...")
+		Elevator.set_text("ERROR", "Couldn't connect...")
 		await get_tree().create_timer(2.0).timeout
 		Elevator.play("open")
 		Elevator.play_q("disappear")
@@ -377,10 +381,21 @@ func reset_light():
 
 
 func _on_character_pressed() -> void:
+	if trying_or_connected: return
 	$SelectPad.open()
 
 
 func _on_back_pressed() -> void:
+	if creating_host: return
+	if trying_or_connected:
+		multiplayer.connection_failed.disconnect(connection_failed)
+		Elevator.play("open")
+		Elevator.play_q("disappear")
+		peer.close()
+		Server.players = {}
+		peer = OfflineMultiplayerPeer.new()
+		trying_or_connected = false
+		return
 	Settings.entering_main_manually = true
 	get_tree().change_scene_to_file("res://main_menu/main_menu.tscn")
 

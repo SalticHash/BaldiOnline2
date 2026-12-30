@@ -176,7 +176,7 @@ var points: int = 0 :
 		Server.set_points(id, points)
 		var change = points - last_points
 		add_points_owner.rpc_id.call_deferred(id, change)
-		save_points.rpc_id.call_deferred(id, change)
+		save_points.rpc_id.call_deferred(id, points)
 		
 func add_points(amount: int):
 	if !is_server():

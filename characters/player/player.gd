@@ -110,9 +110,9 @@ func entered_locker():
 @rpc("any_peer","call_local","reliable")
 func exit_locker():
 	if !is_server(): return
-	if is_instance_valid(locker):
-		locker.play_sound.rpc()
-		Server.alert_baldi(78, self, locker.get_node("SP").global_position)
+	if !is_instance_valid(locker): return
+	locker.play_sound.rpc()
+	Server.alert_baldi(78, self, locker.get_node("SP").global_position)
 	guilt_time = 1.0
 	guilt_reason = GUILT_REASON.LOCKERS
 	locker = null

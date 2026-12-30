@@ -201,25 +201,50 @@ grow_vertical = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.20416667
-anchor_top = 0.5
+anchor_top = 0.43333337
 anchor_right = 0.49791667
-anchor_bottom = 0.5777778
-offset_bottom = -1.5258789e-05
+anchor_bottom = 0.51111114
 text = "Voice Volume"
 horizontal_alignment = 1
 resize_font_to_fit = true
 minimum_font_size = 24
 maximum_font_size = 120
+metadata/_edit_use_anchors_ = true
 
 [node name="VoiceSlider" parent="All/BG/VoiceSettings" unique_id=812017997 instance=ExtResource("9_78ss6")]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.51666665
-anchor_top = 0.49999997
+anchor_top = 0.43333328
 anchor_right = 0.8625
-anchor_bottom = 0.5888888
+anchor_bottom = 0.52222216
+offset_bottom = -1.5258789e-05
 min_value = 0.01
 max_value = 2.0
+
+[node name="MicVolLabel" type="Label" parent="All/BG/VoiceSettings" unique_id=24262236]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25208333
+anchor_top = 0.5444445
+anchor_right = 0.49791667
+anchor_bottom = 0.62222224
+text = "Mic Volume"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+metadata/_edit_use_anchors_ = true
+
+[node name="MicVolSlider" parent="All/BG/VoiceSettings" unique_id=429964553 instance=ExtResource("9_78ss6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.51666665
+anchor_top = 0.5444444
+anchor_right = 0.8625
+anchor_bottom = 0.63333327
+min_value = 0.01
+max_value = 4.0
 
 [node name="MicLabel" type="Label" parent="All/BG/VoiceSettings" unique_id=1474810683]
 layout_mode = 1
@@ -364,6 +389,35 @@ metadata/_edit_use_anchors_ = true
 script = ExtResource("10_ilxf4")
 metadata/_custom_type_script = "uid://by6a43f414ugt"
 
+[node name="Stats" type="Control" parent="All/BG" unique_id=1966649454]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Points" type="Label" parent="All/BG/Stats" unique_id=344094171]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2625
+anchor_top = 0.55
+anchor_right = 0.7375
+anchor_bottom = 0.62777776
+offset_bottom = 1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+text = "Points: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+metadata/_edit_use_anchors_ = true
+
 [node name="Title" type="Label" parent="All/BG" unique_id=1175418088]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(92, 55.999996)
@@ -466,6 +520,7 @@ color = Color(0, 0, 0, 1)
 [connection signal="pressed" from="All/BG/GeneralSettings/SkipExpandButton" to="." method="_on_skip_expand_button_pressed"]
 [connection signal="pressed" from="All/BG/GeneralSettings/Exit" to="." method="exit"]
 [connection signal="value_changed" from="All/BG/VoiceSettings/VoiceSlider" to="." method="_on_voice_slider_value_changed"]
+[connection signal="value_changed" from="All/BG/VoiceSettings/MicVolSlider" to="." method="_on_mic_vol_slider_value_changed"]
 [connection signal="mouse_entered" from="All/BG/VoiceSettings/MicOnExpand" to="." method="_on_mic_on_expand_mouse_entered"]
 [connection signal="mouse_exited" from="All/BG/VoiceSettings/MicOnExpand" to="." method="_on_mic_on_expand_mouse_exited"]
 [connection signal="pressed" from="All/BG/VoiceSettings/MicOnExpand" to="." method="_on_mic_on_expand_pressed"]

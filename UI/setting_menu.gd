@@ -30,15 +30,15 @@ func open() -> void:
 	if Settings.selecting: return
 	show()
 	if Server.is_server():
-		menu_names = ["General Settings", "IP Settings", "Voice Chat"]
-		menus = [%GeneralSettings, %IPSettings, %VoiceSettings]
+		menu_names = ["General Settings", "IP Settings", "Voice Chat", "Stats"]
+		menus = [%GeneralSettings, %IPSettings, %VoiceSettings, %Stats]
 		%IPList.show()
 		%IPList.clear()
 		for ip in IP.get_local_addresses():
 			%IPList.add_item(ip)
 	else:
-		menu_names = ["General Settings", "Voice Chat"]
-		menus = [%GeneralSettings, %VoiceSettings]
+		menu_names = ["General Settings", "Voice Chat", "Stats"]
+		menus = [%GeneralSettings, %VoiceSettings, %Stats]
 	
 	%Exit.visible = Server.is_peer_connected()
 	
@@ -80,6 +80,7 @@ func _on_change_menu_right_pressed() -> void: menu_page += 1
 
 #region SAVING
 func save_settings():
+	if loading_settings: return
 	var save_file = FileAccess.open("user://settings.json", FileAccess.WRITE)
 	var json_string = JSON.stringify({
 		"screen_sensitivity": screen_sensitivity,
@@ -91,15 +92,18 @@ func save_settings():
 		"last_ip": last_ip,
 		"skip_main_menu": skip_main_menu,
 		"voice_volume": voice_volume,
+		"mic_volume": mic_volume,
 		"voice_chat_active": voice_chat_active,
 		"mic_active": mic_active
 	})
 	save_file.store_string(json_string)
 
+var loading_settings: bool = false
 func load_settings():
 	if not FileAccess.file_exists("user://settings.json"):
 		save_settings()
 		return
+	loading_settings = true
 
 	var save_file = FileAccess.open("user://settings.json", FileAccess.READ)
 	var json = JSON.new()
@@ -107,8 +111,9 @@ func load_settings():
 	var parse_result = json.parse(json_string)
 	
 	if not parse_result == OK:
+		loading_settings = false
 		save_settings()
-		print("JSON Parse Error: ", json.get_error_message(), " in ", json_string, " at line ", json.get_error_line())
+		push_warning("JSON Parse Error: ", json.get_error_message(), " in ", json_string, " at line ", json.get_error_line())
 		return
 	
 	var data: Dictionary = json.data
@@ -119,16 +124,21 @@ func load_settings():
 	points = data.get("points", 50)
 	last_ip = data.get("last_ip", "")
 	screen_sensitivity = data.get("screen_sensitivity", 2.5)
-	%SensSlider.set_bar_on_value(screen_sensitivity)
 	skip_main_menu = data.get("skip_main_menu", false)
-	%SkipIntro.button_pressed = skip_main_menu
-	
 	voice_volume = data.get("voice_volume", 1.0)
-	%VoiceSlider.set_bar_on_value(voice_volume)
+	mic_volume = data.get("mic_volume", 1.0)
 	voice_chat_active = data.get("voice_chat_active", true)
-	%VoiceActive.button_pressed = voice_chat_active
 	mic_active = data.get("mic_active", true)
+	
+	%Points.text = "Points: %d" % points
+	%SensSlider.set_bar_on_value(screen_sensitivity)
+	%SkipIntro.button_pressed = skip_main_menu
+	%VoiceSlider.set_bar_on_value(voice_volume)
+	%MicVolSlider.set_bar_on_value(mic_volume)
+	%VoiceActive.button_pressed = voice_chat_active
 	%MicOn.button_pressed = mic_active
+	
+	loading_settings = false
 #endregion
 
 
@@ -137,7 +147,7 @@ func load_settings():
 
 
 #region GeneralSettings
-var screen_sensitivity: float = 1.0
+var screen_sensitivity: float = 2.5
 var skip_main_menu: bool = false
 
 func sensitivity_value_changed(value: float) -> void:
@@ -170,29 +180,39 @@ func _on_ip_selected(index: int) -> void:
 
 #region VoiceSettings
 signal voice_settings_changed
-var voice_chat_active: bool = false
-var mic_active: bool = false
+var voice_chat_active: bool = true
+var mic_active: bool = true
 var voice_volume: float = 1.0
+var mic_volume: float = 1.0
 func _on_voice_slider_value_changed(value: float) -> void:
 	if value == 0.01 and voice_volume != value:
 		%VoiceActive.button_pressed = false
+		voice_chat_active = false
 	voice_volume = value
-	voice_settings_changed.emit()
 	save_settings()
+	voice_settings_changed.emit()
+
+func _on_mic_vol_slider_value_changed(value: float) -> void:
+	if value == 0.01 and mic_volume != value:
+		%MicOn.button_pressed = false
+		mic_active = false
+	mic_volume = value
+	save_settings()
+	voice_settings_changed.emit()
 
 func _on_mic_on_expand_mouse_entered() -> void: %MicLabelUnderline.show()
 func _on_mic_on_expand_mouse_exited() -> void:  %MicLabelUnderline.hide()
 func _on_mic_on_expand_pressed() -> void:
 	%MicOn.button_pressed = !%MicOn.button_pressed
 	mic_active = %MicOn.button_pressed
-	voice_settings_changed.emit()
 	save_settings()
+	voice_settings_changed.emit()
 
 func _on_voice_active_expand_mouse_entered() -> void: %VoiceActiveUnderline.show()
 func _on_voice_active_expand_mouse_exited() -> void:  %VoiceActiveUnderline.hide()
 func _on_voice_active_expand_pressed() -> void:
 	%VoiceActive.button_pressed = !%VoiceActive.button_pressed
 	voice_chat_active = %VoiceActive.button_pressed
-	voice_settings_changed.emit()
 	save_settings()
+	voice_settings_changed.emit()
 #endregion
