@@ -24,7 +24,7 @@ func voice_settings_changed() -> void:
 	mic_active = Settings.mic_active
 	voice_chat_active = Settings.voice_chat_active
 	$Voice.volume_linear = Settings.voice_volume
-	if mic_active: activate()
+	if mic_active and voice_chat_active: activate()
 	else: stop()
 
 

@@ -176,6 +176,7 @@ var points: int = 0 :
 		Server.set_points(id, points)
 		var change = points - last_points
 		add_points_owner.rpc_id.call_deferred(id, change)
+		save_points.rpc_id.call_deferred(id, change)
 		
 func add_points(amount: int):
 	if !is_server():
@@ -183,6 +184,10 @@ func add_points(amount: int):
 		return
 	points += amount
 
+@rpc("authority", "call_local", "reliable")
+func save_points(point: int) -> void:
+	Settings.points = point
+	Settings.save_settings()
 
 var queued_points: int = 0
 var current_points: float = 0.0
@@ -192,8 +197,6 @@ var target_points: int = 0
 func add_points_owner(amount: int):
 	if amount == 0: return
 	queued_points += amount
-	Settings.points += amount
-	Settings.save_settings()
 	if queued_points >= 0:
 		$Points/Increment.text = "+%d" % queued_points
 		$Points/Increment/Animation.stop()

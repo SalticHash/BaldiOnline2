@@ -15,11 +15,11 @@ shader_parameter/use_overlay = false
 [node name="DietBSodaSpray" unique_id=1295825491 instance=ExtResource("1_4wn2m")]
 diet = true
 
-[node name="Collision" parent="Area" parent_id_path=PackedInt32Array(1660671839) index="0" unique_id=760014647]
+[node name="Collision" parent="." index="0" unique_id=760014647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.05)
 
 [node name="Sprite" parent="." index="1" unique_id=1811198935]
 surface_material_override/0 = SubResource("ShaderMaterial_nfala")
 
-[node name="Despawn" parent="." index="4" unique_id=2010478190]
+[node name="Despawn" parent="." index="3" unique_id=2010478190]
 wait_time = 3.0
