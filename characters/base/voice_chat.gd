@@ -58,10 +58,11 @@ func _on_send_recording_timer_timeout() -> void:
 		$SendRecordingTimer.stop()
 		return
 	effect.set_recording_active(false)
+	print(multiplayer.get_peers())
 	for id in multiplayer.get_peers():
 		var inst = Server.get_id_instance(id)
 		if !is_instance_valid(inst): continue
-		if !inst.get_node("VoiceChat").voice_chat_active: continue
+		#if !inst.get_node("VoiceChat").voice_chat_active: continue
 		var inst_p = inst.global_position
 		if global_position.distance_squared_to(inst_p) > distance_limit: continue
 		send_rec_data.rpc_id(id, recording.data)
