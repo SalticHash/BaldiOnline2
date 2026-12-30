@@ -99,7 +99,7 @@ func place_lights():
 	var height = max_z - min_z + 1
 	
 	if name == "Lobby":
-		light_img = load("res://light2.png").get_image()
+		light_img = load("res://light.png").get_image()
 		light_tex = ImageTexture.create_from_image(light_img)
 	else:
 		light_img = Image.create_empty(width, height, false, Image.FORMAT_L8)
