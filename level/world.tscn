@@ -58,6 +58,6 @@ spawn_path = NodePath("../Instances")
 spawn_path = NodePath("../Players")
 
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=253930579]
-_spawnable_scenes = PackedStringArray("uid://ccbckxwwbqto2", "uid://dsbt0iiir6cef", "uid://b0l0mvscmoohj", "uid://db2mcnsplkjmy")
+_spawnable_scenes = PackedStringArray("uid://cxcc7ysw2leqx", "uid://dsbt0iiir6cef", "uid://b0l0mvscmoohj", "uid://db2mcnsplkjmy")
 spawn_path = NodePath("../Map")
 spawn_limit = 1

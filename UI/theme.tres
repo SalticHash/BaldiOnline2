@@ -3,12 +3,12 @@
 [ext_resource type="AudioStream" uid="uid://bn4r1n3g4rk4y" path="res://item/ErrorMaybe.wav" id="1_eovu6"]
 [ext_resource type="AudioStream" uid="uid://c5khv4abga2ld" path="res://item/ItemPickup.wav" id="1_t3rxx"]
 [ext_resource type="AudioStream" uid="uid://xco0pdaxxyyb" path="res://UI/Type.wav" id="2_eovu6"]
-[ext_resource type="FontFile" uid="uid://dmmf10kfvxhm" path="res://font/smooth/COMIC_36_Smooth_Pro.fnt" id="3_6epsk"]
+[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="3_6epsk"]
 [ext_resource type="AudioStream" uid="uid://pv7lda2jbmec" path="res://UI/Hover.wav" id="3_eovu6"]
 [ext_resource type="FontFile" uid="uid://dfk0iqunifbqv" path="res://font/COMIC_24_Pro.fnt" id="4_5jho1"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_63evs"]
-random_pitch = 1.1892071
+random_pitch = 1.0594631
 streams_count = 1
 stream_0/stream = ExtResource("3_eovu6")
 
@@ -24,6 +24,8 @@ stream_0/stream = ExtResource("2_eovu6")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xnwap"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ilxf4"]
+
 [resource]
 default_font = ExtResource("4_5jho1")
 default_font_size = 24
@@ -31,8 +33,10 @@ BaseButton/sounds/pressed_disabled_sound = ExtResource("1_eovu6")
 BaseButton/sounds/pressed_sound = ExtResource("1_t3rxx")
 ItemList/colors/font_color = Color(0, 0, 0, 1)
 ItemList/colors/font_hovered_color = Color(1, 1, 1, 1)
-ItemList/constants/h_separation = 0
+ItemList/constants/h_separation = 32
 ItemList/constants/scrollbar_h_separation = 0
+ItemList/constants/v_separation = 8
+ItemList/font_sizes/font_size = 17
 ItemList/fonts/font = ExtResource("3_6epsk")
 ItemList/sounds/item_hovered_sound = SubResource("AudioStreamRandomizer_63evs")
 ItemList/sounds/item_selected_sound = ExtResource("1_t3rxx")
@@ -51,3 +55,4 @@ LineEdit/sounds/text_changed_sound = SubResource("AudioStreamRandomizer_s02xw")
 LineEdit/sounds/text_submitted_sound = ExtResource("1_t3rxx")
 LineEdit/styles/focus = SubResource("StyleBoxEmpty_xnwap")
 LineEdit/styles/normal = SubResource("StyleBoxEmpty_xnwap")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_ilxf4")

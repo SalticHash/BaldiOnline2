@@ -3,18 +3,17 @@ extends Control
 
 
 
-func size_changed() -> void:
+func size_changed(v: float) -> void:
 	await get_tree().process_frame
 	for g: Control in $Gauges.get_children():
 		var gg: Node2D = g.get_node("Gauge")
-		var offset = (160 * Settings.gui_scale) if gg.value <= 0.0 else 0.0
+		var offset = (160 * v) if gg.value <= 0.0 else 0.0
 		gg.global_position = g.global_position + Vector2(offset, 0.0)
-	scale = Settings.gui_scale * Vector2.ONE
+	scale = v * Vector2.ONE
 
 func _ready() -> void:
 	Settings.gui_scale_changed.connect(size_changed)
-	get_window().size_changed.connect(size_changed)
-	size_changed()
+	size_changed(Settings.gui_scale)
 
 
 func _process(delta: float) -> void:

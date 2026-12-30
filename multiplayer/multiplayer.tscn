@@ -4,15 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://dpo8qfntyypp8" path="res://select_screen/Room Selection Screen.png" id="2_nhdnw"]
 [ext_resource type="Texture2D" uid="uid://cb8cpxqcgf4m3" path="res://select_screen/Room Selection Screen (Opened).png" id="3_uwdxy"]
 [ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="6_hy4vt"]
-[ext_resource type="AudioStream" uid="uid://c5khv4abga2ld" path="res://item/ItemPickup.wav" id="7_hy4vt"]
 [ext_resource type="PackedScene" uid="uid://d10g522cmmyit" path="res://select_screen/select_pad.tscn" id="7_kvucw"]
 [ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/world.tscn" id="7_pg840"]
 [ext_resource type="Texture2D" uid="uid://cuw6xg7ji8dka" path="res://UI/back_dither.tres" id="8_hy4vt"]
 [ext_resource type="PackedScene" uid="uid://m6nuercttiul" path="res://UI/line_edit/line_edit.tscn" id="9_kf40g"]
 [ext_resource type="Texture2D" uid="uid://di8kumeqtvr2n" path="res://UI/back.tres" id="9_wy0l8"]
-
-[sub_resource type="Theme" id="Theme_mvfl2"]
-BaseButton/sounds/pressed_sound = ExtResource("7_hy4vt")
+[ext_resource type="Theme" uid="uid://dpbodlhytvyd7" path="res://UI/theme.tres" id="11_nqqjl"]
+[ext_resource type="Script" uid="uid://dhwr2atgvw55c" path="res://characters/ui.gd" id="12_nqfhw"]
+[ext_resource type="AudioStream" uid="uid://qadybdn5c1cy" path="res://UI/Connect.wav" id="13_xq5xt"]
+[ext_resource type="AudioStream" uid="uid://b7xfyb0wducnr" path="res://UI/Disconnect.wav" id="14_ii7e5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_50t2w"]
 atlas = ExtResource("2_nhdnw")
@@ -38,6 +38,24 @@ region = Rect2(363, 22, 105, 189)
 atlas = ExtResource("3_uwdxy")
 region = Rect2(363, 22, 105, 189)
 
+[sub_resource type="LabelSettings" id="LabelSettings_4pl8a"]
+resource_local_to_scene = true
+font = ExtResource("6_hy4vt")
+font_size = 18
+font_color = Color(0, 0, 0, 1)
+stacked_shadow_count = 6
+stacked_shadow_0/color = Color(1, 1, 1, 1)
+stacked_shadow_1/offset = Vector2(-1, -1)
+stacked_shadow_1/color = Color(1, 1, 1, 1)
+stacked_shadow_2/offset = Vector2(0, 1)
+stacked_shadow_2/color = Color(1, 1, 1, 1)
+stacked_shadow_3/offset = Vector2(0, -1)
+stacked_shadow_3/color = Color(1, 1, 1, 1)
+stacked_shadow_4/offset = Vector2(-1, 0)
+stacked_shadow_4/color = Color(1, 1, 1, 1)
+stacked_shadow_5/offset = Vector2(1, 0)
+stacked_shadow_5/color = Color(1, 1, 1, 1)
+
 [node name="Game" type="Node" unique_id=1826616497]
 script = ExtResource("1_jiv4u")
 
@@ -52,7 +70,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme = SubResource("Theme_mvfl2")
+theme = ExtResource("11_nqqjl")
 
 [node name="All" type="HBoxContainer" parent="UI" unique_id=96494705]
 layout_mode = 1
@@ -168,6 +186,25 @@ theme_override_font_sizes/font_size = 18
 text = "Paste from Clipboard"
 metadata/_edit_use_anchors_ = true
 
+[node name="Version" type="Label" parent="UI/All/BG" unique_id=1505055989]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08508339
+anchor_right = 1.0
+anchor_bottom = 0.078
+offset_left = 0.15997314
+offset_bottom = -0.07999992
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "v0.0 (newest v0.0)"
+horizontal_alignment = 2
+text_overrun_behavior = 5
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+metadata/_edit_use_anchors_ = true
+
 [node name="Right" type="ColorRect" parent="UI/All" unique_id=2001914322]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -175,6 +212,41 @@ color = Color(0, 0, 0, 1)
 
 [node name="SelectPad" parent="." unique_id=1189564848 instance=ExtResource("7_kvucw")]
 visible = false
+
+[node name="JoinUI" type="Control" parent="." unique_id=2026958112]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
+theme = ExtResource("11_nqqjl")
+script = ExtResource("12_nqfhw")
+
+[node name="List" type="VBoxContainer" parent="JoinUI" unique_id=2011801637]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.012
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.23999977
+grow_horizontal = 2
+
+[node name="Message" type="Label" parent="JoinUI/List" unique_id=131001332]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+text = "Message"
+label_settings = SubResource("LabelSettings_4pl8a")
+vertical_alignment = 1
+
+[node name="Connect" type="AudioStreamPlayer" parent="JoinUI" unique_id=696528981]
+stream = ExtResource("13_xq5xt")
+
+[node name="Disconnect" type="AudioStreamPlayer" parent="JoinUI" unique_id=1529345478]
+stream = ExtResource("14_ii7e5")
 
 [connection signal="pressed" from="UI/All/BG/Connect" to="." method="_on_connect_pressed"]
 [connection signal="pressed" from="UI/All/BG/Host" to="." method="_on_host_pressed"]

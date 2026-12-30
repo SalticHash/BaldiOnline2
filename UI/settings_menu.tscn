@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://ct55ed2upwnfk" path="res://UI/slider/slider.tscn" id="9_78ss6"]
 [ext_resource type="Texture2D" uid="uid://k08v422l0nq5" path="res://UI/arrows/right.tres" id="9_nnlw7"]
 [ext_resource type="Texture2D" uid="uid://di8kumeqtvr2n" path="res://UI/back.tres" id="10_h82co"]
+[ext_resource type="Script" uid="uid://by6a43f414ugt" path="res://helper_scripts/scroll_mobile.gd" id="10_ilxf4"]
 [ext_resource type="Texture2D" uid="uid://35he7up754ed" path="res://main_menu/exit_transparent.png" id="16_xnwap"]
 [ext_resource type="Texture2D" uid="uid://8y6no6eacpl5" path="res://main_menu/exit.png" id="17_s02xw"]
 
@@ -72,7 +73,6 @@ grow_vertical = 2
 
 [node name="GeneralSettings" type="Control" parent="All/BG" unique_id=1222071061]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -187,8 +187,150 @@ resize_font_to_fit = true
 minimum_font_size = 12
 metadata/_edit_use_anchors_ = true
 
+[node name="VoiceSettings" type="Control" parent="All/BG" unique_id=1032593379]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VoiceLabel" type="Label" parent="All/BG/VoiceSettings" unique_id=866719830]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20416667
+anchor_top = 0.5
+anchor_right = 0.49791667
+anchor_bottom = 0.5777778
+offset_bottom = -1.5258789e-05
+text = "Voice Volume"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+
+[node name="VoiceSlider" parent="All/BG/VoiceSettings" unique_id=812017997 instance=ExtResource("9_78ss6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.51666665
+anchor_top = 0.49999997
+anchor_right = 0.8625
+anchor_bottom = 0.5888888
+min_value = 0.01
+max_value = 2.0
+
+[node name="MicLabel" type="Label" parent="All/BG/VoiceSettings" unique_id=1474810683]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6333333
+anchor_top = 0.76666665
+anchor_right = 0.7916667
+anchor_bottom = 0.84444445
+text = "Mic On"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+metadata/_edit_use_anchors_ = true
+
+[node name="MicLabelUnderline" type="ColorRect" parent="All/BG/VoiceSettings/MicLabel" unique_id=899299503]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0714285
+anchor_right = 0.98245615
+anchor_bottom = 1.1428574
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="MicOn" type="TextureButton" parent="All/BG/VoiceSettings" unique_id=803920420]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.77916664
+anchor_top = 0.74444443
+anchor_right = 0.87916666
+anchor_bottom = 0.87777776
+layout_direction = 2
+toggle_mode = true
+texture_normal = ExtResource("3_15b7j")
+texture_pressed = ExtResource("2_fvsn7")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="MicOnExpand" type="Button" parent="All/BG/VoiceSettings" unique_id=1728024765]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6145833
+anchor_top = 0.75555557
+anchor_right = 0.87291664
+anchor_bottom = 0.8666667
+theme_override_styles/normal = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/hover = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/focus = SubResource("StyleBoxFlat_423ej")
+metadata/_edit_use_anchors_ = true
+
+[node name="VoiceActiveLabel" type="Label" parent="All/BG/VoiceSettings" unique_id=1305233113]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.38541666
+anchor_top = 0.87777776
+anchor_right = 0.7916667
+anchor_bottom = 0.95555556
+text = "Voice Chat Active"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 24
+maximum_font_size = 120
+metadata/_edit_use_anchors_ = true
+
+[node name="VoiceActiveUnderline" type="ColorRect" parent="All/BG/VoiceSettings/VoiceActiveLabel" unique_id=1314220317]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0714285
+anchor_right = 0.98245615
+anchor_bottom = 1.1428574
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VoiceActive" type="TextureButton" parent="All/BG/VoiceSettings" unique_id=1665054685]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.77916664
+anchor_top = 0.85555553
+anchor_right = 0.87916666
+anchor_bottom = 0.98888886
+layout_direction = 2
+toggle_mode = true
+texture_normal = ExtResource("3_15b7j")
+texture_pressed = ExtResource("2_fvsn7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="VoiceActiveExpand" type="Button" parent="All/BG/VoiceSettings" unique_id=369174848]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36666667
+anchor_top = 0.8666667
+anchor_right = 0.87291664
+anchor_bottom = 0.9777778
+theme_override_styles/normal = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/hover = SubResource("StyleBoxFlat_423ej")
+theme_override_styles/focus = SubResource("StyleBoxFlat_423ej")
+metadata/_edit_use_anchors_ = true
+
 [node name="IPSettings" type="Control" parent="All/BG" unique_id=1537450522]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -200,22 +342,27 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.1625
-anchor_top = 0.34166667
-anchor_right = 0.84375
-anchor_bottom = 0.9722222
+anchor_left = 0.12916666
+anchor_top = 0.34444445
+anchor_right = 0.8875
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
 size_flags_horizontal = 3
 allow_reselect = true
+allow_search = false
 text_overrun_behavior = 5
-item_count = 7
-item_0/text = "192.128.32.32 "
-item_1/text = "192.128.32.32 "
-item_2/text = "192.128.32.32 "
-item_3/text = "192.128.32.32 "
-item_4/text = "192.128.32.32 "
-item_5/text = "192.128.192.128.32.32 19.32 "
-item_6/text = "192.128.192.128.32.32 19.32 "
+scroll_hint_mode = 3
+item_count = 4
+item_0/text = "192.168.1.1"
+item_1/text = "127.0.0.1"
+item_2/text = "0.0.0.0.0.1"
+item_3/text = "localhost"
 metadata/_edit_use_anchors_ = true
+
+[node name="ScrollMobile" type="Node" parent="All/BG/IPSettings/IPList" unique_id=591702351]
+script = ExtResource("10_ilxf4")
+metadata/_custom_type_script = "uid://by6a43f414ugt"
 
 [node name="Title" type="Label" parent="All/BG" unique_id=1175418088]
 unique_name_in_owner = true
@@ -244,7 +391,6 @@ anchor_right = 0.8364583
 anchor_bottom = 0.24444444
 offset_right = 3.0
 offset_bottom = -1.0
-text = "IP Settings"
 label_settings = SubResource("LabelSettings_s02xw")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -319,6 +465,13 @@ color = Color(0, 0, 0, 1)
 [connection signal="mouse_exited" from="All/BG/GeneralSettings/SkipExpandButton" to="." method="_on_skip_expand_button_mouse_exited"]
 [connection signal="pressed" from="All/BG/GeneralSettings/SkipExpandButton" to="." method="_on_skip_expand_button_pressed"]
 [connection signal="pressed" from="All/BG/GeneralSettings/Exit" to="." method="exit"]
+[connection signal="value_changed" from="All/BG/VoiceSettings/VoiceSlider" to="." method="_on_voice_slider_value_changed"]
+[connection signal="mouse_entered" from="All/BG/VoiceSettings/MicOnExpand" to="." method="_on_mic_on_expand_mouse_entered"]
+[connection signal="mouse_exited" from="All/BG/VoiceSettings/MicOnExpand" to="." method="_on_mic_on_expand_mouse_exited"]
+[connection signal="pressed" from="All/BG/VoiceSettings/MicOnExpand" to="." method="_on_mic_on_expand_pressed"]
+[connection signal="mouse_entered" from="All/BG/VoiceSettings/VoiceActiveExpand" to="." method="_on_voice_active_expand_mouse_entered"]
+[connection signal="mouse_exited" from="All/BG/VoiceSettings/VoiceActiveExpand" to="." method="_on_voice_active_expand_mouse_exited"]
+[connection signal="pressed" from="All/BG/VoiceSettings/VoiceActiveExpand" to="." method="_on_voice_active_expand_pressed"]
 [connection signal="item_selected" from="All/BG/IPSettings/IPList" to="." method="_on_ip_selected"]
 [connection signal="pressed" from="All/BG/ChangeMenuLeft" to="." method="_on_change_menu_left_pressed"]
 [connection signal="pressed" from="All/BG/ChangeMenuRight" to="." method="_on_change_menu_right_pressed"]

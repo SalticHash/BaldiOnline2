@@ -97,7 +97,7 @@ _data = {
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pmdg0"]
 properties/0/path = NodePath(".:voice_chat_active")
-properties/0/spawn = true
+properties/0/spawn = false
 properties/0/replication_mode = 2
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qaw7a"]

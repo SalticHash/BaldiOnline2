@@ -192,6 +192,8 @@ var target_points: int = 0
 func add_points_owner(amount: int):
 	if amount == 0: return
 	queued_points += amount
+	Settings.points += amount
+	Settings.save_settings()
 	if queued_points >= 0:
 		$Points/Increment.text = "+%d" % queued_points
 		$Points/Increment/Animation.stop()

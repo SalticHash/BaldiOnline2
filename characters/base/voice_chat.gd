@@ -23,6 +23,7 @@ func voice_settings_changed() -> void:
 	if !is_owner(): return
 	mic_active = Settings.mic_active
 	voice_chat_active = Settings.voice_chat_active
+	$Voice.volume_linear = Settings.voice_volume
 	if mic_active: activate()
 	else: stop()
 

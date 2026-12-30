@@ -61,8 +61,6 @@ var round_started: bool = false
 var countdown_finished: bool = false
 func start_round() -> void:
 	round_started = true
-	for id in players.keys():
-		players.get(id).set("points", 0)
 	$BaldiTV.clear_queue()
 	time_left = 540
 	notebooks = 0

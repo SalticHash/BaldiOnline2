@@ -492,6 +492,7 @@ anchor_top = -0.089000024
 anchor_bottom = 0.052666653
 top_text = "My name is..."
 placeholder_text = "Username"
+max_length = 30
 
 [node name="Right" type="ColorRect" parent="All" unique_id=181194341]
 layout_mode = 2

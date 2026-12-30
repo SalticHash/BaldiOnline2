@@ -80,7 +80,6 @@ func _spawn_player(data) -> Node:
 	player.name = str(data.get("id"))
 	player.username = data.get("username")
 	player.points = data.get("points")
-	print(player.points)
 	match player.type:
 		Server.TYPE.BALDI:
 			var n = $Map.get_child(0).get_node("BaldiSpawnPos")

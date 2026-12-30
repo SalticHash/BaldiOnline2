@@ -2,17 +2,28 @@ extends Node
 
 var peer = OfflineMultiplayerPeer.new()
 
+func refresh_version() -> void:
+	var version_file = FileAccess.open("res://version.txt", FileAccess.READ)
+	var installed_version = version_file.get_as_text()
+	%Version.text = installed_version
+
 func _ready() -> void:
+	refresh_version()
+	if OS.has_feature("nofull"):
+		get_window().mode = Window.MODE_WINDOWED
 	if OS.is_debug_build():
 		Settings.last_ip = "127.0.0.1"
 	%Remote.set_text(Settings.last_ip)
+	
 	if OS.get_name() == "Android":
 		OS.request_permissions()
 	multiplayer.connection_failed.connect(connection_failed)
 	multiplayer.connected_to_server.connect(connected_to_server)
-	Settings.gui_scale_changed.connect(func(): %PasteIP.add_theme_font_size_override("font_size", roundi(18 * Settings.gui_scale)))
-	%PasteIP.add_theme_font_size_override("font_size", roundi(18 * Settings.gui_scale))
+	Settings.gui_scale_changed.connect(update_paste_ip_size)
+	update_paste_ip_size(Settings.gui_scale)
 
+func update_paste_ip_size(v: float):
+	%PasteIP.add_theme_font_size_override("font_size", roundi(18 * v))
 
 var next_map_idx: int = 0
 const maps = [
@@ -110,19 +121,20 @@ func _on_host_pressed() -> void:
 		await get_tree().create_timer(2.0).timeout
 		Elevator.play("open")
 		Elevator.play_q("disappear")
+		trying_or_connected = false
 		return
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_disconnected.connect(peer_disconnected)
 	Server.player_exited.connect(player_exited)
 	await load_lobby()
 	$UI.hide()
-	connected.rpc_id(1, Settings.character, Settings.skin, Settings.username)
+	connected.rpc_id(1, Settings.character, Settings.skin, Settings.username, Settings.points)
 	Elevator.play("open")
 	Elevator.play_q("disappear")
 	
 func peer_disconnected(id: int):
+	connect_message.rpc(Server.players.get(id, {"username": ""}).get("username", ""), false)
 	Server.players.erase(id)
-	print(Server.players)
 	var n = Server.get_id_instance(id)
 	if is_instance_valid(n) and n.is_inside_tree(): n.queue_free()
 
@@ -155,7 +167,7 @@ func game_end_change():
 
 
 @rpc("any_peer", "call_local", "reliable")
-func connected(character, skin, username):
+func connected(character, skin, username, points):
 	if !is_multiplayer_authority(): return
 	var sender_id = multiplayer.get_remote_sender_id()
 	var player = {
@@ -163,7 +175,7 @@ func connected(character, skin, username):
 		"username": username,
 		"type": character,#1 if sender_id != 1 else 0,
 		"skin": skin,
-		"points": 10
+		"points": points
 	}
 	if Server.players.size() >= MAX_PLAYERS:
 		kick.rpc_id(sender_id)
@@ -173,11 +185,11 @@ func connected(character, skin, username):
 		return
 	
 	Server.players[sender_id] = player
-	print(Server.players)
 	var p = player.duplicate()
 	if $World/Map.has_node("Lobby"): p.set("type", 0)
 	$World/PlayerSpawner.spawn(p)
 	player_list_changed.rpc(Server.players)
+	connect_message.rpc(username, true)
 
 @rpc("any_peer", "call_local", "reliable")
 func selected_name(username: String):
@@ -216,6 +228,7 @@ func _on_connect_pressed() -> void:
 		await get_tree().create_timer(2.0).timeout
 		Elevator.play("open")
 		Elevator.play_q("disappear")
+		trying_or_connected = false
 		return
 	multiplayer.multiplayer_peer = peer
 
@@ -224,7 +237,7 @@ func connected_to_server():
 	Elevator.play("open")
 	Elevator.play_q("disappear")
 	$UI.hide()
-	connected.rpc_id(1, Settings.character, Settings.skin, Settings.username)
+	connected.rpc_id(1, Settings.character, Settings.skin, Settings.username, Settings.points)
 	multiplayer.server_disconnected.connect(server_disconnected)
 
 
@@ -346,3 +359,23 @@ func _on_character_pressed() -> void:
 func _on_back_pressed() -> void:
 	Settings.entering_main_manually = true
 	get_tree().change_scene_to_file("res://main_menu/main_menu.tscn")
+
+
+@rpc("authority", "call_local", "reliable")
+func connect_message(username: String, is_connection: bool) -> void:
+	var n = $JoinUI/List/Message.duplicate()
+	print(username)
+	var dname = ("\"%s\""% username) if username.length() > 0 else "Player"
+	n.label_settings = n.label_settings.duplicate()
+	$JoinUI/List.add_child(n)
+	n.show()
+	if is_connection:
+		n.label_settings.font_color = Color.GREEN
+		n.text = "%s has joined the game!" % dname
+		$JoinUI/Connect.play()
+	else:
+		n.label_settings.font_color = Color.RED
+		n.text = "%s disconnected..." % dname
+		$JoinUI/Disconnect.play()
+	await get_tree().create_timer(2.5).timeout
+	n.queue_free()
