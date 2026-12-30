@@ -226,7 +226,7 @@ func set_points(id: int, amount: int):
 
 @onready var trash = preload("res://characters/sweep/trash/trash.tscn")
 func add_trash(position: Vector3, sprite: StringName) -> void:
-	if get_tree().get_node_count_in_group(&"sweep") == 0: return
+	if get_tree().get_node_count_in_group(&"sweep") == 0 and !has_node("/root/Game/World/Map/Lobby"): return
 	var inst = trash.instantiate()
 	inst.position = position
 	inst.sprite = sprite

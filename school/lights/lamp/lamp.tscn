@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3xv0ubb8hq3g"]
+
+[ext_resource type="Texture2D" uid="uid://bjhh1slf2dw85" path="res://school/lights/lamp/StandardHangingLight.png" id="1_o40nr"]
+
+[node name="Lamp" type="Node3D" unique_id=51906129 groups=["light"]]
+
+[node name="Light" type="Sprite3D" parent="." unique_id=1113800590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+offset = Vector2(0, -56)
+pixel_size = 0.002
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_o40nr")

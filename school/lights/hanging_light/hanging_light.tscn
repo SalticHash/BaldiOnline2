@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dtbuxosouybce"]
+
+[ext_resource type="Texture2D" uid="uid://btsstj1jwbxx8" path="res://school/lights/hanging_light/CordedHangingLight.png" id="1_f54bo"]
+[ext_resource type="Texture2D" uid="uid://cmaol3jygg6js" path="res://school/mystery_room/BlackTexture.png" id="2_2888s"]
+
+[node name="HangingLight" type="Node3D" unique_id=51906129 groups=["light"]]
+
+[node name="Light" type="Sprite3D" parent="." unique_id=1113800590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+offset = Vector2(0, -64)
+pixel_size = 0.004
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_f54bo")
+
+[node name="Cord" type="Sprite3D" parent="." unique_id=1857578049]
+transform = Transform3D(0.02, 0, 0, 0, 5, 0, 0, 0, 0.02, 0, 1.754713, 0)
+offset = Vector2(0, 64)
+pixel_size = 0.0078125
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_2888s")

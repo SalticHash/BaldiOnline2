@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://3y7amnh33oae"]
+
+[ext_resource type="Shader" uid="uid://c74mgwwye55ad" path="res://level/skybox/Shaders/skybox_xray.gdshader" id="1_q2owj"]
+[ext_resource type="CompressedCubemap" uid="uid://t7oy81rj267n" path="res://level/skybox/Cubemap_DayStandard.png" id="2_1kl5e"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_q2owj")
+shader_parameter/source_panorama = ExtResource("2_1kl5e")
+shader_parameter/exposure = 1.0

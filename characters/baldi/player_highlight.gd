@@ -10,7 +10,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if baldi.type != Server.TYPE.BALDI: return
+	if baldi is not BaseController or baldi.type != Server.TYPE.BALDI: return
 	if lifetime <= 0.0:
 		queue_free()
 		return

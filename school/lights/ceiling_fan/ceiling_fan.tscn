@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://fwj0o4smo0x7"]
+
+[ext_resource type="Texture2D" uid="uid://cqui1lrlxfcpn" path="res://school/lights/ceiling_fan/FanBlades.png" id="1_pvr58"]
+[ext_resource type="Texture2D" uid="uid://dty8uhqrpp3t6" path="res://school/lights/ceiling_fan/HangingLightFan.png" id="2_na2bb"]
+
+[sub_resource type="Animation" id="Animation_jpk4q"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pvttl"]
+resource_name = "spin"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4f1pm"]
+_data = {
+&"RESET": SubResource("Animation_jpk4q"),
+&"spin": SubResource("Animation_pvttl")
+}
+
+[node name="CeilingFanLight" type="Node3D" unique_id=51906129 groups=["light"]]
+
+[node name="Fan" type="Sprite3D" parent="." unique_id=1861550559]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.9, 0)
+pixel_size = 0.005
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_pvr58")
+
+[node name="Light" type="Sprite3D" parent="." unique_id=1113800590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+offset = Vector2(0, -64)
+pixel_size = 0.0025
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_na2bb")
+
+[node name="Spin" type="AnimationPlayer" parent="." unique_id=749842199]
+root_node = NodePath("../Fan")
+libraries/ = SubResource("AnimationLibrary_4f1pm")
+autoplay = &"spin"

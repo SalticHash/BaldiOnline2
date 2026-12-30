@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://csvvgeedngr0g" path="res://school/principal_balloon.gd" id="10_rhqlf"]
 [ext_resource type="PackedScene" uid="uid://cebq6sn3gt6cu" path="res://item/item.tscn" id="11_l5lfc"]
 [ext_resource type="AudioStream" uid="uid://detfjniwidx01" path="res://school/mus_party.wav" id="11_xii2b"]
+[ext_resource type="CompressedCubemap" uid="uid://t7oy81rj267n" path="res://level/skybox/Cubemap_DayStandard.png" id="14_fm1jd"]
 [ext_resource type="AudioStream" uid="uid://qgsqbwlxfmn7" path="res://school/Creepy Old Computer.wav" id="14_m3nah"]
 [ext_resource type="MeshLibrary" uid="uid://o11ofqkkduu8" path="res://school/tiles/libraries/ceiling_mesh_library.tres" id="16_qp8pk"]
 
@@ -20,9 +21,37 @@ properties/0/path = NodePath(".:global_position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
+[sub_resource type="Shader" id="Shader_m3nah"]
+code = "shader_type sky;
+
+uniform samplerCube source_panorama : filter_nearest, source_color, hint_default_black;
+uniform float exposure : hint_range(0, 128) = 1.0;
+
+void sky() {
+	if (AT_CUBEMAP_PASS) {
+		COLOR = vec3(0.0);
+	} else {
+		COLOR = texture(source_panorama, EYEDIR).rgb * exposure;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cssla"]
+resource_local_to_scene = true
+shader = SubResource("Shader_m3nah")
+shader_parameter/source_panorama = ExtResource("14_fm1jd")
+shader_parameter/exposure = 1.0
+
+[sub_resource type="Sky" id="Sky_aj2vo"]
+sky_material = SubResource("ShaderMaterial_cssla")
+radiance_size = 0
+
 [sub_resource type="Environment" id="Environment_l5lfc"]
+background_mode = 2
+sky = SubResource("Sky_aj2vo")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.0
 fog_mode = 1
 fog_light_color = Color(0.84244686, 0.8424469, 0.84244686, 1)
 fog_density = 0.0

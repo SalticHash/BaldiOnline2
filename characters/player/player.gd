@@ -209,6 +209,11 @@ func use_item(cursor):
 	var interact_id = c.get_meta(&"interact_id") if c and c.is_in_group("interact") else null
 	match item:
 		ITEM.Type.NONE: return
+		ITEM.Type.APPLE:
+			if !has_node("/root/Game/World/Map/Lobby"): return
+			inventory[cursor] = ITEM.Type.NONE
+			Server.add_trash(global_position, &"apple")
+			play_sound.rpc("apple_crunch")
 		ITEM.Type.BSODA, ITEM.Type.DIET:
 			var b = (bsoda if item == ITEM.Type.BSODA else diet).instantiate()
 			b.rotation = $Camera.global_rotation
@@ -450,7 +455,7 @@ func _process(delta: float) -> void:
 		$UI/Notebooks.show()
 
 	if lost:
-		get_node("/root/Game/World/Skybox").hide()
+		$Camera/Darkness.show()
 		var s = $Camera/Darkness.mesh.size.x
 		var l = 0.5
 		if s <= l:
@@ -462,9 +467,8 @@ func _process(delta: float) -> void:
 		return
 	
 	$UI.show()
-	$Camera/Darkness.show()
 	$Camera/Hand3D.hide()
-	$Camera/Darkness.global_position = $Camera.global_position
+	$Camera/Darkness.global_rotation = Vector3.ZERO
 	$UI/Notebooks/Amount.text = str(Server.notebooks) + "/" + str(Server.level_notebooks)
 	
 	$UI/Stamina/Bar.value = stamina

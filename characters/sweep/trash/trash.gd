@@ -8,6 +8,7 @@ var prize = []
 
 func _ready() -> void:
 	$AnimationPlayer.play("fall")
+	$Sprite.flip_h = randf() > 0.5
 	if !Server.is_server(): return
 	$Sprite.animation = sprite
 

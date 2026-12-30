@@ -3,7 +3,7 @@ extends StaticBody3D
 
 
 # Materials
-
+@export var infinite_uses: bool = false
 @export_enum("bsoda", "zesty", "diet") var type: String = "bsoda" :
 	set(v):
 		type = v
@@ -34,7 +34,7 @@ func _ready() -> void:
 func use() -> void:
 	if !is_multiplayer_authority(): return
 	if uses <= 0: return
-	uses -= 1
+	if !infinite_uses: uses -= 1
 	use_sound.rpc()
 	if uses == 0:
 		used_up.rpc()

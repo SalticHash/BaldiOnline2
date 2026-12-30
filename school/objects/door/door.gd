@@ -83,7 +83,8 @@ func open_door(character: BaseController):
 	var ignore_locked = \
 		door_front == "principal" and \
 		(character.type == Server.TYPE.PRINCIPAL or \
-		(character.detention_time <= 0.0 and character.rotation.dot(rotation) < 0.0))
+		(character.detention_time <= 0.0 and character.rotation.dot(rotation) < 0.0) or \
+		character.type == Server.TYPE.BALDI)
 	
 	if locked and !ignore_locked:
 		rattle.rpc()

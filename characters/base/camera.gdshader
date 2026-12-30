@@ -25,7 +25,8 @@ void fragment() {
 	world_pos += normalize(CAMERA_POSITION_WORLD - world_pos) * 0.01;
 
 	vec2 map_uv = (world_pos.xz - map_origin) / map_size;
-	vec3 col = texture(light_map, map_uv).rgb;
+	bool in_bounds = all(greaterThanEqual(map_uv, vec2(0.0))) && all(lessThanEqual(map_uv, vec2(1.0)));
+	vec3 col = in_bounds ? texture(light_map, map_uv).rgb : vec3(1.0);
 	ALBEDO = col;
 	#if CURRENT_RENDERER == RENDERER_MOBILE
 	ALBEDO *= 2.0;

@@ -27,7 +27,7 @@ func _enter_tree() -> void:
 var next_movement_modifier_id: int = 0
 var next_combine_modifier_id: int = 0
 var movement_modifiers: Dictionary[int, float] = {}
-var combine_modifiers: Dictionary[int, Node3D] = {}
+var combine_modifiers: Dictionary[int, Variant] = {}
 func _physics_process(delta: float) -> void:
 	if !is_server(): return
 	if Input.is_action_just_pressed("activate_surprise_event"):
@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 func move_and_modify(ignore_combine: bool = false, direction: Vector3 = Vector3.ZERO) -> bool:
 	var modifier = movement_modifiers.values().reduce(func(accum, n): return n * accum, 1.0)
 	velocity *= modifier
-	var carry = combine_modifiers.values().reduce(func(accum, n): return accum + n.velocity, Vector3.ZERO)
+	var carry = combine_modifiers.values().reduce(func(accum, n): return accum + n.get("velocity"), Vector3.ZERO)
 	if ignore_combine:
 		var out_direction = carry.normalized()
 		var d = direction.dot(out_direction)
@@ -61,7 +61,7 @@ func remove_movement_modifier(mid: int) -> int:
 	if movement_modifiers.has(mid): movement_modifiers.erase(mid)
 	return -1
 
-func add_combine_modifier(modifier: Node3D) -> int:
+func add_combine_modifier(modifier: Variant) -> int:
 	var mid = next_combine_modifier_id
 	next_combine_modifier_id += 1
 	combine_modifiers[mid] = modifier

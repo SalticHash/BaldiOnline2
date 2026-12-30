@@ -234,6 +234,7 @@ func pickup(character: BaseController) -> void:
 	inv[cursor_pos] = item_id
 	if !sell: item_id = held_item
 	else:
+		if present: item_id = get_random_id(0.2)
 		character.add_points(-cost)
 	if !storage_slot and item_id == 0: hide()
 		

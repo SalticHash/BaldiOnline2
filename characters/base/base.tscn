@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://cnu8kdy23f1gd" path="res://helper_scripts/billboard.gd" id="12_qgcpb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1d8oa"]
-render_priority = 0
+render_priority = -128
 shader = ExtResource("2_pmdg0")
 
 [sub_resource type="QuadMesh" id="QuadMesh_jh3y0"]

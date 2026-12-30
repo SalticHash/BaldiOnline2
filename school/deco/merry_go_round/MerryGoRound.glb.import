@@ -13,10 +13,11 @@ dest_files=["res://.godot/imported/MerryGoRound.glb-4016a5003bf8dea7ef80ffc0a86c
 
 [params]
 
-nodes/root_type="Node3D"
+nodes/root_type="Area3D"
 nodes/root_name="MerryGoRound"
-nodes/root_script=null
+nodes/root_script=Resource("uid://b8r5lapp0jpvt", "res://school/deco/merry_go_round/merry_go_round.gd")
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=0.1

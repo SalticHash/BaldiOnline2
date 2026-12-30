@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dwmdww3nmm7al"]
+
+[ext_resource type="Shader" uid="uid://c74mgwwye55ad" path="res://level/skybox/Shaders/skybox_xray.gdshader" id="1_u4jwe"]
+[ext_resource type="CompressedCubemap" uid="uid://ct6uvag7gcwja" path="res://level/skybox/Cubemap_Twilight.png" id="2_bfjl0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_u4jwe")
+shader_parameter/source_panorama = ExtResource("2_bfjl0")
+shader_parameter/exposure = 1.0

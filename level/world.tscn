@@ -1,38 +1,12 @@
 [gd_scene format=3 uid="uid://efwjm4hfeqf2"]
 
 [ext_resource type="Script" uid="uid://dqcgklta3udcs" path="res://level/world.gd" id="1_riu67"]
-[ext_resource type="Material" uid="uid://vm5lydct25ju" path="res://level/skybox/skybox.tres" id="2_gsqr6"]
-[ext_resource type="Script" uid="uid://br42skjk86uqx" path="res://level/skybox/skybox.gd" id="3_drvcl"]
 [ext_resource type="AudioStream" uid="uid://dfjhmrnhju5yg" path="res://school/Mus_School.wav" id="5_njrq0"]
 [ext_resource type="AudioStream" uid="uid://ueg2fi6vq3d" path="res://school/TimeOut_MMP_Corrected.mp3" id="6_1jcqx"]
 [ext_resource type="AudioStream" uid="uid://be60tjn667u4m" path="res://tape_player/AntiHearing.wav" id="7_kbmj6"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_agfmf"]
-material = ExtResource("2_gsqr6")
-flip_faces = true
-size = Vector3(80, 80, 80)
-
-[sub_resource type="BoxMesh" id="BoxMesh_jynfq"]
-flip_faces = true
-size = Vector3(80, 80, 80)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj44c"]
-stencil_mode = 3
-stencil_flags = 2
-
 [node name="World" type="Node3D" unique_id=330580091]
 script = ExtResource("1_riu67")
-
-[node name="Skybox" type="MeshInstance3D" parent="." unique_id=1865663170]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-top_level = true
-mesh = SubResource("BoxMesh_agfmf")
-script = ExtResource("3_drvcl")
-
-[node name="Viewbox" type="MeshInstance3D" parent="Skybox" unique_id=1990635380]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("BoxMesh_jynfq")
-surface_material_override/0 = SubResource("StandardMaterial3D_mj44c")
 
 [node name="Map" type="Node3D" parent="." unique_id=1500282538]
 
