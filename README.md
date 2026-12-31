@@ -5,7 +5,7 @@
 
 Baldi's Basics Fun! is a fan-made multiplayer version of Baldi's Basics that includes nine characters  and most of the features of Baldi's Basics Plus, please, if you haven't go support the game, if it wasn't for it, this fan game wouldn't be possible! 
 
-![The character roster](https://github.com/SalticHash/BaldiOnline2/blob/main/main_menu/all image.png)
+![The character roster](https://github.com/SalticHash/BaldiOnline2/blob/main/main_menu/all%20image.png)
 
 ### AI Declaration
 Used for simple debugging and analyzing how Baldi's Basics code works, most assets and main game concept are from the Baldi's Basics series.
