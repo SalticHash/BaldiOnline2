@@ -248,7 +248,7 @@ func use_item(cursor):
 			
 			get_parent().get_parent().get_node("Instances").add_child(b, true)
 			play_sound.rpc("banana")
-			#inventory[cursor] = ITEM.Type.NONE
+			inventory[cursor] = ITEM.Type.NONE
 			guilt_time = 1.0
 			guilt_reason = GUILT_REASON.EAT
 			return

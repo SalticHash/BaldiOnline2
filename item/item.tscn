@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://bdgqjvn5tfq3o" path="res://item/item.tres" id="2_6t40p"]
 [ext_resource type="AudioStream" uid="uid://j6j32f8t7xuo" path="res://sounds/NoteRespawn.wav" id="3_0yflk"]
 [ext_resource type="PackedScene" uid="uid://dq53qupqjf4yt" path="res://school/deco/glb/PriceTag_Umodel.glb" id="4_qlib2"]
-[ext_resource type="FontFile" uid="uid://sjj10t0ij0vx" path="res://font/COMIC_36_Pro.fnt" id="5_tso6w"]
+[ext_resource type="FontFile" uid="uid://d0t7ilrd471b3" path="res://font/COMIC_18_Pro.fnt" id="5_tso6w"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tjhul"]
 radius = 0.2
@@ -49,11 +49,11 @@ visible = false
 
 [node name="Label" type="Label3D" parent="PriceTag" unique_id=1984228250]
 transform = Transform3D(-4.371139e-08, 0.8148944, -0.5796095, 0, 0.5796095, 0.8148944, 1, 3.5620165e-08, -2.5335536e-08, -0.07, 0.312, 0)
-pixel_size = 0.03
+pixel_size = 0.04
 double_sided = false
 alpha_cut = 1
 texture_filter = 0
 modulate = Color(1, 0, 0, 1)
 text = "10"
 font = ExtResource("5_tso6w")
-font_size = 24
+font_size = 18

@@ -2,7 +2,6 @@
 extends Area3D
 class_name ITEM
 
-const MAX: int = int(Type.LOST_BOOK) - 1
 enum Type {
 	NONE,
 	QUARTER,

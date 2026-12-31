@@ -81,6 +81,7 @@ var playerSpawner: MultiplayerSpawner
 func load_world() -> void:
 	var map = load(maps[next_map_idx])
 	await $World.change_map(map)
+	reset_light.rpc()
 	for player in Server.players.values():
 		$World/PlayerSpawner.spawn(player)
 
@@ -98,6 +99,7 @@ func load_lobby() -> void:
 	
 	if !is_multiplayer_authority(): return
 	$World/Map/Lobby/StartButton.pressed.connect(start_game_button)
+	$World/Map/Lobby/RandomEvent.pressed.connect(lobby_random_event)
 	for btn_idx in range($World/Map/Lobby/SelectMap.get_child_count()):
 		$World/Map/Lobby/SelectMap.get_child(btn_idx).pressed.connect(func(id):
 			if id == 1: next_map_idx = btn_idx
@@ -107,6 +109,15 @@ func load_lobby() -> void:
 		show_select_screen.rpc_id(id)
 	)
 	player_list_changed.rpc(Server.players)
+
+const RANDOM_BUTTON_EVENTS = ["MysteryRoom", "Fog", "Mariah", "Party"]
+func lobby_random_event(id: int) -> void:
+	var inst = Server.get_id_instance(id)
+	if !is_instance_valid(inst): return
+	if Server.event_time > 0.0: return
+	if inst.points < 100: return
+	inst.add_points(-100)
+	Server.queue_event.rpc(BaldiTV.AnnouncementType.EVENT, RANDOM_BUTTON_EVENTS.pick_random())
 
 func start_game_button(id: int) -> void:
 	if Server.round_started: return

@@ -35,7 +35,7 @@ func _process(_delta: float) -> void:
 		event(event_data[0], event_data[1] if event_data.size() > 1 else "")
 
 func queue_event(type: AnnouncementType, slug: String = "") -> void:
-	if !Server.round_started: return
+	#if !Server.round_started: return
 	events.push_back([type, slug])
 
 func event(type: AnnouncementType, slug: String = "") -> void:
