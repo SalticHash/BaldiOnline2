@@ -1,6 +1,6 @@
 ![Game title banner](https://github.com/SalticHash/BaldiOnline2/blob/main/main_menu/banner.png)
 
-## Disclaimer: Most, if not all of the assets, ideas, and concepts belong to Basically Games and it's respective IP Baldi's Basic
+## Disclaimer: THIS IS A NON OFFICIAL FAN-GAME, most, if not all of the assets, ideas, and concepts belong to Basically Games and it's respective IP Baldi's Basic
 > Check out [Baldi's Basics Plus](https://basically-games.itch.io/baldis-basics-plus)!
 
 Baldi's Basics Fun! is a fan-made multiplayer version of Baldi's Basics that includes nine characters  and most of the features of Baldi's Basics Plus, please, if you haven't go support the game, if it wasn't for it, this fan game wouldn't be possible! 
