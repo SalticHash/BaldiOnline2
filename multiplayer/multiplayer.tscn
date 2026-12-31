@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://d10g522cmmyit" path="res://select_screen/select_pad.tscn" id="7_kvucw"]
 [ext_resource type="PackedScene" uid="uid://efwjm4hfeqf2" path="res://level/world.tscn" id="7_pg840"]
 [ext_resource type="Texture2D" uid="uid://cuw6xg7ji8dka" path="res://UI/back_dither.tres" id="8_hy4vt"]
+[ext_resource type="Texture2D" uid="uid://dv6bsefset6xj" path="res://UI/settings_dither.png" id="8_xq5xt"]
+[ext_resource type="Texture2D" uid="uid://dwg7swucs5aog" path="res://UI/settings.png" id="9_ii7e5"]
 [ext_resource type="PackedScene" uid="uid://m6nuercttiul" path="res://UI/line_edit/line_edit.tscn" id="9_kf40g"]
 [ext_resource type="Texture2D" uid="uid://di8kumeqtvr2n" path="res://UI/back.tres" id="9_wy0l8"]
 [ext_resource type="Theme" uid="uid://dpbodlhytvyd7" path="res://UI/theme.tres" id="11_nqqjl"]
@@ -165,6 +167,21 @@ texture_hover = ExtResource("9_wy0l8")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="Settings" type="TextureButton" parent="UI/All/BG" unique_id=495292246]
+z_index = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.93125
+anchor_top = 0.002777779
+anchor_right = 0.9979168
+anchor_bottom = 0.09166667
+grow_horizontal = 0
+texture_normal = ExtResource("8_xq5xt")
+texture_pressed = ExtResource("9_ii7e5")
+texture_hover = ExtResource("9_ii7e5")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
 [node name="Remote" parent="UI/All/BG" unique_id=583995888 instance=ExtResource("9_kf40g")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -261,5 +278,6 @@ stream = ExtResource("14_ii7e5")
 [connection signal="pressed" from="UI/All/BG/Host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="UI/All/BG/Character" to="." method="_on_character_pressed"]
 [connection signal="pressed" from="UI/All/BG/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="UI/All/BG/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="UI/All/BG/PasteIP" to="." method="_on_button_pressed"]
 [connection signal="request_completed" from="VersionRequest" to="." method="_on_version_received"]

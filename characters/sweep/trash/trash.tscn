@@ -232,7 +232,7 @@ animation = &"rope"
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1112282364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 pixel_size = 0.002
-billboard = 2
+billboard = 1
 shaded = true
 double_sided = false
 alpha_cut = 3

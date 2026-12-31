@@ -78,6 +78,7 @@ func disconnect_multiplayer(max_players: bool = false):
 #region Host
 var playerSpawner: MultiplayerSpawner
 func load_world() -> void:
+	$World/Map/Lobby/RandomEvent.pressed.disconnect(lobby_random_event)
 	var map = load(maps[next_map_idx])
 	await $World.change_map(map)
 	reset_light.rpc()
@@ -427,3 +428,7 @@ func connect_message(username: String, is_connection: bool) -> void:
 		$JoinUI/Disconnect.play()
 	await get_tree().create_timer(2.5).timeout
 	n.queue_free()
+
+
+func _on_settings_pressed() -> void:
+	Settings.open()
