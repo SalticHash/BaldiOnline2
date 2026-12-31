@@ -69,3 +69,10 @@ The primary objective is to shoot gum and hit characters with it; you earn point
 - Turning: Dragging on screen
 - Interact action: Tapping on screen
 - Other actions: On screen buttons
+
+## Screnshots
+<img width="320" height="200" alt="Screenshot_20261231_141408" src="https://github.com/user-attachments/assets/0c2c50ae-dd5f-4cfc-ab7d-882813059f43" />
+<img width="320" height="200" alt="Screenshot_20261231_143315" src="https://github.com/user-attachments/assets/10d65559-fbcb-4c2d-8bad-960c17fd12f6" />
+<img width="320" height="200" alt="Screenshot_20261231_143347" src="https://github.com/user-attachments/assets/107fd97a-7630-4199-9d50-0298d48c42fd" />
+<img width="320" height="200" alt="Screenshot_20261231_143417" src="https://github.com/user-attachments/assets/386b3eda-5647-4537-89c5-2d7bdc2d8e07" />
+<img width="320" height="200" alt="Screenshot_20261231_143426" src="https://github.com/user-attachments/assets/30931a30-c0e9-4448-b643-942bb5a5b511" />
