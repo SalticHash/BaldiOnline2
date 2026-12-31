@@ -9,7 +9,7 @@ Baldi's Basics Fun! is a fan-made multiplayer version of Baldi's Basics that inc
 
 ### AI Declaration
 Used for simple debugging and analyzing how Baldi's Basics code works, most assets and main game concept are from the Baldi's Basics series.
-Also used for technichal things like a shader that reads from an image and darkens tiles using global position, in total, AI is lik <5% of the codebase.
+Also used for technical things like a shader that reads from an image and darkens tiles using global position, in total, AI is like <5% of the codebase.
 
 ### Content
 1. Support for mobile and PC crossplay in Android, Windows and Linux (Requires a public IP for multiplayer / private IP for LAN)
