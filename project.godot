@@ -11,7 +11,8 @@ config_version=5
 [application]
 
 config/name="Baldi's Basics Fun"
-config/version="1.0"
+config/description="Baldi's Basics Fun! is a fan-made multiplayer version of Baldi's Basics that includes nine characters  and most of the features of Baldi's Basics Plus, please, if you haven't go support the game, if it wasn't for it, this fan game wouldn't be possible!"
+config/version="1.62"
 config/tags=PackedStringArray("on_development")
 run/main_scene="uid://bd3l0wvk87wmu"
 config/use_custom_user_dir=true
