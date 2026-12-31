@@ -24,9 +24,8 @@ func _on_version_received(_result: int, response_code: int, _headers: PackedStri
 	refresh_version()
 
 var newest_version = ""
+const installed_version = "v1.61"
 func refresh_version() -> void:
-	var version_file = FileAccess.open("res://version.txt", FileAccess.READ)
-	var installed_version = version_file.get_as_text().strip_edges()
 	var n = newest_version
 	if newest_version == "": n = "Loading..."
 	if newest_version == installed_version: n = "Current"

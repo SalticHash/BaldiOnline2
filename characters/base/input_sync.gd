@@ -20,7 +20,7 @@ func _ready() -> void:
 var can_rotate: bool = true
 const SENS_MULTIPLIER = 0.00115191730375644
 func _unhandled_input(event: InputEvent) -> void:
-	if !Settings.selecting and !Settings.visible:
+	if !Settings.selecting and !Settings.visible and !OS.has_feature("mobile"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
 	if Input.is_action_just_pressed("click"):
@@ -44,7 +44,7 @@ func _exit_tree() -> void:
 var last_touch_idx: int = -1
 var last_touch_epoch: int = 0 
 func _touch_input(event: InputEvent) -> void:
-	if !Settings.selecting or Settings.visible: return
+	if Settings.selecting or Settings.visible: return
 	if event is InputEventScreenTouch:
 		if event.is_pressed():
 			last_touch_idx = event.index
